@@ -8,8 +8,7 @@
 ## Context
 
 The frontend at v3.0.1 vendors shadcn primitives in `packages/ui` and styles the application with
-the CSS ported from the Astro frontend (`packages/ui/src/styles/pupitre/*.css`, about 4,400
-lines). Colours, sizes and the dark mode are written in two places: in that CSS, and in the class
+its own CSS (`packages/ui/src/styles/pupitre/*.css`, about 4,400 lines). Colours, sizes and the dark mode are written in two places: in that CSS, and in the class
 names of the components themselves. A rough count on `main`:
 
 | What | Count |
