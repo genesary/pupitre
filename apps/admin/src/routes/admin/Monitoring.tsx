@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { adminCourses, adminLeaderboard } from '@pupitre/core/lib/api';
 import { AdminStatCards } from '@/components/admin/AdminStatCards';
 import { ScoreLeaderboardRows } from '@/components/admin/ScoreLeaderboard';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /admin/monitoring, markup of pupitre's
 // admin/monitoring/index.astro. Its « Recalculer la progression » button is not
@@ -24,7 +25,7 @@ export function Monitoring() {
           <p className="text-soft text-sm mt-1">Statistiques et activité de la plateforme</p>
         </div>
         <Link to="/admin/leaderboard" className="btn btn-secondary btn-sm">
-          🏆 Classement complet
+          {brandIcon('trophy')} Classement complet
         </Link>
       </div>
 
@@ -80,7 +81,7 @@ export function Monitoring() {
         <div className="flex items-center justify-between px-5 py-4.25 border-b border-line">
           <h2 className="text-(length:--text-lg)">Top 10 — Classement</h2>
           <Link to="/admin/leaderboard" className="text-blue text-sm">
-            Voir tout →
+            Voir tout {brandIcon('arrow-right')}
           </Link>
         </div>
         {board.isPending ? (

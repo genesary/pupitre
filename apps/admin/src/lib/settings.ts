@@ -1,3 +1,5 @@
+import { brandIcon } from '@pupitre/ui/lib/branding';
+
 // Platform settings: sections, fields and
 // the rules that keep a Keycloak-only platform safe.
 
@@ -25,7 +27,7 @@ export type SettingSection = {
 export const SETTING_SECTIONS: SettingSection[] = [
   {
     id: 'sso',
-    title: '🔐 SSO & Authentification',
+    title: `${brandIcon('settings.sso')} SSO & Authentification`,
     fields: [
       {
         key: 'sso_local_login_enabled',
@@ -38,7 +40,7 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'registration',
-    title: '📝 Inscription',
+    title: `${brandIcon('settings.registration')} Inscription`,
     fields: [
       {
         key: 'registration_enabled',
@@ -58,7 +60,7 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'password',
-    title: '🔑 Politique de mot de passe',
+    title: `${brandIcon('settings.password')} Politique de mot de passe`,
     folded: 'Sans effet avec Keycloak : les mots de passe sont gérés par Keycloak.',
     fields: [
       { key: 'password_min_length', kind: 'number', label: 'Longueur minimale', fallback: '8' },
@@ -68,7 +70,7 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'profiles',
-    title: '👤 Profils utilisateurs',
+    title: `${brandIcon('settings.profiles')} Profils utilisateurs`,
     fields: [
       {
         key: 'profile_allow_username_change',
@@ -81,7 +83,7 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'oidc',
-    title: '🌐 OIDC (OpenID Connect)',
+    title: `${brandIcon('settings.oidc')} OIDC (OpenID Connect)`,
     intro: 'Connexion par Keycloak.',
     fields: [
       {
@@ -110,7 +112,7 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'ldap',
-    title: '🗂️ LDAP / Active Directory',
+    title: `${brandIcon('settings.ldap')} LDAP / Active Directory`,
     folded: 'Non utilisé avec Keycloak.',
     fields: [
       { key: 'ldap_enabled', kind: 'toggle', label: "Activer l'authentification LDAP", fallback: 'false' },

@@ -6,6 +6,7 @@ import { exportCategories, exportDownload, exportPreview, type ExportSource } fr
 import type { ExportCategory, ExportRequest } from '@pupitre/core/lib/api-types';
 import { saveBlob } from '@/lib/save-blob';
 import { useDebounced } from '@/lib/use-debounced';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /admin/exports, markup of pupitre's
 // admin/exports/index.astro. Two sources: user-service and the lab checks of
@@ -110,7 +111,7 @@ export function Exports() {
           <p className="text-soft text-sm mt-1">Exportez les données de la plateforme au format CSV.</p>
         </div>
         <button className="btn btn-primary" disabled={!body || download.isPending} onClick={() => download.mutate()}>
-          {download.isPending ? 'Téléchargement…' : '⬇ Télécharger'}
+          {download.isPending ? 'Téléchargement…' : `${brandIcon('download')} Télécharger`}
         </button>
       </div>
 

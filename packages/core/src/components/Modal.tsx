@@ -1,5 +1,6 @@
 import { Dialog } from 'radix-ui';
 import type { CSSProperties, ReactNode } from 'react';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // A modal with the markup of the Astro pages (an overlay holding a card), on
 // Radix Dialog for focus trapping, Escape and outside click.
@@ -48,7 +49,7 @@ export function Modal({
 export function ModalClose({ className }: { className?: string }) {
   return (
     <Dialog.Close className={className} aria-label="Fermer">
-      ✕
+      {brandIcon('close')}
     </Dialog.Close>
   );
 }

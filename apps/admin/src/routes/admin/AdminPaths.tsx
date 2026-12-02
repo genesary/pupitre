@@ -21,6 +21,7 @@ import { slugError } from '@/lib/slug';
 import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
 import { SortableList } from '@/components/admin/SortableList';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /admin/paths, markup of pupitre's
 // admin/paths/index.astro. Definitions are read through the admin route only.
@@ -380,7 +381,7 @@ function PathItem({
         </div>
         <div className="course-actions" onClick={(event) => event.stopPropagation()}>
           <button className="link-btn violet" onClick={onDefinition}>
-            ⎈ Définition
+            {brandIcon('definition')} Définition
           </button>
           <button className="link-btn gray" onClick={onToggle}>
             {open ? 'Fermer' : 'Modifier'}

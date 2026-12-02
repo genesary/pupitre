@@ -10,6 +10,7 @@ import type { PatternMap, TocEntry } from '@pupitre/core/lib/markdown';
 import { safeExternalUrl } from '@pupitre/ui/lib/security';
 
 import { renderLab } from '@/lib/render-lab';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Lab modules, markup of the lab part of pupitre's
 // lesson page. `<!-- check:N -->` markers place the step blocks, which are
@@ -18,11 +19,11 @@ import { renderLab } from '@/lib/render-lab';
 function CheckOutcome({ result, error }: { result?: CheckResult; error?: string }) {
   if (error) return <div className="check-err">{error}</div>;
   if (!result) return null;
-  if (result.allow) return <div className="check-ok">✓ Étape validée !</div>;
+  if (result.allow) return <div className="check-ok">{brandIcon('check')} Étape validée !</div>;
   const violations = result.violations ?? [];
   return (
     <div className="check-fail">
-      <div className="check-fail-title">✗ Pas encore</div>
+      <div className="check-fail-title">{brandIcon('wrong')} Pas encore</div>
       {violations.length > 0 && (
         <ul className="check-fail-items">
           {violations.map((violation, i) => (
@@ -41,7 +42,7 @@ function LocalOnly({ slug, index }: { slug: string; index: number }) {
     <div className="check-local">
       <span>Ce lab se vérifie dans Pupitre.</span>
       <a href={`pupitre://courses/${slug}/modules/${index}`} className="check-local-link">
-        Ouvrir dans Pupitre →
+        Ouvrir dans Pupitre {brandIcon('arrow-right')}
       </a>
     </div>
   );
@@ -67,7 +68,7 @@ function StepBlock({ step, index, run, localOnly, slug, moduleIndex, onResult }:
   return (
     <div className="step-block">
       <div className="step-block-header">
-        <span className="step-block-title">✔ {step.title}</span>
+        <span className="step-block-title">{brandIcon('check-bold')} {step.title}</span>
         <button
           className="btn btn-primary text-(length:--text-sm) whitespace-nowrap flex-shrink-0"
           disabled={check.isPending}
@@ -148,7 +149,7 @@ export function LabContent({ slug, module, patterns, onTocChange, onCompleted }:
       {labUrl && (
         <p className="mb-4">
           <a href={labUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-            Ouvrir le lab ↗
+            Ouvrir le lab {brandIcon('external')}
           </a>
         </p>
       )}
@@ -160,7 +161,7 @@ export function LabContent({ slug, module, patterns, onTocChange, onCompleted }:
       ))}
       {unplaced.map(stepBlock)}
 
-      {steps.length > 0 && allDone && <div className="lab-success-banner">✓ Lab terminé ! Félicitations.</div>}
+      {steps.length > 0 && allDone && <div className="lab-success-banner">{brandIcon('check')} Lab terminé ! Félicitations.</div>}
 
       {steps.length === 0 && module.hasCheck && (
         <>

@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router';
 import { getPublicUser, userBadges } from '@pupitre/core/lib/api';
 import { UserAvatar } from '@pupitre/ui/components/user-avatar';
 import { LoadingState } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /users/:id, markup of pupitre's users/[id].astro.
 
@@ -29,7 +30,7 @@ export function PublicProfile() {
     <div className="up-outer">
       <div className="page-inner">
         <Link to="/leaderboard" className="up-back">
-          ← Retour au classement
+          {brandIcon('arrow-left')} Retour au classement
         </Link>
 
         {user.isPending || badges.isPending ? (
@@ -66,7 +67,7 @@ export function PublicProfile() {
                 <div className="up-grid">
                   {list.map((badge) => (
                     <Link key={badge.courseSlug} to={`/courses/${badge.courseSlug}`} className="up-card">
-                      <div className="up-card-icon">{badge.icon || '🏅'}</div>
+                      <div className="up-card-icon">{badge.icon || brandIcon('badge')}</div>
                       <div className="up-card-name">{badge.name || badge.courseSlug}</div>
                       <div className="up-card-course">{badge.courseTitle || badge.courseSlug}</div>
                       <div className="up-card-earners">

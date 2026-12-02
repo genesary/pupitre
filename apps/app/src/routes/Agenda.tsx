@@ -20,6 +20,7 @@ import {
 } from '@pupitre/ui/components/ui/alert-dialog';
 import { SessionDialog, type SessionEdit } from '@/components/agenda/SessionDialog';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /agenda, markup of pupitre's agenda.astro:
 // a monthly calendar of the in-person sessions and a side panel to book them.
@@ -65,27 +66,27 @@ function SessionItem({
       </div>
       <div className="ev-title">{session.title}</div>
       <div className="ev-meta">
-        📅 {date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à{' '}
+        {brandIcon('calendar')} {date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à{' '}
         {date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
         {session.location && (
           <>
-            <br />📍 {session.location}
+            <br />{brandIcon('location')} {session.location}
           </>
         )}
         {(session.capacity ?? 0) > 0 && (
           <>
-            <br />🪑 {session.capacity} places
+            <br />{brandIcon('seats')} {session.capacity} places
           </>
         )}
       </div>
-      {booked && <div className="ev-booked-badge">✓ Inscrit(e)</div>}
+      {booked && <div className="ev-booked-badge">{brandIcon('check')} Inscrit(e)</div>}
       {!past && (
         <button
           className={`btn ${booked ? 'btn-secondary' : 'btn-primary'} btn-sm w-full`}
           disabled={booking.isPending}
           onClick={() => booking.mutate()}
         >
-          {booked ? '✓ Réservé — Annuler' : 'Réserver'}
+          {booked ? `${brandIcon('check')} Réservé — Annuler` : 'Réserver'}
         </button>
       )}
       {trainer && (
@@ -95,7 +96,7 @@ function SessionItem({
             to={`/admin/courses/sessions/${course.slug}/${session.id}`}
             className="btn btn-secondary btn-sm w-full text-center no-underline block mt-1.5"
           >
-            👥 Présence
+            {brandIcon('people')} Présence
           </SiteLink>
           <div className="ev-trainer-actions">
             <button className="btn btn-secondary btn-sm flex-1" onClick={onEdit}>
@@ -234,7 +235,7 @@ export function Agenda() {
     <div className="agenda-wrap">
       <div className="cal-area">
         <div className="cal-topbar">
-          <span className="text-(length:--text-xl)">📅</span>
+          <span className="text-(length:--text-xl)">{brandIcon('calendar')}</span>
           <span className="cal-topbar-title" data-tour="page-title">Agenda</span>
           <button
             className="cal-today-btn"

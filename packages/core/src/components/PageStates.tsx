@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Loading and error states shared by the pages,
 // with the markup of the Astro pages. Each part takes a class, with pupitre's as default.
@@ -32,7 +33,7 @@ type LoadErrorProps = {
 export function LoadError({
   error,
   onRetry,
-  icon = '⚠️',
+  icon = brandIcon('page.error'),
   className = 'text-center py-16 px-6',
   iconClassName = 'text-(length:--text-5xl) mb-3',
   titleClassName = 'text-(length:--text-lg) mb-2',

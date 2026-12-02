@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { SafeHtml } from '@pupitre/ui/components/safe-html';
 import { useTheme } from '@pupitre/ui/lib/theme';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Sanitised lesson HTML plus the two enhancements of the Astro lesson page:
 // « Copier » buttons on code blocks and mermaid diagrams that follow the theme.
@@ -21,7 +22,7 @@ function addCopyButtons(root: HTMLElement) {
     button.addEventListener('click', () => {
       const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
       void navigator.clipboard.writeText(text).then(() => {
-        button.textContent = '✓ Copié';
+        button.textContent = `${brandIcon('check')} Copié`;
         button.classList.add('copied');
         setTimeout(() => {
           button.textContent = 'Copier';

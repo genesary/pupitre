@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { listCourses, myBadges } from '@pupitre/core/lib/api';
 import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /my-badges, markup of pupitre's my-badges.astro.
 // The possible badges are those of the courses.
@@ -77,8 +78,8 @@ export function MyBadges() {
                 <div className="auto-grid">
                   {earned.map((badge) => (
                     <Link key={badge.courseSlug} to={`/courses/${badge.courseSlug}`} className="mb-card">
-                      <span className="mb-card-ribbon">✓ Obtenu</span>
-                      <div className="mb-card-icon">{badge.icon || '🏅'}</div>
+                      <span className="mb-card-ribbon">{brandIcon('check')} Obtenu</span>
+                      <div className="mb-card-icon">{badge.icon || brandIcon('badge')}</div>
                       <div className="mb-card-name">{badge.name || badge.courseSlug}</div>
                       <div className="mb-card-course">{titleOf(badge.courseSlug)}</div>
                       <div className="mb-card-earned-by">
@@ -101,10 +102,10 @@ export function MyBadges() {
                       to={`/courses/${badge.courseSlug}`}
                       className="mb-card-locked no-underline text-inherit"
                     >
-                      <div className="mb-card-locked-icon">{badge.icon || '🏅'}</div>
+                      <div className="mb-card-locked-icon">{badge.icon || brandIcon('badge')}</div>
                       <div className="mb-card-locked-name">{badge.name || badge.courseSlug}</div>
                       <div className="mb-card-locked-course">{badge.courseTitle}</div>
-                      <div className="mb-lock-label">🔒 Non obtenu</div>
+                      <div className="mb-lock-label">{brandIcon('lock')} Non obtenu</div>
                     </Link>
                   ))}
                 </div>

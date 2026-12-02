@@ -3,6 +3,7 @@ import { marked } from 'marked';
 import type { MarkdownPattern } from './api-types';
 
 import { sanitizeHtml } from '@pupitre/ui/lib/security';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Markdown pipeline:
 //   normalise → admonitions → patterns → marked → DOMPurify → DOM pass.
@@ -16,12 +17,12 @@ export type RenderedMarkdown = { html: string; toc: TocEntry[] };
 export type PatternMap = Record<string, Pick<MarkdownPattern, 'html' | 'css'>>;
 
 const ADMONITION_ICONS: Record<string, string> = {
-  note: '📝',
-  tip: '💡',
-  info: 'ℹ️',
-  warning: '⚠️',
-  danger: '🚨',
-  caution: '⚡',
+  note: brandIcon('admonition.note'),
+  tip: brandIcon('admonition.tip'),
+  info: brandIcon('admonition.info'),
+  warning: brandIcon('admonition.warning'),
+  danger: brandIcon('admonition.danger'),
+  caution: brandIcon('admonition.caution'),
 };
 
 function escapeHtml(text: string): string {

@@ -5,6 +5,7 @@ import { listCourses, myCourses, myXp } from '@pupitre/core/lib/api';
 import { COURSE_XP } from '@pupitre/core/lib/course-meta';
 import { XP_LEVELS, XP_SOURCE_ICONS, XP_SOURCE_LABELS, xpProgress } from '@/lib/xp';
 import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /my-xp, markup of pupitre's my-xp.astro.
 
@@ -43,7 +44,7 @@ export function MyXp() {
         ) : (
           <div>
             <div className="xp-hero">
-              <div className="xp-orb">⚡</div>
+              <div className="xp-orb">{brandIcon('xp')}</div>
               <div className="flex-1 min-w-0">
                 <div className="xp-total">{total.toLocaleString('fr-FR')}</div>
                 <div className="xp-total-label">points d'expérience</div>
@@ -62,7 +63,7 @@ export function MyXp() {
                 <div className="xp-next-label">
                   {progress.next
                     ? `${progress.missing} XP jusqu'au niveau ${progress.next.level} (${progress.next.name})`
-                    : 'Niveau maximum atteint 🏆'}
+                    : `Niveau maximum atteint ${brandIcon('trophy')}`}
                 </div>
               </div>
             </div>
@@ -89,12 +90,12 @@ export function MyXp() {
                 </div>
                 {inProgress.map((course) => (
                   <Link key={course.slug} to={`/courses/${course.slug}`} className="xp-hist-item">
-                    <div className="xp-hist-icon xp-hist-icon-inprogress">📖</div>
+                    <div className="xp-hist-icon xp-hist-icon-inprogress">{brandIcon('lesson')}</div>
                     <div className="xp-hist-meta">
                       <div className="xp-hist-slug">{titleOf(course.slug, course.title)}</div>
                       <div className="xp-hist-source">En cours · Compléter pour +{COURSE_XP} XP</div>
                     </div>
-                    <div className="text-(length:--text-xsm) font-semibold text-ink-soft whitespace-nowrap">→</div>
+                    <div className="text-(length:--text-xsm) font-semibold text-ink-soft whitespace-nowrap">{brandIcon('arrow-right')}</div>
                   </Link>
                 ))}
               </div>
@@ -113,7 +114,7 @@ export function MyXp() {
                 const date = new Date(event.earnedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
                 return (
                   <Link key={`${event.sourceSlug}-${index}`} to={`/courses/${slug}`} className="xp-hist-item">
-                    <div className="xp-hist-icon">{XP_SOURCE_ICONS[event.source] ?? '⚡'}</div>
+                    <div className="xp-hist-icon">{XP_SOURCE_ICONS[event.source] ?? brandIcon('xp')}</div>
                     <div className="xp-hist-meta">
                       <div className="xp-hist-slug">{titleOf(slug)}</div>
                       <div className="xp-hist-source">

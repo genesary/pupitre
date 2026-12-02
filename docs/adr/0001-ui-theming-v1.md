@@ -43,16 +43,25 @@ This is a first, simple version. A fuller token system may follow in a later ADR
    <Modal overlayClassName="…" contentClassName="…" titleClassName="…" header={(title) => …} />
    ```
 
-4. **The name, the mascot and the category icons are configured, not coded.** A fork calls
-   `configureBranding()` (`@pupitre/ui/lib/branding`) once in its entry point.
-5. **A check stops literal values.** `pnpm lint` counts the literal values of the table above per
-   file against a baseline (`scripts/theme-baseline.json`), which is empty: a new literal value
-   fails the lint.
+4. **The name, the mascot and every icon are configured, not coded.** Icons have a name and a
+   default in one table (`packages/ui/src/lib/icons.ts`); components write `brandIcon('badge')`,
+   never `'🏅'`. A fork overrides some in a module its entry point imports first:
+
+   ```ts
+   configureBranding({ name: 'acme', mascotSrc: '/acme.png', icons: { badge: '🎖️', 'category.kubernetes': '⎈' } });
+   ```
+
+   The two icons drawn by CSS are variables (`--icon-check`), set by the theme.
+5. **A check stops literal values.** `pnpm lint` counts the literal values of the table above, and
+   icons outside the icon table, per file against a baseline (`scripts/theme-baseline.json`),
+   which is empty: a new literal value fails the lint.
 
 ## Consequences
 
 - A fork restyles pupitre with one CSS file, one call to `configureBranding()` and `className`
   props.
+- Icons have semantic names (`check`, `lock`, `nav.my-badges`, `level.3`): changing `check` changes
+  every check mark.
 - Every colour is a variable of `tokens.css`: by role where it has one (`--color-good-text`,
   `--color-cat-1`), or in a palette of tones named like Tailwind's (`--color-tone-amber-300`).
 - Font sizes, radii and shadows follow one scale each: values a pixel or two apart were merged

@@ -21,6 +21,7 @@ import type { AdminGroup, Role } from '@pupitre/core/lib/api-types';
 import { buildTree, subtreeIds, type TreeNode } from '@/lib/group-tree';
 import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
 import { Modal, ModalClose } from '@pupitre/core/components/Modal';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /admin/groups, markup of pupitre's
 // admin/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -301,7 +302,7 @@ function GroupRow({
             aria-label={open ? `Replier ${node.name}` : `Déplier ${node.name}`}
             onClick={() => onToggle(node.id)}
           >
-            {open ? '▼' : '▶'}
+            {open ? brandIcon('expanded') : brandIcon('collapsed')}
           </button>
         ) : (
           <span className="inline-block w-5.25 shrink-0" />
@@ -338,10 +339,10 @@ function GroupRow({
               +
             </button>
             <button className="btn btn-secondary btn-sm shrink-0" title="Renommer" aria-label={`Renommer ${node.name}`} onClick={() => onOpen({ kind: 'rename', group: target })}>
-              ✎
+              {brandIcon('edit')}
             </button>
             <button className="btn btn-secondary btn-sm shrink-0" title="Déplacer" aria-label={`Déplacer ${node.name}`} onClick={() => onOpen({ kind: 'move', group: target })}>
-              ⇄
+              {brandIcon('move')}
             </button>
           </>
         )}
@@ -352,7 +353,7 @@ function GroupRow({
           disabled={!editable}
           onClick={() => onOpen({ kind: 'delete', group: target })}
         >
-          ✕
+          {brandIcon('close')}
         </button>
       </div>
       {open &&
@@ -411,7 +412,7 @@ function Mappings() {
           list.map((m) => (
             <div key={m.groupName} className="flex items-center gap-3 py-4 px-5 border-b border-line">
               <code className="flex-1 text-(length:--text-xsm) bg-fill py-0.75 px-1.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
-              <span className="text-ink-soft shrink-0">→</span>
+              <span className="text-ink-soft shrink-0">{brandIcon('arrow-right')}</span>
               <span className={`badge ${roleBadge(m.platformRole)} shrink-0`}>{m.platformRole}</span>
               <button
                 className="btn btn-sm bg-bad-soft text-bad shrink-0"
@@ -419,7 +420,7 @@ function Mappings() {
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(m.groupName)}
               >
-                ✕
+                {brandIcon('close')}
               </button>
             </div>
           ))

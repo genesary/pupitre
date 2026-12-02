@@ -5,7 +5,7 @@ import { useSession } from '../lib/session';
 import type { ReactNode } from 'react';
 
 import { CloseIcon } from '@pupitre/ui/components/icons';
-import { branding } from '@pupitre/ui/lib/branding';
+import { brandIcon, branding } from '@pupitre/ui/lib/branding';
 import { toggleTheme, useTheme } from '@pupitre/ui/lib/theme';
 
 import { SIDE_MENU } from '../lib/navigation';
@@ -53,10 +53,10 @@ export function SideMenu({
   linkClassName = 'nav-drawer-link',
   iconClassName = 'nav-drawer-icon',
   closeIcon = <CloseIcon />,
-  tourIcon = '🐤',
-  lightIcon = '☀️',
-  darkIcon = '🌙',
-  logoutIcon = '🚪',
+  tourIcon = brandIcon('nav.tour'),
+  lightIcon = brandIcon('nav.light'),
+  darkIcon = brandIcon('nav.dark'),
+  logoutIcon = brandIcon('nav.logout'),
 }: SideMenuProps) {
   const session = useSession();
   const theme = useTheme();

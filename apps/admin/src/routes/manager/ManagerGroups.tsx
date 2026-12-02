@@ -15,6 +15,7 @@ import {
 import { buildTree, type GroupNode as Node } from '@/lib/group-tree';
 import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
 import { Modal, ModalClose } from '@pupitre/core/components/Modal';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /manager/groups, markup of pupitre's
 // manager/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -40,7 +41,7 @@ function GroupRow({
         className="flex items-center gap-2.5 py-3 pr-4.25 border-b border-line"
         style={{ paddingLeft: indent * 20 + 18 }}
       >
-        {indent > 0 && <span className="text-ink-soft text-(length:--text-xsm) shrink-0">└</span>}
+        {indent > 0 && <span className="text-ink-soft text-(length:--text-xsm) shrink-0">{brandIcon('child')}</span>}
         <div className="flex-1 min-w-0">
           <div className="font-medium">{node.name}</div>
           <div className="text-(length:--text-xsm) text-ink-soft mt-0.5">

@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router';
 
 import type { ModuleSummary } from '@pupitre/core/lib/api-types';
 import { moduleHref, moduleIcon, skillHref } from '@/lib/module-links';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Module rows of the course page.
 
@@ -17,23 +18,23 @@ function ModuleBadges({ module, inlineQuiz }: { module: ModuleSummary; inlineQui
       ) : module.type === 'quiz' ? (
         module.passed ? (
           <span className="badge badge-green text-(length:--text-2xs)">
-            ✓ {module.bestScore}/{module.maxScore} pts
+            {brandIcon('check')} {module.bestScore}/{module.maxScore} pts
           </span>
         ) : (module.attempts ?? 0) > 0 ? (
           <span className="badge badge-orange text-(length:--text-2xs)">
             {module.attempts} tentative{(module.attempts ?? 0) > 1 ? 's' : ''}
           </span>
         ) : (
-          <span className="badge badge-orange text-(length:--text-2xs)">★ quiz</span>
+          <span className="badge badge-orange text-(length:--text-2xs)">{brandIcon('star')} quiz</span>
         )
       ) : (
-        module.viewed && <span className="badge badge-green text-(length:--text-2xs)">✓ Vu</span>
+        module.viewed && <span className="badge badge-green text-(length:--text-2xs)">{brandIcon('check')} Vu</span>
       )}
       {inlineQuiz && !module.locked &&
         (inlineQuiz.passed ? (
-          <span className="badge badge-green text-(length:--text-2xs)">✓ Quiz</span>
+          <span className="badge badge-green text-(length:--text-2xs)">{brandIcon('check')} Quiz</span>
         ) : (
-          <span className="badge badge-orange text-(length:--text-2xs)">🧩 Quiz à valider</span>
+          <span className="badge badge-orange text-(length:--text-2xs)">{brandIcon('quiz')} Quiz à valider</span>
         ))}
     </div>
   );
@@ -71,7 +72,7 @@ export function ModuleRow({ slug, module, inlineQuiz }: { slug: string; module: 
                 }}
                 onKeyDown={(event) => event.key === 'Enter' && navigate(skillHref(skill))}
               >
-                🎯 {skill}
+                {brandIcon('skill')} {skill}
               </span>
             ))}
           </span>

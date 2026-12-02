@@ -1,10 +1,11 @@
 import type { AdminLeaderboardEntry } from '@pupitre/core/lib/api-types';
 import { UserAvatar } from '@pupitre/ui/components/user-avatar';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Rows of the admin score leaderboard,
 // markup of pupitre's admin/leaderboard and monitoring pages.
 
-const MEDALS = ['🥇', '🥈', '🥉'];
+const MEDALS = [brandIcon('medal.1'), brandIcon('medal.2'), brandIcon('medal.3')];
 
 export function ScoreLeaderboardRows({ entries, showEmail = false }: { entries: AdminLeaderboardEntry[]; showEmail?: boolean }) {
   return entries.map((entry, index) => (

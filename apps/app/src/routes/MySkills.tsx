@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { listCourses, myCourses, mySkills } from '@pupitre/core/lib/api';
 import { skillHref } from '@/lib/module-links';
 import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /my-skills, markup of pupitre's my-skills.astro.
 
@@ -11,7 +12,7 @@ const LEVELS: Record<string, { label: string; className: string }> = {
   beginner: { label: 'Débutant', className: 'level-beginner' },
   intermediate: { label: 'Intermédiaire', className: 'level-intermediate' },
   advanced: { label: 'Avancé', className: 'level-advanced' },
-  'maître': { label: '★ Maître', className: 'level-maitre' },
+  'maître': { label: `${brandIcon('star')} Maître`, className: 'level-maitre' },
 };
 
 /**
@@ -59,7 +60,7 @@ function SkillCard({ skill, level, completed, total }: SkillCardProps) {
         total={total}
         fillClass={maitre ? 'fill-maitre' : meta ? undefined : 'fill-inprogress'}
       />
-      <span className="ms-cta">Voir les modules →</span>
+      <span className="ms-cta">Voir les modules {brandIcon('arrow-right')}</span>
     </Link>
   );
 }
@@ -111,7 +112,7 @@ export function MySkills() {
           />
         ) : acquired.length === 0 && learning.length === 0 ? (
           <div className="text-center py-14 px-6 text-ink-soft">
-            <div className="text-(length:--text-6xl) mb-3">🎯</div>
+            <div className="text-(length:--text-6xl) mb-3">{brandIcon('skill')}</div>
             <h2 className="mb-2">Aucune compétence pour l'instant</h2>
             <p className="mb-5">Commence un cours pour voir tes compétences évoluer.</p>
             <Link to="/courses" className="btn btn-primary">

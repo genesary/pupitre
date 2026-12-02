@@ -7,6 +7,7 @@ import { landingPath } from '@pupitre/core/lib/auth-paths';
 import { useSiteNavigate } from '@pupitre/core/lib/site';
 import { openSession } from '@pupitre/core/lib/session';
 import { safeRedirect } from '@pupitre/ui/lib/security';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /auth/callback — Keycloak comes back here. The route must not
 // change: it is the redirect URI registered in Keycloak.
@@ -70,7 +71,7 @@ export function AuthCallback() {
       <div className="card w-full max-w-89.5 text-center px-10 py-12">
         {error ? (
           <div>
-            <div className="text-(length:--text-5xl) mb-4">✕</div>
+            <div className="text-(length:--text-5xl) mb-4">{brandIcon('close')}</div>
             <h2 className="text-bad mb-2">Connexion échouée</h2>
             <p className="text-ink-soft text-(length:--text-sm) mb-6">{error}</p>
             <Link to="/login" className="btn btn-primary">

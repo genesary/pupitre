@@ -1,4 +1,5 @@
 import type { ModuleSummary } from '@pupitre/core/lib/api-types';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Module navigation rules shared by the course page, the lesson player and the
 // quiz page.
@@ -34,10 +35,10 @@ export function inlineQuizzesByHost(modules: ModuleSummary[]): Map<number, Modul
 }
 
 export function moduleIcon(module: ModuleSummary): string | null {
-  if (module.locked) return '🔒';
-  if (module.type === 'video') return '🎬';
-  if (module.type === 'image') return '🖼️';
-  if (module.type === 'quiz') return '🧩';
-  if (module.type === 'lab') return '🧪';
+  if (module.locked) return brandIcon('lock');
+  if (module.type === 'video') return brandIcon('module.video');
+  if (module.type === 'image') return brandIcon('module.image');
+  if (module.type === 'quiz') return brandIcon('module.quiz');
+  if (module.type === 'lab') return brandIcon('module.lab');
   return null;
 }

@@ -5,6 +5,7 @@ import { listCourses, myGroups } from '@pupitre/core/lib/api';
 import type { Course, MyGroup } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
 import { LoadError } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /my-groups, markup of pupitre's my-groups.astro.
 
@@ -21,7 +22,7 @@ function GroupCard({ group, courses }: { group: MyGroup; courses: Map<string, Co
   return (
     <div className="mg-card">
       <div className="mg-card-top">
-        <div className={`mg-icon ${isLocal ? 'local' : 'remote'}`}>{isLocal ? '🏠' : '🔗'}</div>
+        <div className={`mg-icon ${isLocal ? 'local' : 'remote'}`}>{isLocal ? brandIcon('group-local') : brandIcon('group-remote')}</div>
         <div>
           <div className="mg-name">{group.name}</div>
           <div className="mg-source">{isLocal ? 'Groupe local' : `Synchronisé depuis ${group.source}`}</div>
@@ -33,7 +34,7 @@ function GroupCard({ group, courses }: { group: MyGroup; courses: Map<string, Co
       {linked.length > 0 ? (
         linked.map((course) => (
           <Link key={course.slug} to={`/courses/${course.slug}`} className="mg-course-link">
-            <span className="mg-course-icon">{courseIcon(course, '📘')}</span>
+            <span className="mg-course-icon">{courseIcon(course, brandIcon('course'))}</span>
             <span className="mg-course-title">{course.title || course.slug}</span>
           </Link>
         ))
@@ -73,7 +74,7 @@ export function MyGroups() {
           <LoadError error={groups.error} onRetry={() => groups.refetch()} />
         ) : list.length === 0 ? (
           <div className="mg-empty-card">
-            <div className="text-(length:--text-6xl) mb-3">👥</div>
+            <div className="text-(length:--text-6xl) mb-3">{brandIcon('people')}</div>
             <p>Vous n'appartenez à aucun groupe pour le moment.</p>
             <p className="text-(length:--text-xsm) text-ink-soft mt-1.5">Un administrateur peut vous ajouter à un groupe.</p>
           </div>

@@ -6,6 +6,7 @@ import { myCourses } from '@pupitre/core/lib/api';
 import type { MyCourse } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
 import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /my-courses, markup of pupitre's my-courses.astro.
 
@@ -23,15 +24,15 @@ function statusOf(course: MyCourse): Status {
 }
 
 const STATUS_BADGES: Record<Status, { className: string; label: string }> = {
-  completed: { className: 'badge-green', label: '✓ Terminé' },
+  completed: { className: 'badge-green', label: `${brandIcon('check')} Terminé` },
   'in-progress': { className: 'badge-blue', label: 'En cours' },
   'not-started': { className: 'badge-gray', label: 'Non commencé' },
 };
 
 const CTA: Record<Status, string> = {
-  'not-started': 'Commencer ▸',
-  'in-progress': 'Continuer ▸',
-  completed: 'Revoir ▸',
+  'not-started': `Commencer ${brandIcon('next')}`,
+  'in-progress': `Continuer ${brandIcon('next')}`,
+  completed: `Revoir ${brandIcon('next')}`,
 };
 
 function MyCourseCard({ course }: { course: MyCourse }) {
@@ -111,7 +112,7 @@ export function MyCourses() {
           <LoadError error={mine.error} onRetry={() => mine.refetch()} />
         ) : courses.length === 0 ? (
           <div className="text-center py-20 px-6">
-            <div className="text-(length:--text-7xl) mb-4">📚</div>
+            <div className="text-(length:--text-7xl) mb-4">{brandIcon('books')}</div>
             <h2 className="text-(length:--text-xl) mb-2">Vous n'êtes inscrit à aucun cours</h2>
             <p className="text-ink-soft text-(length:--text-sm) mb-5">
               Commencez par parcourir le catalogue et inscrivez-vous à vos premiers cours.
@@ -172,7 +173,7 @@ export function MyCourses() {
 
             {visible.length === 0 ? (
               <div className="text-center py-10 text-ink-soft">
-                <div className="text-(length:--text-4xl) mb-2.5">🔍</div>
+                <div className="text-(length:--text-4xl) mb-2.5">{brandIcon('search')}</div>
                 <p>Aucun cours ne correspond à votre recherche.</p>
               </div>
             ) : (

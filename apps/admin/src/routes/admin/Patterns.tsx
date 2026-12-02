@@ -9,6 +9,7 @@ import { usePatternStyles } from '@pupitre/core/lib/use-pattern-styles';
 import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
 import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /admin/patterns, markup of pupitre's
 // admin/patterns/index.astro. The preview uses the lesson pipeline (sanitized
@@ -187,7 +188,7 @@ function PatternForm({
                 HTML <span className="text-bad">*</span>
               </label>
               <p className="label-hint">
-                <code>{'{{content}}'}</code> → markdown rendu.
+                <code>{'{{content}}'}</code> {brandIcon('arrow-right')} markdown rendu.
               </p>
               <textarea
                 className="input font-mono text-(length:--text-xsm)"
@@ -230,7 +231,7 @@ function PatternForm({
                 disabled={!draft.name.trim() || !draft.html.trim()}
                 onClick={() => onDefinition({ ...draft, name: draft.name.trim() })}
               >
-                ⎈ YAML
+                {brandIcon('definition')} YAML
               </button>
               <button className="btn btn-secondary btn-sm" onClick={onClose}>
                 Annuler
@@ -326,7 +327,7 @@ export function Patterns() {
                 </div>
                 <div className="pat-actions">
                   <button className="link-btn violet" onClick={() => setDefinition(toInput(p))}>
-                    ⎈ YAML
+                    {brandIcon('definition')} YAML
                   </button>
                   <button
                     className="link-btn gray"

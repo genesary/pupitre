@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { getCourse, getModule, listModules, submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
-import { branding } from '@pupitre/ui/lib/branding';
+import { brandIcon, branding } from '@pupitre/ui/lib/branding';
 import { hostOf, moduleHref } from '@/lib/module-links';
 
 import { antiCopy } from '@/lib/anti-copy';
@@ -94,7 +94,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
         <div className="result-actions">
           {result.passed && next && (
             <Link to={moduleHref(slug, next)} className="btn btn-primary">
-              Module suivant ▸
+              Module suivant {brandIcon('next')}
             </Link>
           )}
           {!result.passed && state.canRetry && (

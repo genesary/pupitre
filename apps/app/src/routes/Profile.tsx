@@ -8,6 +8,7 @@ import type { UserPublic } from '@pupitre/core/lib/api-types';
 import { updateUser } from '@pupitre/core/lib/session';
 import { UserAvatar } from '@pupitre/ui/components/user-avatar';
 import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /profile, markup of pupitre's profile.astro.
 // Keycloak owns the username, the e-mail and the password: only the bio and an
@@ -29,7 +30,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
   const [hover, setHover] = useState(false);
   const area = useRef<HTMLDivElement>(null);
   const badges = useQuery({ queryKey: ['my', 'badges'], queryFn: myBadges });
-  const icons = [...new Set((badges.data?.badges ?? []).map((b) => b.icon || '🏅'))];
+  const icons = [...new Set((badges.data?.badges ?? []).map((b) => b.icon || brandIcon('badge')))];
 
   const save = useMutation({
     mutationFn: (icon: string) => updateProfile({ avatarUrl: icon }),
@@ -72,7 +73,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
           />
         </div>
         <div className="profile-avatar-overlay" style={{ display: hover ? 'flex' : 'none' }}>
-          ✏️
+          {brandIcon('edit-avatar')}
           <br />
           Modifier
         </div>
@@ -250,8 +251,8 @@ export function Profile() {
             </div>
           </div>
           <nav className="sidebar-nav">
-            {link('compte', '👤 Compte')}
-            {link('securite', '🔒 Sécurité')}
+            {link('compte', `${brandIcon('account')} Compte`)}
+            {link('securite', `${brandIcon('lock')} Sécurité`)}
           </nav>
         </aside>
 

@@ -11,6 +11,7 @@ import {
   DIFFICULTY_LABELS,
   type CategoryColor,
 } from '@pupitre/core/lib/course-meta';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // A course card of the catalogue grid. Each part takes a class, and the thumbnail an icon,
 // with pupitre's as default.
@@ -77,16 +78,16 @@ export function CourseCard({
               {DIFFICULTY_LABELS[difficulty] ?? difficulty}
             </span>
           )}
-          {course.inPerson && <span className="badge badge-inperson text-(length:--text-3xs)">🏢 Présentiel</span>}
+          {course.inPerson && <span className="badge badge-inperson text-(length:--text-3xs)">{brandIcon('in-person')} Présentiel</span>}
           {(course.xpRequired ?? 0) > 0 && (
             <span className="badge badge-orange" title={`${course.xpRequired} XP requis`}>
-              ⚡ {course.xpRequired} XP requis
+              {brandIcon('xp')} {course.xpRequired} XP requis
             </span>
           )}
           <span className="badge badge-xp-reward text-(length:--text-3xs)">+200 XP</span>
           {(course.skills ?? []).slice(0, 3).map((skill) => (
             <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-3xs) no-underline relative z-10">
-              🎯 {skill}
+              {brandIcon('skill')} {skill}
             </Link>
           ))}
         </div>

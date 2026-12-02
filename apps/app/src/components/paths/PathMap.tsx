@@ -4,6 +4,7 @@ import type { MyPath, ProgressStatus } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
 import { setCourseReturn } from '@/lib/course-return';
 import { MAP, nodePosition, roadPath, viewBox, wrapLabel } from '@/lib/path-map';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // The SVG progress map of a learning path,
 // drawn like pupitre's my-paths.astro.
@@ -111,13 +112,13 @@ export function PathMap({ path }: { path: MyPath }) {
               fill={th.text}
               fontFamily={FONT}
             >
-              {step.status === 'completed' ? '✓' : i + 1}
+              {step.status === 'completed' ? brandIcon('check') : i + 1}
             </text>
             {locked && (
               <>
                 <circle cx={x + r - 5} cy={y - r + 5} r="9" fill={circleFill} stroke={roadStroke} strokeWidth="1" />
                 <text x={x + r - 5} y={y - r + 5} textAnchor="middle" dominantBaseline="middle" fontSize="9">
-                  🔒
+                  {brandIcon('lock')}
                 </text>
               </>
             )}

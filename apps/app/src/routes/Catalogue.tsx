@@ -23,6 +23,7 @@ import {
   DIFFICULTY_LABELS,
   LEVEL_ORDER,
 } from '@pupitre/core/lib/course-meta';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /courses, markup of pupitre's pages/courses/index.astro.
 
@@ -154,7 +155,7 @@ export function Catalogue() {
         {skill && (
           <div className="skill-filter-banner">
             <span>
-              🎯 Cours adaptés à ton niveau — {skill}
+              {brandIcon('skill')} Cours adaptés à ton niveau — {skill}
               {skillEntry ? ` (${DIFFICULTY_LABELS[skillEntry.level] ?? skillEntry.level} et +)` : ''}
             </span>
             <button
@@ -164,7 +165,7 @@ export function Catalogue() {
                 setParams(next, { replace: true });
               }}
             >
-              ✕ Retirer le filtre
+              {brandIcon('close')} Retirer le filtre
             </button>
           </div>
         )}
@@ -201,7 +202,7 @@ export function Catalogue() {
           </div>
         ) : courses.isError ? (
           <div className="cat-empty">
-            <div className="cat-empty-icon">⚠️</div>
+            <div className="cat-empty-icon">{brandIcon('warning')}</div>
             <h3 className="cat-empty-title">Impossible de charger le catalogue</h3>
             <p className="text-soft text-sm mb-4">{courses.error.message}</p>
             <button className="btn btn-primary" onClick={() => courses.refetch()}>
@@ -214,7 +215,7 @@ export function Catalogue() {
             {heroCourse && <ContinueHero course={heroCourse} />}
             {visible.length === 0 ? (
               <div className="cat-empty">
-                <div className="cat-empty-icon">📭</div>
+                <div className="cat-empty-icon">{brandIcon('empty')}</div>
                 <h3 className="cat-empty-title">Aucun cours trouvé</h3>
                 <p className="text-soft text-sm">Essayez d'ajuster votre recherche ou vos filtres</p>
               </div>

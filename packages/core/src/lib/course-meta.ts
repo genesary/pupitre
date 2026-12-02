@@ -1,55 +1,56 @@
 // Course presentation rules of the pupitre Astro frontend (pages/courses/index.astro,
 // pages/courses/[slug]/index.astro), shared by every screen that shows a course.
 
-import { branding } from '@pupitre/ui/lib/branding';
+import { brandIcon, type IconName, iconOf, isBranded } from '@pupitre/ui/lib/branding';
 
 type CourseLike = { category?: string; skills?: string[] };
 
-const CATEGORY_META: Record<string, { label: string; icon: string }> = {
-  linux: { label: 'Linux', icon: '🐧' },
-  devops: { label: 'DevOps', icon: '⚙️' },
-  kubernetes: { label: 'Kubernetes', icon: '☸️' },
-  docker: { label: 'Docker', icon: '🐋' },
-  networking: { label: 'Réseaux', icon: '🌐' },
-  security: { label: 'Sécurité', icon: '🛡️' },
-  programming: { label: 'Programmation', icon: '💻' },
-  python: { label: 'Python', icon: '🐍' },
-  git: { label: 'Git', icon: '🔀' },
-  cloud: { label: 'Cloud', icon: '☁️' },
-  database: { label: 'Base de données', icon: '🗄️' },
-  'internal-testing': { label: 'Tests internes', icon: '🧪' },
+const CATEGORY_LABELS: Record<string, string> = {
+  linux: 'Linux',
+  devops: 'DevOps',
+  kubernetes: 'Kubernetes',
+  docker: 'Docker',
+  networking: 'Réseaux',
+  security: 'Sécurité',
+  programming: 'Programmation',
+  python: 'Python',
+  git: 'Git',
+  cloud: 'Cloud',
+  database: 'Base de données',
+  'internal-testing': 'Tests internes',
 };
 
 export function categoryLabel(slug: string): string {
-  return CATEGORY_META[slug]?.label ?? slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ');
+  return CATEGORY_LABELS[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, ' ');
 }
 
 export function categoryIcon(slug: string): string {
-  return branding().categoryIcons[slug] ?? CATEGORY_META[slug]?.icon ?? '📖';
+  return iconOf(`category.${slug}`) ?? brandIcon('category.default');
 }
 
-const ICON_RULES: [RegExp, string][] = [
-  [/pentest|hack|exploit|cyber|vuln|ctf/, '🔐'],
-  [/security|sécurité|secure/, '🛡️'],
-  [/linux|unix|bash|shell/, '🐧'],
-  [/git|gitlab|github|ci.?cd|devops|pipeline/, '⚙️'],
-  [/docker|container|podman/, '🐋'],
-  [/kubernetes|k8s|helm/, '☸️'],
-  [/python/, '🐍'],
-  [/network|réseau|tcp|ip|wifi/, '🌐'],
-  [/cloud|aws|azure|gcp/, '☁️'],
-  [/database|sql|postgres|mysql/, '🗄️'],
-  [/web|http|html|css|frontend/, '🌍'],
-  [/javascript|typescript|node/, '📦'],
-  [/go|golang/, '🦫'],
+const ICON_RULES: [RegExp, IconName][] = [
+  [/pentest|hack|exploit|cyber|vuln|ctf/, 'topic.pentest'],
+  [/security|sécurité|secure/, 'topic.security'],
+  [/linux|unix|bash|shell/, 'topic.linux'],
+  [/git|gitlab|github|ci.?cd|devops|pipeline/, 'topic.devops'],
+  [/docker|container|podman/, 'topic.docker'],
+  [/kubernetes|k8s|helm/, 'topic.kubernetes'],
+  [/python/, 'topic.python'],
+  [/network|réseau|tcp|ip|wifi/, 'topic.network'],
+  [/cloud|aws|azure|gcp/, 'topic.cloud'],
+  [/database|sql|postgres|mysql/, 'topic.database'],
+  [/web|http|html|css|frontend/, 'topic.web'],
+  [/javascript|typescript|node/, 'topic.javascript'],
+  [/go|golang/, 'topic.go'],
 ];
 
 /** Thumbnail icon derived from the category and skills (the API has no thumbnail). */
 export function courseIcon(course: CourseLike, fallback = categoryIcon(course.category ?? '')): string {
-  const branded = branding().categoryIcons[course.category ?? ''];
-  if (branded) return branded;
+  const category = `category.${course.category ?? ''}`;
+  if (isBranded(category)) return iconOf(category)!;
   const tags = [course.category ?? '', ...(course.skills ?? [])].join(' ').toLowerCase();
-  return ICON_RULES.find(([pattern]) => pattern.test(tags))?.[1] ?? fallback;
+  const topic = ICON_RULES.find(([pattern]) => pattern.test(tags))?.[1];
+  return topic ? brandIcon(topic) : fallback;
 }
 
 export const DIFFICULTY_LABELS: Record<string, string> = {

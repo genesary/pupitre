@@ -7,17 +7,14 @@ import type { MyPath } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
 import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
 import { PathMap } from '@/components/paths/PathMap';
+import { brandIcon, iconOf } from '@pupitre/ui/lib/branding';
 
 // /my-paths, markup of pupitre's my-paths.astro:
 // the list of paths, then the detail of the one chosen. The chosen path is in
 // the URL (?path=), so the end of a course and the back button return to it.
 
-const PATH_ICONS: Record<string, string> = {
-  'devops-path': '⚙️',
-  'security-path': '🔐',
-  devops: '⚙️',
-  security: '🔐',
-};
+/** path.<slug>, the « -path » suffix dropped: devops-path and devops share path.devops. */
+const pathIcon = (slug: string) => iconOf(`path.${slug.replace(/-path$/, '')}`) ?? brandIcon('path.default');
 
 function progressOf(path: MyPath) {
   const steps = path.courses ?? [];
@@ -31,8 +28,8 @@ function PathListCard({ path, index, onOpen }: { path: MyPath; index: number; on
   const allDone = pct === 100;
   const sub =
     path.kind === 'skill'
-      ? `${total} compétence${total > 1 ? 's' : ''} · ${allDone ? '✓ Acquises' : done > 0 ? `${done}/${total} acquises` : 'À commencer'}`
-      : `${done}/${total} cours · ${allDone ? '✓ Terminé' : pct > 0 ? 'En cours' : 'À commencer'}`;
+      ? `${total} compétence${total > 1 ? 's' : ''} · ${allDone ? `${brandIcon('check')} Acquises` : done > 0 ? `${done}/${total} acquises` : 'À commencer'}`
+      : `${done}/${total} cours · ${allDone ? `${brandIcon('check')} Terminé` : pct > 0 ? 'En cours' : 'À commencer'}`;
   return (
     <div
       className={`path-list-card path-palette-${index % 5}`}
@@ -47,7 +44,7 @@ function PathListCard({ path, index, onOpen }: { path: MyPath; index: number; on
       }}
     >
       <div className="path-list-banner">
-        <div className="path-list-icon">{PATH_ICONS[path.slug] ?? '🗺️'}</div>
+        <div className="path-list-icon">{pathIcon(path.slug)}</div>
         <div className="path-list-body">
           <div className="path-list-title">{path.title || path.slug}</div>
           <div className="path-list-sub">{sub}</div>
@@ -76,7 +73,7 @@ function PathDetail({ path }: { path: MyPath }) {
           <div className="flex flex-wrap gap-1.25 my-1.5">
             {path.skills!.map((skill) => (
               <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-3xs) no-underline">
-                🎯 {skill}
+                {brandIcon('skill')} {skill}
               </Link>
             ))}
           </div>
@@ -94,7 +91,7 @@ function PathDetail({ path }: { path: MyPath }) {
       <div className="snake-wrap">
         <PathMap path={path} />
       </div>
-      {allDone && <div className="text-center py-2.5 text-base font-bold text-good">🏆 Parcours terminé !</div>}
+      {allDone && <div className="text-center py-2.5 text-base font-bold text-good">{brandIcon('trophy')} Parcours terminé !</div>}
     </>
   );
 }
@@ -122,13 +119,13 @@ export function MyPaths() {
         ) : selected ? (
           <div>
             <button className="detail-back" onClick={() => setParams({})}>
-              ◂ Mes parcours
+              {brandIcon('previous')} Mes parcours
             </button>
             <PathDetail path={selected} />
           </div>
         ) : list.length === 0 ? (
           <div className="text-center py-20 px-6">
-            <div className="text-(length:--text-6xl) mb-3.5">🗺️</div>
+            <div className="text-(length:--text-6xl) mb-3.5">{brandIcon('path')}</div>
             <h2 className="text-(length:--text-lg) mb-2">Aucun parcours en cours</h2>
             <p className="text-ink-soft text-(length:--text-sm) mb-5">
               Vous n'êtes inscrit à aucun parcours. Contactez un administrateur pour être inscrit.

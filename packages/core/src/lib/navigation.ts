@@ -1,6 +1,7 @@
 import { Activity, Puzzle, Settings, type LucideIcon } from 'lucide-react';
 
 import type { AdminIconName } from '@pupitre/ui/components/icons';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Navigation entries, with the labels,
 // emojis, icons and colours of the pupitre Astro frontend.
@@ -12,25 +13,25 @@ export const SIDE_MENU: NavSection[] = [
   {
     label: 'Mon apprentissage',
     items: [
-      { to: '/courses', label: 'Catalogue', icon: '📚' },
-      { to: '/my-courses', label: 'Mes cours', icon: '🎓' },
-      { to: '/my-paths', label: 'Mes parcours', icon: '🗺️' },
-      { to: '/my-groups', label: 'Mes groupes', icon: '👥' },
+      { to: '/courses', label: 'Catalogue', icon: brandIcon('nav.courses') },
+      { to: '/my-courses', label: 'Mes cours', icon: brandIcon('nav.my-courses') },
+      { to: '/my-paths', label: 'Mes parcours', icon: brandIcon('nav.my-paths') },
+      { to: '/my-groups', label: 'Mes groupes', icon: brandIcon('nav.my-groups') },
     ],
   },
   {
     label: 'Progression & Gamification',
     items: [
-      { to: '/my-badges', label: 'Mes badges', icon: '🏅' },
-      { to: '/my-xp', label: 'Mon XP', icon: '⚡' },
-      { to: '/leaderboard', label: 'Classement', icon: '🏆' },
+      { to: '/my-badges', label: 'Mes badges', icon: brandIcon('nav.my-badges') },
+      { to: '/my-xp', label: 'Mon XP', icon: brandIcon('nav.my-xp') },
+      { to: '/leaderboard', label: 'Classement', icon: brandIcon('nav.leaderboard') },
     ],
   },
   {
     label: 'Compétences & Planning',
     items: [
-      { to: '/my-skills', label: 'Mes compétences', icon: '🎯' },
-      { to: '/agenda', label: 'Agenda', icon: '📅' },
+      { to: '/my-skills', label: 'Mes compétences', icon: brandIcon('nav.my-skills') },
+      { to: '/agenda', label: 'Agenda', icon: brandIcon('nav.agenda') },
     ],
   },
 ];
@@ -64,7 +65,7 @@ export const ADMIN_MENU: AdminNavItem[] = [
 
 /** layouts/Manager.astro */
 export const MANAGER_MENU = [
-  { to: '/manager/users', label: '👥 Mes membres' },
-  { to: '/manager/groups', label: '🏷️ Mes groupes' },
-  { to: '/manager/paths', label: '🗺️ Parcours' },
+  { to: '/manager/users', label: `${brandIcon('nav.manager-users')} Mes membres` },
+  { to: '/manager/groups', label: `${brandIcon('nav.manager-groups')} Mes groupes` },
+  { to: '/manager/paths', label: `${brandIcon('nav.manager-paths')} Parcours` },
 ];

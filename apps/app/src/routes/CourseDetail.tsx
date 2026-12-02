@@ -19,6 +19,7 @@ import { COURSE_XP, courseIcon, DIFFICULTY_BADGES, DIFFICULTY_LABELS } from '@pu
 import { hostOf, inlineQuizzesByHost, isModuleDone, moduleHref, skillHref } from '@/lib/module-links';
 import { ModuleRow } from '@/components/ModuleList';
 import { SessionCard } from '@/components/sessions/SessionCard';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /courses/:slug, markup of
 // pupitre's pages/courses/[slug]/index.astro.
@@ -41,7 +42,7 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
 
   if (!enrolled) {
     if (!course.isPublic) {
-      return <div className="course-restricted">🔒 Accès restreint — contactez un administrateur</div>;
+      return <div className="course-restricted">{brandIcon('lock')} Accès restreint — contactez un administrateur</div>;
     }
     return (
       <button
@@ -82,8 +83,8 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
       </div>
       <Link to="/my-xp" className="course-xp-card no-underline cursor-pointer">
         <div className={`course-xp-row ${pct < 100 ? 'mb-1.25' : ''}`}>
-          <span>⚡ XP de ce cours</span>
-          <span className="course-xp-amount">{pct === 100 ? `+${COURSE_XP} XP ✓` : `${xpEarned} / ${COURSE_XP} XP`}</span>
+          <span>{brandIcon('xp')} XP de ce cours</span>
+          <span className="course-xp-amount">{pct === 100 ? `+${COURSE_XP} XP ${brandIcon('check')}` : `${xpEarned} / ${COURSE_XP} XP`}</span>
         </div>
         {pct < 100 && (
           <div className="course-xp-bar">
@@ -92,7 +93,7 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
         )}
       </Link>
       <Link to={ctaHref} className="btn btn-primary w-full inline-flex">
-        {pct === 0 ? 'Commencer le cours ▸' : pct === 100 ? 'Revoir le cours ▸' : 'Continuer le cours ▸'}
+        {pct === 0 ? `Commencer le cours ${brandIcon('next')}` : pct === 100 ? `Revoir le cours ${brandIcon('next')}` : `Continuer le cours ${brandIcon('next')}`}
       </Link>
     </>
   );
@@ -133,7 +134,7 @@ export function CourseDetail() {
     return (
       <div className="course-outer">
         <div className="not-found-state">
-          <div className="not-found-icon">😕</div>
+          <div className="not-found-icon">{brandIcon('sad')}</div>
           <h2>Cours introuvable</h2>
           <Link to="/courses" className="btn btn-primary mt-4 inline-flex">
             Retour au catalogue
@@ -157,7 +158,7 @@ export function CourseDetail() {
     <div className="course-outer">
       <div className="course-page">
         <aside className="course-sidebar">
-          <div className="course-thumb">{courseIcon(data, '📖')}</div>
+          <div className="course-thumb">{courseIcon(data, brandIcon('lesson'))}</div>
           <h1 className="course-title-head" data-tour="page-title">{data.title}</h1>
           <div className="course-tags">
             {data.difficulty && (
@@ -168,7 +169,7 @@ export function CourseDetail() {
             {data.category && <span className="badge badge-blue">{data.category}</span>}
             {(data.skills ?? []).map((skill) => (
               <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-xs) no-underline">
-                🎯 {skill}
+                {brandIcon('skill')} {skill}
               </Link>
             ))}
           </div>
@@ -177,15 +178,15 @@ export function CourseDetail() {
             <div>
               {earned ? (
                 <Link to="/my-badges" className="course-badge-card course-badge-earned">
-                  <span className="text-(length:--text-2xl)">{data.badge.icon || '🏅'}</span>
+                  <span className="text-(length:--text-2xl)">{data.badge.icon || brandIcon('badge')}</span>
                   <div>
-                    <div className="course-badge-label course-badge-label-earned">✓ Badge obtenu</div>
+                    <div className="course-badge-label course-badge-label-earned">{brandIcon('check')} Badge obtenu</div>
                     <div className="course-badge-name">{data.badge.name || 'Badge'}</div>
                   </div>
                 </Link>
               ) : (
                 <div className="course-badge-card course-badge-locked">
-                  <span className="text-(length:--text-2xl)">{data.badge.icon || '🏅'}</span>
+                  <span className="text-(length:--text-2xl)">{data.badge.icon || brandIcon('badge')}</span>
                   <div>
                     <div className="course-badge-label course-badge-label-locked">Badge à obtenir</div>
                     <div className="course-badge-name">{data.badge.name || 'Badge'}</div>
@@ -209,7 +210,7 @@ export function CourseDetail() {
 
           {prereqBlocked ? (
             <div className="prereq-blocked">
-              <div className="text-(length:--text-4xl) mb-2.5">🔒</div>
+              <div className="text-(length:--text-4xl) mb-2.5">{brandIcon('lock')}</div>
               <p className="font-semibold mb-1">Prérequis non satisfaits</p>
               <p className="text-soft text-sm">Terminez les cours prérequis pour accéder à ce contenu.</p>
               {(data.prerequisites ?? []).length > 0 && (
@@ -234,7 +235,7 @@ export function CourseDetail() {
             </div>
           ) : (
             <div className="modules-empty">
-              <div className="text-(length:--text-5xl) mb-3">📭</div>
+              <div className="text-(length:--text-5xl) mb-3">{brandIcon('empty')}</div>
               <p>{enrolled ? 'Aucun contenu disponible pour le moment.' : 'Inscrivez-vous pour accéder aux modules.'}</p>
             </div>
           )}
@@ -242,7 +243,7 @@ export function CourseDetail() {
           {hasSessions && (
             <div className="mt-8">
               <div className="sessions-section-header">
-                <span className="text-(length:--text-xl)">📍</span>
+                <span className="text-(length:--text-xl)">{brandIcon('location')}</span>
                 <h2 className="text-(length:--text-base) font-bold">Sessions en présentiel</h2>
               </div>
               <div>

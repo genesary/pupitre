@@ -9,6 +9,7 @@ import { toggleTheme, useTheme } from '@pupitre/ui/lib/theme';
 
 import { SideMenu } from './SideMenu';
 import { SiteLink, SiteNavLink } from './SiteLink';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // The top bar of layouts/App.astro, same markup and classes, in both apps: its
 // links to the other app are page loads (SiteLink). Each part takes a class, and each icon a
@@ -47,7 +48,7 @@ export function TopBar({
   menuIcon = <HamburgerIcon />,
   lightIcon = <SunIcon />,
   darkIcon = <MoonIcon />,
-  adminIcon = '⚙',
+  adminIcon = brandIcon('nav.admin'),
 }: TopBarProps) {
   const linkClass = ({ isActive }: { isActive: boolean }) => `${navLinkClassName}${isActive ? ' active' : ''}`;
   const session = useSession();

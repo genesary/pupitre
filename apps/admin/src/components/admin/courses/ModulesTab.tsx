@@ -8,6 +8,7 @@ import { moveItem } from '@/lib/reorder';
 import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
 import { ModuleForm } from '@/components/admin/courses/ModuleForm';
 import { SortableList } from '@/components/admin/SortableList';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // Modules tab of a course. The list is the
 // definition's modules, hidden ones and git sources included; every change goes
@@ -84,7 +85,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
             disabled={modules.length < 2 || editing !== null}
             onClick={() => setOrder(modules)}
           >
-            ↕ Réordonner
+            {brandIcon('reorder')} Réordonner
           </button>
         )}
         <div className="flex gap-1.5">
@@ -94,7 +95,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
             </button>
           )}
           <button className="btn btn-secondary btn-sm" disabled={cache.isPending} onClick={() => cache.mutate(null)}>
-            🗑 Cache
+            {brandIcon('delete')} Cache
           </button>
         </div>
       </div>
@@ -155,7 +156,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
                 <div className="mod-actions">
                   {module.src && (
                     <button className="link-btn gray" title="Vider le cache de ce module" aria-label={`Vider le cache de ${module.name}`} onClick={() => cache.mutate(index)}>
-                      🗑
+                      {brandIcon('delete')}
                     </button>
                   )}
                   <button className="link-btn gray" disabled={editing !== null} onClick={() => setEditing(index)}>

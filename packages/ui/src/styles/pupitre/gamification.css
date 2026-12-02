@@ -319,7 +319,7 @@
     @apply text-(length:--text-md) font-bold text-ink flex items-center gap-1.5;
   }
   .ms-card-skill::before {
-    content: "🎯";
+    content: var(--icon-skill);
     font-size: var(--text-base);
   }
   .ms-level {

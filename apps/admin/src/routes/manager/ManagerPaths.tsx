@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { listPaths, managerEnrollPath, managerPathEnrollments, managerUnenrollPath, managerUsers } from '@pupitre/core/lib/api';
 import type { PathEnrolledUser } from '@pupitre/core/lib/api-types';
 import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /manager/paths, markup of pupitre's manager/paths/index.astro.
 
@@ -13,7 +14,11 @@ const STATUS_CLASSES: Record<string, string> = {
   available: 'course-tag-available',
   locked: 'course-tag-locked',
 };
-const STATUS_ICONS: Record<string, string> = { completed: '✓', available: '▶', locked: '🔒' };
+const STATUS_ICONS: Record<string, string> = {
+  completed: brandIcon('step.completed'),
+  available: brandIcon('step.available'),
+  locked: brandIcon('step.locked'),
+};
 
 function EnrollmentRow({ user, onUnenroll }: { user: PathEnrolledUser; onUnenroll: () => void }) {
   const pct = user.totalCourses > 0 ? Math.round((user.completedCourses / user.totalCourses) * 100) : 0;

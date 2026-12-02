@@ -8,6 +8,7 @@ import { DIFFICULTY_BADGES } from '@pupitre/core/lib/course-meta';
 import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
 import { Modal, ModalClose } from '@pupitre/core/components/Modal';
 import { MODULE_TYPE_BADGES } from '@/lib/course-definition';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // « Importer depuis du markdown », markup of
 // pupitre's admin/courses page. The server refuses documents above 10 MB.
@@ -57,7 +58,7 @@ function PreviewResult({ preview }: { preview: ImportPreview }) {
       )}
       {(preview.warnings ?? []).map((warning, index) => (
         <div key={index} className="import-warn">
-          ⚠ {warning}
+          {brandIcon('warning-sign')} {warning}
         </div>
       ))}
     </div>

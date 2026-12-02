@@ -13,6 +13,7 @@ import { CourseForm } from '@/components/admin/courses/CourseForm';
 import { EnrollmentsTab } from '@/components/admin/courses/EnrollmentsTab';
 import { ImportDialog } from '@/components/admin/courses/ImportDialog';
 import { ModulesTab } from '@/components/admin/courses/ModulesTab';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /admin/courses, markup of pupitre's
 // admin/courses/index.astro. A course is edited through its whole definition,
@@ -118,10 +119,10 @@ function CourseItem({
         </div>
         <div className="course-actions" onClick={(event) => event.stopPropagation()}>
           <button className="link-btn violet" onClick={onDefinition}>
-            ⎈ Définition
+            {brandIcon('definition')} Définition
           </button>
           <button className="link-btn violet" title="Télécharger le cours en markdown" disabled={exportMd.isPending} onClick={() => exportMd.mutate()}>
-            ↓ MD
+            {brandIcon('down')} MD
           </button>
           <button className="link-btn gray" onClick={editing ? onEditDone : onEdit}>
             {editing ? 'Annuler' : 'Modifier'}
@@ -210,10 +211,10 @@ export function AdminCourses() {
             + Nouveau cours
           </button>
           <button className="btn btn-secondary btn-sm" onClick={() => setImporting(true)}>
-            ⬆ Importer du markdown
+            {brandIcon('upload')} Importer du markdown
           </button>
           <button className="btn btn-secondary btn-sm" disabled={cache.isPending} onClick={() => setConfirmCache(true)}>
-            🗑 Vider tout le cache
+            {brandIcon('delete')} Vider tout le cache
           </button>
         </div>
       </div>

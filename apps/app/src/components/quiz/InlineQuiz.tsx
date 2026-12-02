@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, InlineQuiz as InlineQuizData } from '@pupitre/core/lib/api-types';
-import { branding } from '@pupitre/ui/lib/branding';
+import { brandIcon, branding } from '@pupitre/ui/lib/branding';
 
 import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';
@@ -73,7 +73,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
                 </div>
                 <div className="mini-result-body">
                   <h3 className={`mini-result-title ${result.passed ? 'pass' : 'fail'}`}>
-                    {result.passed ? '✓ Quiz réussi !' : '✗ Quiz échoué'}
+                    {result.passed ? `${brandIcon('check')} Quiz réussi !` : `${brandIcon('wrong')} Quiz échoué`}
                   </h3>
                   <p className="mini-result-sub">
                     {result.passed
@@ -116,7 +116,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
               </div>
               <div className="mini-submit-row">
                 <button className="btn btn-primary" disabled={submit.isPending} onClick={() => submit.mutate()}>
-                  {submit.isPending ? 'Envoi…' : 'Valider le quiz ▸'}
+                  {submit.isPending ? 'Envoi…' : `Valider le quiz ${brandIcon('next')}`}
                 </button>
                 <span className="mini-answered">
                   {state.answeredCount}/{questions.length} répondues

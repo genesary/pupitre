@@ -5,12 +5,13 @@ import { leaderboard } from '@pupitre/core/lib/api';
 import type { LeaderboardEntry } from '@pupitre/core/lib/api-types';
 import { UserAvatar } from '@pupitre/ui/components/user-avatar';
 import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /leaderboard, markup of pupitre's leaderboard.astro.
 // Usernames and avatars come from other users: rendered as text or through
 // <UserAvatar>, never as HTML.
 
-const MEDALS: Record<number, string> = { 1: '🥇', 2: '🥈', 3: '🥉' };
+const MEDALS: Record<number, string> = { 1: brandIcon('medal.1'), 2: brandIcon('medal.2'), 3: brandIcon('medal.3') };
 
 const AVATAR_SIZES: Record<number, string> = {
   1: 'w-20.75 h-20.75 text-(length:--text-3xl) border-gold-line bg-gradient-to-br from-gold-from to-gold-to text-gold-text',
@@ -97,7 +98,7 @@ export function Leaderboard() {
           <LoadError error={board.error} onRetry={() => board.refetch()} />
         ) : entries.length === 0 ? (
           <div className="text-center py-20 px-6 text-ink-soft">
-            <div className="text-(length:--text-6xl) mb-3">🏅</div>
+            <div className="text-(length:--text-6xl) mb-3">{brandIcon('badge')}</div>
             <p>Aucun badge décerné pour l'instant.</p>
           </div>
         ) : (

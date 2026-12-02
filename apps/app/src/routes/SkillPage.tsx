@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { listCourses, myCourses, mySkillModules } from '@pupitre/core/lib/api';
 import type { Course } from '@pupitre/core/lib/api-types';
 import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { brandIcon } from '@pupitre/ui/lib/branding';
 
 // /skills/:slug, markup of pupitre's skills/[slug].astro.
 
@@ -47,7 +48,7 @@ function SkillCourseCard({ course, modules, done, completed, enrolled }: CourseC
       <div className="sk-card-meta">
         {difficulty.label && <span className={`badge-diff ${difficulty.className}`}>{difficulty.label}</span>}
         {completed ? (
-          <span className="badge-status badge-done">✓ Terminé</span>
+          <span className="badge-status badge-done">{brandIcon('check')} Terminé</span>
         ) : enrolled ? (
           <span className="badge-status badge-ongoing">En cours</span>
         ) : null}
@@ -68,9 +69,9 @@ function SkillCourseCard({ course, modules, done, completed, enrolled }: CourseC
         </div>
       )}
       {completed ? (
-        <span className="cc-cta">Revoir →</span>
+        <span className="cc-cta">Revoir {brandIcon('arrow-right')}</span>
       ) : enrolled ? (
-        <span className="cc-cta">Continuer →</span>
+        <span className="cc-cta">Continuer {brandIcon('arrow-right')}</span>
       ) : null}
     </Link>
   );
@@ -116,7 +117,7 @@ export function SkillPage() {
     <div className="skill-outer">
       <div className="page-inner">
         <button onClick={() => navigate(-1)} className="skill-back">
-          ◂ Retour
+          {brandIcon('previous')} Retour
         </button>
         <h1 className="skill-page-title">{label}</h1>
 

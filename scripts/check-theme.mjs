@@ -1,5 +1,5 @@
 // Literal style values stay in the Tailwind theme (docs/adr/0001-ui-theming-v1.md): colours, font
-// sizes, font families and weights, radii, spacing and shadows. Counts the literal values of each
+// sizes, font families and weights, radii, spacing, shadows, and icons in the icon table. Counts the literal values of each
 // frontend file and fails when a file holds more than scripts/theme-baseline.json allows. The
 // baseline only shrinks: `--update` rewrites it, and a review refuses any rise.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -9,8 +9,12 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const baselinePath = join(root, 'scripts', 'theme-baseline.json');
 
-// Where literal values belong: the theme and the theme files.
-const allowed = [/^packages\/ui\/src\/styles\/pupitre\/tokens\.css$/, /^packages\/ui\/src\/styles\/themes\//];
+// Where literal values belong: the theme, the theme files and the icon table.
+const allowed = [
+  /^packages\/ui\/src\/styles\/pupitre\/tokens\.css$/,
+  /^packages\/ui\/src\/styles\/themes\//,
+  /^packages\/ui\/src\/lib\/icons\.ts$/,
+];
 // Not frontend styling: tests, mock data, generated files.
 const skipped = [/\.test\.tsx?$/, /\/test\//, /\/mocks\//, /\.d\.ts$/];
 
@@ -36,6 +40,8 @@ const anywhere = [
   /<svg\b[^>]*\s(?:width|height)=["'{][\d.]+(?:px)?["'}]/g,
   // A length passed to a component in pixels: offset={24}.
   /\s(?:offset|gap|padding|margin)=\{\d+\}/g,
+  // An icon or emoji: brandIcon('check') (packages/ui/src/lib/icons.ts), or var(--icon-check) in CSS.
+  /[ℹ←-⇿⌀-⏿─-╿■-➿⠀-⣿⬀-⯿\u{1F000}-\u{1FAFF}]/gu,
 ];
 // Checked in CSS files only: named colours and literal values of the themed properties.
 const inCss = [

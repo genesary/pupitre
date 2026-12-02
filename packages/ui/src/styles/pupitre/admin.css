@@ -96,7 +96,7 @@
     @apply flex items-center text-ink-soft text-(length:--text-xsm) gap-1.5;
   }
   .pwd-preview li::before {
-    content: "✓";
+    content: var(--icon-check);
     color: var(--color-tone-green-500);
     font-weight: var(--font-weight-bold);
   }

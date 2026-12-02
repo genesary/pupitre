@@ -160,6 +160,10 @@
   --elevation-side: 10px 0 48px;
   --ring-width: 3px;
   --ring-width-lg: 5px;
+
+  /* Icons drawn by the CSS (content:). The others are in packages/ui/src/lib/icons.ts. */
+  --icon-check: "✓";
+  --icon-skill: "🎯";
 }
 
 /* Read from TypeScript (course-meta.ts), where Tailwind cannot see them: "static" keeps them in
