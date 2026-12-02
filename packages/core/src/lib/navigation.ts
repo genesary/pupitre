@@ -49,17 +49,17 @@ export type AdminNavItem = {
  * Monitoring come from the old dashboard and get matching icons.
  */
 export const ADMIN_MENU: AdminNavItem[] = [
-  { to: '/admin', label: 'Tableau de bord', color: '#3b82f6', icon: 'dashboard' },
-  { to: '/admin/users', label: 'Utilisateurs', color: '#8b5cf6', icon: 'users' },
-  { to: '/admin/courses', label: 'Cours', color: '#10b981', icon: 'courses' },
-  { to: '/admin/paths', label: 'Parcours', color: '#06b6d4', icon: 'paths' },
-  { to: '/admin/groups', label: 'Groupes', color: '#f97316', icon: 'groups' },
-  { to: '/admin/leaderboard', label: 'Classement', color: '#f59e0b', icon: 'leaderboard' },
-  { to: '/admin/labs', label: 'Labs', color: '#6366f1', icon: 'labs' },
-  { to: '/admin/exports', label: 'Exports CSV', color: '#64748b', icon: 'exports', managerToo: true },
-  { to: '/admin/patterns', label: 'Patterns', color: '#d946ef', icon: Puzzle },
-  { to: '/admin/settings', label: 'Paramètres', color: '#475569', icon: Settings },
-  { to: '/admin/monitoring', label: 'Monitoring', color: '#14b8a6', icon: Activity },
+  { to: '/admin', label: 'Tableau de bord', color: 'var(--color-admin-dashboard)', icon: 'dashboard' },
+  { to: '/admin/users', label: 'Utilisateurs', color: 'var(--color-admin-users)', icon: 'users' },
+  { to: '/admin/courses', label: 'Cours', color: 'var(--color-admin-courses)', icon: 'courses' },
+  { to: '/admin/paths', label: 'Parcours', color: 'var(--color-admin-paths)', icon: 'paths' },
+  { to: '/admin/groups', label: 'Groupes', color: 'var(--color-admin-groups)', icon: 'groups' },
+  { to: '/admin/leaderboard', label: 'Classement', color: 'var(--color-admin-leaderboard)', icon: 'leaderboard' },
+  { to: '/admin/labs', label: 'Labs', color: 'var(--color-admin-labs)', icon: 'labs' },
+  { to: '/admin/exports', label: 'Exports CSV', color: 'var(--color-admin-exports)', icon: 'exports', managerToo: true },
+  { to: '/admin/patterns', label: 'Patterns', color: 'var(--color-admin-patterns)', icon: Puzzle },
+  { to: '/admin/settings', label: 'Paramètres', color: 'var(--color-admin-settings)', icon: Settings },
+  { to: '/admin/monitoring', label: 'Monitoring', color: 'var(--color-admin-monitoring)', icon: Activity },
 ];
 
 /** layouts/Manager.astro */

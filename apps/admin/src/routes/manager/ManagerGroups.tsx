@@ -37,13 +37,13 @@ function GroupRow({
   return (
     <>
       <div
-        className="flex items-center gap-2.5 py-3 pr-[18px] border-b border-line"
+        className="flex items-center gap-2.5 py-3 pr-4.25 border-b border-line"
         style={{ paddingLeft: indent * 20 + 18 }}
       >
-        {indent > 0 && <span className="text-ink-soft text-[.8rem] shrink-0">└</span>}
+        {indent > 0 && <span className="text-ink-soft text-(length:--text-xsm) shrink-0">└</span>}
         <div className="flex-1 min-w-0">
           <div className="font-medium">{node.name}</div>
-          <div className="text-[.78rem] text-ink-soft mt-0.5">
+          <div className="text-(length:--text-xsm) text-ink-soft mt-0.5">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {node.depth > 0 ? ' · sous-groupe' : ''}
           </div>
@@ -108,7 +108,7 @@ function NameModal({
       open
       onOpenChange={(open) => !open && onClose()}
       title={title}
-      contentClassName="card w-[380px] max-w-[95vw] p-7"
+      contentClassName="card w-89.5 max-w-[95vw] p-7"
       titleClassName={subtitle ? 'mb-1.5' : 'mb-5'}
     >
       {subtitle && <p className="text-soft text-sm mb-5">{subtitle}</p>}
@@ -171,18 +171,18 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
 
   const list = members.data?.members ?? [];
   const candidates = (scope.data?.users ?? []).filter((u) => !list.some((m) => m.id === u.id));
-  const sectionTitle = 'text-[.82rem] font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
+  const sectionTitle = 'text-(length:--text-xsm) font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
 
   return (
     <Modal
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Membres — ${group.name}`}
-      contentClassName="card w-[540px] max-w-[95vw] p-7 max-h-[90vh] overflow-y-auto"
+      contentClassName="card w-127 max-w-[95vw] p-7 max-h-[90vh] overflow-y-auto"
       header={(title) => (
         <div className="flex items-center justify-between mb-5">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-[1.25rem] text-ink-soft" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-xl) text-ink-soft" />
         </div>
       )}
     >
@@ -193,18 +193,18 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
             <div className="spinner w-5 h-5" />
           </div>
         ) : members.isError ? (
-          <p className="text-bad text-[.875rem]">{members.error.message}</p>
+          <p className="text-bad text-(length:--text-sm)">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
           list.map((u) => (
             <div key={u.id} className="flex items-center gap-2.5 py-2 border-b border-line">
-              <div className="w-[30px] h-[30px] rounded-full bg-blue-soft flex items-center justify-center font-bold text-[.78rem] text-blue shrink-0">
+              <div className="w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-xsm) text-blue shrink-0">
                 {(u.username.trim()[0] ?? '?').toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-[.875rem] font-medium">{u.username}</div>
-                <div className="text-[.75rem] text-ink-soft">{u.email}</div>
+                <div className="text-(length:--text-sm) font-medium">{u.username}</div>
+                <div className="text-(length:--text-xs) text-ink-soft">{u.email}</div>
               </div>
               <span className={`badge ${ROLE_BADGES[u.role] ?? 'badge-blue'} shrink-0`}>{u.role}</span>
               <button
@@ -222,7 +222,7 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
         <h4 className={sectionTitle}>Ajouter un membre</h4>
         <div className="flex gap-2">
           <select
-            className="input flex-1 h-auto py-[9px] px-3.5"
+            className="input flex-1 h-auto py-2 px-3.5"
             aria-label="Utilisateur"
             value={userId}
             onChange={(event) => setUserId(event.target.value)}
@@ -289,7 +289,7 @@ export function ManagerGroups() {
     <>
       <div className="flex items-center justify-between mb-7 flex-wrap gap-3">
         <div>
-          <h1 className="text-[1.5rem]">Mes groupes</h1>
+          <h1 className="text-(length:--text-2xl)">Mes groupes</h1>
           <p className="text-soft text-sm mt-1">Gérez les groupes dont vous êtes responsable et leurs membres</p>
         </div>
         <button className="btn btn-primary" onClick={() => setCreating(true)}>

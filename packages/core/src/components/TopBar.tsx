@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { signOut } from '../lib/sign-out';
 import { useSession } from '../lib/session';
@@ -11,9 +11,45 @@ import { SideMenu } from './SideMenu';
 import { SiteLink, SiteNavLink } from './SiteLink';
 
 // The top bar of layouts/App.astro, same markup and classes, in both apps: its
-// links to the other app are page loads (SiteLink).
+// links to the other app are page loads (SiteLink). Each part takes a class, and each icon a
+// node, with pupitre's as default.
 
-export function TopBar({ onStartTour }: { onStartTour?: () => void }) {
+type TopBarProps = {
+  onStartTour?: () => void;
+  className?: string;
+  /** The menu and theme buttons. */
+  iconButtonClassName?: string;
+  brandClassName?: string;
+  /** Class of a page link; « active » is added to the current page's link. */
+  navLinkClassName?: string;
+  userClassName?: string;
+  usernameClassName?: string;
+  adminLinkClassName?: string;
+  logoutClassName?: string;
+  loginClassName?: string;
+  menuIcon?: ReactNode;
+  lightIcon?: ReactNode;
+  darkIcon?: ReactNode;
+  adminIcon?: ReactNode;
+};
+
+export function TopBar({
+  onStartTour,
+  className = 'topnav',
+  iconButtonClassName = 'nav-hamburger',
+  brandClassName = 'brand',
+  navLinkClassName = 'navlink',
+  userClassName = 'flex items-center gap-2 no-underline text-inherit',
+  usernameClassName = 'text-(length:--text-sm) font-medium text-ink-soft max-w-28.25 overflow-hidden text-ellipsis whitespace-nowrap hidden sm:inline',
+  adminLinkClassName = 'btn btn-sm btn-admin-nav',
+  logoutClassName = 'btn btn-ghost btn-sm',
+  loginClassName = 'btn btn-secondary btn-sm',
+  menuIcon = <HamburgerIcon />,
+  lightIcon = <SunIcon />,
+  darkIcon = <MoonIcon />,
+  adminIcon = '⚙',
+}: TopBarProps) {
+  const linkClass = ({ isActive }: { isActive: boolean }) => `${navLinkClassName}${isActive ? ' active' : ''}`;
   const session = useSession();
   const theme = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,17 +57,17 @@ export function TopBar({ onStartTour }: { onStartTour?: () => void }) {
 
   return (
     <>
-      <nav className="topnav">
-        <button className="nav-hamburger" aria-label="Menu" data-tour="nav-menu" onClick={() => setMenuOpen(true)}>
-          <HamburgerIcon />
+      <nav className={className}>
+        <button className={iconButtonClassName} aria-label="Menu" data-tour="nav-menu" onClick={() => setMenuOpen(true)}>
+          {menuIcon}
         </button>
-        <SiteLink to="/courses" className="brand">
+        <SiteLink to="/courses" className={brandClassName}>
           <Brand />
         </SiteLink>
-        <SiteNavLink to="/courses" end data-tour="nav-catalogue" className={({ isActive }) => `navlink${isActive ? ' active' : ''}`}>
+        <SiteNavLink to="/courses" end data-tour="nav-catalogue" className={linkClass}>
           Catalogue
         </SiteNavLink>
-        <SiteNavLink to="/my-courses" data-tour="nav-my-courses" className={({ isActive }) => `navlink${isActive ? ' active' : ''}`}>
+        <SiteNavLink to="/my-courses" data-tour="nav-my-courses" className={linkClass}>
           Mes cours
         </SiteNavLink>
         {user?.role === 'manager' && (
@@ -39,41 +75,41 @@ export function TopBar({ onStartTour }: { onStartTour?: () => void }) {
             to="/manager/users"
             id="nav-manager"
             data-tour="nav-manager"
-            className={({ isActive }) => `navlink${isActive ? ' active' : ''}`}
+            className={linkClass}
           >
             Mon espace
           </SiteNavLink>
         )}
         <div className="nav-spacer" />
         <button
-          className="nav-hamburger"
+          className={iconButtonClassName}
           aria-label="Basculer le thème"
           title="Mode sombre / clair"
           data-tour="nav-theme"
           onClick={toggleTheme}
         >
-          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          {theme === 'dark' ? lightIcon : darkIcon}
         </button>
         <div className="flex items-center gap-2">
           {user ? (
             <>
-              <SiteLink to="/profile" data-tour="nav-profile" className="flex items-center gap-2 no-underline text-inherit" title={user.username}>
+              <SiteLink to="/profile" data-tour="nav-profile" className={userClassName} title={user.username}>
                 <UserAvatar username={user.username} avatarUrl={user.avatarUrl} />
-                <span className="text-[.875rem] font-medium text-ink-soft max-w-[120px] overflow-hidden text-ellipsis whitespace-nowrap hidden sm:inline">
+                <span className={usernameClassName}>
                   {user.username}
                 </span>
               </SiteLink>
               {user.role === 'admin' && (
-                <SiteLink to="/admin" data-tour="nav-admin" className="btn btn-sm btn-admin-nav">
-                  ⚙ Admin
+                <SiteLink to="/admin" data-tour="nav-admin" className={adminLinkClassName}>
+                  {adminIcon} Admin
                 </SiteLink>
               )}
-              <button id="nav-logout" className="btn btn-ghost btn-sm" onClick={() => signOut()}>
+              <button id="nav-logout" className={logoutClassName} onClick={() => signOut()}>
                 Déconnexion
               </button>
             </>
           ) : (
-            <SiteLink to="/login" className="btn btn-secondary btn-sm">
+            <SiteLink to="/login" className={loginClassName}>
               Se connecter
             </SiteLink>
           )}

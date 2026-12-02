@@ -149,10 +149,10 @@ export function SkillPage() {
               <div className="skill-empty">Aucun cours trouvé pour cette compétence.</div>
             ) : (
               <>
-                <div className="text-[1.1rem] font-bold mb-1 mt-7">
+                <div className="text-(length:--text-lg) font-bold mb-1 mt-7">
                   {related.length} cours impliqué{related.length > 1 ? 's' : ''}
                 </div>
-                <div className="text-[.85rem] text-ink-soft mb-2">
+                <div className="text-(length:--text-sm) text-ink-soft mb-2">
                   Ces cours contiennent des modules qui développent la compétence « {label} »
                 </div>
                 {LEVEL_SECTIONS.map((section) => {

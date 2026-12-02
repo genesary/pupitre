@@ -23,7 +23,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
   const [errors, setErrors] = useState<{ slug?: string; title?: string; xp?: string }>({});
   const set = (patch: Partial<CourseMeta>) => setMeta((current) => ({ ...current, ...patch }));
   const small = lockedSlug !== null;
-  const labelClass = `label${small ? ' text-[.78rem]' : ''}`;
+  const labelClass = `label${small ? ' text-(length:--text-xsm)' : ''}`;
 
   const submit = () => {
     const next: typeof errors = {};
@@ -39,7 +39,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
 
   return (
     <div className={small ? 'course-inline-form' : 'draft-panel'}>
-      <h3 className={small ? 'text-[.78rem] font-bold text-blue mb-3.5' : 'mb-4'}>{title}</h3>
+      <h3 className={small ? 'text-(length:--text-xsm) font-bold text-blue mb-3.5' : 'mb-4'}>{title}</h3>
       <div className="draft-grid">
         <div>
           <label className={labelClass} htmlFor="c-slug">
@@ -141,17 +141,17 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 text-[.875rem]">
+      <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 text-(length:--text-sm)">
         <label className="flex items-center gap-2 cursor-pointer">
           <input type="checkbox" className="w-4 h-4" checked={meta.public} onChange={(event) => set({ public: event.target.checked })} />
           <span>
-            Public <span className="text-soft text-[.8rem]">(visible sans inscription)</span>
+            Public <span className="text-soft text-(length:--text-xsm)">(visible sans inscription)</span>
           </span>
         </label>
         <label className="flex items-center gap-2 cursor-pointer">
           <input type="checkbox" className="w-4 h-4" checked={meta.hidden} onChange={(event) => set({ hidden: event.target.checked })} />
           <span>
-            Masqué <span className="text-soft text-[.8rem]">(admins uniquement)</span>
+            Masqué <span className="text-soft text-(length:--text-xsm)">(admins uniquement)</span>
           </span>
         </label>
         <label className="flex items-center gap-2 cursor-pointer">

@@ -4,24 +4,25 @@ import type { MyPath, ProgressStatus } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
 import { setCourseReturn } from '@/lib/course-return';
 import { MAP, nodePosition, roadPath, viewBox, wrapLabel } from '@/lib/path-map';
-import { useTheme } from '@pupitre/ui/lib/theme';
 
 // The SVG progress map of a learning path,
-// drawn like pupitre's my-paths.astro, with its light and dark colours.
+// drawn like pupitre's my-paths.astro.
 
 type StepTheme = { fill: string; text: string; badge: string; badgeText: string; label: string };
 
-const THEMES: Record<'light' | 'dark', Record<ProgressStatus, StepTheme>> = {
-  light: {
-    completed: { fill: '#bbf7d0', text: '#15803d', badge: '#dcfce7', badgeText: '#15803d', label: 'Terminé' },
-    available: { fill: '#bfdbfe', text: '#1d4ed8', badge: '#dbeafe', badgeText: '#1d4ed8', label: 'Disponible' },
-    locked: { fill: '#f1f5f9', text: '#94a3b8', badge: '#f1f5f9', badgeText: '#94a3b8', label: 'Verrouillé' },
-  },
-  dark: {
-    completed: { fill: '#0d2218', text: '#4ade80', badge: '#0d2218', badgeText: '#4ade80', label: 'Terminé' },
-    available: { fill: '#162336', text: '#60a5fa', badge: '#162336', badgeText: '#60a5fa', label: 'Disponible' },
-    locked: { fill: '#1a1d24', text: '#8b92a0', badge: '#1a1d24', badgeText: '#8b92a0', label: 'Verrouillé' },
-  },
+// Colours are theme variables (--color-map-* in tokens.css), which switch in dark mode.
+const step = (status: string, label: string): StepTheme => ({
+  fill: `var(--color-map-${status})`,
+  text: `var(--color-map-${status}-text)`,
+  badge: `var(--color-map-${status}-badge)`,
+  badgeText: `var(--color-map-${status}-text)`,
+  label,
+});
+
+const STEPS: Record<ProgressStatus, StepTheme> = {
+  completed: step('completed', 'Terminé'),
+  available: step('available', 'Disponible'),
+  locked: step('locked', 'Verrouillé'),
 };
 
 const SHORT_NAMES: Record<string, string> = {
@@ -50,11 +51,10 @@ const LINE_HEIGHT = 11;
 const HIT_WIDTH = 100;
 
 export function PathMap({ path }: { path: MyPath }) {
-  const dark = useTheme() === 'dark';
-  const theme = THEMES[dark ? 'dark' : 'light'];
-  const circleFill = dark ? '#1e2128' : 'white';
-  const roadStroke = dark ? '#252830' : '#e2e8f0';
-  const nameFill = dark ? '#dde1ea' : '#334155';
+  const theme = STEPS;
+  const circleFill = 'var(--color-map-circle)';
+  const roadStroke = 'var(--color-map-road)';
+  const nameFill = 'var(--color-map-name)';
 
   const steps = path.courses ?? [];
   const isSkillPath = path.kind === 'skill';
@@ -67,7 +67,7 @@ export function PathMap({ path }: { path: MyPath }) {
   const progressEnd = Math.min(done < total ? done : done - 1, total - 1);
   const showProgress = done > 0 || steps[0]?.status === 'available';
   const progress = showProgress ? roadPath(points.slice(0, progressEnd + 1)) : '';
-  const progressColour = allDone ? '#4ade80' : dark ? '#3b82f6' : '#93c5fd';
+  const progressColour = allDone ? 'var(--color-map-progress-done)' : 'var(--color-map-progress)';
 
   return (
     <svg width="100%" viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Progression : ${done}/${total}`}>

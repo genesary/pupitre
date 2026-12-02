@@ -154,7 +154,7 @@ export function Exports() {
                     <label key={field.id} className="export-field-row">
                       <input
                         type="checkbox"
-                        className="w-4 h-4 accent-blue-500"
+                        className="w-4 h-4 accent-blue"
                         checked={fields.includes(field.id)}
                         onChange={(event) =>
                           setFields((current) =>

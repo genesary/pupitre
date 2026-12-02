@@ -203,7 +203,7 @@ export function Settings() {
       ) : settings.isError ? (
         <p className="text-bad p-6">{settings.error.message}</p>
       ) : (
-        <div className="max-w-[680px]">
+        <div className="max-w-160">
           {warnings.length > 0 && (
             <div className="warn-box mb-5" role="alert">
               <p className="font-semibold mb-2">⚠️ Réglages à corriger pour une connexion par Keycloak uniquement :</p>

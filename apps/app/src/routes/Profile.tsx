@@ -68,7 +68,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
             avatarUrl={user.avatarUrl}
             imageClassName="avatar-circle"
             fallbackClassName="avatar-initial"
-            emojiClassName="text-[2rem]"
+            emojiClassName="text-(length:--text-4xl)"
           />
         </div>
         <div className="profile-avatar-overlay" style={{ display: hover ? 'flex' : 'none' }}>
@@ -79,10 +79,10 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
       </button>
       {open && (
         <div className="mb-3">
-          <div className="card-sm p-2 text-left" style={{ boxShadow: '0 4px 16px rgba(0,0,0,.12)' }}>
+          <div className="card-sm p-2 text-left" style={{ boxShadow: 'var(--elevation-3) color-mix(in srgb, var(--color-shadow) 12%, transparent)' }}>
             {icons.length > 0 ? (
               <>
-                <div className="text-[.72rem] text-ink-soft mt-2 mb-1 px-2">Emoji de badge</div>
+                <div className="text-(length:--text-2xs) text-ink-soft mt-2 mb-1 px-2">Emoji de badge</div>
                 <div className="flex flex-wrap gap-1.5 justify-center px-1 pb-1">
                   {icons.map((icon) => (
                     <button
@@ -99,7 +99,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
                 </div>
               </>
             ) : (
-              <p className="text-[.8rem] text-ink-soft px-2 py-1.5">
+              <p className="text-(length:--text-xsm) text-ink-soft px-2 py-1.5">
                 {badges.isPending ? 'Chargement…' : 'Obtenez des badges pour débloquer des avatars'}
               </p>
             )}
@@ -130,7 +130,7 @@ function AccountSection({ user, onSaved }: { user: UserPublic; onSaved: (user: U
   return (
     <div className="card">
       <div className="profile-section-header">
-        <h2 className="text-[1.1rem]">Mon compte</h2>
+        <h2 className="text-(length:--text-lg)">Mon compte</h2>
         {!editing && (
           <button
             className="btn btn-secondary btn-sm"
@@ -145,7 +145,7 @@ function AccountSection({ user, onSaved }: { user: UserPublic; onSaved: (user: U
         )}
       </div>
       {editing ? (
-        <form className="stack gap-[14px]" onSubmit={submit}>
+        <form className="stack gap-3.25" onSubmit={submit}>
           <div className="form-group">
             <label className="label" htmlFor="edit-bio">
               Bio
@@ -167,21 +167,21 @@ function AccountSection({ user, onSaved }: { user: UserPublic; onSaved: (user: U
               Annuler
             </button>
           </div>
-          {save.isError && <p className="text-bad text-[.85rem]">{save.error.message || 'Erreur lors de la sauvegarde'}</p>}
+          {save.isError && <p className="text-bad text-(length:--text-sm)">{save.error.message || 'Erreur lors de la sauvegarde'}</p>}
         </form>
       ) : (
-        <div className="stack gap-[14px]">
+        <div className="stack gap-3.25">
           <div className="profile-field-row">
             <span className="text-soft text-sm pt-0.5">Nom d'utilisateur</span>
-            <span className="font-medium text-[.9rem]">{user.username}</span>
+            <span className="font-medium text-(length:--text-sm)">{user.username}</span>
           </div>
           <div className="profile-field-row">
             <span className="text-soft text-sm pt-0.5">Email</span>
-            <span className="text-[.9rem]">{user.email}</span>
+            <span className="text-(length:--text-sm)">{user.email}</span>
           </div>
           <div className="profile-field-row">
             <span className="text-soft text-sm pt-0.5">Bio</span>
-            <span className="text-[.9rem] text-ink-soft whitespace-pre-line">{user.bio || '—'}</span>
+            <span className="text-(length:--text-sm) text-ink-soft whitespace-pre-line">{user.bio || '—'}</span>
           </div>
         </div>
       )}
@@ -243,7 +243,7 @@ export function Profile() {
           <div className="card-sm mb-4 text-center p-5">
             <AvatarPicker user={user} onSaved={onSaved} />
             <div className="font-bold mb-0.5">{user.username}</div>
-            <div className="text-[.8rem] text-ink-soft">{user.email}</div>
+            <div className="text-(length:--text-xsm) text-ink-soft">{user.email}</div>
             <div className="mt-2">
               {user.role === 'admin' && <span className="badge badge-red">Admin</span>}{' '}
               {providerLabel && <span className="badge badge-blue">{providerLabel}</span>}
@@ -260,7 +260,7 @@ export function Profile() {
             <AccountSection key={user.id} user={user} onSaved={onSaved} />
           ) : (
             <div className="card">
-              <h2 className="text-[1.1rem] mb-5">Sécurité</h2>
+              <h2 className="text-(length:--text-lg) mb-5">Sécurité</h2>
               <p className="text-soft text-sm">
                 Votre compte est géré par <strong>Keycloak</strong>. La gestion du mot de passe se fait dans votre compte
                 Keycloak.

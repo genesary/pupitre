@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, InlineQuiz as InlineQuizData } from '@pupitre/core/lib/api-types';
+import { branding } from '@pupitre/ui/lib/branding';
 
 import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';
@@ -52,7 +53,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
     <div className="mt-2" {...antiCopy}>
       <div className="mini-quiz-block select-none">
         <div className="mini-quiz-header">
-          <img src="/pioupitre.png" alt="pioupitre" />
+          <img src={branding().mascotSrc} alt={branding().name} />
           <div>
             <div className="mini-quiz-title">Mini-quiz · fin de module</div>
             <div className="mini-quiz-subtitle">
@@ -90,7 +91,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
               )}
               {result.questionResults.length > 0 && (
                 <div className="mt-4">
-                  <p className="font-bold text-[.875rem] mb-2.5">Correction</p>
+                  <p className="font-bold text-(length:--text-sm) mb-2.5">Correction</p>
                   <QuizReview questions={questions} results={result.questionResults} />
                 </div>
               )}

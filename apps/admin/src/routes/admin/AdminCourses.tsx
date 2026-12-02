@@ -108,10 +108,10 @@ function CourseItem({
           <div className="course-title">{course.title}</div>
           <div className="course-meta">
             <span className="course-slug">{course.slug}</span>
-            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-[.7rem]`}>{course.difficulty}</span>}
-            {course.category && <span className="badge badge-blue text-[.7rem]">{course.category}</span>}
-            <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-[.7rem]`}>{course.isPublic ? 'Public' : 'Privé'}</span>
-            <span className="text-soft text-[.72rem]">
+            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-(length:--text-2xs)`}>{course.difficulty}</span>}
+            {course.category && <span className="badge badge-blue text-(length:--text-2xs)">{course.category}</span>}
+            <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-(length:--text-2xs)`}>{course.isPublic ? 'Public' : 'Privé'}</span>
+            <span className="text-soft text-(length:--text-2xs)">
               {course.moduleCount} module{course.moduleCount > 1 ? 's' : ''}
             </span>
           </div>
@@ -232,7 +232,7 @@ export function AdminCourses() {
 
       <div className="mb-4">
         <input
-          className="input w-full max-w-[300px]"
+          className="input w-full max-w-70.5"
           placeholder="Rechercher un cours…"
           aria-label="Rechercher un cours"
           value={search}

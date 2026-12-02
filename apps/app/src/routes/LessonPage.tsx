@@ -24,7 +24,7 @@ import { LessonTip } from '@/components/tour/LessonTip';
 const MODE_KEY = 'pupitre.readingMode';
 
 const ICON_FOCUS = (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg className="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="5" y="3" width="14" height="18" rx="2" />
     <line x1="9" y1="8" x2="15" y2="8" />
     <line x1="9" y1="12" x2="15" y2="12" />
@@ -32,7 +32,7 @@ const ICON_FOCUS = (
   </svg>
 );
 const ICON_DOCS = (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg className="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="3" width="6" height="18" rx="1" />
     <rect x="11" y="3" width="10" height="18" rx="1" />
   </svg>
@@ -136,7 +136,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
       <div className="lesson-layout">
         <aside className={`lesson-left${drawerOpen ? ' nav-open' : ''}`} data-tour="lesson-modules">
           <Link to={`/courses/${slug}`} className="lesson-back-link">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="size-2.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
             Retour
@@ -190,7 +190,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           ) : module.type === 'video' && mediaUrl ? (
             <div className="prose">
               <div className="media-wrap">
-                <video controls className="max-w-full rounded-[10px]">
+                <video controls className="max-w-full rounded">
                   <source src={mediaUrl} type="video/mp4" />
                 </video>
               </div>
@@ -198,7 +198,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           ) : module.type === 'image' && mediaUrl ? (
             <div className="prose">
               <div className="media-wrap">
-                <img src={mediaUrl} alt={module.name} className="max-w-full rounded-[10px]" />
+                <img src={mediaUrl} alt={module.name} className="max-w-full rounded" />
               </div>
             </div>
           ) : rendered ? (
@@ -267,7 +267,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
         <div className="floating-prog-bar">
           <div className="floating-prog-fill" style={{ width: `${pct}%` }} />
         </div>
-        <span className="text-[.75rem] text-ink-soft">
+        <span className="text-(length:--text-xs) text-ink-soft">
           {completed}/{total}
         </span>
       </div>

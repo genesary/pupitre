@@ -1,22 +1,50 @@
-// Loading and error states shared by the pages,
-// with the markup of the Astro pages.
+import type { ReactNode } from 'react';
 
-export function LoadingState({ label = 'Chargement…' }: { label?: string }) {
+// Loading and error states shared by the pages,
+// with the markup of the Astro pages. Each part takes a class, with pupitre's as default.
+
+type LoadingStateProps = {
+  label?: string;
+  className?: string;
+  spinnerClassName?: string;
+};
+
+export function LoadingState({ label = 'Chargement…', className = 'loading-state', spinnerClassName = 'spinner' }: LoadingStateProps) {
   return (
-    <div className="loading-state">
-      <div className="spinner" />
+    <div className={className}>
+      <div className={spinnerClassName} />
       <span>{label}</span>
     </div>
   );
 }
 
-export function LoadError({ error, onRetry }: { error: Error; onRetry: () => void }) {
+type LoadErrorProps = {
+  error: Error;
+  onRetry: () => void;
+  icon?: ReactNode;
+  className?: string;
+  iconClassName?: string;
+  titleClassName?: string;
+  messageClassName?: string;
+  buttonClassName?: string;
+};
+
+export function LoadError({
+  error,
+  onRetry,
+  icon = '⚠️',
+  className = 'text-center py-16 px-6',
+  iconClassName = 'text-(length:--text-5xl) mb-3',
+  titleClassName = 'text-(length:--text-lg) mb-2',
+  messageClassName = 'text-ink-soft text-(length:--text-sm) mb-5',
+  buttonClassName = 'btn btn-primary',
+}: LoadErrorProps) {
   return (
-    <div className="text-center py-16 px-6">
-      <div className="text-[2.5rem] mb-3">⚠️</div>
-      <h2 className="text-[1.1rem] mb-2">Impossible de charger la page</h2>
-      <p className="text-ink-soft text-[.88rem] mb-5">{error.message}</p>
-      <button className="btn btn-primary" onClick={onRetry}>
+    <div className={className}>
+      <div className={iconClassName}>{icon}</div>
+      <h2 className={titleClassName}>Impossible de charger la page</h2>
+      <p className={messageClassName}>{error.message}</p>
+      <button className={buttonClassName} onClick={onRetry}>
         Réessayer
       </button>
     </div>

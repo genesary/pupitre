@@ -1,0 +1,60 @@
+/* A demonstration theme: proof that one file of variables restyles pupitre.
+   Try it with document.documentElement.dataset.theme = 'demo'. */
+:root[data-theme='demo'] {
+  --color-ink: #1f2933;
+  --color-ink-soft: #52606d;
+  --color-line: #d9e2ec;
+  --color-fill: #f0f4f8;
+  --color-paper: #ffffff;
+  --color-page: #f7faf9;
+
+  --color-blue: #0f766e;
+  --color-blue-deep: #115e59;
+  --color-blue-soft: #ccfbf1;
+
+  --color-orange: #c2410c;
+  --color-orange-soft: #ffedd5;
+
+  --color-indigo: #0f766e;
+  --color-indigo-light: #5eead4;
+  --color-purple: #0e7490;
+  --color-purple-soft: #cffafe;
+  --color-tint-blue: #f0fdfa;
+  --color-tint-purple: #ecfeff;
+  --color-tint-green: #f0fdf4;
+  --color-blue-light: #99f6e4;
+  --color-blue-bright: #2dd4bf;
+
+  --color-cat-1: #0f766e;
+  --color-cat-1-soft: #ccfbf1;
+  --color-cat-4: #0e7490;
+  --color-cat-4-soft: #cffafe;
+  --color-cat-8: #115e59;
+  --color-cat-8-soft: #ccfbf1;
+
+  --radius: 4px;
+  --radius-lg: 8px;
+}
+
+:root[data-theme='demo'].dark {
+  --color-ink: #e4e7eb;
+  --color-ink-soft: #9aa5b1;
+  --color-line: #27323a;
+  --color-fill: #17201f;
+  --color-paper: #1b2524;
+  --color-page: #111817;
+
+  --color-blue: #2dd4bf;
+  --color-blue-deep: #5eead4;
+  --color-blue-soft: #0d2b28;
+
+  --color-orange-soft: #2b1608;
+
+  --color-indigo: #2dd4bf;
+  --color-purple: #22d3ee;
+  --color-purple-soft: #0b2a33;
+  --color-blue-text: #5eead4;
+  --color-night-blue: #0b1716;
+  --color-night-purple: #0b1519;
+  --color-night-green: #0c1712;
+}

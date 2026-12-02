@@ -48,7 +48,7 @@ function EditUserModal({ user, isSelf, onClose }: { user: ScopeUser; isSelf: boo
       contentClassName="card modal-box-md"
       titleClassName="mb-5"
     >
-      <div className="stack gap-[14px]">
+      <div className="stack gap-3.25">
         <div className="form-group">
           <label className="label" htmlFor="user-role">
             Rôle
@@ -77,7 +77,7 @@ function EditUserModal({ user, isSelf, onClose }: { user: ScopeUser; isSelf: boo
             Compte actif
           </label>
         </div>
-        <p className="text-soft text-[.8rem]">
+        <p className="text-soft text-(length:--text-xsm)">
           {isSelf
             ? 'Vous ne pouvez pas modifier votre propre rôle ni désactiver votre compte.'
             : "Le changement s'applique immédiatement, y compris aux sessions ouvertes."}
@@ -147,9 +147,9 @@ export function AdminUsers() {
         </div>
       </div>
 
-      <div className="flex items-center gap-[10px] mb-5 flex-wrap">
+      <div className="flex items-center gap-2.25 mb-5 flex-wrap">
         <input
-          className="input w-full max-w-[260px]"
+          className="input w-full max-w-61.25"
           placeholder="Rechercher par nom ou email…"
           aria-label="Rechercher un utilisateur"
           value={search}

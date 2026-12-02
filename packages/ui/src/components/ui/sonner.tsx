@@ -5,7 +5,7 @@ import { Toaster as Sonner, type ToasterProps } from "sonner"
 const Toaster = (props: ToasterProps) => (
   <Sonner
     position="bottom-right"
-    offset={24}
+    offset="calc(var(--spacing) * 5.75)"
     duration={4000}
     icons={{
       success: <span>✓</span>,

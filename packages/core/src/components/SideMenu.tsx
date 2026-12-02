@@ -2,7 +2,10 @@ import { Dialog } from 'radix-ui';
 
 import { signOut } from '../lib/sign-out';
 import { useSession } from '../lib/session';
+import type { ReactNode } from 'react';
+
 import { CloseIcon } from '@pupitre/ui/components/icons';
+import { branding } from '@pupitre/ui/lib/branding';
 import { toggleTheme, useTheme } from '@pupitre/ui/lib/theme';
 
 import { SIDE_MENU } from '../lib/navigation';
@@ -10,15 +13,51 @@ import { SiteNavLink } from './SiteLink';
 
 // The side drawer of layouts/App.astro, same markup and classes. Radix Dialog
 // brings focus trapping, Escape and the backdrop click; the look stays pupitre's.
+// Each part takes a class, and each icon a node, with pupitre's as default.
 
 type SideMenuProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   /** Shows « Visite guidée » (learner app). */
   onStartTour?: () => void;
+  overlayClassName?: string;
+  contentClassName?: string;
+  headerClassName?: string;
+  titleClassName?: string;
+  closeClassName?: string;
+  bodyClassName?: string;
+  sectionClassName?: string;
+  labelClassName?: string;
+  /** Class of a link or button; « active » is added to the current page's link. */
+  linkClassName?: string;
+  iconClassName?: string;
+  closeIcon?: ReactNode;
+  tourIcon?: ReactNode;
+  lightIcon?: ReactNode;
+  darkIcon?: ReactNode;
+  logoutIcon?: ReactNode;
 };
 
-export function SideMenu({ open, onOpenChange, onStartTour }: SideMenuProps) {
+export function SideMenu({
+  open,
+  onOpenChange,
+  onStartTour,
+  overlayClassName = 'nav-drawer-overlay open',
+  contentClassName = 'nav-drawer open',
+  headerClassName = 'nav-drawer-header',
+  titleClassName = 'brand-font text-2xl font-bold brand-logo-text',
+  closeClassName = 'nav-drawer-close',
+  bodyClassName = 'nav-drawer-body',
+  sectionClassName = 'nav-drawer-section',
+  labelClassName = 'nav-drawer-label',
+  linkClassName = 'nav-drawer-link',
+  iconClassName = 'nav-drawer-icon',
+  closeIcon = <CloseIcon />,
+  tourIcon = '🐤',
+  lightIcon = '☀️',
+  darkIcon = '🌙',
+  logoutIcon = '🚪',
+}: SideMenuProps) {
   const session = useSession();
   const theme = useTheme();
   const close = () => onOpenChange(false);
@@ -26,59 +65,59 @@ export function SideMenu({ open, onOpenChange, onStartTour }: SideMenuProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="nav-drawer-overlay open" />
-        <Dialog.Content className="nav-drawer open" aria-describedby={undefined}>
-          <div className="nav-drawer-header">
-            <Dialog.Title className="brand-font text-2xl font-bold brand-logo-text">pupitre</Dialog.Title>
-            <Dialog.Close className="nav-drawer-close" aria-label="Fermer">
-              <CloseIcon />
+        <Dialog.Overlay className={overlayClassName} />
+        <Dialog.Content className={contentClassName} aria-describedby={undefined}>
+          <div className={headerClassName}>
+            <Dialog.Title className={titleClassName}>{branding().name}</Dialog.Title>
+            <Dialog.Close className={closeClassName} aria-label="Fermer">
+              {closeIcon}
             </Dialog.Close>
           </div>
-          <div className="nav-drawer-body">
+          <div className={bodyClassName}>
             {SIDE_MENU.map((section) => (
-              <div key={section.label} className="nav-drawer-section">
-                <div className="nav-drawer-label">{section.label}</div>
+              <div key={section.label} className={sectionClassName}>
+                <div className={labelClassName}>{section.label}</div>
                 {section.items.map((item) => (
                   <SiteNavLink
                     key={item.to}
                     to={item.to}
                     onClick={close}
-                    className={({ isActive }) => `nav-drawer-link${isActive ? ' active' : ''}`}
+                    className={({ isActive }) => `${linkClassName}${isActive ? ' active' : ''}`}
                   >
-                    <span className="nav-drawer-icon">{item.icon}</span>
+                    <span className={iconClassName}>{item.icon}</span>
                     {item.label}
                   </SiteNavLink>
                 ))}
               </div>
             ))}
-            <div className="nav-drawer-section">
+            <div className={sectionClassName}>
               {session && onStartTour && (
                 <button
                   type="button"
-                  className="nav-drawer-link w-full text-left"
+                  className={`${linkClassName} w-full text-left`}
                   onClick={() => {
                     close();
                     onStartTour();
                   }}
                 >
-                  <span className="nav-drawer-icon">🐤</span>
+                  <span className={iconClassName}>{tourIcon}</span>
                   Visite guidée
                 </button>
               )}
-              <button type="button" className="nav-drawer-link w-full text-left" onClick={toggleTheme}>
-                <span className="nav-drawer-icon">{theme === 'dark' ? '☀️' : '🌙'}</span>
+              <button type="button" className={`${linkClassName} w-full text-left`} onClick={toggleTheme}>
+                <span className={iconClassName}>{theme === 'dark' ? lightIcon : darkIcon}</span>
                 <span>{theme === 'dark' ? 'Mode clair' : 'Mode sombre'}</span>
               </button>
               {session && (
                 <button
                   type="button"
-                  className="nav-drawer-link w-full text-left text-bad"
+                  className={`${linkClassName} w-full text-left text-bad`}
                   onClick={() => {
                     close();
                     signOut();
                   }}
                 >
-                  <span className="nav-drawer-icon">🚪</span>
+                  <span className={iconClassName}>{logoutIcon}</span>
                   Déconnexion
                 </button>
               )}

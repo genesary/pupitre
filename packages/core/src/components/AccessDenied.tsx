@@ -1,19 +1,13 @@
-import { SiteLink } from './SiteLink';
+import { MessagePage, type MessagePageProps } from './MessagePage';
 
-// Markup of the "Accès refusé" block of the pupitre admin pages.
-export function AccessDenied() {
+// The "Accès refusé" block of the pupitre admin pages.
+export function AccessDenied(props: Partial<MessagePageProps>) {
   return (
-    <div className="forbidden-page">
-      <div className="forbidden-content">
-        <div className="forbidden-icon">🔒</div>
-        <h2 className="forbidden-title">Accès refusé</h2>
-        <p className="text-soft text-sm forbidden-text">
-          Vous n'avez pas les droits nécessaires pour accéder à cette page.
-        </p>
-        <SiteLink to="/courses" className="btn btn-primary">
-          Retour au catalogue
-        </SiteLink>
-      </div>
-    </div>
+    <MessagePage
+      icon="🔒"
+      title="Accès refusé"
+      text="Vous n'avez pas les droits nécessaires pour accéder à cette page."
+      {...props}
+    />
   );
 }

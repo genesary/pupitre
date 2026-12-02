@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 
 import { SPOTLIGHT_MARGIN } from './TourSpotlight';
+import { branding } from '@pupitre/ui/lib/branding';
 
 // The bird of the logo and its speech bubble.
 // The bubble goes below the target, above it when there is no room, and is
@@ -126,7 +127,7 @@ export function TourBubble({
       {/* Keyed by step: the card fades in and the bird flaps again at each step. */}
       <div className="tour-card" key={stepKey}>
         <div className="tour-head">
-          <img src="/pioupitre.png" alt="" className="tour-bird" />
+          <img src={branding().mascotSrc} alt="" className="tour-bird" />
           <div>
             <div id={titleId} className="tour-title">
               {title}

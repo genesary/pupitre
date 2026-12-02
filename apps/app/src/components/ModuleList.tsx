@@ -11,29 +11,29 @@ function ModuleBadges({ module, inlineQuiz }: { module: ModuleSummary; inlineQui
   const typeLabel = TYPE_LABELS[module.type];
   return (
     <div className="mod-badges">
-      {typeLabel && <span className="badge badge-gray text-[.7rem]">{typeLabel}</span>}
+      {typeLabel && <span className="badge badge-gray text-(length:--text-2xs)">{typeLabel}</span>}
       {module.locked ? (
-        <span className="badge badge-gray text-[.7rem]">Verrouillé</span>
+        <span className="badge badge-gray text-(length:--text-2xs)">Verrouillé</span>
       ) : module.type === 'quiz' ? (
         module.passed ? (
-          <span className="badge badge-green text-[.7rem]">
+          <span className="badge badge-green text-(length:--text-2xs)">
             ✓ {module.bestScore}/{module.maxScore} pts
           </span>
         ) : (module.attempts ?? 0) > 0 ? (
-          <span className="badge badge-orange text-[.7rem]">
+          <span className="badge badge-orange text-(length:--text-2xs)">
             {module.attempts} tentative{(module.attempts ?? 0) > 1 ? 's' : ''}
           </span>
         ) : (
-          <span className="badge badge-orange text-[.7rem]">★ quiz</span>
+          <span className="badge badge-orange text-(length:--text-2xs)">★ quiz</span>
         )
       ) : (
-        module.viewed && <span className="badge badge-green text-[.7rem]">✓ Vu</span>
+        module.viewed && <span className="badge badge-green text-(length:--text-2xs)">✓ Vu</span>
       )}
       {inlineQuiz && !module.locked &&
         (inlineQuiz.passed ? (
-          <span className="badge badge-green text-[.7rem]">✓ Quiz</span>
+          <span className="badge badge-green text-(length:--text-2xs)">✓ Quiz</span>
         ) : (
-          <span className="badge badge-orange text-[.7rem]">🧩 Quiz à valider</span>
+          <span className="badge badge-orange text-(length:--text-2xs)">🧩 Quiz à valider</span>
         ))}
     </div>
   );
@@ -63,7 +63,7 @@ export function ModuleRow({ slug, module, inlineQuiz }: { slug: string; module: 
                 key={skill}
                 role="link"
                 tabIndex={0}
-                className="badge badge-purple text-[.65rem] cursor-pointer"
+                className="badge badge-purple text-(length:--text-3xs) cursor-pointer"
                 onClick={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
@@ -79,7 +79,7 @@ export function ModuleRow({ slug, module, inlineQuiz }: { slug: string; module: 
       </div>
       <ModuleBadges module={module} inlineQuiz={inlineQuiz} />
       {!module.locked && (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" strokeWidth="2">
+        <svg className="size-3.25" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" strokeWidth="2">
           <path d="M9 5l7 7-7 7" />
         </svg>
       )}

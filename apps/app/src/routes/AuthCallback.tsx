@@ -67,12 +67,12 @@ export function AuthCallback() {
   // Markup of pupitre's pages/auth/callback.astro.
   return (
     <div className="min-h-screen bg-page flex items-center justify-center p-6">
-      <div className="card w-full max-w-[380px] text-center px-10 py-12">
+      <div className="card w-full max-w-89.5 text-center px-10 py-12">
         {error ? (
           <div>
-            <div className="text-[2.5rem] mb-4">✕</div>
+            <div className="text-(length:--text-5xl) mb-4">✕</div>
             <h2 className="text-bad mb-2">Connexion échouée</h2>
-            <p className="text-ink-soft text-[.875rem] mb-6">{error}</p>
+            <p className="text-ink-soft text-(length:--text-sm) mb-6">{error}</p>
             <Link to="/login" className="btn btn-primary">
               Retour à la connexion
             </Link>
@@ -81,7 +81,7 @@ export function AuthCallback() {
           <div>
             <div className="spinner w-12 h-12 border-[3px] mx-auto mb-5" />
             <h2 className="mb-2">Finalisation de la connexion…</h2>
-            <p className="text-ink-soft text-[.875rem]">
+            <p className="text-ink-soft text-(length:--text-sm)">
               Veuillez patienter pendant la vérification de votre identité.
             </p>
           </div>

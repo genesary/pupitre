@@ -28,7 +28,7 @@ import {
 
 function SearchIcon() {
   return (
-    <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+    <svg className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.35-4.35" />
     </svg>
@@ -120,10 +120,10 @@ export function Catalogue() {
         <h1 className="cat-page-title">Catalogue</h1>
 
         <div className="flex items-center gap-2.5 mb-3.5 flex-wrap" data-tour="catalogue-search">
-          <div className="relative flex-1 min-w-[160px] max-w-[420px]">
+          <div className="relative flex-1 min-w-37.75 max-w-98.75">
             <SearchIcon />
             <input
-              className="input pl-9 w-full h-[38px] text-[.875rem] backdrop-blur-[8px]"
+              className="input pl-9 w-full h-9 text-(length:--text-sm) backdrop-blur-[8px]"
               type="search"
               placeholder="Rechercher un cours…"
               aria-label="Rechercher un cours"
@@ -185,7 +185,7 @@ export function Catalogue() {
                   aria-pressed={active}
                   onClick={() => toggleCategory(slug)}
                 >
-                  <span className="chip-dot" style={{ background: active ? '#fff8' : color.dot }} />
+                  <span className="chip-dot" style={{ background: active ? 'var(--color-on-color-soft)' : color.dot }} />
                   {categoryLabel(slug)}
                   <span className="chip-count">{all.filter((c) => c.category === slug).length}</span>
                 </button>

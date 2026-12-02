@@ -41,7 +41,7 @@ type Dialog =
   | { kind: 'delete'; group: Target }
   | null;
 
-const sectionTitle = 'text-[.82rem] font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
+const sectionTitle = 'text-(length:--text-xsm) font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
 
 function useRefresh() {
   const queryClient = useQueryClient();
@@ -83,7 +83,7 @@ function NameDialog({
       open
       onOpenChange={(open) => !open && onClose()}
       title={title}
-      contentClassName="card w-[380px] max-w-[95vw] p-7"
+      contentClassName="card w-89.5 max-w-[95vw] p-7"
       titleClassName={subtitle ? 'mb-1.5' : 'mb-5'}
     >
       {subtitle && <p className="text-soft text-sm mb-5">{subtitle}</p>}
@@ -124,13 +124,13 @@ function MoveDialog({ group, groups, onClose }: { group: Target; groups: AdminGr
     onError: (error) => toast.error(error.message || 'Erreur'),
   });
   return (
-    <Modal open onOpenChange={(open) => !open && onClose()} title="Déplacer le groupe" contentClassName="card w-[420px] max-w-[95vw] p-7" titleClassName="mb-1.5">
+    <Modal open onOpenChange={(open) => !open && onClose()} title="Déplacer le groupe" contentClassName="card w-98.75 max-w-[95vw] p-7" titleClassName="mb-1.5">
       <p className="text-soft text-sm mb-5">{group.name}</p>
       <div className="form-group mb-5">
         <label className="label" htmlFor="move-parent">
           Nouveau parent
         </label>
-        <select id="move-parent" className="input h-auto py-[9px] px-3.5" value={parent} onChange={(event) => setParent(event.target.value)}>
+        <select id="move-parent" className="input h-auto py-2 px-3.5" value={parent} onChange={(event) => setParent(event.target.value)}>
           <option value="">Racine (aucun parent)</option>
           {options.map((g) => (
             <option key={g.id} value={g.id}>
@@ -197,15 +197,15 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Membres — ${group.name}`}
-      contentClassName="card w-[520px] max-w-[95vw] p-7 max-h-[90vh] overflow-y-auto"
+      contentClassName="card w-122.25 max-w-[95vw] p-7 max-h-[90vh] overflow-y-auto"
       header={(title) => (
         <div className="flex items-center justify-between mb-4">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-[1.25rem] text-ink-soft" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-xl) text-ink-soft" />
         </div>
       )}
     >
-      <label className="flex items-center gap-2 mb-4 text-[.82rem] cursor-pointer text-ink-soft">
+      <label className="flex items-center gap-2 mb-4 text-(length:--text-xsm) cursor-pointer text-ink-soft">
         <input type="checkbox" className="cursor-pointer" checked={recursive} onChange={(event) => setRecursive(event.target.checked)} />
         Inclure les membres des sous-groupes
       </label>
@@ -216,7 +216,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             <div className="spinner w-5 h-5" />
           </div>
         ) : members.isError ? (
-          <p className="text-bad text-[.875rem]">{members.error.message}</p>
+          <p className="text-bad text-(length:--text-sm)">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
@@ -224,15 +224,15 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             const direct = !recursive || u.directMembership !== false;
             return (
               <div key={u.id} className="flex items-center gap-2.5 py-2 border-b border-line">
-                <div className="w-[30px] h-[30px] rounded-full bg-blue-soft flex items-center justify-center font-bold text-[.78rem] text-blue shrink-0">
+                <div className="w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-xsm) text-blue shrink-0">
                   {(u.username.trim()[0] ?? '?').toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[.875rem] font-medium">{u.username}</div>
-                  <div className="text-[.75rem] text-ink-soft">{u.email}</div>
+                  <div className="text-(length:--text-sm) font-medium">{u.username}</div>
+                  <div className="text-(length:--text-xs) text-ink-soft">{u.email}</div>
                 </div>
                 {recursive && (
-                  <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-[.7rem]`}>{direct ? 'Direct' : 'Hérité'}</span>
+                  <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-(length:--text-2xs)`}>{direct ? 'Direct' : 'Hérité'}</span>
                 )}
                 <span className={`badge ${roleBadge(u.role)} shrink-0`}>{u.role}</span>
                 {direct && (
@@ -256,7 +256,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
           onChange={(event) => setSearch(event.target.value)}
         />
         <div className="flex gap-2">
-          <select className="input flex-1 h-auto py-[9px] px-3.5" aria-label="Utilisateur" value={userId} onChange={(event) => setUserId(event.target.value)}>
+          <select className="input flex-1 h-auto py-2 px-3.5" aria-label="Utilisateur" value={userId} onChange={(event) => setUserId(event.target.value)}>
             <option value="">Choisir un utilisateur…</option>
             {candidates.map((u) => (
               <option key={u.id} value={u.id}>
@@ -296,7 +296,7 @@ function GroupRow({
       <div className="flex items-center gap-3 py-4 pr-5 border-b border-line" style={{ paddingLeft: indent * 20 + 20 }}>
         {hasChildren ? (
           <button
-            className="bg-transparent border-0 cursor-pointer text-[.75rem] text-ink-soft px-1 py-0.5 shrink-0"
+            className="bg-transparent border-0 cursor-pointer text-(length:--text-xs) text-ink-soft px-1 py-0.5 shrink-0"
             aria-expanded={open}
             aria-label={open ? `Replier ${node.name}` : `Déplier ${node.name}`}
             onClick={() => onToggle(node.id)}
@@ -304,22 +304,22 @@ function GroupRow({
             {open ? '▼' : '▶'}
           </button>
         ) : (
-          <span className="inline-block w-[22px] shrink-0" />
+          <span className="inline-block w-5.25 shrink-0" />
         )}
         <div className="flex-1 min-w-0">
-          <div className="font-medium text-[.875rem] whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
-          <div className="text-[.75rem] text-ink-soft">
+          <div className="font-medium text-(length:--text-sm) whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
+          <div className="text-(length:--text-xs) text-ink-soft">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {!local && (
               <>
                 {' · '}
-                <span className="badge badge-orange text-[.7rem] px-[5px] py-px">SSO · {node.source}</span>
+                <span className="badge badge-orange text-(length:--text-2xs) px-1.25 py-px">SSO · {node.source}</span>
               </>
             )}
             {node.depth > 0 && (
               <>
                 {' · '}
-                <span className="badge badge-gray text-[.7rem] px-[5px] py-px">sous-groupe</span>
+                <span className="badge badge-gray text-(length:--text-2xs) px-1.25 py-px">sous-groupe</span>
               </>
             )}
           </div>
@@ -395,8 +395,8 @@ function Mappings() {
 
   return (
     <div>
-      <div className="mb-[18px]">
-        <h2 className="text-[1.1rem]">Mappings de rôles</h2>
+      <div className="mb-4.25">
+        <h2 className="text-(length:--text-lg)">Mappings de rôles</h2>
       </div>
       <div className="card p-0 overflow-hidden mb-5">
         {mappings.isPending ? (
@@ -410,7 +410,7 @@ function Mappings() {
         ) : (
           list.map((m) => (
             <div key={m.groupName} className="flex items-center gap-3 py-4 px-5 border-b border-line">
-              <code className="flex-1 text-[.82rem] bg-fill py-[3px] px-[7px] rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
+              <code className="flex-1 text-(length:--text-xsm) bg-fill py-0.75 px-1.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
               <span className="text-ink-soft shrink-0">→</span>
               <span className={`badge ${roleBadge(m.platformRole)} shrink-0`}>{m.platformRole}</span>
               <button
@@ -426,7 +426,7 @@ function Mappings() {
         )}
       </div>
       <div className="card">
-        <h3 className="text-[.95rem] mb-3.5">Ajouter un mapping</h3>
+        <h3 className="text-(length:--text-md) mb-3.5">Ajouter un mapping</h3>
         <div className="stack gap-2.5">
           <div className="form-group">
             <label className="label" htmlFor="mapping-group">
@@ -438,7 +438,7 @@ function Mappings() {
             <label className="label" htmlFor="mapping-role">
               Rôle plateforme
             </label>
-            <select id="mapping-role" className="input h-auto py-[9px] px-3.5" value={role} onChange={(event) => setRole(event.target.value as Role)}>
+            <select id="mapping-role" className="input h-auto py-2 px-3.5" value={role} onChange={(event) => setRole(event.target.value as Role)}>
               <option value="student">Étudiant</option>
               <option value="manager">Manager de groupe</option>
               <option value="admin">Administrateur</option>
@@ -451,7 +451,7 @@ function Mappings() {
           >
             Ajouter
           </button>
-          <p className="text-soft text-[.8rem]">
+          <p className="text-soft text-(length:--text-xsm)">
             Le paramètre « Groupes administrateurs » (oidc_group_admins) fait foi pour le rôle admin : un utilisateur hors de ces
             groupes redevient étudiant à sa prochaine connexion.
           </p>
@@ -501,7 +501,7 @@ export function AdminGroups() {
     <>
       <div className="flex items-center justify-between mb-9 flex-wrap gap-4">
         <div>
-          <h1 className="text-[1.5rem]">Groupes</h1>
+          <h1 className="text-(length:--text-2xl)">Groupes</h1>
           <p className="text-soft text-sm mt-1.5">Groupes synchronisés depuis Keycloak et groupes locaux</p>
         </div>
         <button className="btn btn-primary" onClick={() => setDialog({ kind: 'create' })}>
@@ -511,8 +511,8 @@ export function AdminGroups() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <div>
-          <div className="flex items-center justify-between mb-[18px]">
-            <h2 className="text-[1.1rem]">
+          <div className="flex items-center justify-between mb-4.25">
+            <h2 className="text-(length:--text-lg)">
               Groupes {groups.isSuccess && <span className="badge badge-gray ml-1.5">{all.length}</span>}
             </h2>
           </div>

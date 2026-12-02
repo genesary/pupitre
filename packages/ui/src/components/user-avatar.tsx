@@ -24,7 +24,7 @@ export function UserAvatar({
   avatarUrl,
   imageClassName = 'nav-avatar',
   fallbackClassName = 'nav-avatar-initial',
-  emojiClassName = 'text-[1.2rem]',
+  emojiClassName = 'text-(length:--text-xl)',
 }: UserAvatarProps) {
   const [failed, setFailed] = useState(false);
   const initial = (username.trim()[0] ?? '?').toUpperCase();

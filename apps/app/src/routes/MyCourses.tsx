@@ -39,22 +39,22 @@ function MyCourseCard({ course }: { course: MyCourse }) {
   const status = statusOf(course);
   const badge = STATUS_BADGES[status];
   return (
-    <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-[3px]">
+    <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.75">
       <div className="course-card-thumb w-full overflow-hidden border-b-[1.5px] border-line shrink-0">
         {courseIcon(course)}
       </div>
       <div className="p-4 flex flex-col gap-2.5 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <div className="font-semibold text-[.95rem] leading-snug line-clamp-2">{course.title}</div>
-          <span className={`badge ${badge.className} text-[.7rem]`}>{badge.label}</span>
+          <div className="font-semibold text-(length:--text-md) leading-snug line-clamp-2">{course.title}</div>
+          <span className={`badge ${badge.className} text-(length:--text-2xs)`}>{badge.label}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="progress-bar flex-1">
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-[.75rem] font-semibold text-blue shrink-0 min-w-[32px] text-right">{pct}%</span>
+          <span className="text-(length:--text-xs) font-semibold text-blue shrink-0 min-w-7.5 text-right">{pct}%</span>
         </div>
-        <div className="text-[.78rem] text-ink-soft">
+        <div className="text-(length:--text-xsm) text-ink-soft">
           {Math.min(course.completedLabs ?? 0, course.labCount ?? 0)}/{course.labCount ?? 0} modules terminés
         </div>
         <div className="mt-auto flex gap-2">
@@ -111,9 +111,9 @@ export function MyCourses() {
           <LoadError error={mine.error} onRetry={() => mine.refetch()} />
         ) : courses.length === 0 ? (
           <div className="text-center py-20 px-6">
-            <div className="text-[3.5rem] mb-4">📚</div>
-            <h2 className="text-[1.2rem] mb-2">Vous n'êtes inscrit à aucun cours</h2>
-            <p className="text-ink-soft text-[.9rem] mb-5">
+            <div className="text-(length:--text-7xl) mb-4">📚</div>
+            <h2 className="text-(length:--text-xl) mb-2">Vous n'êtes inscrit à aucun cours</h2>
+            <p className="text-ink-soft text-(length:--text-sm) mb-5">
               Commencez par parcourir le catalogue et inscrivez-vous à vos premiers cours.
             </p>
             <Link to="/courses" className="btn btn-primary">
@@ -142,8 +142,8 @@ export function MyCourses() {
             </div>
 
             <div className="flex items-center gap-3 mb-5 flex-wrap">
-              <div className="relative flex-1 min-w-[180px] sm:min-w-0">
-                <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <div className="relative flex-1 min-w-42.25 sm:min-w-0">
+                <svg className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
                 </svg>
@@ -167,16 +167,16 @@ export function MyCourses() {
                 <option value="completed">Terminés</option>
                 <option value="not-started">Non commencés</option>
               </select>
-              <span className="text-[.875rem] text-ink-soft whitespace-nowrap">{visible.length} cours</span>
+              <span className="text-(length:--text-sm) text-ink-soft whitespace-nowrap">{visible.length} cours</span>
             </div>
 
             {visible.length === 0 ? (
               <div className="text-center py-10 text-ink-soft">
-                <div className="text-[2rem] mb-2.5">🔍</div>
+                <div className="text-(length:--text-4xl) mb-2.5">🔍</div>
                 <p>Aucun cours ne correspond à votre recherche.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4.25">
                 {visible.map((course) => (
                   <MyCourseCard key={course.slug} course={course} />
                 ))}

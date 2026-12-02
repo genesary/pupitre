@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { getCourse, getModule, listModules, submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
+import { branding } from '@pupitre/ui/lib/branding';
 import { hostOf, moduleHref } from '@/lib/module-links';
 
 import { antiCopy } from '@/lib/anti-copy';
@@ -88,7 +89,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
               </span>
             </div>
           </div>
-          <img src="/pioupitre.png" alt="" className="w-20 h-20 object-contain flex-none" />
+          <img src={branding().mascotSrc} alt="" className="w-20 h-20 object-contain flex-none" />
         </div>
         <div className="result-actions">
           {result.passed && next && (
@@ -201,7 +202,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
           <button className="btn btn-primary btn-lg w-full" disabled={submit.isPending} onClick={() => submit.mutate()}>
             {submitLabel}
           </button>
-          <p className="text-soft text-[.78rem]">Cliquez sur un numéro pour accéder directement à la question.</p>
+          <p className="text-soft text-(length:--text-xsm)">Cliquez sur un numéro pour accéder directement à la question.</p>
         </div>
       </div>
     </div>

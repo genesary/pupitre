@@ -28,6 +28,8 @@
 @import './pupitre/compat.css';
 /* Contrast fixes the pupitre CSS needs: dark mode, locked modules. */
 @import './contrast-fixes.css';
+/* Themes, selected by data-theme on <html>. */
+@import './themes/demo.css';
 
 /* Larger text for readability: pupitre's base was 16px, and
    almost every size and spacing is in rem, so the whole interface grows by about 6 %. A
@@ -51,7 +53,7 @@ html {
   --popover: var(--color-paper);
   --popover-foreground: var(--color-ink);
   --primary: var(--color-blue);
-  --primary-foreground: #ffffff;
+  --primary-foreground: var(--color-on-color);
   --secondary: var(--color-fill);
   --secondary-foreground: var(--color-ink);
   --muted: var(--color-fill);
@@ -59,6 +61,7 @@ html {
   --accent: var(--color-blue-soft);
   --accent-foreground: var(--color-blue-deep);
   --destructive: var(--color-bad);
+  --destructive-foreground: var(--color-on-color);
   --border: var(--color-line);
   --input: var(--color-line);
   --ring: var(--color-blue);
@@ -81,6 +84,7 @@ html {
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

@@ -41,7 +41,7 @@ export function Labs() {
         </div>
         <div className="flex gap-2 items-center flex-wrap">
           <select
-            className="input select-sm min-w-[200px]"
+            className="input select-sm min-w-47"
             aria-label="Cours"
             value={course}
             onChange={(event) => setCourse(event.target.value)}
@@ -120,7 +120,7 @@ export function Labs() {
                     <td className="admin-td">
                       {row.allow ? <span className="labs-status-ok">✓ Validé</span> : <span className="labs-status-fail">✗ Échec</span>}
                     </td>
-                    <td className="admin-td max-w-[340px]">
+                    <td className="admin-td max-w-80">
                       {violations.length === 0 ? (
                         <span className="text-soft text-sm">—</span>
                       ) : violations.length === 1 ? (

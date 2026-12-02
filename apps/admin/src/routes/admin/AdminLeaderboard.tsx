@@ -19,8 +19,8 @@ export function AdminLeaderboard() {
         </div>
       </div>
       <div className="card !p-0 overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-[18px] border-b border-line">
-          <h2 className="text-[1.1rem]">Classement général</h2>
+        <div className="flex items-center justify-between px-5 py-4.25 border-b border-line">
+          <h2 className="text-(length:--text-lg)">Classement général</h2>
           {board.isSuccess && <span className="badge badge-gray">{entries.length} participants</span>}
         </div>
         {board.isPending ? (

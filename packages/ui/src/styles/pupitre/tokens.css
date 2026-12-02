@@ -1,5 +1,5 @@
-/* Ported unchanged from genesary/pupitre frontend/src/styles/tokens.css (commit 3cdf7b2):
-   the pupitre design is kept as is. */
+/* The pupitre theme: the only place, with the theme files in ../themes, where a literal value
+   is written (docs/adr/0001-ui-theming-v1.md). A theme redefines these variables. */
 /* ── Design tokens ──────────────────────────────────────────────────── */
 @theme {
   /* Colors */
@@ -26,19 +26,272 @@
   --color-purple: #7c3aed;
   --color-purple-soft: #f3e8ff;
 
+  /* Extra shades of pupitre's components. */
+  --color-indigo: #4361ee;
+  --color-indigo-light: #a5b4fc;
+  --color-blue-light: #c8e4fd;
+  --color-blue-bright: #64b5f9;
+  --color-bad-deep: #c94040;
+  --color-line-cool: #e2e8f0;
+  --color-fill-cool: #e8ecf5;
+  --color-ink-faint: #94a3b8;
+  --color-shadow: #000000;
+
+  /* Text on a soft background (badges, toasts): lighter in dark mode. */
+  --color-blue-text: var(--color-blue-deep);
+  --color-good-text: #1d7a4a;
+  --color-good-bright: #4ade80;
+  --color-orange-text: #b86800;
+  --color-bad-text: var(--color-bad);
+  --color-purple-text: var(--color-purple);
+
+  /* Soft tints behind gradient pages and the side drawer, and their dark counterparts. */
+  --color-tint-blue: #f0f4ff;
+  --color-tint-purple: #faf5ff;
+  --color-tint-green: #f0fdf4;
+  --color-night-blue: #0f1520;
+  --color-night-purple: #130f20;
+  --color-night-green: #0f1a15;
+  --color-thumb-night-from: #1a1f3a;
+  --color-thumb-night-to: #1e1535;
+
+  /* Page background behind the drawing, and a cool shadow tint. */
+  --color-backdrop: #f7f9fc;
+  --color-shadow-cool: #1e293b;
+
+  /* Leaderboard podium: gold, silver and bronze (avatar ring, avatar, step). */
+  --color-gold-line: #fcd34d;
+  --color-gold-from: #fefce8;
+  --color-gold-to: #fef08a;
+  --color-gold-text: #a16207;
+  --color-gold-bar-from: #fde68a;
+  --color-gold-bar-to: #fcd34d;
+  --color-silver-line: #c7d2fe;
+  --color-silver-from: #f0f4ff;
+  --color-silver-to: #e0e7ff;
+  --color-silver-text: #4361ee;
+  --color-silver-bar-from: #c7d2fe;
+  --color-silver-bar-to: #a5b4fc;
+  --color-silver-bar-text: #3730a3;
+  --color-bronze-line: #fdba74;
+  --color-bronze-from: #fff7ed;
+  --color-bronze-to: #ffedd5;
+  --color-bronze-text: #c2410c;
+  --color-bronze-bar-from: #fdba74;
+  --color-bronze-bar-to: #fb923c;
+  --color-bronze-bar-text: #7c2d12;
+
+  /* Code blocks. */
+  --color-code-fg: #e2e8f0;
+  --color-code-bg: #1e2330;
+
+  /* Text on a coloured background, and the veil behind a modal. */
+  --color-on-color: #ffffff;
+  --color-on-color-soft: rgb(255 255 255 / 0.53);
+  --color-overlay: rgb(0 0 0 / 0.4);
+  --color-scrim: #0f172a;
+
   /* Typography */
   --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
   --font-brand: "Caveat", cursive;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
+  /* Font sizes. Classes take the size only (text-(length:--text-sm)) and keep the inherited line
+     height, as the hand-written sizes did. */
+  --text-3xs: 0.625rem;
+  --text-2xs: 0.7rem;
+  --text-xs: 0.75rem;
+  --text-xsm: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-md: 0.95rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-xlg: 1.375rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.75rem;
+  --text-4xl: 2rem;
+  --text-5xl: 2.4rem;
+  --text-6xl: 3rem;
+  --text-7xl: 3.5rem;
+
+  /* Font weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Spacing: every padding, margin, gap and size is a multiple of this unit (p-4 = 4 units). */
+  --spacing: 0.25rem;
+
   /* Border radius */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --radius: 10px;
+  --radius-xl: 12px;
   --radius-lg: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-full: 9999px;
 
   /* Shadows */
+  /* Classes read them at run time (shadow-(--shadow-sm)): shadow-sm alone copies the value at
+     build time, where a theme cannot change it. */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.05);
   --shadow: 0 4px 12px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.06);
+  /* A card floating on the page (sign-in). */
+  --shadow-float: 0 20px 50px -28px rgb(30 60 120 / 0.45);
+}
+
+/* Shadow geometry: a CSS shadow is an elevation plus a theme colour
+   (box-shadow: var(--elevation-3) var(--color-shadow)). */
+:root {
+  --elevation-1: 0 1px 4px;
+  --elevation-2: 0 2px 10px;
+  --elevation-3: 0 4px 16px;
+  --elevation-4: 0 6px 24px;
+  --elevation-5: 0 8px 28px;
+  --elevation-6: 0 12px 44px;
+  --elevation-side: 10px 0 48px;
+  --ring-width: 3px;
+  --ring-width-lg: 5px;
+}
+
+/* Read from TypeScript (course-meta.ts), where Tailwind cannot see them: "static" keeps them in
+   the output even though no class uses them. */
+@theme static {
+  /* Course categories, assigned in order of appearance: a dot colour and a thumbnail background. */
+  --color-cat-1: #1b86f2;
+  --color-cat-1-soft: #dbeeff;
+  --color-cat-2: #ff9d18;
+  --color-cat-2-soft: #fff0d0;
+  --color-cat-3: #3bb273;
+  --color-cat-3-soft: #d2f0e1;
+  --color-cat-4: #7c3aed;
+  --color-cat-4-soft: #e5dcff;
+  --color-cat-5: #db2777;
+  --color-cat-5-soft: #fad4e8;
+  --color-cat-6: #0891b2;
+  --color-cat-6-soft: #cff0f7;
+  --color-cat-7: #e5534b;
+  --color-cat-7-soft: #fcd5d3;
+  --color-cat-8: #4f46e5;
+  --color-cat-8-soft: #dde2ff;
+
+  /* Admin menu: one colour per section (navigation.ts). */
+  --color-admin-dashboard: #3b82f6;
+  --color-admin-users: #8b5cf6;
+  --color-admin-courses: #10b981;
+  --color-admin-paths: #06b6d4;
+  --color-admin-groups: #f97316;
+  --color-admin-leaderboard: #f59e0b;
+  --color-admin-labs: #6366f1;
+  --color-admin-exports: #64748b;
+  --color-admin-patterns: #d946ef;
+  --color-admin-settings: #475569;
+  --color-admin-monitoring: #14b8a6;
+
+  /* Learning path map (PathMap.tsx): steps by status, circle, road, names, progress. */
+  --color-map-completed: #bbf7d0;
+  --color-map-completed-text: #15803d;
+  --color-map-completed-badge: #dcfce7;
+  --color-map-available: #bfdbfe;
+  --color-map-available-text: #1d4ed8;
+  --color-map-available-badge: #dbeafe;
+  --color-map-locked: #f1f5f9;
+  --color-map-locked-text: #94a3b8;
+  --color-map-locked-badge: #f1f5f9;
+  --color-map-circle: #ffffff;
+  --color-map-road: #e2e8f0;
+  --color-map-name: #334155;
+  --color-map-progress: #93c5fd;
+  --color-map-progress-done: #4ade80;
+
+  /* Named shades of pupitre's own CSS (admin, learning, gamification). */
+  --color-amber-night: #3a2800;
+  --color-amber-night-deep: #2a1d00;
+  --color-bad-pale: #f0c2c1;
+  --color-blue-mist: #d6ecfd;
+  --color-blue-pale: #e8f0fe;
+  --color-blue-wash: #f0f7ff;
+  --color-code-green: #7ee787;
+  --color-code-night: #1a1a2e;
+  --color-cyan-pale: #e0f7fa;
+  --color-glass: #ffffff;
+  --color-good-deep: #1f6e47;
+  --color-good-night: #0d2218;
+  --color-ink-muted: #888888;
+  --color-line-soft: #e8edf5;
+  --color-orange-night: #271a08;
+  --color-pink-night: #270f1e;
+  --color-shadow-blue: #1e3c78;
+  --color-tint-blue-pale: #f8faff;
+
+  /* A palette of tones, named like Tailwind's, for the shades with no role of their own. */
+  --color-tone-amber-50: #fffbeb;
+  --color-tone-amber-100: #fef3c7;
+  --color-tone-amber-200: #fde68a;
+  --color-tone-amber-300: #fcd34d;
+  --color-tone-amber-400: #fbbf24;
+  --color-tone-amber-500: #f59e0b;
+  --color-tone-amber-600: #d97706;
+  --color-tone-amber-800: #92400e;
+  --color-tone-blue-50: #eff6ff;
+  --color-tone-blue-100: #dbeafe;
+  --color-tone-blue-300: #93c5fd;
+  --color-tone-blue-400: #60a5fa;
+  --color-tone-blue-600: #2563eb;
+  --color-tone-blue-700: #1d4ed8;
+  --color-tone-cyan-600: #0891b2;
+  --color-tone-emerald-100: #d1fae5;
+  --color-tone-emerald-200: #a7f3d0;
+  --color-tone-emerald-600: #059669;
+  --color-tone-emerald-800: #065f46;
+  --color-tone-gray-300: #d1d5db;
+  --color-tone-green-100: #dcfce7;
+  --color-tone-green-300: #86efac;
+  --color-tone-green-400: #4ade80;
+  --color-tone-green-500: #22c55e;
+  --color-tone-green-600: #16a34a;
+  --color-tone-green-700: #15803d;
+  --color-tone-green-800: #166534;
+  --color-tone-indigo-100: #e0e7ff;
+  --color-tone-indigo-200: #c7d2fe;
+  --color-tone-indigo-500: #6366f1;
+  --color-tone-orange-100: #ffedd5;
+  --color-tone-orange-400: #fb923c;
+  --color-tone-orange-700: #c2410c;
+  --color-tone-pink-100: #fce7f3;
+  --color-tone-pink-600: #db2777;
+  --color-tone-purple-100: #f3e8ff;
+  --color-tone-red-50: #fef2f2;
+  --color-tone-red-100: #fee2e2;
+  --color-tone-red-300: #fca5a5;
+  --color-tone-red-400: #f87171;
+  --color-tone-red-600: #dc2626;
+  --color-tone-red-700: #b91c1c;
+  --color-tone-red-800: #991b1b;
+  --color-tone-red-900: #7f1d1d;
+  --color-tone-slate-50: #f8fafc;
+  --color-tone-slate-100: #f1f5f9;
+  --color-tone-slate-300: #cbd5e1;
+  --color-tone-slate-400: #94a3b8;
+  --color-tone-slate-500: #64748b;
+  --color-tone-violet-100: #ede9fe;
+  --color-tone-violet-200: #ddd6fe;
+  --color-tone-violet-400: #a78bfa;
+  --color-tone-violet-800: #5b21b6;
+  --color-tone-yellow-50: #fefce8;
+  --color-tone-yellow-100: #fef9c3;
+  --color-tone-yellow-200: #fef08a;
+  --color-tone-yellow-300: #fde047;
+  --color-tone-yellow-700: #a16207;
+  --color-tone-yellow-800: #854d0e;
 }
 
 /* ── Dark mode token overrides ──────────────────────────────────────── */
@@ -56,7 +309,113 @@
   --color-bad-soft: #270f0e;
   --color-purple-soft: #1a0e38;
 
+  --color-blue-text: #60a5fa;
+  --color-good-text: #4ade80;
+  --color-orange-text: #fb923c;
+  --color-bad-text: #f87171;
+  --color-purple-text: #a78bfa;
+
+  --color-map-completed: #0d2218;
+  --color-map-completed-text: #4ade80;
+  --color-map-completed-badge: #0d2218;
+  --color-map-available: #162336;
+  --color-map-available-text: #60a5fa;
+  --color-map-available-badge: #162336;
+  --color-map-locked: #1a1d24;
+  --color-map-locked-text: #8b92a0;
+  --color-map-locked-badge: #1a1d24;
+  --color-map-circle: #1e2128;
+  --color-map-road: #252830;
+  --color-map-name: #dde1ea;
+  --color-map-progress: #3b82f6;
+
+  /* Dark-mode colours of the contrast fixes (contrast-fixes.css, apps/app/src/index.css). */
+  --fix-blue-ink: #7db8f7;
+  --fix-violet-ink: #a78bfa;
+  --fix-cyan-ink: #67d4ea;
+  --fix-cyan-soft: #0b2a33;
+  --fix-amber-ink: #fbbf24;
+  --fix-amber-border: #92400e;
+  --fix-good-border: #166534;
+  --fix-hover-border: #4f5d9a;
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow: 0 4px 12px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
   --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+/* ── Admonitions (admonitions.css) ─────────────────────────────────── */
+:root {
+  --adm-note-bg: #f0f7ff;
+  --adm-note-border: #0e7fe8;
+  --adm-note-text: #0e5a8a;
+  --adm-note-text-content: #1a3c5c;
+
+  --adm-warning-bg: #fff8f0;
+  --adm-warning-border: #ff9900;
+  --adm-warning-text: #cc6600;
+  --adm-warning-text-content: #7a4400;
+
+  --adm-info-bg: #f0f7ff;
+  --adm-info-border: #0e7fe8;
+  --adm-info-text: #0e5a8a;
+  --adm-info-text-content: #1a3c5c;
+
+  --adm-danger-bg: #ffe0e0;
+  --adm-danger-border: #d32f2f;
+  --adm-danger-text: #c62828;
+  --adm-danger-text-content: #6d0000;
+
+  --adm-tip-bg: #f0ffe0;
+  --adm-tip-border: #43a047;
+  --adm-tip-text: #2d7a3a;
+  --adm-tip-text-content: #1b4d24;
+
+  --adm-caution-bg: #fff3e0;
+  --adm-caution-border: #ff9800;
+  --adm-caution-text: #e65100;
+  --adm-caution-text-content: #993300;
+
+  --adm-code-bg: rgb(0 0 0 / 0.08);
+  --adm-code-color: #d73a49;
+  --adm-link-color: #0969da;
+}
+
+/* Dark theme — the app toggles `.dark` on <html> (see tokens.css) */
+:root.dark {
+  --adm-note-bg: #1a2332;
+  --adm-note-border: #4ba3e3;
+  --adm-note-text: #7bb8e6;
+  --adm-note-text-content: #b0cfe6;
+
+  --adm-warning-bg: #332816;
+  --adm-warning-border: #ffa500;
+  --adm-warning-text: #ffb84d;
+  --adm-warning-text-content: #ffe6cc;
+
+  --adm-info-bg: #1a2332;
+  --adm-info-border: #4ba3e3;
+  --adm-info-text: #7bb8e6;
+  --adm-info-text-content: #b0cfe6;
+
+  --adm-danger-bg: #331a1a;
+  --adm-danger-border: #ff6b6b;
+  --adm-danger-text: #ff9999;
+  --adm-danger-text-content: #ffcccc;
+
+  --adm-tip-bg: #1a331a;
+  --adm-tip-border: #66bb6a;
+  --adm-tip-text: #81c784;
+  --adm-tip-text-content: #a5d6a7;
+
+  --adm-caution-bg: #331f1a;
+  --adm-caution-border: #ffb74d;
+  --adm-caution-text: #ffb74d;
+  --adm-caution-text-content: #ffe0b2;
+
+  --adm-code-bg: rgb(255 255 255 / 0.12);
+  --adm-code-color: #f97583;
+  --adm-link-color: #58a6ff;
 }

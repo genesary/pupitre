@@ -45,7 +45,7 @@ export function PublicProfile() {
                   avatarUrl={user.data.avatarUrl}
                   imageClassName="w-full h-full object-cover"
                   fallbackClassName=""
-                  emojiClassName="text-[2.2rem]"
+                  emojiClassName="text-(length:--text-5xl)"
                 />
               </div>
               <div>

@@ -14,9 +14,15 @@ import { ACCOUNTS, signIn } from './helpers';
 async function contrast(locator: Locator): Promise<number> {
   return locator.evaluate((element) => {
     type Rgba = { r: number; g: number; b: number; a: number };
+    // Computed colours are not always rgb(): a theme colour with an opacity comes out as oklab().
+    // Painting the colour on a canvas pixel reads it back in sRGB, whatever its notation.
+    const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
     const parse = (css: string): Rgba => {
-      const [r = 0, g = 0, b = 0, a = 1] = (css.match(/[\d.]+/g) ?? []).map(Number);
-      return { r, g, b, a };
+      pixel.clearRect(0, 0, 1, 1);
+      pixel.fillStyle = css;
+      pixel.fillRect(0, 0, 1, 1);
+      const [r = 0, g = 0, b = 0, a = 0] = pixel.getImageData(0, 0, 1, 1).data;
+      return { r, g, b, a: a / 255 };
     };
     const over = (top: Rgba, bottom: Rgba): Rgba => ({
       r: top.r * top.a + bottom.r * (1 - top.a),

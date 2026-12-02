@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import type { Course } from '@pupitre/core/lib/api-types';
@@ -12,7 +12,8 @@ import {
   type CategoryColor,
 } from '@pupitre/core/lib/course-meta';
 
-// A course card of the catalogue grid.
+// A course card of the catalogue grid. Each part takes a class, and the thumbnail an icon,
+// with pupitre's as default.
 
 type CourseCardProps = {
   course: Course;
@@ -22,13 +23,38 @@ type CourseCardProps = {
   index: number;
   /** The card the guided tour points at. */
   tour?: boolean;
+  /** Replaces the icon derived from the category and skills. */
+  icon?: ReactNode;
+  className?: string;
+  thumbClassName?: string;
+  categoryClassName?: string;
+  bodyClassName?: string;
+  titleClassName?: string;
+  footerClassName?: string;
+  progressClassName?: string;
+  progressFillClassName?: string;
 };
 
-export function CourseCard({ course, color, enrolled, index, tour = false }: CourseCardProps) {
+export function CourseCard({
+  course,
+  color,
+  enrolled,
+  index,
+  tour = false,
+  icon = courseIcon(course),
+  className = 'rail-card relative',
+  thumbClassName = 'rail-card-thumb',
+  categoryClassName = 'rail-card-cat',
+  bodyClassName = 'rail-card-body',
+  titleClassName = 'rail-card-title',
+  footerClassName = 'rail-card-footer',
+  progressClassName = 'rail-card-prog',
+  progressFillClassName = 'rail-card-prog-fill',
+}: CourseCardProps) {
   const difficulty = course.difficulty;
   return (
     <div
-      className="rail-card relative"
+      className={className}
       data-tour={tour ? 'course-card' : undefined}
       style={{ '--cat-color': color.dot, '--i': index } as CSSProperties}
     >
@@ -36,37 +62,37 @@ export function CourseCard({ course, color, enrolled, index, tour = false }: Cou
       <Link to={`/courses/${course.slug}`} className="absolute inset-0 z-[1]" aria-label={course.title} />
       <div className="rail-card-thumb-wrap">
         {/* --thumb-bg, not an inline background: dark mode tints the thumbnail instead (index.css). */}
-        <div className="rail-card-thumb" style={{ '--thumb-bg': color.thumbBg } as CSSProperties}>
-          <span className="text-[2rem]">{courseIcon(course)}</span>
+        <div className={thumbClassName} style={{ '--thumb-bg': color.thumbBg } as CSSProperties}>
+          <span className="text-(length:--text-4xl)">{icon}</span>
         </div>
-        <span className="rail-card-cat">
+        <span className={categoryClassName}>
           {categoryIcon(course.category)} {categoryLabel(course.category)}
         </span>
       </div>
-      <div className="rail-card-body">
-        <div className="rail-card-title">{course.title}</div>
-        <div className="rail-card-footer">
+      <div className={bodyClassName}>
+        <div className={titleClassName}>{course.title}</div>
+        <div className={footerClassName}>
           {difficulty && (
             <span className={`badge ${DIFFICULTY_BADGES[difficulty] ?? 'badge-blue'}`}>
               {DIFFICULTY_LABELS[difficulty] ?? difficulty}
             </span>
           )}
-          {course.inPerson && <span className="badge badge-inperson text-[.65rem]">🏢 Présentiel</span>}
+          {course.inPerson && <span className="badge badge-inperson text-(length:--text-3xs)">🏢 Présentiel</span>}
           {(course.xpRequired ?? 0) > 0 && (
             <span className="badge badge-orange" title={`${course.xpRequired} XP requis`}>
               ⚡ {course.xpRequired} XP requis
             </span>
           )}
-          <span className="badge badge-xp-reward text-[.65rem]">+200 XP</span>
+          <span className="badge badge-xp-reward text-(length:--text-3xs)">+200 XP</span>
           {(course.skills ?? []).slice(0, 3).map((skill) => (
-            <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-[.65rem] no-underline relative z-10">
+            <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-3xs) no-underline relative z-10">
               🎯 {skill}
             </Link>
           ))}
         </div>
         {enrolled && (
-          <div className="rail-card-prog">
-            <div className="rail-card-prog-fill" style={{ width: '100%' }} />
+          <div className={progressClassName}>
+            <div className={progressFillClassName} style={{ width: '100%' }} />
           </div>
         )}
       </div>

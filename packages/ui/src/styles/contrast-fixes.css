@@ -1,21 +1,9 @@
 /*
- * Contrast fixes the pupitre CSS needs. Kept
- * apart from the copies in ./pupitre, which stay unchanged. The values are pupitre's tokens, plus
- * the dark-mode colours below, which tokens.css does not have. Unlayered, so they win over the
- * layered rules.
+ * Contrast fixes the pupitre CSS needs. The values are theme variables (pupitre/tokens.css).
+ * Unlayered, so they win over the layered rules.
  */
 
-/* Dark-mode colours missing from tokens.css, named once (also used by apps/app/src/index.css). */
-:root.dark {
-  --fix-blue-ink: #7db8f7;
-  --fix-violet-ink: #a78bfa;
-  --fix-cyan-ink: #67d4ea;
-  --fix-cyan-soft: #0b2a33;
-  --fix-amber-ink: #fbbf24;
-  --fix-amber-border: #92400e;
-  --fix-good-border: #166534;
-  --fix-hover-border: #4f5d9a;
-}
+/* The dark-mode --fix-* colours used below are defined in pupitre/tokens.css. */
 
 /*
  * Both modes: a locked module stays readable. pupitre dims the whole row to 50 % (55 % in

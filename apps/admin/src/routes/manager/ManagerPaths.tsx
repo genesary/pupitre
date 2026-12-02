@@ -120,7 +120,7 @@ export function ManagerPaths() {
         </label>
         <select
           id="path-select"
-          className="input w-auto min-w-[220px]"
+          className="input w-auto min-w-51.75"
           value={slug}
           disabled={!paths.isSuccess}
           onChange={(event) => {
@@ -156,7 +156,7 @@ export function ManagerPaths() {
         <div className="card mb-5 !px-5 !py-4">
           <div className="flex-row-gap3-wrap">
             <select
-              className="input flex-1 min-w-[200px]"
+              className="input flex-1 min-w-47"
               aria-label="Membre"
               value={userId}
               onChange={(event) => setUserId(event.target.value)}

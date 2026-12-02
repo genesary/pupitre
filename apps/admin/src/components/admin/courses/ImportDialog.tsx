@@ -22,13 +22,13 @@ function PreviewResult({ preview }: { preview: ImportPreview }) {
       <p className="section-label">
         Résultat — <span className="font-mono">{preview.slug}</span>
       </p>
-      <p className="mb-2 text-[.85rem] flex gap-1.5 flex-wrap items-center">
+      <p className="mb-2 text-(length:--text-sm) flex gap-1.5 flex-wrap items-center">
         {hasMeta ? (
           <>
             {course.title && <strong>{course.title}</strong>}
-            {course.category && <span className="badge badge-blue text-[.7rem]">{course.category}</span>}
-            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-[.7rem]`}>{course.difficulty}</span>}
-            <span className={`badge ${course.public ? 'badge-green' : 'badge-gray'} text-[.7rem]`}>{course.public ? 'Public' : 'Privé'}</span>
+            {course.category && <span className="badge badge-blue text-(length:--text-2xs)">{course.category}</span>}
+            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-(length:--text-2xs)`}>{course.difficulty}</span>}
+            <span className={`badge ${course.public ? 'badge-green' : 'badge-gray'} text-(length:--text-2xs)`}>{course.public ? 'Public' : 'Privé'}</span>
           </>
         ) : (
           <span className="text-soft">Aucune métadonnée de cours dans le document.</span>
@@ -42,16 +42,16 @@ function PreviewResult({ preview }: { preview: ImportPreview }) {
           <div key={`${index}-${m.slug}`} className={`import-mod${m.existing ? ' existing' : ''}`}>
             <span className="import-mod-idx">{index}</span>
             <span className="import-mod-name">{m.name}</span>
-            <span className={`badge ${MODULE_TYPE_BADGES[m.type] ?? 'badge-gray'} text-[.7rem]`}>{m.type}</span>
-            {m.existing && <span className="badge badge-gray text-[.7rem]">existant</span>}
-            {m.hidden && <span className="badge badge-red text-[.7rem]">masqué</span>}
+            <span className={`badge ${MODULE_TYPE_BADGES[m.type] ?? 'badge-gray'} text-(length:--text-2xs)`}>{m.type}</span>
+            {m.existing && <span className="badge badge-gray text-(length:--text-2xs)">existant</span>}
+            {m.hidden && <span className="badge badge-red text-(length:--text-2xs)">masqué</span>}
             {m.src && (
-              <span className="text-[.72rem] text-ink-soft font-mono">
+              <span className="text-(length:--text-2xs) text-ink-soft font-mono">
                 {m.src}
                 {m.path ? ` · ${m.path}` : ''}
               </span>
             )}
-            <span className="text-[.72rem] text-ink-soft">{m.bytes ? `${m.bytes} c.` : '—'}</span>
+            <span className="text-(length:--text-2xs) text-ink-soft">{m.bytes ? `${m.bytes} c.` : '—'}</span>
           </div>
         ))
       )}
@@ -224,11 +224,11 @@ export function ImportDialog({ courses, onClose, onImported }: { courses: Course
           <input
             type="file"
             accept=".md,.markdown,.txt,text/markdown,text/plain"
-            className="text-[.78rem]"
+            className="text-(length:--text-xsm)"
             aria-label="Fichier markdown"
             onChange={(event) => readFile(event.target.files?.[0])}
           />
-          {markdown && <span className="text-soft text-[.75rem]">{(bytes / 1024).toFixed(1)} Ko</span>}
+          {markdown && <span className="text-soft text-(length:--text-xs)">{(bytes / 1024).toFixed(1)} Ko</span>}
         </div>
         {preview && (
           <div className="mt-4">

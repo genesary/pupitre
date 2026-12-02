@@ -25,7 +25,7 @@ export function Dashboard() {
 
       <div className="card mb-7">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-[1.1rem]">Classement</h2>
+          <h2 className="text-(length:--text-lg)">Classement</h2>
           <Link to="/admin/leaderboard" className="btn btn-secondary btn-sm">
             Voir tout →
           </Link>

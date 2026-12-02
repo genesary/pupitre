@@ -22,7 +22,7 @@ export function Modal({
   open,
   onOpenChange,
   title,
-  overlayClassName = 'fixed inset-0 z-[200] items-center justify-center bg-black/40',
+  overlayClassName = 'fixed inset-0 z-[200] items-center justify-center bg-overlay',
   contentClassName,
   contentStyle,
   titleClassName,

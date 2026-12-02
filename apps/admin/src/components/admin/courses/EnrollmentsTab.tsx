@@ -92,7 +92,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
           <div className="stack-sm mb-2.5">
             {enrolledGroups.map((g) => (
               <div key={g.id} className="enroll-row">
-                <span className="text-[.875rem]">
+                <span className="text-(length:--text-sm)">
                   <strong>{g.name}</strong>
                   <span className="text-soft text-sm ml-1.5">
                     {g.memberCount} membre{g.memberCount !== 1 ? 's' : ''}
@@ -107,7 +107,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
         )}
         {available.length > 0 ? (
           <div className="flex-row">
-            <select className="input text-[.85rem] flex-1" aria-label="Groupe à inscrire" value={groupId} onChange={(event) => setGroupId(event.target.value)}>
+            <select className="input text-(length:--text-sm) flex-1" aria-label="Groupe à inscrire" value={groupId} onChange={(event) => setGroupId(event.target.value)}>
               <option value="">— Ajouter un groupe —</option>
               {available.map((g) => (
                 <option key={g.id} value={g.id}>
@@ -148,7 +148,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
                     type="button"
                     role="option"
                     aria-selected={false}
-                    className="block w-full text-left px-3 py-2 hover:bg-fill text-[.85rem]"
+                    className="block w-full text-left px-3 py-2 hover:bg-fill text-(length:--text-sm)"
                     onClick={() => {
                       setPicked({ id: u.id, username: u.username });
                       setSearch(u.username);
@@ -175,7 +175,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
             {enrolledUsers.map((e) => (
               <div key={e.userId} className="enroll-row">
                 <div>
-                  <span className="font-medium text-[.875rem]">{e.username}</span>
+                  <span className="font-medium text-(length:--text-sm)">{e.username}</span>
                   <span className="text-soft text-sm ml-1.5">{e.email}</span>
                 </div>
                 <div className="flex items-center gap-3">
