@@ -80,7 +80,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
       </button>
       {open && (
         <div className="mb-6.5">
-          <div className="card-sm p-4.25 text-left" style={{ boxShadow: 'var(--elevation-3) color-mix(in srgb, var(--color-shadow) 12%, transparent)' }}>
+          <div className="card-sm p-4.25 text-left shadow-(--shadow-md)">
             {icons.length > 0 ? (
               <>
                 <div className="text-(length:--text-caption) text-ink-soft mt-compact mb-2 px-4.25">Emoji de badge</div>

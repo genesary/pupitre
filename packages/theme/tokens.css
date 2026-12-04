@@ -176,16 +176,22 @@
   --border-width-thick: 3px;
   --default-border-width: var(--border-width);
 
-  /* Shadows */
-  /* Classes read them at run time (shadow-(--shadow-sm)): shadow-sm alone copies the value at
-     build time, where a theme cannot change it. */
-  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  /* Shadows: three sizes, the focus ring and shadows by use. A theme that sets them to none
+     flattens the interface. Classes read them at run time (shadow-(--shadow-md)): shadow-md alone
+     copies the value at build time, where a theme cannot change it. */
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow: 0 4px 12px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
   --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.06);
-  /* A card floating on the page (sign-in). */
-  --shadow-float: 0 20px 50px -28px rgb(30 60 120 / 0.45);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-blue) 12%, transparent);
+  --shadow-card: var(--shadow-sm);
+  /* Tinted by the theme colours: a card under the pointer, a success, a reward, an accent
+     button, a side drawer, a card floating on the page (sign-in). */
+  --shadow-hover: 0 6px 24px color-mix(in srgb, var(--color-indigo) 12%, transparent);
+  --shadow-success: 0 6px 24px color-mix(in srgb, var(--color-good) 15%, transparent);
+  --shadow-reward: 0 6px 24px color-mix(in srgb, var(--color-tone-amber-400) 20%, transparent);
+  --shadow-accent: 0 2px 10px color-mix(in srgb, var(--color-blue) 25%, transparent);
+  --shadow-drawer: 10px 0 48px color-mix(in srgb, var(--color-shadow) 30%, transparent);
+  --shadow-float: 0 20px 50px -28px color-mix(in srgb, var(--color-shadow-blue) 45%, transparent);
 
   /* Layout widths (max-w-sm, w-lg…). */
   --container-xs: 340px;
@@ -211,19 +217,7 @@
   --transition-duration-slow: 200ms;
 }
 
-/* Shadow geometry: a CSS shadow is an elevation plus a theme colour
-   (box-shadow: var(--elevation-3) var(--color-shadow)). */
 :root {
-  --elevation-1: 0 1px 4px;
-  --elevation-2: 0 2px 10px;
-  --elevation-3: 0 4px 16px;
-  --elevation-4: 0 6px 24px;
-  --elevation-5: 0 8px 28px;
-  --elevation-6: 0 12px 44px;
-  --elevation-side: 10px 0 48px;
-  --ring-width: 3px;
-  --ring-width-lg: 5px;
-
   /* Icons drawn by the CSS (content:). The others are in packages/ui/src/lib/icons.ts. */
   --icon-check: "✓";
   --icon-skill: "🎯";

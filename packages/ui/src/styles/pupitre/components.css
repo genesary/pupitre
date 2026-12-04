@@ -60,7 +60,7 @@
   .nav-drawer {
     @apply fixed top-0 left-0 w-136 h-dvh flex flex-col overflow-y-auto z-modal will-change-transform;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 55%, var(--color-tint-green) 100%);
-    box-shadow: var(--elevation-side) color-mix(in srgb, var(--color-indigo) 16%, transparent);
+    box-shadow: var(--shadow-drawer);
     transform: translateX(-100%);
     transition: transform 0.38s cubic-bezier(0, 0, 0.2, 1);
   }
@@ -108,7 +108,7 @@
   /* ── Drawer dark mode ── */
   :root.dark .nav-drawer {
     background: linear-gradient(160deg, var(--color-night-blue) 0%, var(--color-night-purple) 55%, var(--color-night-green) 100%);
-    box-shadow: var(--elevation-side) color-mix(in srgb, var(--color-shadow) 50%, transparent);
+    box-shadow: var(--shadow-drawer);
   }
   :root.dark .nav-drawer-header {
     background: color-mix(in srgb, var(--color-paper) 75%, transparent);
@@ -162,7 +162,7 @@
   }
   .btn-primary:hover:not(:disabled) {
     @apply bg-blue-deep;
-    box-shadow: var(--elevation-2) color-mix(in srgb, var(--color-blue) 30%, transparent);
+    box-shadow: var(--shadow-accent);
   }
   .btn-secondary {
     @apply bg-fill text-ink border-thin border-line;
@@ -201,7 +201,7 @@
   }
   .input:focus {
     @apply border-blue;
-    box-shadow: 0 0 0 var(--ring-width) color-mix(in srgb, var(--color-blue) 12%, transparent);
+    box-shadow: var(--shadow-focus);
   }
   .input::placeholder {
     @apply text-ink-soft opacity-70;
@@ -335,7 +335,7 @@
   }
   .module-item:hover {
     @apply bg-fill;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-md);
   }
   .module-item.locked {
     @apply opacity-55 cursor-not-allowed pointer-events-none;
@@ -599,7 +599,7 @@
   }
   .glass-card:hover {
     @apply border-indigo-light;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 12%, transparent);
+    box-shadow: var(--shadow-hover);
   }
 
   /* ── Section heading with trailing line ── */

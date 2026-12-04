@@ -32,7 +32,7 @@
   }
   .continue-hero:hover {
     @apply border-indigo-light;
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-indigo) 10%, transparent);
+    box-shadow: var(--shadow-hover);
   }
   .continue-thumb {
     @apply rounded overflow-hidden flex items-center justify-center shrink-0 text-(length:--text-hero) w-100 h-59 border border-tone-indigo-200;
@@ -153,7 +153,7 @@
   }
   .rail-card:hover {
     @apply border-indigo-light;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 12%, transparent);
+    box-shadow: var(--shadow-hover);
     transform: translateY(-3px);
   }
   .rail-card-thumb-wrap {
@@ -168,7 +168,7 @@
   .rail-card-cat {
     @apply absolute inline-flex items-center gap-1.5 font-bold text-on-color whitespace-nowrap top-3.25 right-3.25 py-1 pr-3.75 pl-2.75 rounded-full text-(length:--text-micro) tracking-[0.01em];
     background: var(--cat-color, var(--color-ink-muted));
-    box-shadow: var(--elevation-1) color-mix(in srgb, var(--color-shadow) 18%, transparent);
+    box-shadow: var(--shadow-sm);
   }
   .rail-card-body {
     @apply p-4.75 flex flex-col gap-2.75 flex-1;
@@ -229,7 +229,7 @@
   }
   .mod-row:hover {
     @apply border-indigo-light bg-glass/93;
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-indigo) 10%, transparent);
+    box-shadow: var(--shadow-hover);
   }
   .mod-row.current {
     @apply border-blue bg-blue-soft;
@@ -314,7 +314,7 @@
   }
   .floating-mode-btn {
     @apply fixed z-60 inline-flex items-center gap-3.75 font-semibold text-(length:--text-label) text-ink-soft bg-paper cursor-pointer whitespace-nowrap select-none left-12.75 bottom-12.75 h-17 py-0 px-7.5 rounded-full border border-line;
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-shadow-blue) 10%, transparent);
+    box-shadow: var(--shadow-md);
     transition:
       border-color 0.14s,
       color 0.14s,
@@ -323,7 +323,7 @@
   }
   .floating-mode-btn:hover {
     @apply border-blue text-blue-deep;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-shadow-blue) 18%, transparent);
+    box-shadow: var(--shadow-md);
     transform: translateY(-1px);
   }
   body.focus-mode .floating-mode-btn {
@@ -331,7 +331,7 @@
   }
   .floating-progress {
     @apply hidden fixed z-50 bg-paper rounded-full items-center gap-5.25 text-(length:--text-body) text-ink-soft right-12.75 bottom-12.75 py-4.25 px-7.5 border border-line;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-shadow-blue) 18%, transparent);
+    box-shadow: var(--shadow-md);
   }
   body.focus-mode .floating-progress {
     @apply flex;
@@ -405,7 +405,7 @@
     }
     .lesson-left.nav-open {
       @apply left-0;
-      box-shadow: var(--elevation-side) color-mix(in srgb, var(--color-shadow) 20%, transparent);
+      box-shadow: var(--shadow-drawer);
     }
     .lesson-center {
       @apply max-w-full pt-10.5 px-8.5 pb-10.5;
@@ -468,7 +468,7 @@
   }
   .order-item.drag-over {
     @apply border-blue bg-blue-soft;
-    box-shadow: var(--elevation-2) color-mix(in srgb, var(--color-blue) 18%, transparent);
+    box-shadow: var(--shadow-accent);
   }
   .drag-handle {
     @apply text-ink-soft text-(length:--text-title) leading-none shrink-0 cursor-grab;
@@ -614,7 +614,7 @@
   .cal-area {
     @apply flex-1 flex flex-col min-w-0 rounded-lg overflow-hidden border border-line-cool bg-glass/93;
     backdrop-filter: blur(12px);
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 8%, transparent);
+    box-shadow: var(--shadow-hover);
   }
   .cal-topbar {
     @apply flex items-center gap-default shrink-0 rounded-t-lg rounded-b-none py-7.5 px-10.5 border-b-thin border-line-cool bg-glass;
@@ -655,7 +655,7 @@
   .mp-popup {
     @apply hidden absolute bg-paper rounded-lg z-dropdown select-none p-7.5 w-130.25 border border-line top-[calc(100%+8px)] left-1/2;
     transform: translateX(-50%);
-    box-shadow: var(--elevation-5) color-mix(in srgb, var(--color-shadow) 12%, transparent);
+    box-shadow: var(--shadow-lg);
   }
   .mp-popup.open {
     @apply block;
@@ -742,7 +742,7 @@
   .side-panel {
     @apply shrink-0 rounded-lg flex flex-col overflow-hidden w-149.75 border border-line-cool bg-glass/93;
     backdrop-filter: blur(12px);
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 8%, transparent);
+    box-shadow: var(--shadow-hover);
   }
   .side-header {
     @apply text-(length:--text-label) font-bold text-ink-soft uppercase tracking-[0.06em] shrink-0 rounded-t-lg rounded-b-none py-7.5 px-9 border-b-thin border-line-cool bg-glass;
@@ -759,14 +759,14 @@
   }
   .ev-card:hover {
     @apply border-indigo-light;
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-indigo) 10%, transparent);
+    box-shadow: var(--shadow-hover);
   }
   .ev-card.booked {
     @apply border-tone-green-300 bg-tint-green/80;
   }
   .ev-card.booked:hover {
     @apply border-tone-green-500;
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-green-500) 12%, transparent);
+    box-shadow: var(--shadow-success);
   }
   .ev-course {
     @apply font-bold text-sm mb-1;
@@ -794,7 +794,7 @@
   }
   .agenda-modal-box {
     @apply bg-paper rounded-lg pt-15 px-15 pb-12.75 w-209.75 max-w-[calc(100vw-32px)];
-    box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow) 18%, transparent);
+    box-shadow: var(--shadow-lg);
   }
   .modal-title {
     @apply text-(length:--text-title) font-bold mb-9;

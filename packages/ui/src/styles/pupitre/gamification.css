@@ -8,7 +8,7 @@
   }
   .lb-row:hover {
     @apply border-indigo/33 translate-x-2;
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-indigo) 10%, transparent);
+    box-shadow: var(--shadow-hover);
   }
   .lb-rank {
     @apply text-(length:--text-lede) font-bold w-17 text-center shrink-0 text-ink-soft bg-fill rounded-lg py-2;
@@ -48,7 +48,7 @@
   }
   .lb-podium-avatar {
     @apply rounded-full flex items-center justify-center font-extrabold shrink-0 overflow-hidden border-thick border-transparent;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-shadow) 12%, transparent);
+    box-shadow: var(--shadow-md);
   }
   .lb-podium-avatar img {
     @apply w-full h-full object-cover;
@@ -72,13 +72,13 @@
   }
   .mb-card:hover {
     @apply border-tone-green-500;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-tone-green-500) 15%, transparent);
+    box-shadow: var(--shadow-success);
     transform: translateY(-3px);
   }
   .mb-card-icon {
     @apply w-42.5 h-42.5 rounded-full flex items-center justify-center text-(length:--text-hero) border-thick border-tone-green-500/27;
     background: linear-gradient(135deg, var(--color-tint-green), var(--color-tone-green-100));
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
+    box-shadow: var(--shadow-success);
   }
   .mb-card-name {
     @apply font-bold text-(length:--text-lede);
@@ -115,7 +115,7 @@
   .xp-orb {
     @apply w-44 h-44 rounded-full flex items-center justify-center text-(length:--text-hero) shrink-0 border-thick border-tone-amber-300;
     background: linear-gradient(135deg, var(--color-tone-yellow-50), var(--color-tone-yellow-200));
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-amber-400) 25%, transparent);
+    box-shadow: var(--shadow-reward);
   }
   .xp-total {
     @apply text-(length:--text-display) font-extrabold leading-none bg-clip-text;
@@ -145,7 +145,7 @@
   .xp-level-card.current {
     @apply border-tone-yellow-300 -translate-y-1;
     background: var(--color-tone-amber-50);
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-amber-400) 20%, transparent);
+    box-shadow: var(--shadow-reward);
   }
   .xp-level-icon {
     @apply text-(length:--text-headline) mb-3.25;
@@ -161,7 +161,7 @@
   }
   .xp-hist-item:hover {
     @apply border-tone-yellow-300 translate-x-1.5;
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-amber-400) 12%, transparent);
+    box-shadow: var(--shadow-reward);
   }
   .xp-hist-icon {
     @apply w-21.25 h-21.25 rounded-full flex items-center justify-center text-(length:--text-title) shrink-0 border border-tone-amber-300/27;
@@ -200,7 +200,7 @@
   }
   .path-list-card:hover {
     @apply -translate-y-1;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-shadow) 10%, transparent);
+    box-shadow: var(--shadow-md);
     border-color: var(--p-accent, var(--color-blue));
   }
   .path-list-banner {
@@ -306,14 +306,14 @@
   }
   .ms-card:hover {
     @apply border-indigo-light -translate-y-1;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 12%, transparent);
+    box-shadow: var(--shadow-hover);
   }
   .ms-card.card-maitre {
     @apply border-tone-amber-300 bg-tone-amber-50/80;
   }
   .ms-card.card-maitre:hover {
     @apply border-tone-amber-500;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-tone-amber-600) 18%, transparent);
+    box-shadow: var(--shadow-reward);
   }
   .ms-card-skill {
     @apply text-(length:--text-lede) font-bold text-ink flex items-center gap-3.25;
@@ -368,7 +368,7 @@
   }
   .mg-card:hover {
     @apply -translate-y-1;
-    box-shadow: var(--elevation-5) color-mix(in srgb, var(--color-indigo) 10%, transparent);
+    box-shadow: var(--shadow-hover);
   }
   .mg-card-top {
     @apply flex items-center gap-7.5 mb-9;
@@ -471,7 +471,7 @@
   }
   .sk-card:hover {
     @apply border-indigo-light;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 12%, transparent);
+    box-shadow: var(--shadow-hover);
     transform: translateY(-2px);
   }
   .sk-card.card-done {
@@ -479,7 +479,7 @@
   }
   .sk-card.card-done:hover {
     @apply border-tone-green-500;
-    box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-tone-green-500) 12%, transparent);
+    box-shadow: var(--shadow-success);
   }
   .sk-card.card-ongoing {
     @apply border-tone-blue-300;
@@ -586,7 +586,7 @@
   }
   .up-card:hover {
     @apply border-tone-green-500;
-    box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-green-500) 12%, transparent);
+    box-shadow: var(--shadow-success);
   }
   .up-card-icon {
     @apply flex items-center justify-center text-(length:--text-display) w-29.75 h-29.75 rounded-full border border-tone-green-500/27;
@@ -638,7 +638,7 @@
 :root.dark .mb-card-icon {
   background: var(--color-good-soft);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
-  box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-green-500) 12%, transparent);
+  box-shadow: var(--shadow-success);
 }
 :root.dark .mb-card-earned-by {
   background: var(--color-good-soft);

@@ -50,7 +50,7 @@ export function Login() {
 
   return (
     <div className="min-h-screen bg-fill flex items-start justify-center px-8.5 pt-21.25 pb-21.25 sm:items-center sm:pt-0">
-      <div className="w-full max-w-215.25 bg-paper border border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-[var(--shadow-float)] sm:px-19 sm:pt-19 sm:pb-17">
+      <div className="w-full max-w-215.25 bg-paper border border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-(--shadow-float) sm:px-19 sm:pt-19 sm:pb-17">
         <div className="flex items-center justify-center gap-6.5">
           <img src={branding().mascotSrc} alt={branding().name} className="w-29.75 h-29.75 object-contain sm:w-25.5 sm:h-25.5" />
           <span className="brand-font text-(length:--text-display) font-bold text-ink leading-none sm:text-(length:--text-display)">pupitre</span>

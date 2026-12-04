@@ -124,7 +124,7 @@
 }
 .cat-diff-range:focus-within {
   border-color: var(--color-blue);
-  box-shadow: 0 0 0 var(--ring-width) color-mix(in srgb, var(--color-blue) 12%, transparent);
+  box-shadow: var(--shadow-focus);
 }
 .cat-diff-range-name {
   color: var(--color-ink-soft);
@@ -161,7 +161,7 @@
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
-  box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
+  box-shadow: var(--shadow-lg);
 }
 @media (max-width: 640px) {
   :root:not(.dark) .cat-panel {
@@ -179,7 +179,7 @@
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
-  box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
+  box-shadow: var(--shadow-lg);
 }
 @media (max-width: 640px) {
   :root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
@@ -209,7 +209,7 @@
     margin: calc(var(--spacing) * 10);
     border: var(--border-width-thin) solid var(--color-line);
     border-radius: var(--radius-lg);
-    box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
+    box-shadow: var(--shadow-lg);
   }
   /* « Lecture focus » centres the lesson column (pupitre's mx-auto, which this margin outranks). */
   :root:not(.dark) body.focus-mode .lesson-center {
@@ -221,7 +221,7 @@
     margin: calc(var(--spacing) * 10) calc(var(--spacing) * 10) calc(var(--spacing) * 10) 0;
     border: var(--border-width-thin) solid var(--color-line);
     border-radius: var(--radius-lg);
-    box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
+    box-shadow: var(--shadow-lg);
   }
 }
 
@@ -235,11 +235,11 @@
   position: relative;
   background: var(--color-paper);
   border: var(--border-width) solid color-mix(in srgb, var(--color-good) 60%, transparent);
-  box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-good) 14%, transparent);
+  box-shadow: var(--shadow-success);
 }
 :is(:root, :root.dark) .mb-card:hover {
   border-color: var(--color-good);
-  box-shadow: var(--elevation-5) color-mix(in srgb, var(--color-good) 25%, transparent);
+  box-shadow: var(--shadow-success);
 }
 .mb-card-ribbon {
   position: absolute;
@@ -254,9 +254,7 @@
 }
 :is(:root, :root.dark) .mb-card-icon {
   border-color: var(--color-good);
-  box-shadow:
-    0 0 0 var(--ring-width-lg) color-mix(in srgb, var(--color-good) 15%, transparent),
-    var(--elevation-4) color-mix(in srgb, var(--color-good) 30%, transparent);
+  box-shadow: var(--shadow-success);
 }
 
 :is(:root, :root.dark) .mb-card-locked {
@@ -271,7 +269,7 @@
 }
 :is(:root, :root.dark) .mb-card-locked:hover {
   border-color: var(--color-blue);
-  box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-blue) 12%, transparent);
+  box-shadow: var(--shadow-hover);
   transform: translateY(-3px);
 }
 .mb-card-locked-icon {
