@@ -34,8 +34,8 @@ const anywhere = [
   ),
   /(?<![\w-])shadow-\[[^\]]*\d+px[^\]]*\]/g,
   // Tailwind's shadow-sm, shadow-lg…: their value is copied at build time, where a theme cannot reach
-  // it. Use shadow-(--shadow-sm).
-  /(?<![\w-])shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?(?![\w\-[(/])/g,
+  // it. Use shadow-(--shadow-sm). Not an object key or a property (`shadow:`, `.shadow`).
+  /(?<![\w.-])shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?(?![\w\-[(/:])/g,
   // The display size of an icon: <svg width="18">. Use a class (size-4.5).
   /<svg\b[^>]*\s(?:width|height)=["'{][\d.]+(?:px)?["'}]/g,
   // A length passed to a component in pixels: offset={24}.

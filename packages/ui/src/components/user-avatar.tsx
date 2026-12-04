@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { isEmoji, safeUrl } from '../lib/security';
-import { cn } from 'cn';
+import { cn } from '../lib/utils';
 
 type UserAvatarProps = {
   username: string;
