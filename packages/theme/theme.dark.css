@@ -17,29 +17,9 @@
   --color-danger-ink: #f87171;
   --color-info-ink: #60a5fa;
 
-  --color-blue-soft: #162336;
-  --color-orange-soft: #271a08;
-  --color-good-soft: #0d2218;
-  --color-bad-soft: #270f0e;
   --color-purple-soft: #1a0e38;
 
-  --color-orange-text: #fb923c;
-  --color-bad-text: #f87171;
   --color-purple-text: #a78bfa;
-
-  --color-map-completed: #0d2218;
-  --color-map-completed-text: #4ade80;
-  --color-map-completed-badge: #0d2218;
-  --color-map-available: #162336;
-  --color-map-available-text: #60a5fa;
-  --color-map-available-badge: #162336;
-  --color-map-locked: #1a1d24;
-  --color-map-locked-text: #8b92a0;
-  --color-map-locked-badge: #1a1d24;
-  --color-map-circle: #1e2128;
-  --color-map-road: #252830;
-  --color-map-name: #dde1ea;
-  --color-map-progress: #3b82f6;
 
   /* Dark-mode colours of the contrast fixes (contrast-fixes.css, apps/app/src/index.css). */
   --fix-blue-ink: #7db8f7;

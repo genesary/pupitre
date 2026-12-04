@@ -37,7 +37,7 @@ export function LoadError({
   className = 'text-center py-34 px-12.75',
   iconClassName = 'text-(length:--text-hero) mb-6.5',
   titleClassName = 'text-(length:--text-title) mb-compact',
-  messageClassName = 'text-ink-soft text-(length:--text-body) mb-10.5',
+  messageClassName = 'text-ink-muted text-(length:--text-body) mb-10.5',
   buttonClassName = 'btn btn-primary',
 }: LoadErrorProps) {
   return (

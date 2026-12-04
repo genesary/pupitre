@@ -5,7 +5,6 @@
   "description": "pupitre's theme: CSS variables only, no JavaScript.",
   "exports": {
     "./tokens.css": "./tokens.css",
-    "./compat.css": "./compat.css",
     "./base.css": "./base.css",
     "./theme.dark.css": "./theme.dark.css",
     "./theme.demo.css": "./theme.demo.css"

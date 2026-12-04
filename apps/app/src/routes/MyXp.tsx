@@ -33,7 +33,7 @@ export function MyXp() {
     <div className="page-outer">
       <div className="page-inner">
         <h1 data-tour="page-title" className="page-title mb-2">Mon XP</h1>
-        <p className="text-(length:--text-lede) text-ink-soft mb-15">
+        <p className="text-(length:--text-lede) text-ink-muted mb-15">
           {xp.isSuccess ? `${total.toLocaleString('fr-FR')} points accumulés` : 'Chargement…'}
         </p>
 
@@ -84,7 +84,7 @@ export function MyXp() {
               <div>
                 <div className="section-title">
                   En cours{' '}
-                  <span className="text-(length:--text-label) font-normal normal-case tracking-normal text-ink-soft">
+                  <span className="text-(length:--text-label) font-normal normal-case tracking-normal text-ink-muted">
                     ({inProgress.length} cours)
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export function MyXp() {
                       <div className="xp-hist-slug">{titleOf(course.slug, course.title)}</div>
                       <div className="xp-hist-source">En cours · Compléter pour +{COURSE_XP} XP</div>
                     </div>
-                    <div className="text-(length:--text-body) font-semibold text-ink-soft whitespace-nowrap">{brandIcon('arrow-right')}</div>
+                    <div className="text-(length:--text-body) font-semibold text-ink-muted whitespace-nowrap">{brandIcon('arrow-right')}</div>
                   </Link>
                 ))}
               </div>

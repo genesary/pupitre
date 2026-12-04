@@ -41,5 +41,6 @@ Each status has two companions:
 | danger | `#b93a3a` | `#f87171` |
 | info | `#1466c4` | `#60a5fa` |
 
-The palette names the code still uses (`--color-paper`, `--color-good`…) point to these roles in
-`compat.css`, until the components use the roles.
+Components use these roles only. The rest of `tokens.css` (purple, tints, podium, categories,
+admin sections, path map) is decoration with no role; the path map's colours are built on the
+roles.

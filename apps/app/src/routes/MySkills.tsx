@@ -111,7 +111,7 @@ export function MySkills() {
             }}
           />
         ) : acquired.length === 0 && learning.length === 0 ? (
-          <div className="text-center py-29.75 px-12.75 text-ink-soft">
+          <div className="text-center py-29.75 px-12.75 text-ink-muted">
             <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('skill')}</div>
             <h2 className="mb-compact">Aucune compétence pour l'instant</h2>
             <p className="mb-10.5">Commence un cours pour voir tes compétences évoluer.</p>

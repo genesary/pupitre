@@ -29,7 +29,7 @@ export function AdminLeaderboard() {
             <span className="text-soft text-sm">Chargement…</span>
           </div>
         ) : board.isError ? (
-          <p className="text-bad p-12.75">{board.error.message}</p>
+          <p className="text-danger p-12.75">{board.error.message}</p>
         ) : entries.length === 0 ? (
           <p className="text-soft text-sm p-12.75">Aucune donnée de classement.</p>
         ) : (

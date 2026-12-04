@@ -9,21 +9,32 @@ import { brandIcon } from '@pupitre/ui/lib/branding';
 // The SVG progress map of a learning path,
 // drawn like pupitre's my-paths.astro.
 
-type StepTheme = { fill: string; text: string; badge: string; badgeText: string; label: string };
+type StepTheme = { fill: string; ring: string; text: string; badge: string; label: string };
 
-// Colours are theme variables (--color-map-* in tokens.css), which switch in dark mode.
-const step = (status: string, label: string): StepTheme => ({
-  fill: `var(--color-map-${status})`,
-  text: `var(--color-map-${status}-text)`,
-  badge: `var(--color-map-${status}-badge)`,
-  badgeText: `var(--color-map-${status}-text)`,
-  label,
-});
-
+// Colours are theme utilities (the map-* colours of tokens.css), which follow the colour roles.
+// Whole class names, so that Tailwind finds them.
 const STEPS: Record<ProgressStatus, StepTheme> = {
-  completed: step('completed', 'Terminé'),
-  available: step('available', 'Disponible'),
-  locked: step('locked', 'Verrouillé'),
+  completed: {
+    fill: 'fill-map-completed',
+    ring: 'stroke-map-completed',
+    text: 'fill-map-completed-text',
+    badge: 'fill-map-completed-badge',
+    label: 'Terminé',
+  },
+  available: {
+    fill: 'fill-map-available',
+    ring: 'stroke-map-available',
+    text: 'fill-map-available-text',
+    badge: 'fill-map-available-badge',
+    label: 'Disponible',
+  },
+  locked: {
+    fill: 'fill-map-locked',
+    ring: 'stroke-map-locked',
+    text: 'fill-map-locked-text',
+    badge: 'fill-map-locked-badge',
+    label: 'Verrouillé',
+  },
 };
 
 const SHORT_NAMES: Record<string, string> = {
@@ -53,9 +64,6 @@ const HIT_WIDTH = 100;
 
 export function PathMap({ path }: { path: MyPath }) {
   const theme = STEPS;
-  const circleFill = 'var(--color-map-circle)';
-  const roadStroke = 'var(--color-map-road)';
-  const nameFill = 'var(--color-map-name)';
 
   const steps = path.courses ?? [];
   const isSkillPath = path.kind === 'skill';
@@ -68,13 +76,13 @@ export function PathMap({ path }: { path: MyPath }) {
   const progressEnd = Math.min(done < total ? done : done - 1, total - 1);
   const showProgress = done > 0 || steps[0]?.status === 'available';
   const progress = showProgress ? roadPath(points.slice(0, progressEnd + 1)) : '';
-  const progressColour = allDone ? 'var(--color-map-progress-done)' : 'var(--color-map-progress)';
+  const progressColour = allDone ? 'stroke-map-progress-done' : 'stroke-map-progress';
 
   return (
     <svg width="100%" viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Progression : ${done}/${total}`}>
-      <path d={roadPath(points)} fill="none" stroke={roadStroke} strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={roadPath(points)} fill="none" className="stroke-map-road" strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
       {progress && (
-        <path d={progress} fill="none" stroke={progressColour} strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={progress} fill="none" className={progressColour} strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
       )}
       {steps.map((step, i) => {
         const { x, y } = points[i]!;
@@ -95,13 +103,13 @@ export function PathMap({ path }: { path: MyPath }) {
               fill="transparent"
             />
             {step.status === 'available' && (
-              <circle cx={x} cy={y} r={r + 5} fill="none" stroke={th.fill} strokeWidth="2.5" opacity="0">
+              <circle cx={x} cy={y} r={r + 5} fill="none" className={th.ring} strokeWidth="2.5" opacity="0">
                 <animate attributeName="r" values={`${r + 3};${r + 20}`} dur="2s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0.35;0" dur="2s" repeatCount="indefinite" />
               </circle>
             )}
-            <circle cx={x} cy={y} r={r + 3} fill={circleFill} />
-            <circle cx={x} cy={y} r={r} fill={th.fill} />
+            <circle cx={x} cy={y} r={r + 3} className="fill-map-circle" />
+            <circle cx={x} cy={y} r={r} className={th.fill} />
             <text
               x={x}
               y={y}
@@ -109,14 +117,14 @@ export function PathMap({ path }: { path: MyPath }) {
               dominantBaseline="middle"
               fontSize={step.status === 'completed' ? 14 : 12}
               fontWeight="800"
-              fill={th.text}
+              className={th.text}
               fontFamily={FONT}
             >
               {step.status === 'completed' ? brandIcon('check') : i + 1}
             </text>
             {locked && (
               <>
-                <circle cx={x + r - 5} cy={y - r + 5} r="9" fill={circleFill} stroke={roadStroke} strokeWidth="1" />
+                <circle cx={x + r - 5} cy={y - r + 5} r="9" className="fill-map-circle stroke-map-road" strokeWidth="1" />
                 <text x={x + r - 5} y={y - r + 5} textAnchor="middle" dominantBaseline="middle" fontSize="9">
                   {brandIcon('lock')}
                 </text>
@@ -131,13 +139,13 @@ export function PathMap({ path }: { path: MyPath }) {
                 dominantBaseline="hanging"
                 fontSize="9"
                 fontWeight="500"
-                fill={nameFill}
+                className="fill-map-name"
                 fontFamily={FONT}
               >
                 {line}
               </text>
             ))}
-            <rect x={x - BADGE_WIDTH / 2} y={badgeY} width={BADGE_WIDTH} height={BADGE_HEIGHT} rx={BADGE_HEIGHT / 2} fill={th.badge} />
+            <rect x={x - BADGE_WIDTH / 2} y={badgeY} width={BADGE_WIDTH} height={BADGE_HEIGHT} rx={BADGE_HEIGHT / 2} className={th.badge} />
             <text
               x={x}
               y={badgeY + BADGE_HEIGHT / 2}
@@ -145,7 +153,7 @@ export function PathMap({ path }: { path: MyPath }) {
               dominantBaseline="middle"
               fontSize="7"
               fontWeight="600"
-              fill={th.badgeText}
+              className={th.text}
               fontFamily={FONT}
             >
               {th.label}

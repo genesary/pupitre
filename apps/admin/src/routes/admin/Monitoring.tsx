@@ -41,7 +41,7 @@ export function Monitoring() {
             <span className="text-soft text-sm">Chargement…</span>
           </div>
         ) : courses.isError ? (
-          <p className="text-bad p-10.5">{courses.error.message}</p>
+          <p className="text-danger p-10.5">{courses.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm p-10.5">Aucun cours.</p>
         ) : (
@@ -80,7 +80,7 @@ export function Monitoring() {
       <div className="card !p-0 overflow-hidden">
         <div className="flex items-center justify-between px-10.5 py-9 border-b-thin border-line">
           <h2 className="text-(length:--text-title)">Top 10 — Classement</h2>
-          <Link to="/admin/leaderboard" className="text-blue text-sm">
+          <Link to="/admin/leaderboard" className="text-info text-sm">
             Voir tout {brandIcon('arrow-right')}
           </Link>
         </div>
@@ -90,7 +90,7 @@ export function Monitoring() {
             <span className="text-soft text-sm">Chargement…</span>
           </div>
         ) : board.isError ? (
-          <p className="text-bad p-12.75">{board.error.message}</p>
+          <p className="text-danger p-12.75">{board.error.message}</p>
         ) : top.length === 0 ? (
           <p className="text-soft text-sm p-12.75">Aucune donnée.</p>
         ) : (

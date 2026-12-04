@@ -42,7 +42,7 @@ type Dialog =
   | { kind: 'delete'; group: Target }
   | null;
 
-const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-soft mb-5.25';
+const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-muted mb-5.25';
 
 function useRefresh() {
   const queryClient = useQueryClient();
@@ -202,11 +202,11 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
       header={(title) => (
         <div className="flex items-center justify-between mb-default">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-soft" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted" />
         </div>
       )}
     >
-      <label className="flex items-center gap-compact mb-default text-(length:--text-body) cursor-pointer text-ink-soft">
+      <label className="flex items-center gap-compact mb-default text-(length:--text-body) cursor-pointer text-ink-muted">
         <input type="checkbox" className="cursor-pointer" checked={recursive} onChange={(event) => setRecursive(event.target.checked)} />
         Inclure les membres des sous-groupes
       </label>
@@ -217,7 +217,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             <div className="spinner w-10.5 h-10.5" />
           </div>
         ) : members.isError ? (
-          <p className="text-bad text-(length:--text-body)">{members.error.message}</p>
+          <p className="text-danger text-(length:--text-body)">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
@@ -225,19 +225,19 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             const direct = !recursive || u.directMembership !== false;
             return (
               <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
-                <div className="w-15 h-15 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0">
+                <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-(length:--text-label) text-info shrink-0">
                   {(u.username.trim()[0] ?? '?').toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="text-(length:--text-body) font-medium">{u.username}</div>
-                  <div className="text-(length:--text-label) text-ink-soft">{u.email}</div>
+                  <div className="text-(length:--text-label) text-ink-muted">{u.email}</div>
                 </div>
                 {recursive && (
                   <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-(length:--text-caption)`}>{direct ? 'Direct' : 'Hérité'}</span>
                 )}
                 <span className={`badge ${roleBadge(u.role)} shrink-0`}>{u.role}</span>
                 {direct && (
-                  <button className="btn btn-sm bg-bad-soft text-bad shrink-0" disabled={remove.isPending} onClick={() => remove.mutate(u.id)}>
+                  <button className="btn btn-sm bg-danger-soft text-danger shrink-0" disabled={remove.isPending} onClick={() => remove.mutate(u.id)}>
                     Retirer
                   </button>
                 )}
@@ -297,7 +297,7 @@ function GroupRow({
       <div className="flex items-center gap-6.5 py-8.5 pr-10.5 border-b-thin border-line" style={{ paddingLeft: indent * 20 + 20 }}>
         {hasChildren ? (
           <button
-            className="bg-transparent border-0 cursor-pointer text-(length:--text-label) text-ink-soft px-2 py-1 shrink-0"
+            className="bg-transparent border-0 cursor-pointer text-(length:--text-label) text-ink-muted px-2 py-1 shrink-0"
             aria-expanded={open}
             aria-label={open ? `Replier ${node.name}` : `Déplier ${node.name}`}
             onClick={() => onToggle(node.id)}
@@ -309,7 +309,7 @@ function GroupRow({
         )}
         <div className="flex-1 min-w-0">
           <div className="font-medium text-(length:--text-body) whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
-          <div className="text-(length:--text-label) text-ink-soft">
+          <div className="text-(length:--text-label) text-ink-muted">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {!local && (
               <>
@@ -347,7 +347,7 @@ function GroupRow({
           </>
         )}
         <button
-          className="btn btn-sm bg-bad-soft text-bad shrink-0"
+          className="btn btn-sm bg-danger-soft text-danger shrink-0"
           title={editable ? 'Supprimer' : 'Seuls les groupes locaux peuvent être supprimés'}
           aria-label={`Supprimer ${node.name}`}
           disabled={!editable}
@@ -405,17 +405,17 @@ function Mappings() {
             <div className="spinner" />
           </div>
         ) : mappings.isError ? (
-          <p className="text-bad p-8.5">{mappings.error.message}</p>
+          <p className="text-danger p-8.5">{mappings.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm p-10.5">Aucun mapping défini.</p>
         ) : (
           list.map((m) => (
             <div key={m.groupName} className="flex items-center gap-6.5 py-8.5 px-10.5 border-b-thin border-line">
-              <code className="flex-1 text-(length:--text-body) bg-fill py-1.5 px-3.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
-              <span className="text-ink-soft shrink-0">{brandIcon('arrow-right')}</span>
+              <code className="flex-1 text-(length:--text-body) bg-surface-inset py-1.5 px-3.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
+              <span className="text-ink-muted shrink-0">{brandIcon('arrow-right')}</span>
               <span className={`badge ${roleBadge(m.platformRole)} shrink-0`}>{m.platformRole}</span>
               <button
-                className="btn btn-sm bg-bad-soft text-bad shrink-0"
+                className="btn btn-sm bg-danger-soft text-danger shrink-0"
                 aria-label={`Supprimer le mapping ${m.groupName}`}
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(m.groupName)}
@@ -523,7 +523,7 @@ export function AdminGroups() {
                 <div className="spinner" />
               </div>
             ) : groups.isError ? (
-              <p className="text-bad p-8.5">{groups.error.message}</p>
+              <p className="text-danger p-8.5">{groups.error.message}</p>
             ) : roots.length === 0 ? (
               <p className="text-soft text-sm p-10.5">Aucun groupe.</p>
             ) : (

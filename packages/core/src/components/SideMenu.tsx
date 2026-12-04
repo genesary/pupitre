@@ -111,7 +111,7 @@ export function SideMenu({
               {session && (
                 <button
                   type="button"
-                  className={`${linkClassName} w-full text-left text-bad`}
+                  className={`${linkClassName} w-full text-left text-danger`}
                   onClick={() => {
                     close();
                     signOut();

@@ -102,7 +102,7 @@ function SessionItem({
             <button className="btn btn-secondary btn-sm flex-1" onClick={onEdit}>
               Modifier
             </button>
-            <button className="btn btn-secondary btn-sm flex-1 text-bad-text" onClick={onDelete}>
+            <button className="btn btn-secondary btn-sm flex-1 text-danger-ink" onClick={onDelete}>
               Supprimer
             </button>
           </div>
@@ -255,9 +255,9 @@ export function Agenda() {
               ›
             </button>
           </div>
-          {courses.isPending && <div className="text-(length:--text-body) text-ink-soft">Chargement…</div>}
+          {courses.isPending && <div className="text-(length:--text-body) text-ink-muted">Chargement…</div>}
           {courses.isError && (
-            <button className="text-(length:--text-body) text-bad underline" onClick={() => courses.refetch()}>
+            <button className="text-(length:--text-body) text-danger underline" onClick={() => courses.refetch()}>
               Erreur de chargement. Réessayer
             </button>
           )}
@@ -321,7 +321,7 @@ export function Agenda() {
                   </div>
                 ))}
                 {sessions.length > 3 && (
-                  <div className="text-(length:--text-caption) text-ink-soft pl-2">+{sessions.length - 3} autres</div>
+                  <div className="text-(length:--text-caption) text-ink-muted pl-2">+{sessions.length - 3} autres</div>
                 )}
               </div>
             );

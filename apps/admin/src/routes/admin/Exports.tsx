@@ -121,7 +121,7 @@ export function Exports() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : failed ? (
-        <p className="text-bad p-12.75">{sources[0]?.error?.message}</p>
+        <p className="text-danger p-12.75">{sources[0]?.error?.message}</p>
       ) : (
         <div className="export-grid">
           <div className="card export-config-panel">
@@ -155,7 +155,7 @@ export function Exports() {
                     <label key={field.id} className="export-field-row">
                       <input
                         type="checkbox"
-                        className="w-8.5 h-8.5 accent-blue"
+                        className="w-8.5 h-8.5 accent-info"
                         checked={fields.includes(field.id)}
                         onChange={(event) =>
                           setFields((current) =>

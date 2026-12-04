@@ -45,7 +45,7 @@ function PodiumCard({ entry }: { entry: LeaderboardEntry }) {
   const first = entry.rank === 1;
   return (
     <Link to={`/users/${entry.userId}`} className={`lb-podium-card ${ORDER[entry.rank] ?? ''}`}>
-      <div className={`lb-podium-avatar ${AVATAR_SIZES[entry.rank] ?? 'w-34 h-34 text-lg border-line bg-fill'}`}>
+      <div className={`lb-podium-avatar ${AVATAR_SIZES[entry.rank] ?? 'w-34 h-34 text-lg border-line bg-surface-inset'}`}>
         <Avatar entry={entry} />
       </div>
       <div className={`lb-podium-medal ${first ? 'text-(length:--text-display)' : 'text-(length:--text-display)'}`}>
@@ -53,7 +53,7 @@ function PodiumCard({ entry }: { entry: LeaderboardEntry }) {
       </div>
       <div className={`lb-podium-name ${first ? 'text-base' : 'text-(length:--text-lede)'}`}>{entry.username}</div>
       <div className="lb-podium-count">{badges(entry.count)}</div>
-      <div className={`lb-podium-block ${BLOCKS[entry.rank] ?? 'h-17 bg-fill text-ink-soft'}`}>{entry.rank}</div>
+      <div className={`lb-podium-block ${BLOCKS[entry.rank] ?? 'h-17 bg-surface-inset text-ink-muted'}`}>{entry.rank}</div>
     </Link>
   );
 }
@@ -72,7 +72,7 @@ function ListRow({ entry }: { entry: LeaderboardEntry }) {
       </div>
       <div className="lb-icons sm:hidden">
         {icons.slice(0, 10).join(' ')}
-        {icons.length > 10 && <span className="text-(length:--text-label) text-ink-soft">+{icons.length - 10}</span>}
+        {icons.length > 10 && <span className="text-(length:--text-label) text-ink-muted">+{icons.length - 10}</span>}
       </div>
     </Link>
   );
@@ -89,7 +89,7 @@ export function Leaderboard() {
       <div className="page-inner">
         <div className="text-center mb-25.5">
           <h1 data-tour="page-title" className="page-title mb-3.25">Classement</h1>
-          <p className="text-(length:--text-lede) text-ink-soft">badges obtenus</p>
+          <p className="text-(length:--text-lede) text-ink-muted">badges obtenus</p>
         </div>
 
         {board.isPending ? (
@@ -97,7 +97,7 @@ export function Leaderboard() {
         ) : board.isError ? (
           <LoadError error={board.error} onRetry={() => board.refetch()} />
         ) : entries.length === 0 ? (
-          <div className="text-center py-42.5 px-12.75 text-ink-soft">
+          <div className="text-center py-42.5 px-12.75 text-ink-muted">
             <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('badge')}</div>
             <p>Aucun badge décerné pour l'instant.</p>
           </div>

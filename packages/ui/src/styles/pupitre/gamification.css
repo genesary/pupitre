@@ -4,14 +4,14 @@
 @layer components {
   /* ── Leaderboard ── */
   .lb-row {
-    @apply flex items-center gap-default py-7.5 px-10.5 rounded-lg bg-glass/80 backdrop-blur-[8px] border border-line-cool no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
+    @apply flex items-center gap-default py-7.5 px-10.5 rounded-lg bg-surface-card/80 backdrop-blur-[8px] border border-line no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
   }
   .lb-row:hover {
     @apply border-indigo/33 translate-x-2;
     box-shadow: var(--shadow-hover);
   }
   .lb-rank {
-    @apply text-(length:--text-lede) font-bold w-17 text-center shrink-0 text-ink-soft bg-fill rounded-lg py-2;
+    @apply text-(length:--text-lede) font-bold w-17 text-center shrink-0 text-ink-muted bg-surface-inset rounded-lg py-2;
   }
   .lb-avatar {
     @apply w-23.5 h-23.5 rounded-full flex items-center justify-center text-(length:--text-title) font-bold text-indigo shrink-0 overflow-hidden;
@@ -27,7 +27,7 @@
     @apply font-semibold text-(length:--text-lede) truncate;
   }
   .lb-count {
-    @apply text-(length:--text-label) text-ink-soft mt-1;
+    @apply text-(length:--text-label) text-ink-muted mt-1;
   }
   .lb-icons {
     @apply flex gap-2 flex-wrap justify-end max-w-120 text-(length:--text-title) leading-none;
@@ -60,15 +60,15 @@
     @apply font-bold text-(length:--text-lede) text-center max-w-50 truncate;
   }
   .lb-podium-count {
-    @apply text-(length:--text-label) text-ink-soft mt-1;
+    @apply text-(length:--text-label) text-ink-muted mt-1;
   }
   .lb-podium-block {
-    @apply mt-5.25 rounded-t-lg flex items-center justify-center text-(length:--text-title) font-extrabold text-on-color w-45.25;
+    @apply mt-5.25 rounded-t-lg flex items-center justify-center text-(length:--text-title) font-extrabold text-on-primary w-45.25;
   }
 
   /* ── Badge cards ── */
   .mb-card {
-    @apply border border-tone-green-500/20 rounded-card bg-glass/80 backdrop-blur-[8px] px-8.5 py-12.75 flex flex-col items-center gap-5.25 text-center no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
+    @apply border border-tone-green-500/20 rounded-card bg-surface-card/80 backdrop-blur-[8px] px-8.5 py-12.75 flex flex-col items-center gap-5.25 text-center no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
   }
   .mb-card:hover {
     @apply border-tone-green-500;
@@ -85,34 +85,34 @@
   }
   .mb-card-course {
     /* 2.4em: room for the two lines of line-clamp-2, at any font size (this card only). */
-    @apply text-(length:--text-label) text-ink-soft line-clamp-2 min-h-[2.4em];
+    @apply text-(length:--text-label) text-ink-muted line-clamp-2 min-h-[2.4em];
   }
   .mb-card-earned-by {
     @apply text-(length:--text-caption) text-tone-green-700 bg-tint-green border-thin border-tone-green-500/20 rounded-full px-5.25 py-1 mt-auto;
   }
   .mb-card-date {
-    @apply text-(length:--text-caption) text-ink-soft;
+    @apply text-(length:--text-caption) text-ink-muted;
   }
   .mb-card-locked {
-    @apply border border-line rounded-card bg-glass/60 backdrop-blur-[8px] px-8.5 py-12.75 flex flex-col items-center gap-5.25 text-center opacity-55 grayscale;
+    @apply border border-line rounded-card bg-surface-card/60 backdrop-blur-[8px] px-8.5 py-12.75 flex flex-col items-center gap-5.25 text-center opacity-55 grayscale;
   }
   .mb-card-locked-icon {
-    @apply w-42.5 h-42.5 rounded-full bg-fill border-thick border-line flex items-center justify-center text-(length:--text-hero);
+    @apply w-42.5 h-42.5 rounded-full bg-surface-inset border-thick border-line flex items-center justify-center text-(length:--text-hero);
   }
   .mb-card-locked-name {
-    @apply font-bold text-(length:--text-lede) text-ink-soft;
+    @apply font-bold text-(length:--text-lede) text-ink-muted;
   }
   .mb-card-locked-course {
     /* 2.4em: room for the two lines of line-clamp-2, at any font size (this card only). */
-    @apply text-(length:--text-label) text-ink-soft line-clamp-2 min-h-[2.4em];
+    @apply text-(length:--text-label) text-ink-muted line-clamp-2 min-h-[2.4em];
   }
   .mb-lock-label {
-    @apply text-(length:--text-caption) text-tone-slate-400 bg-fill border-thin border-line rounded-full px-5.25 py-1 mt-auto;
+    @apply text-(length:--text-caption) text-tone-slate-400 bg-surface-inset border-thin border-line rounded-full px-5.25 py-1 mt-auto;
   }
 
   /* ── XP page ── */
   .xp-hero {
-    @apply flex flex-col items-center text-center gap-default bg-glass/80 backdrop-blur-[8px] border border-line-cool rounded-lg px-12.75 py-12.75 mb-10.5 sm:flex-row sm:text-left sm:gap-15 sm:px-17 sm:py-15;
+    @apply flex flex-col items-center text-center gap-default bg-surface-card/80 backdrop-blur-[8px] border border-line rounded-lg px-12.75 py-12.75 mb-10.5 sm:flex-row sm:text-left sm:gap-15 sm:px-17 sm:py-15;
   }
   .xp-orb {
     @apply w-44 h-44 rounded-full flex items-center justify-center text-(length:--text-hero) shrink-0 border-thick border-tone-amber-300;
@@ -126,7 +126,7 @@
     -webkit-text-fill-color: transparent;
   }
   .xp-total-label {
-    @apply text-(length:--text-body) text-ink-soft mt-1;
+    @apply text-(length:--text-body) text-ink-muted mt-1;
   }
   .xp-level-chip {
     @apply inline-flex items-center gap-3.25 bg-tone-yellow-100 text-tone-yellow-800 border border-tone-yellow-300 rounded-full px-7.5 py-2 text-(length:--text-body) font-semibold mt-5.25;
@@ -139,10 +139,10 @@
     background: linear-gradient(90deg, var(--color-tone-amber-400), var(--color-tone-amber-500));
   }
   .xp-next-label {
-    @apply text-(length:--text-label) text-ink-soft mt-3.25;
+    @apply text-(length:--text-label) text-ink-muted mt-3.25;
   }
   .xp-level-card {
-    @apply bg-glass/80 backdrop-blur-[8px] border border-line-cool rounded-card py-8.5 px-5.25 text-center transition-[border-color,transform] duration-150;
+    @apply bg-surface-card/80 backdrop-blur-[8px] border border-line rounded-card py-8.5 px-5.25 text-center transition-[border-color,transform] duration-150;
   }
   .xp-level-card.current {
     @apply border-tone-yellow-300 -translate-y-1;
@@ -156,10 +156,10 @@
     @apply text-(length:--text-body) font-bold;
   }
   .xp-level-thresh {
-    @apply text-(length:--text-caption) text-ink-soft mt-1;
+    @apply text-(length:--text-caption) text-ink-muted mt-1;
   }
   .xp-hist-item {
-    @apply flex items-center gap-7.5 py-6.5 px-9 bg-glass/80 backdrop-blur-[8px] border border-line-cool rounded-lg mb-compact no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
+    @apply flex items-center gap-7.5 py-6.5 px-9 bg-surface-card/80 backdrop-blur-[8px] border border-line rounded-lg mb-compact no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
   }
   .xp-hist-item:hover {
     @apply border-tone-yellow-300 translate-x-1.5;
@@ -180,7 +180,7 @@
     @apply text-(length:--text-body) font-semibold truncate;
   }
   .xp-hist-source {
-    @apply text-(length:--text-label) text-ink-soft mt-px;
+    @apply text-(length:--text-label) text-ink-muted mt-px;
   }
   .xp-hist-amount {
     @apply text-(length:--text-lede) font-extrabold whitespace-nowrap bg-clip-text;
@@ -189,7 +189,7 @@
     -webkit-text-fill-color: transparent;
   }
   .xp-empty {
-    @apply text-center text-ink-soft py-25.5 text-(length:--text-lede);
+    @apply text-center text-ink-muted py-25.5 text-(length:--text-lede);
   }
   .xp-levels {
     @apply grid grid-cols-3 gap-5.25 mb-12.75 sm:grid-cols-5;
@@ -197,20 +197,20 @@
 
   /* ── Paths page ── */
   .path-list-card {
-    @apply rounded-card border bg-glass/80 backdrop-blur-[8px] cursor-pointer overflow-hidden transition-[box-shadow,transform,border-color] duration-[130ms];
+    @apply rounded-card border bg-surface-card/80 backdrop-blur-[8px] cursor-pointer overflow-hidden transition-[box-shadow,transform,border-color] duration-[130ms];
     border-color: var(--p-a25, var(--color-line));
   }
   .path-list-card:hover {
     @apply -translate-y-1;
     box-shadow: var(--shadow-md);
-    border-color: var(--p-accent, var(--color-blue));
+    border-color: var(--p-accent, var(--color-info));
   }
   .path-list-banner {
-    @apply py-10.5 px-12.75 flex items-center gap-default bg-glass;
+    @apply py-10.5 px-12.75 flex items-center gap-default bg-surface-card;
   }
   .path-list-icon {
     @apply w-29.75 h-29.75 rounded-lg flex items-center justify-center text-(length:--text-display) shrink-0;
-    background: var(--p-icon-bg, var(--color-fill));
+    background: var(--p-icon-bg, var(--color-surface-inset));
   }
   .path-list-body {
     @apply flex-1 min-w-0;
@@ -223,19 +223,19 @@
   }
   .path-list-pct {
     @apply text-(length:--text-headline) font-extrabold shrink-0;
-    color: var(--p-accent, var(--color-blue));
+    color: var(--p-accent, var(--color-info));
   }
   .path-list-chevron {
     @apply text-(length:--text-title) ml-2 shrink-0 opacity-25;
-    color: var(--p-accent, var(--color-blue));
+    color: var(--p-accent, var(--color-info));
   }
   .path-list-progress {
     @apply h-4.25;
-    background: var(--p-a12, var(--color-fill));
+    background: var(--p-a12, var(--color-surface-inset));
   }
   .path-list-progress-fill {
     @apply h-full transition-[width] duration-[400ms] w-0;
-    background: var(--p-accent, var(--color-blue));
+    background: var(--p-accent, var(--color-info));
   }
   /* Palette CSS variables (5 accent colors for path cards) */
   .path-palette-0 {
@@ -281,16 +281,16 @@
     @apply bg-tone-red-100 text-tone-red-700;
   }
   .detail-back {
-    @apply inline-flex items-center gap-3.25 text-(length:--text-body) font-semibold text-blue cursor-pointer mb-10.5 bg-transparent border-0 p-0 hover:underline;
+    @apply inline-flex items-center gap-3.25 text-(length:--text-body) font-semibold text-info cursor-pointer mb-10.5 bg-transparent border-0 p-0 hover:underline;
   }
   .detail-title {
     @apply text-(length:--text-title) font-bold;
   }
   .detail-desc {
-    @apply text-(length:--text-body) text-ink-soft mt-2 leading-[1.45];
+    @apply text-(length:--text-body) text-ink-muted mt-2 leading-[1.45];
   }
   .detail-prog {
-    @apply flex items-center gap-5.25 mt-6.5 py-5.25 px-7.5 bg-fill rounded text-(length:--text-body) text-ink-soft;
+    @apply flex items-center gap-5.25 mt-6.5 py-5.25 px-7.5 bg-surface-inset rounded text-(length:--text-body) text-ink-muted;
   }
   .detail-prog-pct {
     @apply font-bold text-base;
@@ -304,7 +304,7 @@
 
   /* ── Skills page ── */
   .ms-card {
-    @apply border border-line rounded-card bg-glass/80 backdrop-blur-[8px] px-9 pt-9 pb-7.5 flex flex-col gap-5.25 no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
+    @apply border border-line rounded-card bg-surface-card/80 backdrop-blur-[8px] px-9 pt-9 pb-7.5 flex flex-col gap-5.25 no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
   }
   .ms-card:hover {
     @apply border-indigo-light -translate-y-1;
@@ -340,7 +340,7 @@
     @apply bg-tone-amber-100 text-tone-amber-800;
   }
   .level-inprogress {
-    @apply bg-fill text-tone-slate-500;
+    @apply bg-surface-inset text-tone-slate-500;
   }
   .ms-progress-wrap {
     @apply flex items-center gap-compact mt-1;
@@ -349,7 +349,7 @@
     @apply flex-1 h-2.75 bg-line rounded overflow-hidden;
   }
   .ms-progress-fill {
-    @apply h-full bg-blue rounded transition-[width] duration-[400ms] w-0;
+    @apply h-full bg-info rounded transition-[width] duration-[400ms] w-0;
   }
   .ms-progress-fill.fill-maitre {
     @apply bg-tone-amber-600;
@@ -358,15 +358,15 @@
     @apply bg-tone-slate-400;
   }
   .ms-progress-label {
-    @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap shrink-0;
+    @apply text-(length:--text-caption) text-ink-muted whitespace-nowrap shrink-0;
   }
   .ms-cta {
-    @apply text-(length:--text-label) text-blue font-semibold;
+    @apply text-(length:--text-label) text-info font-semibold;
   }
 
   /* ── Groups page ── */
   .mg-card {
-    @apply bg-glass/80 backdrop-blur-[8px] border border-line-cool rounded-card p-12.75 transition-[box-shadow,transform] duration-200;
+    @apply bg-surface-card/80 backdrop-blur-[8px] border border-line rounded-card p-12.75 transition-[box-shadow,transform] duration-200;
   }
   .mg-card:hover {
     @apply -translate-y-1;
@@ -388,7 +388,7 @@
     @apply font-bold text-(length:--text-title);
   }
   .mg-source {
-    @apply text-(length:--text-body) text-ink-soft mt-1;
+    @apply text-(length:--text-body) text-ink-muted mt-1;
   }
   .mg-role-badge {
     @apply ml-auto text-(length:--text-caption) font-bold py-1.5 px-5.25 rounded-full shrink-0;
@@ -400,10 +400,10 @@
     @apply bg-tone-orange-100 text-tone-orange-700;
   }
   .mg-role-student {
-    @apply bg-tone-blue-100 text-tone-blue-700;
+    @apply bg-info-soft text-info-ink;
   }
   .mg-courses-label {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[.06em] text-ink-soft mb-5.25;
+    @apply text-(length:--text-caption) font-bold uppercase tracking-[.06em] text-ink-muted mb-5.25;
   }
   .mg-course-link {
     @apply flex items-center gap-5.25 no-underline text-inherit py-5.25 px-6.5 rounded bg-tone-slate-50 border-thin border-line mb-compact transition-[background,border-color] duration-150;
@@ -418,7 +418,7 @@
     @apply text-(length:--text-body) font-medium;
   }
   .mg-empty-card {
-    @apply col-span-full text-center py-29.75 px-12.75 bg-glass/80 border border-dashed border-tone-slate-300 rounded-card text-ink-soft;
+    @apply col-span-full text-center py-29.75 px-12.75 bg-surface-card/80 border border-dashed border-tone-slate-300 rounded-card text-ink-muted;
   }
 
   /* ── Skills detail page ────────────────────────────────────────────── */
@@ -432,7 +432,7 @@
     }
   }
   .skill-back {
-    @apply inline-flex items-center gap-3.25 text-(length:--text-body) font-semibold text-blue cursor-pointer mb-12.75 no-underline bg-none border-0 p-0;
+    @apply inline-flex items-center gap-3.25 text-(length:--text-body) font-semibold text-info cursor-pointer mb-12.75 no-underline bg-none border-0 p-0;
   }
   .skill-back:hover {
     @apply underline;
@@ -441,7 +441,7 @@
     @apply inline-flex items-center gap-3.25 font-bold text-(length:--text-lede) mb-6.5 bg-tone-purple-100 text-purple py-3.25 px-7.5 rounded-lg;
   }
   .skill-prog {
-    @apply flex items-center gap-5.25 mt-6.5 pt-6.5 pr-8.5 pb-6.5 pl-8.5 text-(length:--text-body) text-ink-soft bg-glass/80 border border-line-cool rounded-lg;
+    @apply flex items-center gap-5.25 mt-6.5 pt-6.5 pr-8.5 pb-6.5 pl-8.5 text-(length:--text-body) text-ink-muted bg-surface-card/80 border border-line rounded-lg;
     backdrop-filter: blur(8px);
   }
   .skill-prog-pct {
@@ -451,13 +451,13 @@
     @apply mt-17;
   }
   .level-section-title {
-    @apply text-(length:--text-label) font-bold uppercase tracking-[0.07em] text-ink-soft mb-6.5 flex items-center gap-compact;
+    @apply text-(length:--text-label) font-bold uppercase tracking-[0.07em] text-ink-muted mb-6.5 flex items-center gap-compact;
   }
   .level-section-title::after {
     content: "";
     flex: 1;
     height: calc(var(--spacing) * 0.5);
-    background: var(--color-line-cool);
+    background: var(--color-line);
   }
   .sk-courses-grid {
     @apply grid gap-default;
@@ -465,7 +465,7 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
   .sk-card {
-    @apply no-underline text-inherit flex flex-col gap-compact bg-glass/80 border border-line-cool rounded-card py-9 px-10.5;
+    @apply no-underline text-inherit flex flex-col gap-compact bg-surface-card/80 border border-line rounded-card py-9 px-10.5;
     backdrop-filter: blur(8px);
     transition:
       box-shadow 0.15s,
@@ -491,13 +491,13 @@
     @apply text-base font-bold text-ink;
   }
   .sk-card-desc {
-    @apply text-(length:--text-body) text-ink-soft leading-[1.5];
+    @apply text-(length:--text-body) text-ink-muted leading-[1.5];
   }
   .sk-card-meta {
     @apply flex gap-compact flex-wrap items-center mt-1;
   }
   .sk-modules-hint {
-    @apply text-(length:--text-label) text-ink-soft;
+    @apply text-(length:--text-label) text-ink-muted;
   }
   .badge-diff {
     @apply text-(length:--text-caption) font-bold py-px px-4.25 rounded-lg;
@@ -512,7 +512,7 @@
     @apply bg-tone-red-100 text-tone-red-700;
   }
   .diff-default {
-    @apply bg-fill text-ink-soft;
+    @apply bg-surface-inset text-ink-muted;
   }
   .badge-status {
     @apply text-(length:--text-caption) font-bold py-px px-4.25 rounded-lg;
@@ -521,7 +521,7 @@
     @apply bg-tone-green-100 text-tone-green-700;
   }
   .badge-ongoing {
-    @apply bg-tone-blue-100 text-tone-blue-700;
+    @apply bg-info-soft text-info-ink;
   }
   .cc-progress-wrap {
     @apply flex items-center gap-compact mt-1;
@@ -530,16 +530,16 @@
     @apply flex-1 h-2 bg-line rounded overflow-hidden;
   }
   .cc-progress-fill {
-    @apply h-full w-0 bg-blue rounded;
+    @apply h-full w-0 bg-info rounded;
   }
   .cc-progress-label {
-    @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap;
+    @apply text-(length:--text-caption) text-ink-muted whitespace-nowrap;
   }
   .cc-cta {
-    @apply text-(length:--text-label) font-semibold text-blue mt-1;
+    @apply text-(length:--text-label) font-semibold text-info mt-1;
   }
   .skill-empty {
-    @apply text-center py-29.75 px-12.75 text-ink-soft;
+    @apply text-center py-29.75 px-12.75 text-ink-muted;
   }
 
   /* ── User profile page ─────────────────────────────────────────────── */
@@ -548,18 +548,18 @@
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .up-back {
-    @apply inline-flex items-center gap-3.25 mb-9 text-(length:--text-body) font-semibold text-blue no-underline;
+    @apply inline-flex items-center gap-3.25 mb-9 text-(length:--text-body) font-semibold text-info no-underline;
   }
   .up-back:hover {
     @apply underline;
   }
   .up-header {
-    @apply flex items-center gap-10.5 mb-17 p-12.75 border border-line-cool rounded-lg bg-glass/80;
+    @apply flex items-center gap-10.5 mb-17 p-12.75 border border-line rounded-lg bg-surface-card/80;
     backdrop-filter: blur(8px);
   }
   .up-avatar {
-    @apply w-36 h-36 rounded-full flex items-center justify-center text-(length:--text-display) font-bold text-blue shrink-0 overflow-hidden;
-    background: linear-gradient(135deg, var(--blue-soft), var(--color-blue-mist));
+    @apply w-36 h-36 rounded-full flex items-center justify-center text-(length:--text-display) font-bold text-info shrink-0 overflow-hidden;
+    background: linear-gradient(135deg, var(--color-info-soft), var(--color-blue-mist));
   }
   .up-avatar img {
     @apply w-full h-full object-cover;
@@ -571,17 +571,17 @@
     -webkit-text-fill-color: transparent;
   }
   .up-subtitle {
-    @apply text-(length:--text-body) text-ink-soft mt-1;
+    @apply text-(length:--text-body) text-ink-muted mt-1;
   }
   .up-section-title {
-    @apply text-(length:--text-label) font-semibold mb-default text-ink-soft uppercase tracking-[0.05em];
+    @apply text-(length:--text-label) font-semibold mb-default text-ink-muted uppercase tracking-[0.05em];
   }
   .up-grid {
     @apply grid gap-default;
     grid-template-columns: repeat(3, 1fr);
   }
   .up-card {
-    @apply flex flex-col items-center gap-5.25 text-center no-underline text-inherit border border-tone-green-500/20 rounded-card bg-glass/80 pt-10.5 px-8.5 pb-8.5;
+    @apply flex flex-col items-center gap-5.25 text-center no-underline text-inherit border border-tone-green-500/20 rounded-card bg-surface-card/80 pt-10.5 px-8.5 pb-8.5;
     backdrop-filter: blur(8px);
     transition:
       box-shadow 0.15s,
@@ -599,13 +599,13 @@
     @apply font-bold text-(length:--text-lede);
   }
   .up-card-course {
-    @apply text-(length:--text-label) text-ink-soft;
+    @apply text-(length:--text-label) text-ink-muted;
   }
   .up-card-earners {
     @apply text-(length:--text-caption) mt-auto text-tone-green-600 bg-tint-green border-thin border-tone-green-500/20 rounded-lg py-px px-4.75;
   }
   .up-empty {
-    @apply text-center py-25.5 px-12.75 text-ink-soft text-(length:--text-lede);
+    @apply text-center py-25.5 px-12.75 text-ink-muted text-(length:--text-lede);
   }
   @media (max-width: 768px) {
     .up-grid {
@@ -627,33 +627,33 @@
 
 /* ── Gamification dark mode ───────────────────────────────────────────── */
 :root.dark .lb-row {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
 :root.dark .lb-avatar {
-  background: var(--color-blue-soft);
+  background: var(--color-info-soft);
 }
 
 :root.dark .mb-card {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 15%, transparent);
 }
 :root.dark .mb-card-icon {
-  background: var(--color-good-soft);
+  background: var(--color-success-soft);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
   box-shadow: var(--shadow-success);
 }
 :root.dark .mb-card-earned-by {
-  background: var(--color-good-soft);
+  background: var(--color-success-soft);
   color: var(--color-tone-green-400);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
 }
 :root.dark .mb-card-locked {
-  background: color-mix(in srgb, var(--color-paper) 60%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 60%, transparent);
 }
 
 :root.dark .xp-hero {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
 :root.dark .xp-orb {
@@ -661,23 +661,23 @@
   border-color: var(--color-tone-amber-800);
 }
 :root.dark .xp-level-chip {
-  background: var(--color-orange-soft);
+  background: var(--color-warning-soft);
   color: var(--color-tone-amber-400);
   border-color: var(--color-tone-amber-800);
 }
 :root.dark .xp-progress-bar {
-  background: var(--color-orange-soft);
+  background: var(--color-warning-soft);
 }
 :root.dark .xp-level-card {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
 :root.dark .xp-level-card.current {
-  background: var(--color-orange-soft);
+  background: var(--color-warning-soft);
   border-color: var(--color-tone-amber-800);
 }
 :root.dark .xp-hist-item {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
 :root.dark .xp-hist-icon {
@@ -685,30 +685,30 @@
   border-color: color-mix(in srgb, var(--color-tone-amber-300) 15%, transparent);
 }
 :root.dark .xp-hist-icon-inprogress {
-  background: var(--color-blue-soft);
+  background: var(--color-info-soft);
   border-color: color-mix(in srgb, var(--color-tone-indigo-500) 20%, transparent);
 }
 
 :root.dark .path-list-card {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
 }
 :root.dark .path-list-banner {
-  background: var(--color-paper);
+  background: var(--color-surface-card);
 }
 :root.dark .path-palette-0 { --p-icon-bg: var(--color-good-night); }
 :root.dark .path-palette-1 { --p-icon-bg: var(--color-purple-soft); }
-:root.dark .path-palette-2 { --p-icon-bg: var(--color-blue-soft); }
+:root.dark .path-palette-2 { --p-icon-bg: var(--color-info-soft); }
 :root.dark .path-palette-3 { --p-icon-bg: var(--color-pink-night); }
-:root.dark .path-palette-4 { --p-icon-bg: var(--color-orange-soft); }
+:root.dark .path-palette-4 { --p-icon-bg: var(--color-warning-soft); }
 
-:root.dark .level-beginner    { background: var(--color-good-soft);   color: var(--color-tone-green-400); }
-:root.dark .level-intermediate { background: var(--color-orange-soft); color: var(--color-tone-amber-400); }
-:root.dark .level-advanced     { background: var(--color-bad-soft);    color: var(--color-tone-red-400); }
-:root.dark .level-maitre       { background: var(--color-orange-soft); color: var(--color-tone-amber-500); }
-:root.dark .level-inprogress   { background: var(--color-fill);        color: var(--color-ink-soft); }
+:root.dark .level-beginner    { background: var(--color-success-soft);   color: var(--color-tone-green-400); }
+:root.dark .level-intermediate { background: var(--color-warning-soft); color: var(--color-tone-amber-400); }
+:root.dark .level-advanced     { background: var(--color-danger-soft);    color: var(--color-tone-red-400); }
+:root.dark .level-maitre       { background: var(--color-warning-soft); color: var(--color-tone-amber-500); }
+:root.dark .level-inprogress   { background: var(--color-surface-inset);        color: var(--color-ink-muted); }
 
 :root.dark .ms-card {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
 }
 :root.dark .ms-card.card-maitre {
   background: color-mix(in srgb, var(--color-orange-night) 80%, transparent);
@@ -716,63 +716,61 @@
 }
 
 :root.dark .mg-card {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
-:root.dark .mg-course-link { background: var(--color-fill); }
+:root.dark .mg-course-link { background: var(--color-surface-inset); }
 :root.dark .mg-course-link:hover {
-  background: var(--color-blue-soft);
+  background: var(--color-info-soft);
   border-color: color-mix(in srgb, var(--color-indigo-light) 25%, transparent);
 }
-:root.dark .mg-icon.local  { background: var(--color-blue-soft); }
-:root.dark .mg-icon.remote { background: var(--color-good-soft); }
-:root.dark .mg-role-admin   { background: var(--color-bad-soft);    color: var(--color-tone-red-400); }
-:root.dark .mg-role-manager { background: var(--color-orange-soft); color: var(--color-tone-orange-400); }
-:root.dark .mg-role-student { background: var(--color-blue-soft);   color: var(--color-tone-blue-400); }
+:root.dark .mg-icon.local  { background: var(--color-info-soft); }
+:root.dark .mg-icon.remote { background: var(--color-success-soft); }
+:root.dark .mg-role-admin   { background: var(--color-danger-soft);    color: var(--color-tone-red-400); }
+:root.dark .mg-role-manager { background: var(--color-warning-soft); color: var(--color-tone-orange-400); }
 :root.dark .mg-empty-card {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
 
-:root.dark .skill-outer { background: var(--color-page); }
+:root.dark .skill-outer { background: var(--color-surface-page); }
 :root.dark .skill-chip {
   background: var(--color-purple-soft);
   color: var(--color-tone-violet-400);
 }
 :root.dark .skill-prog {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
 :root.dark .level-section-title::after { background: var(--color-line); }
 :root.dark .sk-card {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
 :root.dark .sk-card.card-done {
-  background: color-mix(in srgb, var(--color-good-soft) 80%, transparent);
+  background: color-mix(in srgb, var(--color-success-soft) 80%, transparent);
   border-color: var(--color-tone-green-800);
 }
-:root.dark .diff-beginner    { background: var(--color-good-soft);   color: var(--color-tone-green-400); }
-:root.dark .diff-intermediate { background: var(--color-orange-soft); color: var(--color-tone-amber-400); }
-:root.dark .diff-advanced     { background: var(--color-bad-soft);    color: var(--color-tone-red-400); }
-:root.dark .badge-done   { background: var(--color-good-soft);  color: var(--color-tone-green-400); }
-:root.dark .badge-ongoing { background: var(--color-blue-soft); color: var(--color-tone-blue-400); }
+:root.dark .diff-beginner    { background: var(--color-success-soft);   color: var(--color-tone-green-400); }
+:root.dark .diff-intermediate { background: var(--color-warning-soft); color: var(--color-tone-amber-400); }
+:root.dark .diff-advanced     { background: var(--color-danger-soft);    color: var(--color-tone-red-400); }
+:root.dark .badge-done   { background: var(--color-success-soft);  color: var(--color-tone-green-400); }
 
-:root.dark .up-outer { background: var(--color-page); }
+:root.dark .up-outer { background: var(--color-surface-page); }
 :root.dark .up-header {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: var(--color-line);
 }
 :root.dark .up-card {
-  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 12%, transparent);
 }
 :root.dark .up-card-icon {
-  background: var(--color-good-soft);
+  background: var(--color-success-soft);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
 }
 :root.dark .up-card-earners {
-  background: var(--color-good-soft);
+  background: var(--color-success-soft);
   color: var(--color-tone-green-400);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
 }

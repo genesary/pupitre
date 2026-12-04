@@ -69,7 +69,7 @@ function EditUserModal({ user, isSelf, onClose }: { user: ScopeUser; isSelf: boo
           <label className="label flex items-center gap-compact cursor-pointer">
             <input
               type="checkbox"
-              className="w-8.5 h-8.5 accent-blue"
+              className="w-8.5 h-8.5 accent-info"
               checked={active}
               disabled={isSelf}
               onChange={(event) => setActive(event.target.checked)}
@@ -199,7 +199,7 @@ export function AdminUsers() {
                 </td>
               </tr>
             ) : users.isError ? (
-              message(`Erreur : ${users.error.message}`, 'text-bad')
+              message(`Erreur : ${users.error.message}`, 'text-danger')
             ) : shown.length === 0 ? (
               message('Aucun utilisateur trouvé')
             ) : (

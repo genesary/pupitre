@@ -206,7 +206,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
             <MarkdownContent html={rendered.html} />
           ) : (
             <div className="prose">
-              <p className="text-ink-soft">Aucun contenu disponible.</p>
+              <p className="text-ink-muted">Aucun contenu disponible.</p>
             </div>
           )}
 
@@ -268,7 +268,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
         <div className="floating-prog-bar">
           <div className="floating-prog-fill" style={{ width: `${pct}%` }} />
         </div>
-        <span className="text-(length:--text-label) text-ink-soft">
+        <span className="text-(length:--text-label) text-ink-muted">
           {completed}/{total}
         </span>
       </div>

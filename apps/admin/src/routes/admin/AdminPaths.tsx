@@ -148,7 +148,7 @@ function Members({ draft, onChange }: { draft: Draft; onChange: (draft: Draft) =
                       </span>
                     )}
                   </div>
-                  {course && <div className="text-(length:--text-caption) text-ink-soft mt-1 font-mono">{member}</div>}
+                  {course && <div className="text-(length:--text-caption) text-ink-muted mt-1 font-mono">{member}</div>}
                 </div>
                 <div className="mod-actions">
                   <button type="button" className="link-btn red" onClick={() => setList(list.filter((_, i) => i !== index))}>
@@ -228,7 +228,7 @@ function NewPathPanel({ onClose }: { onClose: () => void }) {
       <div className="draft-grid">
         <div>
           <label className="label" htmlFor="d-slug">
-            Slug <span className="text-bad">*</span>
+            Slug <span className="text-danger">*</span>
           </label>
           <input
             className="input font-mono"
@@ -244,7 +244,7 @@ function NewPathPanel({ onClose }: { onClose: () => void }) {
         </div>
         <div>
           <label className="label" htmlFor="d-title">
-            Titre <span className="text-bad">*</span>
+            Titre <span className="text-danger">*</span>
           </label>
           <input
             className="input"
@@ -299,7 +299,7 @@ function PathEditor({ slug, onClose }: { slug: string; onClose: () => void }) {
     onError: (e) => toast.error(e.message || 'Erreur'),
   });
 
-  if (definition.isError) return <p className="text-bad p-8.5">{definition.error.message}</p>;
+  if (definition.isError) return <p className="text-danger p-8.5">{definition.error.message}</p>;
   if (!current) {
     return (
       <div className="course-inline-form">
@@ -321,7 +321,7 @@ function PathEditor({ slug, onClose }: { slug: string; onClose: () => void }) {
         </div>
         <div>
           <label className="label text-(length:--text-label)" htmlFor="pe-title">
-            Titre <span className="text-bad">*</span>
+            Titre <span className="text-danger">*</span>
           </label>
           <input
             className="input"
@@ -505,7 +505,7 @@ function Enrollments({ paths }: { paths: LearningPath[] }) {
               : enrollments.isPending
                 ? row('Chargement…')
                 : enrollments.isError
-                  ? row(`Erreur : ${enrollments.error.message}`, 'text-bad')
+                  ? row(`Erreur : ${enrollments.error.message}`, 'text-danger')
                   : list.length === 0
                     ? row('Aucun utilisateur inscrit à ce parcours')
                     : list.map((u) => {
@@ -614,9 +614,9 @@ export function AdminPaths() {
               <span className="text-soft text-sm">Chargement…</span>
             </div>
           ) : paths.isError ? (
-            <p className="text-bad p-12.75">{paths.error.message}</p>
+            <p className="text-danger p-12.75">{paths.error.message}</p>
           ) : shown.length === 0 ? (
-            <div className="card text-center p-21.25 text-ink-soft">
+            <div className="card text-center p-21.25 text-ink-muted">
               {all.length ? (
                 'Aucun parcours trouvé'
               ) : (

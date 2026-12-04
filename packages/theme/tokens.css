@@ -41,17 +41,6 @@
 
 @theme {
   /* Palette: colours with no role yet. */
-  --color-blue: #1b86f2;
-  --color-blue-deep: #1466c4;
-  --color-blue-soft: #e2f0fd;
-
-  --color-orange: #ff9d18;
-  --color-orange-soft: #fff3e0;
-
-  --color-good-soft: #dcf2e6;
-
-  --color-bad-soft: #fde8e7;
-
   --color-purple: #7c3aed;
   --color-purple-soft: #f3e8ff;
 
@@ -61,15 +50,11 @@
   --color-blue-light: #c8e4fd;
   --color-blue-bright: #64b5f9;
   --color-bad-deep: #c94040;
-  --color-line-cool: #e2e8f0;
-  --color-fill-cool: #e8ecf5;
   --color-ink-faint: #94a3b8;
   --color-shadow: #000000;
 
   /* Text on a soft background (badges, toasts): lighter in dark mode. */
   --color-good-bright: #4ade80;
-  --color-orange-text: #b86800;
-  --color-bad-text: var(--color-bad);
   --color-purple-text: var(--color-purple);
 
   /* Soft tints behind gradient pages and the side drawer, and their dark counterparts. */
@@ -82,8 +67,7 @@
   --color-thumb-night-from: #1a1f3a;
   --color-thumb-night-to: #1e1535;
 
-  /* Page background behind the drawing, and a cool shadow tint. */
-  --color-backdrop: #f7f9fc;
+  /* A cool shadow tint. */
   --color-shadow-cool: #1e293b;
 
   /* Leaderboard podium: gold, silver and bronze (avatar ring, avatar, step). */
@@ -113,8 +97,6 @@
   --color-code-bg: #1e2330;
 
   /* Text on a coloured background, half visible. */
-  --color-on-color-soft: rgb(255 255 255 / 0.53);
-  --color-scrim: #0f172a;
 
   /* Typography */
   --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
@@ -206,14 +188,14 @@
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
   --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.06);
-  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-blue) 12%, transparent);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-info) 12%, transparent);
   --shadow-card: var(--shadow-sm);
   /* Tinted by the theme colours: a card under the pointer, a success, a reward, an accent
      button, a side drawer, a card floating on the page (sign-in). */
   --shadow-hover: 0 6px 24px color-mix(in srgb, var(--color-indigo) 12%, transparent);
-  --shadow-success: 0 6px 24px color-mix(in srgb, var(--color-good) 15%, transparent);
+  --shadow-success: 0 6px 24px color-mix(in srgb, var(--color-success) 15%, transparent);
   --shadow-reward: 0 6px 24px color-mix(in srgb, var(--color-tone-amber-400) 20%, transparent);
-  --shadow-accent: 0 2px 10px color-mix(in srgb, var(--color-blue) 25%, transparent);
+  --shadow-accent: 0 2px 10px color-mix(in srgb, var(--color-primary) 25%, transparent);
   --shadow-drawer: 10px 0 48px color-mix(in srgb, var(--color-shadow) 30%, transparent);
   --shadow-float: 0 20px 50px -28px color-mix(in srgb, var(--color-shadow-blue) 45%, transparent);
 
@@ -289,21 +271,22 @@
   --color-admin-settings: #475569;
   --color-admin-monitoring: #14b8a6;
 
-  /* Learning path map (PathMap.tsx): steps by status, circle, road, names, progress. */
-  --color-map-completed: #bbf7d0;
-  --color-map-completed-text: #15803d;
-  --color-map-completed-badge: #dcfce7;
-  --color-map-available: #bfdbfe;
-  --color-map-available-text: #1d4ed8;
-  --color-map-available-badge: #dbeafe;
-  --color-map-locked: #f1f5f9;
-  --color-map-locked-text: #94a3b8;
-  --color-map-locked-badge: #f1f5f9;
-  --color-map-circle: #ffffff;
-  --color-map-road: #e2e8f0;
-  --color-map-name: #334155;
-  --color-map-progress: #93c5fd;
-  --color-map-progress-done: #4ade80;
+  /* Learning path map (PathMap.tsx): steps by status, circle, road, names, progress. On the
+     colour roles, so dark mode and a theme repaint the map too. */
+  --color-map-completed: color-mix(in srgb, var(--color-success) 25%, var(--color-surface-card));
+  --color-map-completed-text: var(--color-success-ink);
+  --color-map-completed-badge: var(--color-success-soft);
+  --color-map-available: color-mix(in srgb, var(--color-info) 25%, var(--color-surface-card));
+  --color-map-available-text: var(--color-info-ink);
+  --color-map-available-badge: var(--color-info-soft);
+  --color-map-locked: var(--color-surface-inset);
+  --color-map-locked-text: var(--color-ink-subtle);
+  --color-map-locked-badge: var(--color-surface-inset);
+  --color-map-circle: var(--color-surface-card);
+  --color-map-road: var(--color-line);
+  --color-map-name: var(--color-ink);
+  --color-map-progress: color-mix(in srgb, var(--color-info) 50%, var(--color-surface-card));
+  --color-map-progress-done: var(--color-success);
 
   /* Named shades of pupitre's own CSS (admin, learning, gamification). */
   --color-amber-night: #3a2800;
@@ -316,7 +299,6 @@
   --color-code-night: #1a1a2e;
   --color-cat-none: #888888;
   --color-cyan-pale: #e0f7fa;
-  --color-glass: #ffffff;
   --color-good-deep: #1f6e47;
   --color-good-night: #0d2218;
   --color-orange-night: #271a08;
@@ -386,7 +368,6 @@
   --color-tone-yellow-800: #854d0e;
 }
 
-
 /* ── Admonitions (admonitions.css) ─────────────────────────────────── */
 :root {
   --adm-note-bg: #f0f7ff;
@@ -424,7 +405,6 @@
   --adm-link-color: #0969da;
 }
 
-
 /* The colours shadcn components read (bg-background, text-muted-foreground…): pupitre's colours. Not
    `@theme inline`, which would copy the values at build time, out of reach of .dark and themes. */
 @theme {
@@ -439,11 +419,11 @@
   --color-secondary-foreground: var(--color-ink);
   --color-muted: var(--color-surface-inset);
   --color-muted-foreground: var(--color-ink-muted);
-  --color-accent: var(--color-blue-soft);
-  --color-accent-foreground: var(--color-blue-deep);
+  --color-accent: var(--color-info-soft);
+  --color-accent-foreground: var(--color-info-ink);
   --color-destructive: var(--color-danger);
   --color-destructive-foreground: var(--color-on-primary);
   --color-border: var(--color-line);
   --color-input: var(--color-line);
-  --color-ring: var(--color-blue);
+  --color-ring: var(--color-info);
 }

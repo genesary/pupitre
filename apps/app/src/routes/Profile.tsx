@@ -83,7 +83,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
           <div className="card-sm p-4.25 text-left shadow-(--shadow-md)">
             {icons.length > 0 ? (
               <>
-                <div className="text-(length:--text-caption) text-ink-soft mt-compact mb-2 px-4.25">Emoji de badge</div>
+                <div className="text-(length:--text-caption) text-ink-muted mt-compact mb-2 px-4.25">Emoji de badge</div>
                 <div className="flex flex-wrap gap-3.25 justify-center px-2 pb-2">
                   {icons.map((icon) => (
                     <button
@@ -100,7 +100,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
                 </div>
               </>
             ) : (
-              <p className="text-(length:--text-body) text-ink-soft px-4.25 py-3.25">
+              <p className="text-(length:--text-body) text-ink-muted px-4.25 py-3.25">
                 {badges.isPending ? 'Chargement…' : 'Obtenez des badges pour débloquer des avatars'}
               </p>
             )}
@@ -168,7 +168,7 @@ function AccountSection({ user, onSaved }: { user: UserPublic; onSaved: (user: U
               Annuler
             </button>
           </div>
-          {save.isError && <p className="text-bad text-(length:--text-body)">{save.error.message || 'Erreur lors de la sauvegarde'}</p>}
+          {save.isError && <p className="text-danger text-(length:--text-body)">{save.error.message || 'Erreur lors de la sauvegarde'}</p>}
         </form>
       ) : (
         <div className="stack gap-7">
@@ -182,7 +182,7 @@ function AccountSection({ user, onSaved }: { user: UserPublic; onSaved: (user: U
           </div>
           <div className="profile-field-row">
             <span className="text-soft text-sm pt-1">Bio</span>
-            <span className="text-(length:--text-lede) text-ink-soft whitespace-pre-line">{user.bio || '—'}</span>
+            <span className="text-(length:--text-lede) text-ink-muted whitespace-pre-line">{user.bio || '—'}</span>
           </div>
         </div>
       )}
@@ -244,7 +244,7 @@ export function Profile() {
           <div className="card-sm mb-default text-center p-10.5">
             <AvatarPicker user={user} onSaved={onSaved} />
             <div className="font-bold mb-1">{user.username}</div>
-            <div className="text-(length:--text-body) text-ink-soft">{user.email}</div>
+            <div className="text-(length:--text-body) text-ink-muted">{user.email}</div>
             <div className="mt-compact">
               {user.role === 'admin' && <span className="badge badge-red">Admin</span>}{' '}
               {providerLabel && <span className="badge badge-blue">{providerLabel}</span>}

@@ -34,7 +34,7 @@ export function MyBadges() {
       <div className="page-inner">
         <div className="mb-17">
           <h1 data-tour="page-title" className="page-title mb-2">Mes badges</h1>
-          <p className="text-(length:--text-lede) text-ink-soft">
+          <p className="text-(length:--text-lede) text-ink-muted">
             {pending || error
               ? 'Chargement…'
               : `${earned.length} ${plural(earned.length, 'badge')} obtenus sur ${available.length} disponibles`}

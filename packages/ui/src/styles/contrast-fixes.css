@@ -15,7 +15,7 @@
   border-style: dashed;
 }
 .mod-row.locked .mod-name {
-  color: var(--color-ink-soft);
+  color: var(--color-ink-muted);
 }
 /* pupitre's grey badge is 4.4:1 in light mode: just under AA. */
 .mod-row.locked .badge-gray {
@@ -29,7 +29,7 @@
 }
 /* The current page of a sidebar: blue on light blue was 3.2:1 (lesson modules, admin menu). */
 :root:not(.dark) .sidebar-link.active {
-  color: var(--color-blue-deep);
+  color: var(--color-info-ink);
 }
 :root.dark .sidebar-link.active {
   color: var(--fix-blue-ink);
@@ -66,11 +66,11 @@
     .session-card,
     .mu-table-wrap
   ) {
-  background-color: var(--color-paper);
+  background-color: var(--color-surface-card);
   backdrop-filter: none;
 }
 :root.dark .sk-card.card-done {
-  background-color: var(--color-good-soft);
+  background-color: var(--color-success-soft);
 }
 :root.dark .continue-hero {
   border-color: var(--color-line);
@@ -78,12 +78,12 @@
 
 /* Catalogue: the « Tout » chip and the in-person badge. */
 :root.dark .chip-reset {
-  background: var(--color-paper);
+  background: var(--color-surface-card);
   border-color: var(--color-line);
 }
 :root.dark .chip-reset.has-filter {
-  background: var(--color-blue-soft);
-  border-color: var(--color-blue);
+  background: var(--color-info-soft);
+  border-color: var(--color-info);
   color: var(--fix-blue-ink);
 }
 :root.dark .badge-inperson {
@@ -93,40 +93,40 @@
 
 /* Course page: the module rows and the in-person session cards. */
 :root.dark .mod-row {
-  background: var(--color-paper);
+  background: var(--color-surface-card);
   border-color: var(--color-line);
 }
 :root.dark .mod-row:hover {
-  background: var(--color-paper);
+  background: var(--color-surface-card);
   border-color: var(--fix-hover-border);
 }
 :root.dark .mod-row.current {
-  background: var(--color-blue-soft);
-  border-color: var(--color-blue);
+  background: var(--color-info-soft);
+  border-color: var(--color-info);
 }
 :root.dark .session-card-default {
-  background: var(--color-paper);
+  background: var(--color-surface-card);
   border-color: var(--color-line);
 }
 :root.dark .session-card-booked {
-  background: var(--color-good-soft);
+  background: var(--color-success-soft);
   border-color: var(--fix-good-border);
 }
 
 /* Agenda: the calendar, its top bar and the « Sessions à venir » panel. */
 :root.dark :is(.cal-area, .side-panel) {
-  background: var(--color-paper);
+  background: var(--color-surface-card);
   border-color: var(--color-line);
 }
 :root.dark :is(.cal-topbar, .side-header) {
-  background: var(--color-paper);
+  background: var(--color-surface-card);
   border-color: var(--color-line);
 }
 :root.dark :is(.cal-cell, .cal-dow-cell, .cal-dow-row) {
   border-color: var(--color-line);
 }
 :root.dark .ev-card {
-  background: var(--color-fill);
+  background: var(--color-surface-inset);
   border-color: var(--color-line);
 }
 :root.dark .ev-card:hover {
@@ -147,7 +147,7 @@
   background: var(--color-purple-soft);
 }
 :root.dark .link-btn.orange:hover {
-  background: var(--color-orange-soft);
+  background: var(--color-warning-soft);
 }
 :root.dark .info-box {
   color: var(--fix-blue-ink);

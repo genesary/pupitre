@@ -104,7 +104,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         {enrollments.isPending ? (
           spinner
         ) : enrollments.isError ? (
-          <p className="text-bad text-(length:--text-body)">{enrollments.error.message}</p>
+          <p className="text-danger text-(length:--text-body)">{enrollments.error.message}</p>
         ) : enrolledCourses.length === 0 ? (
           <p className="text-soft text-sm">Aucun cours inscrit.</p>
         ) : (
@@ -129,7 +129,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         {pathEnrollments.isPending ? (
           spinner
         ) : pathEnrollments.isError ? (
-          <p className="text-bad text-(length:--text-body)">{pathEnrollments.error.message}</p>
+          <p className="text-danger text-(length:--text-body)">{pathEnrollments.error.message}</p>
         ) : enrolledPaths.length === 0 ? (
           <p className="text-soft text-sm">Aucun parcours inscrit.</p>
         ) : (
@@ -304,7 +304,7 @@ export function ManagerUsers() {
               </tr>
             ) : visible.length === 0 ? (
               <tr>
-                <td colSpan={3} className="mu-empty-td text-ink-soft">
+                <td colSpan={3} className="mu-empty-td text-ink-muted">
                   {q ? 'Aucun membre ne correspond à la recherche' : `Aucun membre${where}`}
                 </td>
               </tr>

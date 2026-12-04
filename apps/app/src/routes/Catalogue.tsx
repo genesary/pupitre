@@ -29,7 +29,7 @@ import { brandIcon } from '@pupitre/ui/lib/branding';
 
 function SearchIcon() {
   return (
-    <svg className="size-7.5 absolute left-6.5 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+    <svg className="size-7.5 absolute left-6.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.35-4.35" />
     </svg>
@@ -186,7 +186,7 @@ export function Catalogue() {
                   aria-pressed={active}
                   onClick={() => toggleCategory(slug)}
                 >
-                  <span className="chip-dot" style={{ background: active ? 'var(--color-on-color-soft)' : color.dot }} />
+                  <span className={`chip-dot${active ? ' bg-on-primary/53' : ''}`} style={active ? undefined : { background: color.dot }} />
                   {categoryLabel(slug)}
                   <span className="chip-count">{all.filter((c) => c.category === slug).length}</span>
                 </button>

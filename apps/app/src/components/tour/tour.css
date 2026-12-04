@@ -1,3 +1,5 @@
+@reference '@pupitre/ui/globals.css';
+
 /* The guided tour: the bird's bubble
    and the spotlight, in pupitre's tokens. A new file, not one of the copied
    pupitre styles. */
@@ -9,7 +11,7 @@
   z-index: var(--z-index-modal);
 }
 .tour-layer.no-target {
-  background: color-mix(in srgb, var(--color-shadow) 45%, transparent);
+  @apply bg-surface-backdrop;
 }
 
 .tour-hole {
@@ -17,8 +19,9 @@
   border-radius: var(--radius);
   /* Not a shadow: the dimmed backdrop around the highlighted element, which a theme without
      shadows keeps. */
-  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-shadow) 45%, transparent);
-  outline: 2px solid var(--color-blue);
+  @apply shadow-[0_0_0_100vmax] shadow-surface-backdrop;
+  outline: 2px solid;
+  @apply outline-info;
   pointer-events: none;
   transition:
     top 600ms cubic-bezier(0.45, 0, 0.2, 1),
@@ -61,9 +64,10 @@
 }
 
 .tour-card {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  border: var(--border-width-thin) solid var(--color-line);
+  @apply bg-surface-card;
+  @apply text-ink;
+  border: var(--border-width-thin) solid;
+  @apply border-line;
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
   padding: calc(var(--spacing) * 8);
@@ -91,7 +95,7 @@
 }
 .tour-count {
   font-size: var(--text-label);
-  color: var(--color-ink-soft);
+  @apply text-ink-muted;
 }
 .tour-text {
   font-size: var(--text-lede);
@@ -112,7 +116,7 @@
   padding: 0;
   font: inherit;
   font-size: var(--text-body);
-  color: var(--color-ink-soft);
+  @apply text-ink-muted;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -121,7 +125,7 @@
   align-self: flex-start;
   background: none;
   border: 0;
-  color: var(--color-ink-soft);
+  @apply text-ink-muted;
   font-size: var(--text-title);
   line-height: 1;
   cursor: pointer;

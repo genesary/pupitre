@@ -58,7 +58,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
       </div>
     );
   }
-  if (definition.isError) return <p className="text-bad text-sm">{definition.error.message}</p>;
+  if (definition.isError) return <p className="text-danger text-sm">{definition.error.message}</p>;
 
   const list = order ?? modules;
 
@@ -102,7 +102,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
 
       {editing === 'new' && (
         <div className="mod-form">
-          <p className="text-(length:--text-label) font-bold text-blue mb-5.25">Nouveau module</p>
+          <p className="text-(length:--text-label) font-bold text-info mb-5.25">Nouveau module</p>
           <ModuleForm
             initial={EMPTY}
             isNew
@@ -135,7 +135,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
                   {module.src && <span className="badge badge-gray text-(length:--text-caption)">git</span>}
                 </div>
                 {module.src && (
-                  <div className="text-(length:--text-caption) text-ink-soft mt-1 font-mono">
+                  <div className="text-(length:--text-caption) text-ink-muted mt-1 font-mono">
                     {module.path ? `${module.path} · ` : ''}
                     {module.src} @ {module.ref || 'main'}
                   </div>

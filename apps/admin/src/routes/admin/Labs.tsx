@@ -23,8 +23,8 @@ export function Labs() {
   const learners = new Set(rows.map((r) => r.username)).size;
 
   const stats = [
-    { label: 'Total vérifications', value: rows.length, className: 'text-blue' },
-    { label: 'Labs validés', value: passed, className: 'text-good' },
+    { label: 'Total vérifications', value: rows.length, className: 'text-info' },
+    { label: 'Labs validés', value: passed, className: 'text-success' },
     { label: 'Taux de réussite', value: rows.length ? `${Math.round((passed / rows.length) * 100)}%` : '—', className: 'text-ink' },
     { label: 'Apprenants actifs', value: learners, className: 'text-ink' },
   ];
@@ -95,7 +95,7 @@ export function Labs() {
               </tr>
             ) : checks.isError ? (
               <tr>
-                <td colSpan={7} className="p-17 text-center text-bad">
+                <td colSpan={7} className="p-17 text-center text-danger">
                   Erreur : {checks.error.message}
                 </td>
               </tr>

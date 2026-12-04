@@ -24,7 +24,7 @@
     -webkit-text-fill-color: transparent;
   }
   .continue-hero {
-    @apply flex items-center gap-10.5 rounded-lg p-10.5 cursor-pointer mb-12.75 border border-line-cool bg-glass/80;
+    @apply flex items-center gap-10.5 rounded-lg p-10.5 cursor-pointer mb-12.75 border border-line bg-surface-card/80;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -58,10 +58,10 @@
     background: linear-gradient(90deg, var(--color-indigo), var(--color-purple));
   }
   .continue-sub {
-    @apply text-(length:--text-body) text-ink-soft;
+    @apply text-(length:--text-body) text-ink-muted;
   }
   .continue-btn {
-    @apply self-center shrink-0 rounded text-on-color font-semibold cursor-pointer whitespace-nowrap h-21.25 py-0 px-10.5 text-sm border-0;
+    @apply self-center shrink-0 rounded text-on-primary font-semibold cursor-pointer whitespace-nowrap h-21.25 py-0 px-10.5 text-sm border-0;
     background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));
     transition: opacity 0.12s;
   }
@@ -69,7 +69,7 @@
     @apply opacity-[0.88];
   }
   .cat-count-label {
-    @apply text-(length:--text-body) text-ink-soft ml-auto whitespace-nowrap;
+    @apply text-(length:--text-body) text-ink-muted ml-auto whitespace-nowrap;
   }
   .skill-filter-banner {
     @apply flex items-center gap-compact mb-4.75 font-semibold text-(length:--text-body) py-3.75 px-6.5 rounded bg-tone-violet-100 border border-purple text-tone-violet-800;
@@ -84,7 +84,7 @@
     @apply flex flex-wrap gap-3.75 mb-11.25 items-center;
   }
   .cat-chip {
-    @apply inline-flex items-center gap-2.75 rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none whitespace-nowrap text-ink-soft h-15 px-6.5 border border-line-cool bg-glass/80;
+    @apply inline-flex items-center gap-2.75 rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none whitespace-nowrap text-ink-muted h-15 px-6.5 border border-line bg-surface-card/80;
     backdrop-filter: blur(4px);
     transition: all 0.15s;
   }
@@ -98,13 +98,13 @@
     @apply font-bold text-(length:--text-caption) opacity-[0.55];
   }
   .cat-chip.active {
-    @apply text-on-color border-transparent;
+    @apply text-on-primary border-transparent;
   }
   .cat-chip.active .chip-count {
     @apply opacity-80;
   }
   .chip-reset {
-    @apply inline-flex items-center rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none text-ink-soft h-15 px-6.5 border border-line-cool bg-glass/80;
+    @apply inline-flex items-center rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none text-ink-muted h-15 px-6.5 border border-line bg-surface-card/80;
     backdrop-filter: blur(4px);
     transition: all 0.15s;
   }
@@ -112,7 +112,7 @@
     @apply border-indigo text-indigo bg-tone-blue-50;
   }
   .chip-reset.has-filter:hover {
-    @apply bg-indigo text-on-color;
+    @apply bg-indigo text-on-primary;
   }
   .courses-grid-lg {
     @apply grid gap-6.5;
@@ -146,8 +146,8 @@
     }
   }
   .rail-card {
-    @apply overflow-hidden cursor-pointer flex flex-col rounded-card border border-line-cool bg-glass/80;
-    border-top: var(--border-width-thick) solid var(--cat-color, var(--color-line-cool));
+    @apply overflow-hidden cursor-pointer flex flex-col rounded-card border border-line bg-surface-card/80;
+    border-top: var(--border-width-thick) solid var(--cat-color, var(--color-line));
     backdrop-filter: blur(8px);
     transition:
       box-shadow 0.15s,
@@ -169,7 +169,7 @@
     @apply w-full h-full object-cover;
   }
   .rail-card-cat {
-    @apply absolute inline-flex items-center gap-1.5 font-bold text-on-color whitespace-nowrap top-3.25 right-3.25 py-1 pr-3.75 pl-2.75 rounded-full text-(length:--text-micro) tracking-[0.01em];
+    @apply absolute inline-flex items-center gap-1.5 font-bold text-on-primary whitespace-nowrap top-3.25 right-3.25 py-1 pr-3.75 pl-2.75 rounded-full text-(length:--text-micro) tracking-[0.01em];
     background: var(--cat-color, var(--color-cat-none));
     box-shadow: var(--shadow-sm);
   }
@@ -186,10 +186,10 @@
     @apply flex items-center gap-2 flex-wrap mt-auto pt-2;
   }
   .rail-card-prog {
-    @apply bg-fill overflow-hidden mt-2 h-2 rounded-sm;
+    @apply bg-surface-inset overflow-hidden mt-2 h-2 rounded-sm;
   }
   .rail-card-prog-fill {
-    @apply h-full bg-blue rounded-sm;
+    @apply h-full bg-info rounded-sm;
   }
 
   /* ── Course detail page ──────────────────────────────────────────────── */
@@ -203,13 +203,13 @@
     grid-template-columns: 330px 1fr;
   }
   .course-sidebar {
-    @apply sticky top-34 h-view overflow-y-auto flex flex-col gap-default p-12.75 border-r-thin border-line-cool;
-    background: color-mix(in srgb, var(--color-glass) 75%, transparent);
+    @apply sticky top-34 h-view overflow-y-auto flex flex-col gap-default p-12.75 border-r-thin border-line;
+    background: color-mix(in srgb, var(--color-surface-card) 75%, transparent);
     backdrop-filter: blur(12px);
   }
   .course-thumb {
     @apply w-full rounded flex items-center justify-center text-(length:--text-jumbo) overflow-hidden shrink-0 h-80.25;
-    background: linear-gradient(135deg, var(--blue-soft), var(--color-blue-light));
+    background: linear-gradient(135deg, var(--color-info-soft), var(--color-blue-light));
   }
   .course-thumb img {
     @apply w-full h-full object-cover;
@@ -224,7 +224,7 @@
     @apply flex items-center justify-between mb-10.5;
   }
   .mod-row {
-    @apply flex items-center gap-7.5 rounded no-underline mb-compact py-7.5 px-9 text-inherit border border-line-cool bg-glass/80;
+    @apply flex items-center gap-7.5 rounded no-underline mb-compact py-7.5 px-9 text-inherit border border-line bg-surface-card/80;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -232,26 +232,26 @@
       box-shadow 0.15s;
   }
   .mod-row:hover {
-    @apply border-indigo-light bg-glass/93;
+    @apply border-indigo-light bg-surface-card/93;
     box-shadow: var(--shadow-hover);
   }
   .mod-row.current {
-    @apply border-blue bg-blue-soft;
+    @apply border-info bg-info-soft;
   }
   .mod-row.locked {
     @apply opacity-50 pointer-events-none;
   }
   .mod-icon {
-    @apply rounded-full bg-fill flex items-center justify-center text-base shrink-0 w-19 h-19;
+    @apply rounded-full bg-surface-inset flex items-center justify-center text-base shrink-0 w-19 h-19;
   }
   .mod-icon.quiz {
-    @apply bg-orange-soft;
+    @apply bg-warning-soft;
   }
   .mod-icon.lab {
-    @apply bg-blue-soft;
+    @apply bg-info-soft;
   }
   .mod-icon.done {
-    @apply bg-good-soft;
+    @apply bg-success-soft;
   }
   .mod-badges {
     @apply flex gap-2.75 flex-wrap;
@@ -279,7 +279,7 @@
       grid-template-columns: 1fr;
     }
     .course-sidebar {
-      @apply static h-auto gap-6.5 overflow-y-visible pt-10.5 px-8.5 pb-10.5 border-r-0 border-b-thin border-line-cool;
+      @apply static h-auto gap-6.5 overflow-y-visible pt-10.5 px-8.5 pb-10.5 border-r-0 border-b-thin border-line;
     }
     .course-thumb {
       @apply h-89.75;
@@ -296,7 +296,7 @@
     grid-template-columns: var(--container-sidebar) 1fr 210px;
   }
   .lesson-left {
-    @apply bg-paper sticky top-topbar h-view overflow-y-auto py-10.5 border-r-thin border-line;
+    @apply bg-surface-card sticky top-topbar h-view overflow-y-auto py-10.5 border-r-thin border-line;
   }
   .lesson-center {
     @apply w-full py-17 px-25.5;
@@ -320,7 +320,7 @@
     display: none !important;
   }
   .floating-mode-btn {
-    @apply fixed z-60 inline-flex items-center gap-3.75 font-semibold text-(length:--text-label) text-ink-soft bg-paper cursor-pointer whitespace-nowrap select-none left-12.75 bottom-12.75 h-17 py-0 px-7.5 rounded-full border border-line;
+    @apply fixed z-60 inline-flex items-center gap-3.75 font-semibold text-(length:--text-label) text-ink-muted bg-surface-card cursor-pointer whitespace-nowrap select-none left-12.75 bottom-12.75 h-17 py-0 px-7.5 rounded-full border border-line;
     box-shadow: var(--shadow-md);
     transition:
       border-color 0.14s,
@@ -329,28 +329,28 @@
       transform 0.12s;
   }
   .floating-mode-btn:hover {
-    @apply border-blue text-blue-deep;
+    @apply border-info text-info-ink;
     box-shadow: var(--shadow-md);
     transform: translateY(-1px);
   }
   body.focus-mode .floating-mode-btn {
-    @apply bg-blue-soft border-blue text-blue-deep;
+    @apply bg-info-soft border-info text-info-ink;
   }
   .floating-progress {
-    @apply hidden fixed z-50 bg-paper rounded-full items-center gap-5.25 text-(length:--text-body) text-ink-soft right-12.75 bottom-12.75 py-4.25 px-7.5 border border-line;
+    @apply hidden fixed z-50 bg-surface-card rounded-full items-center gap-5.25 text-(length:--text-body) text-ink-muted right-12.75 bottom-12.75 py-4.25 px-7.5 border border-line;
     box-shadow: var(--shadow-md);
   }
   body.focus-mode .floating-progress {
     @apply flex;
   }
   .floating-prog-bar {
-    @apply bg-fill overflow-hidden w-39.75 h-3.25 rounded-sm;
+    @apply bg-surface-inset overflow-hidden w-39.75 h-3.25 rounded-sm;
   }
   .floating-prog-fill {
-    @apply h-full bg-blue rounded-sm;
+    @apply h-full bg-info rounded-sm;
   }
   .mini-quiz-block {
-    @apply bg-blue-soft rounded-lg p-12.75 mt-17 border border-blue;
+    @apply bg-info-soft rounded-lg p-12.75 mt-17 border border-info;
   }
   .mini-quiz-header {
     @apply flex items-center gap-6.5 mb-10.5;
@@ -359,10 +359,10 @@
     @apply w-19 h-19 object-contain;
   }
   .mini-quiz-title {
-    @apply font-bold text-blue-deep text-(length:--text-lede);
+    @apply font-bold text-info-ink text-(length:--text-lede);
   }
   .mini-quiz-subtitle {
-    @apply text-(length:--text-body) text-ink-soft;
+    @apply text-(length:--text-body) text-ink-muted;
   }
   .nav-overlay {
     @apply hidden fixed inset-0 top-topbar bg-shadow/[0.38];
@@ -372,10 +372,10 @@
     @apply block;
   }
   .lesson-mobile-open {
-    @apply hidden items-center gap-3.25 rounded-lg bg-fill font-semibold text-(length:--text-body) text-ink-soft cursor-pointer mb-default whitespace-nowrap h-17 py-0 px-6.5 border border-line;
+    @apply hidden items-center gap-3.25 rounded-lg bg-surface-inset font-semibold text-(length:--text-body) text-ink-muted cursor-pointer mb-default whitespace-nowrap h-17 py-0 px-6.5 border border-line;
   }
   .lesson-mobile-open:hover {
-    @apply border-blue text-blue-deep;
+    @apply border-info text-info-ink;
   }
   @media (max-width: 900px) {
     .lesson-layout {
@@ -405,7 +405,7 @@
       grid-template-columns: 1fr;
     }
     .lesson-left {
-      @apply fixed bg-paper z-overlay pt-8.5 pb-8.5 w-131.75 h-view top-topbar -left-131.75 border-r-thin border-line;
+      @apply fixed bg-surface-card z-overlay pt-8.5 pb-8.5 w-131.75 h-view top-topbar -left-131.75 border-r-thin border-line;
       box-shadow: none;
       transition:
         left 0.22s ease,
@@ -431,20 +431,20 @@
     @apply flex flex-col gap-compact;
   }
   .quiz-option {
-    @apply flex items-center gap-6.5 rounded cursor-pointer text-sm bg-paper text-left w-full py-5.25 px-7.5 border border-line;
+    @apply flex items-center gap-6.5 rounded cursor-pointer text-sm bg-surface-card text-left w-full py-5.25 px-7.5 border border-line;
     transition: 0.12s;
   }
   .quiz-option:hover {
-    @apply border-blue bg-blue-soft;
+    @apply border-info bg-info-soft;
   }
   .quiz-option.selected {
-    @apply border-blue bg-blue-soft;
+    @apply border-info bg-info-soft;
   }
   .quiz-option.selected .radio-circle {
-    @apply border-blue;
+    @apply border-info;
   }
   .quiz-option.selected .radio-circle::after {
-    @apply bg-blue;
+    @apply bg-info;
   }
   .quiz-option:disabled {
     @apply opacity-50 cursor-not-allowed;
@@ -457,10 +457,10 @@
     @apply absolute inset-1.5 rounded-full bg-transparent;
   }
   .cooldown-banner {
-    @apply bg-orange-soft border-orange rounded text-(length:--text-body) mb-compact py-4.25 px-6.5 border-thin text-orange-text;
+    @apply bg-warning-soft border-warning rounded text-(length:--text-body) mb-compact py-4.25 px-6.5 border-thin text-warning-ink;
   }
   .order-item {
-    @apply flex items-center gap-5.25 rounded bg-paper cursor-grab select-none py-4.75 px-7.5 border border-line;
+    @apply flex items-center gap-5.25 rounded bg-surface-card cursor-grab select-none py-4.75 px-7.5 border border-line;
     transition:
       opacity 0.15s,
       border-color 0.12s,
@@ -475,20 +475,20 @@
     @apply opacity-[0.35];
   }
   .order-item.drag-over {
-    @apply border-blue bg-blue-soft;
+    @apply border-info bg-info-soft;
     box-shadow: var(--shadow-accent);
   }
   .drag-handle {
-    @apply text-ink-soft text-(length:--text-title) leading-none shrink-0 cursor-grab;
+    @apply text-ink-muted text-(length:--text-title) leading-none shrink-0 cursor-grab;
   }
   .order-move-btn {
-    @apply text-ink-soft bg-none border-0 cursor-pointer text-(length:--text-body) leading-none py-1 px-2.75 rounded;
+    @apply text-ink-muted bg-none border-0 cursor-pointer text-(length:--text-body) leading-none py-1 px-2.75 rounded;
     transition:
       background 0.1s,
       color 0.1s;
   }
   .order-move-btn:hover:not(:disabled) {
-    @apply bg-fill text-ink;
+    @apply bg-surface-inset text-ink;
   }
   .order-move-btn:disabled {
     @apply opacity-25 cursor-default;
@@ -506,75 +506,75 @@
     @apply sticky top-topbar h-view overflow-y-auto flex flex-col gap-7.5 py-12.75 px-11.25;
   }
   .palette-label {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft;
+    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-muted;
   }
   .palette-chips {
     @apply flex flex-wrap gap-3.25;
   }
   .palette-chip {
-    @apply rounded-full font-bold flex items-center justify-center border border-line bg-paper text-ink-soft cursor-pointer w-17 h-12.75 text-xs;
+    @apply rounded-full font-bold flex items-center justify-center border border-line bg-surface-card text-ink-muted cursor-pointer w-17 h-12.75 text-xs;
     transition: 0.12s;
   }
   .palette-chip:hover {
-    @apply border-blue text-blue-deep;
+    @apply border-info text-info-ink;
   }
   .palette-chip.answered {
-    @apply bg-good-soft border-good text-good-deep;
+    @apply bg-success-soft border-success text-good-deep;
   }
   .palette-chip.current {
-    @apply bg-blue-soft border-blue text-blue-deep;
+    @apply bg-info-soft border-info text-info-ink;
   }
   .palette-progress-wrap {
-    @apply bg-fill rounded flex flex-col gap-compact p-6.5;
+    @apply bg-surface-inset rounded flex flex-col gap-compact p-6.5;
   }
   .palette-progress-row {
-    @apply flex justify-between text-(length:--text-body) text-ink-soft;
+    @apply flex justify-between text-(length:--text-body) text-ink-muted;
   }
   .palette-progress-row span:last-child {
-    @apply text-blue-deep font-semibold;
+    @apply text-info-ink font-semibold;
   }
   .quiz-q-card {
-    @apply rounded-card bg-paper mb-10.5 py-11.25 px-12.75 border border-line scroll-mt-42.5;
+    @apply rounded-card bg-surface-card mb-10.5 py-11.25 px-12.75 border border-line scroll-mt-42.5;
   }
   .quiz-q-card.has-answer {
-    @apply border-good;
+    @apply border-success;
   }
   .quiz-q-header {
     @apply flex items-start gap-6.5 mb-default;
   }
   .qnum-chip {
-    @apply shrink-0 rounded-full font-bold bg-blue text-on-color flex items-center h-12.75 px-4.25 text-xs mt-1;
+    @apply shrink-0 rounded-full font-bold bg-primary text-on-primary flex items-center h-12.75 px-4.25 text-xs mt-1;
   }
   .quiz-q-text {
     @apply font-semibold text-(length:--text-lede) leading-[1.5];
   }
   .quiz-q-points {
-    @apply text-(length:--text-body) text-ink-soft whitespace-nowrap ml-auto shrink-0;
+    @apply text-(length:--text-body) text-ink-muted whitespace-nowrap ml-auto shrink-0;
   }
   .result-screen {
     @apply max-w-369.75 mx-auto pt-17 px-15 pb-42.5;
   }
   .result-hero {
-    @apply flex items-center gap-12.75 rounded-lg bg-good-soft border-good mb-12.75 py-12.75 px-15 border;
+    @apply flex items-center gap-12.75 rounded-lg bg-success-soft border-success mb-12.75 py-12.75 px-15 border;
   }
   .result-hero.fail {
-    @apply bg-bad-soft border-bad;
+    @apply bg-danger-soft border-danger;
   }
   .score-circle {
     /* 8 px today: 8/3 of the thick border width, so a theme that changes it scales the ring too. */
-    @apply rounded-full bg-paper flex flex-col items-center justify-center shrink-0 w-45.25 h-45.25 border-[length:calc(var(--border-width-thick)*8/3)] border-good;
+    @apply rounded-full bg-surface-card flex flex-col items-center justify-center shrink-0 w-45.25 h-45.25 border-[length:calc(var(--border-width-thick)*8/3)] border-success;
   }
   .score-circle.fail {
-    @apply border-bad;
+    @apply border-danger;
   }
   .score-num {
-    @apply text-(length:--text-title) font-bold text-good leading-none;
+    @apply text-(length:--text-title) font-bold text-success leading-none;
   }
   .score-circle.fail .score-num {
-    @apply text-bad;
+    @apply text-danger;
   }
   .score-den {
-    @apply text-(length:--text-caption) text-ink-soft;
+    @apply text-(length:--text-caption) text-ink-muted;
   }
   .result-review {
     @apply flex flex-col gap-5.25;
@@ -584,7 +584,7 @@
       @apply flex flex-col;
     }
     .quiz-palette {
-      @apply sticky top-topbar h-auto flex-row flex-wrap items-center gap-compact bg-paper z-10 py-6.5 px-8.5 order-[-1] border-l-0 border-b-thin border-line;
+      @apply sticky top-topbar h-auto flex-row flex-wrap items-center gap-compact bg-surface-card z-10 py-6.5 px-8.5 order-[-1] border-l-0 border-b-thin border-line;
     }
     .palette-chips {
       @apply max-w-none gap-2;
@@ -620,12 +620,12 @@
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .cal-area {
-    @apply flex-1 flex flex-col min-w-0 rounded-lg overflow-hidden border border-line-cool bg-glass/93;
+    @apply flex-1 flex flex-col min-w-0 rounded-lg overflow-hidden border border-line bg-surface-card/93;
     backdrop-filter: blur(12px);
     box-shadow: var(--shadow-hover);
   }
   .cal-topbar {
-    @apply flex items-center gap-default shrink-0 rounded-t-lg rounded-b-none py-7.5 px-10.5 border-b-thin border-line-cool bg-glass;
+    @apply flex items-center gap-default shrink-0 rounded-t-lg rounded-b-none py-7.5 px-10.5 border-b-thin border-line bg-surface-card;
   }
   .cal-topbar-title {
     @apply text-(length:--text-title) font-extrabold bg-clip-text;
@@ -640,7 +640,7 @@
     @apply bg-none rounded-lg cursor-pointer text-base text-ink flex items-center justify-center w-17 h-17 border border-line;
   }
   .cal-nav-btn:hover {
-    @apply bg-fill;
+    @apply bg-surface-inset;
   }
   .cal-month-lbl {
     @apply text-base font-semibold text-center uppercase min-w-70;
@@ -649,19 +649,19 @@
     @apply bg-none rounded-lg text-(length:--text-body) font-semibold cursor-pointer text-ink py-2 px-7.5 border border-line;
   }
   .cal-today-btn:hover {
-    @apply bg-fill;
+    @apply bg-surface-inset;
   }
   .cal-month-btn {
     @apply bg-none border-0 text-base font-semibold text-center cursor-pointer text-ink rounded-lg min-w-70 py-2 px-4.25;
   }
   .cal-month-btn:hover {
-    @apply bg-fill;
+    @apply bg-surface-inset;
   }
   .mp-wrap {
     @apply relative;
   }
   .mp-popup {
-    @apply hidden absolute bg-paper rounded-lg z-dropdown select-none p-7.5 w-130.25 border border-line top-[calc(100%+var(--spacing)*4)] left-1/2;
+    @apply hidden absolute bg-surface-card rounded-lg z-dropdown select-none p-7.5 w-130.25 border border-line top-[calc(100%+var(--spacing)*4)] left-1/2;
     transform: translateX(-50%);
     box-shadow: var(--shadow-lg);
   }
@@ -675,7 +675,7 @@
     @apply bg-none rounded-lg cursor-pointer text-base text-ink flex items-center justify-center w-15 h-15 border border-line;
   }
   .mp-year-btn:hover {
-    @apply bg-fill;
+    @apply bg-surface-inset;
   }
   .mp-year-lbl {
     @apply font-bold text-base;
@@ -688,17 +688,17 @@
     @apply bg-none rounded-lg font-medium cursor-pointer text-ink text-center uppercase py-3.75 px-2 text-(length:--text-body) border border-transparent;
   }
   .mp-month-btn:hover {
-    @apply bg-fill border-line;
+    @apply bg-surface-inset border-line;
   }
   .mp-month-btn.active {
-    @apply bg-blue text-on-color border-blue;
+    @apply bg-primary text-on-primary border-primary;
   }
   .cal-dow-row {
-    @apply grid shrink-0 border-b-thin border-line-soft bg-tint-blue-pale;
+    @apply grid shrink-0 border-b-thin border-line-subtle bg-tint-blue-pale;
     grid-template-columns: repeat(7, 1fr);
   }
   .cal-dow-cell {
-    @apply text-center font-bold text-ink-soft uppercase tracking-[0.06em] text-(length:--text-caption) py-4.25 px-0 border-r-thin border-line-soft;
+    @apply text-center font-bold text-ink-muted uppercase tracking-[0.06em] text-(length:--text-caption) py-4.25 px-0 border-r-thin border-line-subtle;
   }
   .cal-dow-cell:last-child {
     @apply border-r-0;
@@ -709,7 +709,7 @@
     grid-auto-rows: 1fr;
   }
   .cal-cell {
-    @apply flex flex-col gap-1.5 min-h-0 overflow-hidden cursor-default py-3.25 px-4.25 border-r-thin border-b-thin border-line-soft;
+    @apply flex flex-col gap-1.5 min-h-0 overflow-hidden cursor-default py-3.25 px-4.25 border-r-thin border-b-thin border-line-subtle;
   }
   .cal-cell:nth-child(7n) {
     @apply border-r-0;
@@ -733,33 +733,33 @@
     background: var(--color-blue-pale) !important;
   }
   .cal-day-num {
-    @apply text-(length:--text-body) font-medium text-ink-soft flex items-center justify-center rounded-full shrink-0 w-12.75 h-12.75;
+    @apply text-(length:--text-body) font-medium text-ink-muted flex items-center justify-center rounded-full shrink-0 w-12.75 h-12.75;
   }
   .cal-cell.today .cal-day-num {
-    @apply bg-blue text-on-color font-bold;
+    @apply bg-primary text-on-primary font-bold;
   }
   .cal-event-pill {
-    @apply text-on-color font-semibold whitespace-nowrap overflow-hidden text-ellipsis shrink-0 cursor-pointer rounded-md text-(length:--text-caption) py-1 px-3.75 bg-blue;
+    @apply text-on-primary font-semibold whitespace-nowrap overflow-hidden text-ellipsis shrink-0 cursor-pointer rounded-md text-(length:--text-caption) py-1 px-3.75 bg-primary;
   }
   .cal-event-pill:hover {
-    @apply bg-blue-deep;
+    @apply bg-primary/90;
   }
   .cal-event-pill.booked {
     @apply bg-tone-green-600;
   }
   .side-panel {
-    @apply shrink-0 rounded-lg flex flex-col overflow-hidden w-149.75 border border-line-cool bg-glass/93;
+    @apply shrink-0 rounded-lg flex flex-col overflow-hidden w-149.75 border border-line bg-surface-card/93;
     backdrop-filter: blur(12px);
     box-shadow: var(--shadow-hover);
   }
   .side-header {
-    @apply text-(length:--text-label) font-bold text-ink-soft uppercase tracking-[0.06em] shrink-0 rounded-t-lg rounded-b-none py-7.5 px-9 border-b-thin border-line-cool bg-glass;
+    @apply text-(length:--text-label) font-bold text-ink-muted uppercase tracking-[0.06em] shrink-0 rounded-t-lg rounded-b-none py-7.5 px-9 border-b-thin border-line bg-surface-card;
   }
   .side-body {
     @apply flex-1 overflow-y-auto py-7.5 px-8.5;
   }
   .ev-card {
-    @apply rounded-card mb-4.75 py-7.5 px-8.5 border border-line-cool bg-glass/80;
+    @apply rounded-card mb-4.75 py-7.5 px-8.5 border border-line bg-surface-card/80;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -780,10 +780,10 @@
     @apply font-bold text-sm mb-1;
   }
   .ev-title {
-    @apply text-(length:--text-body) text-ink-soft mb-compact;
+    @apply text-(length:--text-body) text-ink-muted mb-compact;
   }
   .ev-meta {
-    @apply text-(length:--text-label) text-ink-soft leading-[1.8] mb-4.75;
+    @apply text-(length:--text-label) text-ink-muted leading-[1.8] mb-4.75;
   }
   .ev-booked-badge {
     @apply text-(length:--text-label) font-semibold mb-compact text-tone-green-600;
@@ -792,7 +792,7 @@
     @apply flex gap-3.25 mt-3.25;
   }
   .no-sel {
-    @apply text-center text-ink-soft text-sm pt-21.25 px-8.5 pb-21.25;
+    @apply text-center text-ink-muted text-sm pt-21.25 px-8.5 pb-21.25;
   }
   .agenda-modal-overlay {
     @apply hidden fixed inset-0 z-overlay items-center justify-center bg-shadow/45;
@@ -801,7 +801,7 @@
     @apply flex;
   }
   .agenda-modal-box {
-    @apply bg-paper rounded-lg pt-15 px-15 pb-12.75 w-209.75 max-w-[calc(100vw-var(--spacing)*16)];
+    @apply bg-surface-card rounded-lg pt-15 px-15 pb-12.75 w-209.75 max-w-[calc(100vw-var(--spacing)*16)];
     box-shadow: var(--shadow-lg);
   }
   .modal-title {
@@ -811,22 +811,22 @@
     @apply mb-7.5;
   }
   .form-label {
-    @apply text-(length:--text-label) font-semibold text-ink-soft block mb-2 uppercase tracking-[0.04em];
+    @apply text-(length:--text-label) font-semibold text-ink-muted block mb-2 uppercase tracking-[0.04em];
   }
   .form-input {
-    @apply w-full rounded-lg text-sm bg-paper text-ink box-border py-4.25 px-4.75 border border-line;
+    @apply w-full rounded-lg text-sm bg-surface-card text-ink box-border py-4.25 px-4.75 border border-line;
   }
   .form-input:focus {
-    @apply outline-none border-blue;
+    @apply outline-none border-info;
   }
   .modal-actions {
     @apply flex gap-5.25 mt-10.5 justify-end;
   }
   .btn-new-session {
-    @apply ml-auto bg-blue text-on-color border-0 rounded-lg text-(length:--text-body) font-semibold cursor-pointer hidden py-3.25 px-7.5;
+    @apply ml-auto bg-primary text-on-primary border-0 rounded-lg text-(length:--text-body) font-semibold cursor-pointer hidden py-3.25 px-7.5;
   }
   .btn-new-session:hover {
-    @apply bg-blue-deep;
+    @apply bg-primary/90;
   }
   @media (max-width: 900px) {
     .side-panel {
@@ -868,7 +868,7 @@
 
   /* ── Lesson sidebar ──────────────────────────────────────────────────── */
   .lesson-back-link {
-    @apply text-xs text-ink-soft flex items-center gap-2 no-underline mb-4.75 py-0 px-8.5;
+    @apply text-xs text-ink-muted flex items-center gap-2 no-underline mb-4.75 py-0 px-8.5;
   }
   .lesson-back-link:hover {
     @apply text-ink;
@@ -877,16 +877,16 @@
     @apply mb-6.5 py-0 px-8.5;
   }
   .lesson-sidebar-label {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft mb-compact;
+    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-muted mb-compact;
   }
   .lesson-progress-text {
-    @apply text-(length:--text-caption) text-ink-soft;
+    @apply text-(length:--text-caption) text-ink-muted;
   }
   .lesson-breadcrumb {
-    @apply flex items-center gap-3.25 text-(length:--text-body) text-ink-soft mb-10.5 flex-wrap;
+    @apply flex items-center gap-3.25 text-(length:--text-body) text-ink-muted mb-10.5 flex-wrap;
   }
   .lesson-breadcrumb a {
-    @apply text-blue no-underline;
+    @apply text-info no-underline;
   }
   .lesson-breadcrumb a:hover {
     @apply underline;
@@ -895,7 +895,7 @@
     @apply flex items-center justify-between mt-21.25 pt-12.75 border-t-thin border-line;
   }
   .lesson-nav-hint {
-    @apply flex-1 text-(length:--text-label) text-ink-soft text-center py-0 px-8.5;
+    @apply flex-1 text-(length:--text-label) text-ink-muted text-center py-0 px-8.5;
   }
   .lesson-title {
     @apply mb-10.5 text-2xl;
@@ -913,15 +913,15 @@
     @apply overflow-hidden text-ellipsis whitespace-nowrap text-(length:--text-body);
   }
   .sidebar-done-check {
-    @apply ml-auto text-good shrink-0 text-(length:--text-body);
+    @apply ml-auto text-success shrink-0 text-(length:--text-body);
   }
 
   /* ── Quiz page structures ────────────────────────────────────────────── */
   .quiz-breadcrumb {
-    @apply text-(length:--text-body) text-ink-soft flex items-center gap-3.25 flex-wrap pt-6.5 px-17 pb-0;
+    @apply text-(length:--text-body) text-ink-muted flex items-center gap-3.25 flex-wrap pt-6.5 px-17 pb-0;
   }
   .quiz-breadcrumb a {
-    @apply text-blue no-underline;
+    @apply text-info no-underline;
   }
   .quiz-breadcrumb a:hover {
     @apply underline;
@@ -950,10 +950,10 @@
     @apply rounded py-7.5 px-8.5 border;
   }
   .review-item.correct {
-    @apply border-good;
+    @apply border-success;
   }
   .review-item.wrong {
-    @apply border-bad;
+    @apply border-danger;
   }
   .review-item-inner {
     @apply flex items-start gap-5.25;
@@ -962,10 +962,10 @@
     @apply shrink-0 text-base;
   }
   .review-status-icon.correct {
-    @apply text-good;
+    @apply text-success;
   }
   .review-status-icon.wrong {
-    @apply text-bad;
+    @apply text-danger;
   }
   .review-item-body {
     @apply flex-1;
@@ -974,10 +974,10 @@
     @apply font-semibold text-sm mb-2;
   }
   .review-q-score {
-    @apply text-(length:--text-body) text-ink-soft;
+    @apply text-(length:--text-body) text-ink-muted;
   }
   .review-q-feedback {
-    @apply text-(length:--text-body) mt-2 text-ink-soft;
+    @apply text-(length:--text-body) mt-2 text-ink-muted;
   }
 
   /* ── Mini-quiz result ────────────────────────────────────────────────── */
@@ -985,32 +985,32 @@
     @apply rounded flex items-center gap-10.5 flex-wrap mb-6.5 p-10.5 border;
   }
   .mini-result.pass {
-    @apply bg-good-soft border-good;
+    @apply bg-success-soft border-success;
   }
   .mini-result.fail {
-    @apply bg-bad-soft border-bad;
+    @apply bg-danger-soft border-danger;
   }
   .mini-score-circle {
     /* 6 px today: twice the thick border width, so a theme that changes it scales the ring too. */
-    @apply rounded-full bg-paper flex flex-col items-center justify-center shrink-0 w-35 h-35 border-[length:calc(var(--border-width-thick)*2)];
+    @apply rounded-full bg-surface-card flex flex-col items-center justify-center shrink-0 w-35 h-35 border-[length:calc(var(--border-width-thick)*2)];
   }
   .mini-score-circle.pass {
-    @apply border-good;
+    @apply border-success;
   }
   .mini-score-circle.fail {
-    @apply border-bad;
+    @apply border-danger;
   }
   .mini-score-pct {
     @apply text-(length:--text-title) font-bold;
   }
   .mini-score-pct.pass {
-    @apply text-good;
+    @apply text-success;
   }
   .mini-score-pct.fail {
-    @apply text-bad;
+    @apply text-danger;
   }
   .mini-score-fraction {
-    @apply text-(length:--text-micro) text-ink-soft;
+    @apply text-(length:--text-micro) text-ink-muted;
   }
   .mini-result-body {
     @apply flex-1 min-w-80.25;
@@ -1019,19 +1019,19 @@
     @apply text-(length:--text-lede) font-bold mb-2;
   }
   .mini-result-title.pass {
-    @apply text-good;
+    @apply text-success;
   }
   .mini-result-title.fail {
-    @apply text-bad;
+    @apply text-danger;
   }
   .mini-result-sub {
-    @apply text-(length:--text-body) text-ink-soft;
+    @apply text-(length:--text-body) text-ink-muted;
   }
   .mini-submit-row {
     @apply flex items-center gap-6.5 flex-wrap;
   }
   .mini-answered {
-    @apply text-(length:--text-body) text-ink-soft;
+    @apply text-(length:--text-body) text-ink-muted;
   }
   .mini-q-text {
     @apply font-semibold text-sm mb-compact;
@@ -1039,7 +1039,7 @@
 
   /* ── Lab step check ──────────────────────────────────────────────────── */
   .step-block {
-    @apply bg-blue-soft rounded-lg my-default py-7.5 px-9;
+    @apply bg-info-soft rounded-lg my-default py-7.5 px-9;
   }
   .step-block-header {
     @apply flex items-center justify-between gap-6.5;
@@ -1054,10 +1054,10 @@
     @apply hidden mt-12.75 font-semibold items-center gap-compact rounded-lg py-8.5 px-10.5 bg-tint-green border-thin border-tone-green-300 text-tone-green-600;
   }
   .check-bar {
-    @apply mt-17 bg-blue-soft rounded flex items-center justify-between gap-default flex-wrap py-10.5 px-12.75;
+    @apply mt-17 bg-info-soft rounded flex items-center justify-between gap-default flex-wrap py-10.5 px-12.75;
   }
   .check-bar-hint {
-    @apply text-ink-soft text-(length:--text-lede);
+    @apply text-ink-muted text-(length:--text-lede);
   }
   .check-result {
     @apply mt-6.5;
@@ -1075,10 +1075,10 @@
     @apply m-0 pl-8.5 text-(length:--text-body) text-tone-red-900;
   }
   .check-local {
-    @apply rounded-lg flex items-center gap-5.25 text-(length:--text-lede) py-4.75 px-7.5 bg-tone-blue-50 border-thin border-tone-blue-300 text-tone-blue-700;
+    @apply rounded-lg flex items-center gap-5.25 text-(length:--text-lede) py-4.75 px-7.5 bg-info-soft border-thin border-info/50 text-info-ink;
   }
   .check-local-link {
-    @apply font-semibold whitespace-nowrap text-tone-blue-700;
+    @apply font-semibold whitespace-nowrap text-info-ink;
   }
   .check-err {
     @apply rounded-md text-(length:--text-body) py-4.25 px-6.5 bg-tone-red-50 text-tone-red-600;
@@ -1101,16 +1101,16 @@
     @apply gap-compact pt-7.5 mt-2 border-t-thin border-line;
   }
   .course-restricted {
-    @apply bg-fill text-ink-soft text-sm text-center rounded p-7.5 border-thin border-line;
+    @apply bg-surface-inset text-ink-muted text-sm text-center rounded p-7.5 border-thin border-line;
   }
   .course-enroll-progress {
     @apply mb-4.75;
   }
   .course-enroll-progress-header {
-    @apply flex justify-between text-(length:--text-body) text-ink-soft mb-3.25;
+    @apply flex justify-between text-(length:--text-body) text-ink-muted mb-3.25;
   }
   .course-enroll-pct {
-    @apply font-semibold text-blue;
+    @apply font-semibold text-info;
   }
   .course-xp-card {
     @apply mb-6.5 rounded-card py-4.75 px-6.5 bg-tone-yellow-50 border border-tone-amber-300/40;
@@ -1136,7 +1136,7 @@
     @apply border border-tone-green-500 bg-tint-green;
   }
   .course-badge-locked {
-    @apply bg-fill border border-line;
+    @apply bg-surface-inset border border-line;
   }
   .course-badge-label {
     @apply text-(length:--text-caption) font-semibold;
@@ -1145,16 +1145,16 @@
     @apply text-tone-green-600;
   }
   .course-badge-label-locked {
-    @apply text-ink-soft;
+    @apply text-ink-muted;
   }
   .course-badge-name {
     @apply font-semibold text-(length:--text-body);
   }
   .modules-empty {
-    @apply text-center text-ink-soft py-25.5 px-12.75;
+    @apply text-center text-ink-muted py-25.5 px-12.75;
   }
   .prereq-blocked {
-    @apply bg-orange-soft rounded-lg text-center p-17 border border-orange;
+    @apply bg-warning-soft rounded-lg text-center p-17 border border-warning;
   }
   .sessions-section-header {
     @apply flex items-center gap-5.25 mb-default;
@@ -1170,10 +1170,10 @@
     @apply font-semibold mb-2;
   }
   .session-meta-text {
-    @apply text-(length:--text-body) text-ink-soft;
+    @apply text-(length:--text-body) text-ink-muted;
   }
   .session-capacity {
-    @apply text-(length:--text-body) text-ink-soft mt-1;
+    @apply text-(length:--text-body) text-ink-muted mt-1;
   }
 
   /* ── Catalogue empty state ───────────────────────────────────────────── */
@@ -1194,17 +1194,17 @@
 /* ── Dark mode overrides ────────────────────────────────────────────── */
 :root.dark {
   .cat-outer {
-    background: var(--color-page);
+    background: var(--color-surface-page);
   }
   .continue-hero {
-    background: var(--color-paper);
+    background: var(--color-surface-card);
   }
   .continue-thumb {
     background: linear-gradient(135deg, var(--color-thumb-night-from), var(--color-thumb-night-to));
     border-color: var(--color-line);
   }
   .rail-card {
-    background: var(--color-paper);
+    background: var(--color-surface-card);
   }
   .rail-card-thumb {
     filter: brightness(0.55) saturate(0.7);
@@ -1212,69 +1212,63 @@
   .course-outer,
   .lesson-outer,
   .quiz-outer {
-    background: var(--color-page);
+    background: var(--color-surface-page);
   }
   .course-sidebar {
-    background: var(--color-paper);
+    background: var(--color-surface-card);
   }
   .skill-filter-banner {
-    background: var(--color-paper);
+    background: var(--color-surface-card);
     border-color: var(--color-line);
   }
   .cat-chip {
-    background: var(--color-paper);
+    background: var(--color-surface-card);
   }
   .cat-chip.active {
-    background: var(--color-blue-soft);
+    background: var(--color-info-soft);
   }
   .agenda-wrap {
-    background: var(--color-page);
+    background: var(--color-surface-page);
   }
   .cal-dow-row {
-    background: var(--color-fill);
+    background: var(--color-surface-inset);
   }
   .cal-cell.other-month {
-    background: color-mix(in srgb, var(--color-fill) 60%, transparent);
+    background: color-mix(in srgb, var(--color-surface-inset) 60%, transparent);
   }
   .cal-cell.has-event:hover {
-    background: var(--color-blue-soft);
+    background: var(--color-info-soft);
   }
   .cal-cell.selected {
-    background: var(--color-blue-soft) !important;
+    background: var(--color-info-soft) !important;
   }
   .ev-card.booked {
-    background: color-mix(in srgb, var(--color-good-soft) 80%, transparent);
+    background: color-mix(in srgb, var(--color-success-soft) 80%, transparent);
     border-color: var(--color-tone-green-800);
   }
   .lab-success-banner {
-    background: var(--color-good-soft);
+    background: var(--color-success-soft);
     border-color: var(--color-tone-green-800);
     color: var(--color-tone-green-400);
   }
   .check-ok {
-    background: var(--color-good-soft);
+    background: var(--color-success-soft);
     border-color: var(--color-tone-green-800);
     color: var(--color-tone-green-400);
   }
   .check-fail {
-    background: var(--color-bad-soft);
+    background: var(--color-danger-soft);
     border-color: var(--color-tone-red-900);
   }
   .check-fail-title { color: var(--color-tone-red-400); }
   .check-fail-items { color: var(--color-tone-red-300); }
-  .check-local {
-    background: var(--color-blue-soft);
-    border-color: var(--color-tone-blue-700);
-    color: var(--color-tone-blue-300);
-  }
-  .check-local-link { color: var(--color-tone-blue-400); }
   .course-badge-earned {
-    background: var(--color-good-soft);
+    background: var(--color-success-soft);
     border-color: var(--color-tone-green-800);
   }
   .course-badge-label-earned { color: var(--color-tone-green-400); }
   .course-xp-card {
-    background: var(--color-orange-soft);
+    background: var(--color-warning-soft);
     border-color: color-mix(in srgb, var(--color-tone-amber-800) 40%, transparent);
   }
   .course-xp-row { color: var(--color-tone-amber-400); }

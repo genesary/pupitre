@@ -247,9 +247,9 @@ export function AdminCourses() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : courses.isError ? (
-        <p className="text-bad p-12.75">{courses.error.message}</p>
+        <p className="text-danger p-12.75">{courses.error.message}</p>
       ) : shown.length === 0 ? (
-        <div className="card text-center p-21.25 text-ink-soft">{all.length ? 'Aucun cours trouvé' : 'Aucun cours.'}</div>
+        <div className="card text-center p-21.25 text-ink-muted">{all.length ? 'Aucun cours trouvé' : 'Aucun cours.'}</div>
       ) : (
         shown.map((course) => (
           <CourseItem

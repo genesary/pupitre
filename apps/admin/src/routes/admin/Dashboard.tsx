@@ -71,7 +71,7 @@ export function Dashboard() {
             <Link
               key={item.to}
               to={item.to}
-              className="card-sm flex flex-col items-center gap-compact p-8.5 text-center no-underline text-inherit hover:border-blue"
+              className="card-sm flex flex-col items-center gap-compact p-8.5 text-center no-underline text-inherit hover:border-info"
             >
               <span className="sidebar-icon" style={{ color: item.color }}>
                 {typeof Icon === 'string' ? <AdminIcon name={Icon} /> : <Icon strokeWidth={1.5} />}

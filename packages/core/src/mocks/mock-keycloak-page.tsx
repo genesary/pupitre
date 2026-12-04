@@ -17,16 +17,16 @@ export function MockKeycloakPage() {
   const state = params.get('state') ?? '';
 
   return (
-    <div className="min-h-screen bg-fill flex items-start justify-center px-8.5 pt-21.25 pb-21.25 sm:items-center sm:pt-0">
-      <div className="w-full max-w-auth bg-paper border border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-(--shadow-float) sm:px-19 sm:pt-19 sm:pb-17">
+    <div className="min-h-screen bg-surface-inset flex items-start justify-center px-8.5 pt-21.25 pb-21.25 sm:items-center sm:pt-0">
+      <div className="w-full max-w-auth bg-surface-card border border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-(--shadow-float) sm:px-19 sm:pt-19 sm:pb-17">
         <div className="text-center">
           <h2>🧪 Keycloak simulé</h2>
-          <p className="text-ink-soft text-(length:--text-body) mt-2">
+          <p className="text-ink-muted text-(length:--text-body) mt-2">
             Mode mock : choisissez le compte avec lequel vous connecter.
           </p>
         </div>
         {!state && (
-          <div className="bg-bad-soft border-thin border-bad rounded-lg px-7.5 py-5.25 text-(length:--text-body) text-bad">
+          <div className="bg-danger-soft border-thin border-danger rounded-lg px-7.5 py-5.25 text-(length:--text-body) text-danger">
             Paramètre « state » manquant : repartez de la page de connexion.
           </div>
         )}
@@ -42,7 +42,7 @@ export function MockKeycloakPage() {
               <UserAvatar username={user.username} avatarUrl={user.avatarUrl} />
               <span className="flex-1 min-w-0">
                 <span className="block font-semibold truncate">{user.username}</span>
-                <span className="block text-(length:--text-body) text-ink-soft truncate">{description}</span>
+                <span className="block text-(length:--text-body) text-ink-muted truncate">{description}</span>
               </span>
             </button>
           ))}

@@ -53,9 +53,9 @@ function MyCourseCard({ course }: { course: MyCourse }) {
           <div className="progress-bar flex-1">
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-(length:--text-label) font-semibold text-blue shrink-0 min-w-16 text-right">{pct}%</span>
+          <span className="text-(length:--text-label) font-semibold text-info shrink-0 min-w-16 text-right">{pct}%</span>
         </div>
-        <div className="text-(length:--text-label) text-ink-soft">
+        <div className="text-(length:--text-label) text-ink-muted">
           {Math.min(course.completedLabs ?? 0, course.labCount ?? 0)}/{course.labCount ?? 0} modules terminés
         </div>
         <div className="mt-auto flex gap-compact">
@@ -114,7 +114,7 @@ export function MyCourses() {
           <div className="text-center py-42.5 px-12.75">
             <div className="text-(length:--text-jumbo) mb-default">{brandIcon('books')}</div>
             <h2 className="text-(length:--text-title) mb-compact">Vous n'êtes inscrit à aucun cours</h2>
-            <p className="text-ink-soft text-(length:--text-lede) mb-10.5">
+            <p className="text-ink-muted text-(length:--text-lede) mb-10.5">
               Commencez par parcourir le catalogue et inscrivez-vous à vos premiers cours.
             </p>
             <Link to="/courses" className="btn btn-primary">
@@ -144,7 +144,7 @@ export function MyCourses() {
 
             <div className="flex items-center gap-6.5 mb-10.5 flex-wrap">
               <div className="relative flex-1 min-w-89.75 sm:min-w-0">
-                <svg className="size-7.5 absolute left-6.5 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg className="size-7.5 absolute left-6.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
                 </svg>
@@ -168,11 +168,11 @@ export function MyCourses() {
                 <option value="completed">Terminés</option>
                 <option value="not-started">Non commencés</option>
               </select>
-              <span className="text-(length:--text-body) text-ink-soft whitespace-nowrap">{visible.length} cours</span>
+              <span className="text-(length:--text-body) text-ink-muted whitespace-nowrap">{visible.length} cours</span>
             </div>
 
             {visible.length === 0 ? (
-              <div className="text-center py-21.25 text-ink-soft">
+              <div className="text-center py-21.25 text-ink-muted">
                 <div className="text-(length:--text-display) mb-5.25">{brandIcon('search')}</div>
                 <p>Aucun cours ne correspond à votre recherche.</p>
               </div>

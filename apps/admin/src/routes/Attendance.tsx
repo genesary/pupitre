@@ -100,8 +100,8 @@ export function Attendance() {
                         <td>
                           <strong>{p.username}</strong>
                         </td>
-                        <td className="text-ink-soft">{p.email}</td>
-                        <td className="text-ink-soft">{longDate(p.bookedAt)}</td>
+                        <td className="text-ink-muted">{p.email}</td>
+                        <td className="text-ink-muted">{longDate(p.bookedAt)}</td>
                         <td className="text-center">
                           <input
                             type="checkbox"

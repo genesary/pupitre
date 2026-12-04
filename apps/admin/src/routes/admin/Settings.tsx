@@ -202,7 +202,7 @@ export function Settings() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : settings.isError ? (
-        <p className="text-bad p-12.75">{settings.error.message}</p>
+        <p className="text-danger p-12.75">{settings.error.message}</p>
       ) : (
         <div className="max-w-340">
           {warnings.length > 0 && (

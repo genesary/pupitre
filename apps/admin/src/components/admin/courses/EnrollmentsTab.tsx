@@ -77,7 +77,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
       </div>
     );
   }
-  if (users.isError) return <p className="text-bad text-sm">{users.error.message}</p>;
+  if (users.isError) return <p className="text-danger text-sm">{users.error.message}</p>;
 
   const enrolledGroups = groups.data?.groups ?? [];
   const enrolledUsers = users.data?.enrollments ?? [];
@@ -148,7 +148,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
                     type="button"
                     role="option"
                     aria-selected={false}
-                    className="block w-full text-left px-6.5 py-4.25 hover:bg-fill text-(length:--text-body)"
+                    className="block w-full text-left px-6.5 py-4.25 hover:bg-surface-inset text-(length:--text-body)"
                     onClick={() => {
                       setPicked({ id: u.id, username: u.username });
                       setSearch(u.username);

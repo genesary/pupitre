@@ -41,10 +41,10 @@ function GroupRow({
         className="flex items-center gap-5.25 py-6.5 pr-9 border-b-thin border-line"
         style={{ paddingLeft: indent * 20 + 18 }}
       >
-        {indent > 0 && <span className="text-ink-soft text-(length:--text-body) shrink-0">{brandIcon('child')}</span>}
+        {indent > 0 && <span className="text-ink-muted text-(length:--text-body) shrink-0">{brandIcon('child')}</span>}
         <div className="flex-1 min-w-0">
           <div className="font-medium">{node.name}</div>
-          <div className="text-(length:--text-label) text-ink-soft mt-1">
+          <div className="text-(length:--text-label) text-ink-muted mt-1">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {node.depth > 0 ? ' · sous-groupe' : ''}
           </div>
@@ -60,7 +60,7 @@ function GroupRow({
         >
           +
         </button>
-        <button className="btn btn-sm bg-bad-soft text-bad shrink-0" onClick={() => onDelete(node)}>
+        <button className="btn btn-sm bg-danger-soft text-danger shrink-0" onClick={() => onDelete(node)}>
           Supprimer
         </button>
       </div>
@@ -172,7 +172,7 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
 
   const list = members.data?.members ?? [];
   const candidates = (scope.data?.users ?? []).filter((u) => !list.some((m) => m.id === u.id));
-  const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-soft mb-5.25';
+  const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-muted mb-5.25';
 
   return (
     <Modal
@@ -183,7 +183,7 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
       header={(title) => (
         <div className="flex items-center justify-between mb-10.5">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-soft" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted" />
         </div>
       )}
     >
@@ -194,22 +194,22 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
             <div className="spinner w-10.5 h-10.5" />
           </div>
         ) : members.isError ? (
-          <p className="text-bad text-(length:--text-body)">{members.error.message}</p>
+          <p className="text-danger text-(length:--text-body)">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
           list.map((u) => (
             <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
-              <div className="w-15 h-15 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0">
+              <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-(length:--text-label) text-info shrink-0">
                 {(u.username.trim()[0] ?? '?').toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-(length:--text-body) font-medium">{u.username}</div>
-                <div className="text-(length:--text-label) text-ink-soft">{u.email}</div>
+                <div className="text-(length:--text-label) text-ink-muted">{u.email}</div>
               </div>
               <span className={`badge ${ROLE_BADGES[u.role] ?? 'badge-blue'} shrink-0`}>{u.role}</span>
               <button
-                className="btn btn-sm bg-bad-soft text-bad shrink-0"
+                className="btn btn-sm bg-danger-soft text-danger shrink-0"
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(u.id)}
               >
@@ -304,7 +304,7 @@ export function ManagerGroups() {
             <div className="spinner" />
           </div>
         ) : groups.isError ? (
-          <p className="text-bad p-10.5">{groups.error.message}</p>
+          <p className="text-danger p-10.5">{groups.error.message}</p>
         ) : roots.length === 0 ? (
           <p className="text-soft text-sm p-10.5">Aucun groupe. Créez-en un pour commencer.</p>
         ) : (

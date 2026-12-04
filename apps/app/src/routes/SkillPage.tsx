@@ -91,7 +91,7 @@ export function SkillPage() {
   const modules = skill.data?.modules ?? [];
   const doneModules = modules.filter((m) => m.status === 'completed').length;
   const pct = modules.length > 0 ? Math.round((doneModules / modules.length) * 100) : 0;
-  const colour = pct === 100 ? 'bg-good text-good' : 'text-blue';
+  const colour = pct === 100 ? 'bg-success text-success' : 'text-info';
 
   // Per course: modules teaching the skill, and how many are completed.
   const perCourse = new Map<string, { total: number; done: number }>();
@@ -153,7 +153,7 @@ export function SkillPage() {
                 <div className="text-(length:--text-title) font-bold mb-2 mt-15">
                   {related.length} cours impliqué{related.length > 1 ? 's' : ''}
                 </div>
-                <div className="text-(length:--text-body) text-ink-soft mb-compact">
+                <div className="text-(length:--text-body) text-ink-muted mb-compact">
                   Ces cours contiennent des modules qui développent la compétence « {label} »
                 </div>
                 {LEVEL_SECTIONS.map((section) => {

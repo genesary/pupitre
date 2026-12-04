@@ -17,7 +17,7 @@
   body {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background: var(--color-page);
+    background: var(--color-surface-page);
     line-height: 1.5;
     min-height: 100vh;
     display: flex;

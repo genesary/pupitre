@@ -8,9 +8,9 @@ import type { AdminStats } from '@pupitre/core/lib/api-types';
 // success_rate are always 0 on the server: they are not shown.
 
 const CARDS: { key: keyof AdminStats; label: string; className: string }[] = [
-  { key: 'total_users', label: 'Utilisateurs', className: 'text-blue' },
-  { key: 'totalCourses', label: 'Cours', className: 'text-blue' },
-  { key: 'total_enrollments', label: 'Inscriptions', className: 'text-orange' },
+  { key: 'total_users', label: 'Utilisateurs', className: 'text-info' },
+  { key: 'totalCourses', label: 'Cours', className: 'text-info' },
+  { key: 'total_enrollments', label: 'Inscriptions', className: 'text-warning' },
 ];
 
 export function AdminStatCards({ className = '' }: { className?: string }) {

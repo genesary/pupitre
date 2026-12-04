@@ -47,12 +47,12 @@ function PreviewResult({ preview }: { preview: ImportPreview }) {
             {m.existing && <span className="badge badge-gray text-(length:--text-caption)">existant</span>}
             {m.hidden && <span className="badge badge-red text-(length:--text-caption)">masqué</span>}
             {m.src && (
-              <span className="text-(length:--text-caption) text-ink-soft font-mono">
+              <span className="text-(length:--text-caption) text-ink-muted font-mono">
                 {m.src}
                 {m.path ? ` · ${m.path}` : ''}
               </span>
             )}
-            <span className="text-(length:--text-caption) text-ink-soft">{m.bytes ? `${m.bytes} c.` : '—'}</span>
+            <span className="text-(length:--text-caption) text-ink-muted">{m.bytes ? `${m.bytes} c.` : '—'}</span>
           </div>
         ))
       )}
