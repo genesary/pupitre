@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router';
 
 import { UserAvatar } from '@pupitre/ui/components/user-avatar';
 
+import { NAV_AVATAR_CLASS } from '../lib/avatar';
 import { MOCK_ACCOUNTS } from './data';
 
 // Stand-in for the Keycloak sign-in page, mounted only by `pnpm dev:mock`. It
@@ -39,7 +40,7 @@ export function MockKeycloakPage() {
               disabled={!state}
               onClick={() => window.location.assign(callbackUrl({ code: user.id, state }))}
             >
-              <UserAvatar username={user.username} avatarUrl={user.avatarUrl} />
+              <UserAvatar username={user.username} avatarUrl={user.avatarUrl} className={NAV_AVATAR_CLASS} />
               <span className="flex-1 min-w-0">
                 <span className="block font-semibold truncate">{user.username}</span>
                 <span className="block text-(length:--text-body) text-ink-muted truncate">{description}</span>

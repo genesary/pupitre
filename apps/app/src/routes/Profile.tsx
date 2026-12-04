@@ -67,9 +67,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
           <UserAvatar
             username={user.username}
             avatarUrl={user.avatarUrl}
-            imageClassName="avatar-circle"
-            fallbackClassName="avatar-initial"
-            emojiClassName="text-(length:--text-display)"
+            className="size-42.5 rounded-full border-thick border-line object-cover font-bold text-info text-(length:--text-display) not-data-[kind=image]:flex not-data-[kind=image]:shrink-0 not-data-[kind=image]:items-center not-data-[kind=image]:justify-center not-data-[kind=image]:bg-info-soft"
           />
         </div>
         <div className="profile-avatar-overlay" style={{ display: hover ? 'flex' : 'none' }}>

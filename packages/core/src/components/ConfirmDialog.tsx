@@ -10,7 +10,7 @@ import {
 } from '@pupitre/ui/components/ui/alert-dialog';
 
 // Confirmation before a destructive action, in place of the Astro pages' confirm().
-// Each part takes a class, added to the dialog's own.
+// The alert dialog's nodes carry their data-slot; the content and title take a class, merged last.
 
 type ConfirmDialogProps = {
   open: boolean;
@@ -21,9 +21,6 @@ type ConfirmDialogProps = {
   onConfirm: () => void;
   contentClassName?: string;
   titleClassName?: string;
-  descriptionClassName?: string;
-  cancelClassName?: string;
-  confirmClassName?: string;
 };
 
 export function ConfirmDialog({
@@ -35,20 +32,17 @@ export function ConfirmDialog({
   onConfirm,
   contentClassName,
   titleClassName,
-  descriptionClassName,
-  cancelClassName,
-  confirmClassName,
 }: ConfirmDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent className={contentClassName}>
         <AlertDialogHeader>
           <AlertDialogTitle className={titleClassName}>{title}</AlertDialogTitle>
-          {description && <AlertDialogDescription className={descriptionClassName}>{description}</AlertDialogDescription>}
+          {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className={cancelClassName}>Annuler</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" className={confirmClassName} onClick={onConfirm}>
+          <AlertDialogCancel>Annuler</AlertDialogCancel>
+          <AlertDialogAction variant="destructive" onClick={onConfirm}>
             {confirmLabel}
           </AlertDialogAction>
         </AlertDialogFooter>

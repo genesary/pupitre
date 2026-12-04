@@ -49,4 +49,16 @@ describe('UserAvatar', () => {
     render(<UserAvatar username={'<script>x</script>'} avatarUrl={null} />);
     expect(screen.getByText('<')).toBeInTheDocument();
   });
+
+  it.each([
+    ['https://cdn.example.com/a.png', 'image'],
+    ['🦊', 'emoji'],
+    [null, 'initial'],
+  ])('names its node user-avatar and says what it shows: %s', (avatarUrl, kind) => {
+    const { container } = render(<UserAvatar username="alice" avatarUrl={avatarUrl} className="size-2" />);
+    const node = container.firstElementChild!;
+    expect(node).toHaveAttribute('data-slot', 'user-avatar');
+    expect(node).toHaveAttribute('data-kind', kind);
+    expect(node).toHaveClass('size-2');
+  });
 });

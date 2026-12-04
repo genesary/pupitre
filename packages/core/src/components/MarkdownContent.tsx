@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { SafeHtml } from '@pupitre/ui/components/safe-html';
 import { useTheme } from '@pupitre/ui/lib/theme';
 import { brandIcon } from '@pupitre/ui/lib/branding';
+import { cn } from '@pupitre/ui/lib/utils';
 
 // Sanitised lesson HTML plus the two enhancements of the Astro lesson page:
 // « Copier » buttons on code blocks and mermaid diagrams that follow the theme.
@@ -13,11 +14,13 @@ function addCopyButtons(root: HTMLElement) {
     if (pre.parentElement?.classList.contains('code-wrapper')) return;
     const wrapper = document.createElement('div');
     wrapper.className = 'code-wrapper';
+    wrapper.dataset.slot = 'markdown-code';
     pre.parentNode?.insertBefore(wrapper, pre);
     wrapper.appendChild(pre);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-btn';
+    button.dataset.slot = 'markdown-copy';
     button.textContent = 'Copier';
     button.addEventListener('click', () => {
       const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
@@ -47,7 +50,7 @@ async function renderMermaid(root: HTMLElement, dark: boolean) {
   await mermaid.run({ nodes, suppressErrors: true });
 }
 
-export function MarkdownContent({ html, className = 'prose' }: { html: string; className?: string }) {
+export function MarkdownContent({ html, className }: { html: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const theme = useTheme();
 
@@ -60,8 +63,8 @@ export function MarkdownContent({ html, className = 'prose' }: { html: string; c
   }, [html, theme]);
 
   return (
-    <div ref={ref}>
-      <SafeHtml html={html} className={className} />
+    <div ref={ref} data-slot="markdown-content">
+      <SafeHtml html={html} className={cn('prose', className)} />
     </div>
   );
 }

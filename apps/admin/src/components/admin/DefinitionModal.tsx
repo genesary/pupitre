@@ -11,8 +11,8 @@ export function DefinitionModal({ title, text, onClose }: { title: string; text:
       open
       onOpenChange={(open) => !open && onClose()}
       title={title}
-      overlayClassName="modal-overlay open"
-      contentClassName="modal-box"
+      overlayClassName="z-modal p-12.75 bg-shadow/45"
+      contentClassName="w-full flex flex-col rounded-lg overflow-hidden max-w-340 max-h-sheet shadow-(--shadow-lg) border-0 p-0"
       header={(heading) => (
         <div className="modal-head">
           <h3>{heading}</h3>

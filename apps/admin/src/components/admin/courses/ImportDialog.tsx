@@ -134,8 +134,8 @@ export function ImportDialog({ courses, onClose, onImported }: { courses: Course
       open
       onOpenChange={(open) => !open && onClose()}
       title="Importer depuis du markdown"
-      overlayClassName="modal-overlay open"
-      contentClassName="modal-box modal-box-wide"
+      overlayClassName="z-modal p-12.75 bg-shadow/45"
+      contentClassName="w-full flex flex-col rounded-lg overflow-hidden max-w-450 max-h-sheet shadow-(--shadow-lg) border-0 p-0"
       header={(title) => (
         <div className="modal-head">
           <h3>{title}</h3>

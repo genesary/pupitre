@@ -44,8 +44,8 @@ function EditUserModal({ user, isSelf, onClose }: { user: ScopeUser; isSelf: boo
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Modifier — ${user.username}`}
-      overlayClassName="modal-overlay"
-      contentClassName="card modal-box-md"
+      overlayClassName="z-modal p-12.75 bg-shadow/45"
+      contentClassName="w-full max-w-209.75 p-15 rounded-lg shadow-(--shadow-lg)"
       titleClassName="mb-10.5"
     >
       <div className="stack gap-7">

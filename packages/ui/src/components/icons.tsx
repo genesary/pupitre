@@ -1,13 +1,16 @@
 import type { SVGProps } from 'react';
 
+import { cn } from '../lib/utils';
+
 // Icons drawn exactly as in the pupitre Astro frontend (layouts/App.astro,
 // layouts/Admin.astro), so the shell keeps its look.
+// Each has data-slot="icon"; the caller's class is merged last.
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-export function HamburgerIcon(props: IconProps) {
+export function HamburgerIcon({ className, ...props }: IconProps) {
   return (
-    <svg className="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" {...props}>
+    <svg data-slot="icon" className={cn('size-10', className)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" {...props}>
       <line x1="3" y1="6" x2="21" y2="6" />
       <line x1="3" y1="12" x2="21" y2="12" />
       <line x1="3" y1="18" x2="21" y2="18" />
@@ -15,9 +18,9 @@ export function HamburgerIcon(props: IconProps) {
   );
 }
 
-export function SunIcon(props: IconProps) {
+export function SunIcon({ className, ...props }: IconProps) {
   return (
-    <svg className="size-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <svg data-slot="icon" className={cn('size-9', className)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
       <circle cx="12" cy="12" r="5" />
       <line x1="12" y1="1" x2="12" y2="3" />
       <line x1="12" y1="21" x2="12" y2="23" />
@@ -31,25 +34,25 @@ export function SunIcon(props: IconProps) {
   );
 }
 
-export function MoonIcon(props: IconProps) {
+export function MoonIcon({ className, ...props }: IconProps) {
   return (
-    <svg className="size-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <svg data-slot="icon" className={cn('size-9', className)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
     </svg>
   );
 }
 
-export function CloseIcon(props: IconProps) {
+export function CloseIcon({ className, ...props }: IconProps) {
   return (
-    <svg className="size-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" {...props}>
+    <svg data-slot="icon" className={cn('size-9', className)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" {...props}>
       <path d="M18 6L6 18M6 6l12 12" />
     </svg>
   );
 }
 
-export function BackArrowIcon(props: IconProps) {
+export function BackArrowIcon({ className, ...props }: IconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" {...props}>
+    <svg data-slot="icon" className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" {...props}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
     </svg>
   );
@@ -79,7 +82,7 @@ export type AdminIconName = keyof typeof ADMIN_ICON_PATHS;
 
 export function AdminIcon({ name }: { name: AdminIconName }) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+    <svg data-slot="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" d={ADMIN_ICON_PATHS[name]} />
     </svg>
   );

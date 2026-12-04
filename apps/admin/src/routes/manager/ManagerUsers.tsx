@@ -90,8 +90,8 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
       open
       onOpenChange={(open) => !open && onClose()}
       title={`${member.username} — Inscriptions`}
-      overlayClassName="mu-modal-overlay"
-      contentClassName="card mu-modal-box"
+      overlayClassName="bg-shadow/40"
+      contentClassName="overflow-y-auto w-259.75 max-w-modal p-15 max-h-sheet"
       header={(title) => (
         <div className="mu-modal-header">
           <h3>{title}</h3>

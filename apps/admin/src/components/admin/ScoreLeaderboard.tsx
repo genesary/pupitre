@@ -15,9 +15,7 @@ export function ScoreLeaderboardRows({ entries, showEmail = false }: { entries: 
         <UserAvatar
           username={entry.username}
           avatarUrl={entry.avatarUrl}
-          imageClassName="w-full h-full object-cover rounded-full"
-          fallbackClassName=""
-          emojiClassName=""
+          className="data-[kind=image]:size-full data-[kind=image]:object-cover data-[kind=image]:rounded-full"
         />
       </div>
       <div className="lb-info">

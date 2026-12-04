@@ -16,5 +16,5 @@ type SafeHtmlProps = {
 export function SafeHtml({ html, className, as: Tag = 'div' }: SafeHtmlProps) {
   // Memoised: a quiz re-renders every second while a cooldown runs.
   const clean = useMemo(() => sanitizeHtml(html), [html]);
-  return <Tag className={className} dangerouslySetInnerHTML={{ __html: clean }} />;
+  return <Tag data-slot="safe-html" className={className} dangerouslySetInnerHTML={{ __html: clean }} />;
 }

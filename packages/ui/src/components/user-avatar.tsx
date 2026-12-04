@@ -6,26 +6,19 @@ import { cn } from '../lib/utils';
 type UserAvatarProps = {
   username: string;
   avatarUrl: string | null | undefined;
-  /** Class of the <img> (pupitre: nav-avatar, avatar-circle…). */
-  imageClassName?: string;
-  /** Class of the initial or emoji bubble (pupitre: nav-avatar-initial, avatar-initial…). */
-  fallbackClassName?: string;
-  /** Extra class when the bubble holds an emoji. */
-  emojiClassName?: string;
+  /**
+   * Merged last. The node says what it shows in data-kind (image, initial or emoji):
+   * style one kind with `data-[kind=image]:…`, or `[data-slot=user-avatar][data-kind=emoji]` in a theme.
+   */
+  className?: string;
 };
 
 /**
  * Renders an avatar from an untrusted `avatarUrl`: an https image,
  * a single emoji as text, or the username's initial. A value is never parsed as
- * HTML, which closes audit finding C4. Defaults to the top bar look.
+ * HTML, which closes audit finding C4. It has no look of its own: the caller gives it.
  */
-export function UserAvatar({
-  username,
-  avatarUrl,
-  imageClassName = 'nav-avatar',
-  fallbackClassName = 'nav-avatar-initial',
-  emojiClassName = 'text-(length:--text-title)',
-}: UserAvatarProps) {
+export function UserAvatar({ username, avatarUrl, className }: UserAvatarProps) {
   const [failed, setFailed] = useState(false);
   const initial = (username.trim()[0] ?? '?').toUpperCase();
   const value = avatarUrl?.trim() ?? '';
@@ -34,26 +27,21 @@ export function UserAvatar({
   if (imageUrl && !failed) {
     return (
       <img
+        data-slot="user-avatar"
+        data-kind="image"
         src={imageUrl}
         alt=""
         referrerPolicy="no-referrer"
-        className={imageClassName}
+        className={cn(className)}
         onError={() => setFailed(true)}
       />
     );
   }
 
-  if (value && isEmoji(value)) {
-    return (
-      <span className={cn(fallbackClassName, emojiClassName)} aria-hidden="true">
-        {value}
-      </span>
-    );
-  }
-
+  const emoji = value !== '' && isEmoji(value);
   return (
-    <span className={fallbackClassName} aria-hidden="true">
-      {initial}
+    <span data-slot="user-avatar" data-kind={emoji ? 'emoji' : 'initial'} className={cn(className)} aria-hidden="true">
+      {emoji ? value : initial}
     </span>
   );
 }

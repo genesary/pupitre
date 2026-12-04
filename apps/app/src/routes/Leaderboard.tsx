@@ -34,9 +34,7 @@ function Avatar({ entry }: { entry: LeaderboardEntry }) {
     <UserAvatar
       username={entry.username}
       avatarUrl={entry.avatarUrl}
-      imageClassName="w-full h-full object-cover"
-      fallbackClassName=""
-      emojiClassName=""
+      className="data-[kind=image]:size-full data-[kind=image]:object-cover"
     />
   );
 }
