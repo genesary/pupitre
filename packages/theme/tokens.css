@@ -152,7 +152,13 @@
   --font-weight-extrabold: 800;
 
   /* Spacing: every padding, margin, gap and size is a multiple of this unit (p-4 = 4 units). */
-  --spacing: 4.25px;
+  --spacing: 2px;
+  /* Spacing by use: p-card, gap-compact, size-icon-button… */
+  --spacing-compact: 8.5px;
+  --spacing-default: 17px;
+  --spacing-card: 25.5px;
+  --spacing-page: 25.5px;
+  --spacing-icon-button: 38px;
 
   /* Border radius */
   --radius-xs: 2px;

@@ -80,8 +80,8 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
   });
 
   const spinner = (
-    <div className="loading-state !py-3 !px-0">
-      <div className="spinner w-5 h-5" />
+    <div className="loading-state !py-6.5 !px-0">
+      <div className="spinner w-10.5 h-10.5" />
     </div>
   );
 
@@ -149,7 +149,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         )}
       </div>
 
-      <div className="mu-section-divider mb-4">
+      <div className="mu-section-divider mb-default">
         <h4 className="mu-section-title">Inscrire à un cours</h4>
         <div className="mu-select-row">
           <select
@@ -237,19 +237,19 @@ export function ManagerUsers() {
 
   return (
     <>
-      <div className="flex items-baseline justify-between gap-4 mb-7 flex-wrap">
+      <div className="flex items-baseline justify-between gap-default mb-15 flex-wrap">
         <div>
           <h1 className="mu-title">Mes membres</h1>
           <p className="mu-subtitle">
             {users.isSuccess ? `${inGroup.length} membre${inGroup.length !== 1 ? 's' : ''}${where}` : 'Chargement…'}
           </p>
           {users.isSuccess && (
-            <div className="flex flex-wrap gap-1.5 mt-2 items-center">
+            <div className="flex flex-wrap gap-3.25 mt-compact items-center">
               {groups.length === 0 ? (
                 <span className="text-soft text-sm italic">Aucun groupe assigné</span>
               ) : (
                 <>
-                  <span className="text-soft text-(length:--text-label) mr-0.5">Filtrer :</span>
+                  <span className="text-soft text-(length:--text-label) mr-1">Filtrer :</span>
                   {groups.map((g) => (
                     <button
                       key={g.id}
@@ -267,7 +267,7 @@ export function ManagerUsers() {
         </div>
         {members.length > 0 && (
           <input
-            className="input w-auto min-w-51.75"
+            className="input w-auto min-w-110"
             type="search"
             placeholder="Rechercher un membre…"
             aria-label="Rechercher un membre"

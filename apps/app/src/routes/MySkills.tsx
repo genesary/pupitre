@@ -95,7 +95,7 @@ export function MySkills() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="flex items-baseline justify-between gap-4 mb-7 flex-wrap">
+        <div className="flex items-baseline justify-between gap-default mb-15 flex-wrap">
           <h1 data-tour="page-title" className="page-title">Mes compétences</h1>
         </div>
 
@@ -111,10 +111,10 @@ export function MySkills() {
             }}
           />
         ) : acquired.length === 0 && learning.length === 0 ? (
-          <div className="text-center py-14 px-6 text-ink-soft">
-            <div className="text-(length:--text-jumbo) mb-3">{brandIcon('skill')}</div>
-            <h2 className="mb-2">Aucune compétence pour l'instant</h2>
-            <p className="mb-5">Commence un cours pour voir tes compétences évoluer.</p>
+          <div className="text-center py-29.75 px-12.75 text-ink-soft">
+            <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('skill')}</div>
+            <h2 className="mb-compact">Aucune compétence pour l'instant</h2>
+            <p className="mb-10.5">Commence un cours pour voir tes compétences évoluer.</p>
             <Link to="/courses" className="btn btn-primary">
               Découvrir le catalogue
             </Link>

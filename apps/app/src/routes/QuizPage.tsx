@@ -80,7 +80,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
             </div>
           </div>
           <div className="flex-1">
-            <h2 className="mb-1.5">{result.passed ? 'Quiz réussi !' : 'Quiz échoué'}</h2>
+            <h2 className="mb-3.25">{result.passed ? 'Quiz réussi !' : 'Quiz échoué'}</h2>
             <p className="text-soft text-sm result-subtitle">{subtitle}</p>
             <div className="result-badges">
               <span className={`badge ${result.passed ? 'badge-green' : 'badge-red'}`}>{result.passed ? 'Réussi' : 'Échoué'}</span>
@@ -89,7 +89,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
               </span>
             </div>
           </div>
-          <img src={branding().mascotSrc} alt="" className="w-20 h-20 object-contain flex-none" />
+          <img src={branding().mascotSrc} alt="" className="w-42.5 h-42.5 object-contain flex-none" />
         </div>
         <div className="result-actions">
           {result.passed && next && (
@@ -165,7 +165,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
               </div>
             ))}
           </div>
-          <button className="btn btn-primary btn-lg w-full mt-2" disabled={submit.isPending} onClick={() => submit.mutate()}>
+          <button className="btn btn-primary btn-lg w-full mt-compact" disabled={submit.isPending} onClick={() => submit.mutate()}>
             {submitLabel}
           </button>
         </div>
@@ -232,9 +232,9 @@ export function QuizPage() {
 
   if (quiz.isError || modules.isError) {
     return (
-      <div className="text-center py-16">
+      <div className="text-center py-34">
         <h2>Quiz introuvable</h2>
-        <Link to="/courses" className="btn btn-primary mt-4 inline-flex">
+        <Link to="/courses" className="btn btn-primary mt-default inline-flex">
           Catalogue
         </Link>
       </div>

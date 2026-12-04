@@ -23,7 +23,7 @@ function PreviewResult({ preview }: { preview: ImportPreview }) {
       <p className="section-label">
         Résultat — <span className="font-mono">{preview.slug}</span>
       </p>
-      <p className="mb-2 text-(length:--text-body) flex gap-1.5 flex-wrap items-center">
+      <p className="mb-compact text-(length:--text-body) flex gap-3.25 flex-wrap items-center">
         {hasMeta ? (
           <>
             {course.title && <strong>{course.title}</strong>}
@@ -221,7 +221,7 @@ export function ImportDialog({ courses, onClose, onImported }: { courses: Course
             readFile(event.dataTransfer.files[0]);
           }}
         />
-        <div className="flex items-center gap-3 mt-2">
+        <div className="flex items-center gap-6.5 mt-compact">
           <input
             type="file"
             accept=".md,.markdown,.txt,text/markdown,text/plain"
@@ -232,7 +232,7 @@ export function ImportDialog({ courses, onClose, onImported }: { courses: Course
           {markdown && <span className="text-soft text-(length:--text-label)">{(bytes / 1024).toFixed(1)} Ko</span>}
         </div>
         {preview && (
-          <div className="mt-4">
+          <div className="mt-default">
             <PreviewResult preview={preview} />
           </div>
         )}

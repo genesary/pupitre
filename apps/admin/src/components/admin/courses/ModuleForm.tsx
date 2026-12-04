@@ -73,7 +73,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
             aria-invalid={Boolean(errors.name)}
             onChange={(event) => set({ name: event.target.value })}
           />
-          {errors.name && <p className="text-bad text-(length:--text-label) mt-1">{errors.name}</p>}
+          {errors.name && <p className="text-bad text-(length:--text-label) mt-2">{errors.name}</p>}
         </div>
         <div>
           <label className="label text-(length:--text-label)" htmlFor="mf-type">
@@ -90,7 +90,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
       </div>
 
       {markdown && (
-        <div className="mb-2.5">
+        <div className="mb-5.25">
           <div className="flex items-center justify-between">
             <label className="label text-(length:--text-label)" htmlFor="mf-content">
               Contenu (markdown)
@@ -167,20 +167,20 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
         )}
       </details>
 
-      <label className="flex items-center gap-1.5 cursor-pointer mb-2 text-(length:--text-body)">
-        <input type="checkbox" className="w-3.5 h-3.5" checked={Boolean(module.hidden)} onChange={(event) => set({ hidden: event.target.checked })} />
+      <label className="flex items-center gap-3.25 cursor-pointer mb-compact text-(length:--text-body)">
+        <input type="checkbox" className="w-7.5 h-7.5" checked={Boolean(module.hidden)} onChange={(event) => set({ hidden: event.target.checked })} />
         Masqué <span className="text-soft text-(length:--text-label)">(non visible par les étudiants)</span>
       </label>
       {module.type === 'quiz' && (
-        <label className="flex items-center gap-1.5 cursor-pointer mb-3 text-(length:--text-body)">
-          <input type="checkbox" className="w-3.5 h-3.5" checked={Boolean(module.inline)} onChange={(event) => set({ inline: event.target.checked })} />
+        <label className="flex items-center gap-3.25 cursor-pointer mb-6.5 text-(length:--text-body)">
+          <input type="checkbox" className="w-7.5 h-7.5" checked={Boolean(module.inline)} onChange={(event) => set({ inline: event.target.checked })} />
           Inline <span className="text-soft text-(length:--text-label)">(mini-quiz affiché en bas du module précédent)</span>
         </label>
       )}
 
-      <details className="mb-3">
+      <details className="mb-6.5">
         <summary className="cursor-pointer text-(length:--text-body) font-medium">Champs avancés (JSON)</summary>
-        <p className="label-hint mt-1.5">Questions, étapes de lab, prérequis, compétences, seuil de réussite… au format de la définition.</p>
+        <p className="label-hint mt-3.25">Questions, étapes de lab, prérequis, compétences, seuil de réussite… au format de la définition.</p>
         <textarea
           className="input import-editor"
           rows={8}
@@ -191,10 +191,10 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           value={advanced}
           onChange={(event) => setAdvanced(event.target.value)}
         />
-        {errors.advanced && <p className="text-bad text-(length:--text-label) mt-1">{errors.advanced}</p>}
+        {errors.advanced && <p className="text-bad text-(length:--text-label) mt-2">{errors.advanced}</p>}
       </details>
 
-      <div className="flex gap-1.5">
+      <div className="flex gap-3.25">
         <button type="button" className="btn btn-primary btn-sm" disabled={pending} onClick={submit}>
           {pending ? 'Enregistrement…' : isNew ? 'Ajouter' : 'Enregistrer'}
         </button>

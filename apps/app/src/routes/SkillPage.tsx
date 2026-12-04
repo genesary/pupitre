@@ -135,7 +135,7 @@ export function SkillPage() {
         ) : (
           <div>
             {modules.length > 0 && (
-              <div className="skill-prog mb-5">
+              <div className="skill-prog mb-10.5">
                 <div className="progress-bar flex-1">
                   <div className={`progress-bar-fill ${colour}`} style={{ width: `${pct}%` }} />
                 </div>
@@ -150,10 +150,10 @@ export function SkillPage() {
               <div className="skill-empty">Aucun cours trouvé pour cette compétence.</div>
             ) : (
               <>
-                <div className="text-(length:--text-title) font-bold mb-1 mt-7">
+                <div className="text-(length:--text-title) font-bold mb-2 mt-15">
                   {related.length} cours impliqué{related.length > 1 ? 's' : ''}
                 </div>
-                <div className="text-(length:--text-body) text-ink-soft mb-2">
+                <div className="text-(length:--text-body) text-ink-soft mb-compact">
                   Ces cours contiennent des modules qui développent la compétence « {label} »
                 </div>
                 {LEVEL_SECTIONS.map((section) => {
@@ -177,7 +177,7 @@ export function SkillPage() {
                     </div>
                   );
                 })}
-                <div className="mt-6">
+                <div className="mt-12.75">
                   <Link to={`/courses?skill=${encodeURIComponent(slug)}`} className="btn btn-secondary btn-sm">
                     Voir les cours de ce niveau
                   </Link>

@@ -56,7 +56,7 @@ function MetaFields({ draft, onChange, small = false }: { draft: Draft; onChange
   const labelClass = `label${small ? ' text-(length:--text-label)' : ''}`;
   return (
     <>
-      <div className="mb-3.5">
+      <div className="mb-7.5">
         <label className={labelClass} htmlFor="path-desc">
           Description
         </label>
@@ -124,7 +124,7 @@ function Members({ draft, onChange }: { draft: Draft; onChange: (draft: Draft) =
     <>
       <p className="section-label">{isSkill ? 'Compétences' : 'Cours'} — dans l'ordre de progression</p>
       {list.length === 0 ? (
-        <p className="text-soft text-sm mb-3">Aucun élément. Ajoutez-en un ci-dessous.</p>
+        <p className="text-soft text-sm mb-6.5">Aucun élément. Ajoutez-en un ci-dessous.</p>
       ) : (
         <SortableList
           items={list}
@@ -137,7 +137,7 @@ function Members({ draft, onChange }: { draft: Draft; onChange: (draft: Draft) =
             return (
               <>
                 <div className="mod-info">
-                  <div className="flex items-center gap-1.5 flex-wrap">
+                  <div className="flex items-center gap-3.25 flex-wrap">
                     <span className="mod-name">{course ? course.title : member}</span>
                     {missing && (
                       <span
@@ -148,7 +148,7 @@ function Members({ draft, onChange }: { draft: Draft; onChange: (draft: Draft) =
                       </span>
                     )}
                   </div>
-                  {course && <div className="text-(length:--text-caption) text-ink-soft mt-0.5 font-mono">{member}</div>}
+                  {course && <div className="text-(length:--text-caption) text-ink-soft mt-1 font-mono">{member}</div>}
                 </div>
                 <div className="mod-actions">
                   <button type="button" className="link-btn red" onClick={() => setList(list.filter((_, i) => i !== index))}>
@@ -224,7 +224,7 @@ function NewPathPanel({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="draft-panel">
-      <h3 className="mb-4">Nouveau parcours</h3>
+      <h3 className="mb-default">Nouveau parcours</h3>
       <div className="draft-grid">
         <div>
           <label className="label" htmlFor="d-slug">
@@ -258,7 +258,7 @@ function NewPathPanel({ onClose }: { onClose: () => void }) {
       </div>
       <MetaFields draft={draft} onChange={setDraft} />
       <Members draft={draft} onChange={setDraft} />
-      <div className="flex gap-2 mt-4">
+      <div className="flex gap-compact mt-default">
         <button
           className="btn btn-primary btn-sm"
           disabled={create.isPending}
@@ -299,7 +299,7 @@ function PathEditor({ slug, onClose }: { slug: string; onClose: () => void }) {
     onError: (e) => toast.error(e.message || 'Erreur'),
   });
 
-  if (definition.isError) return <p className="text-bad p-4">{definition.error.message}</p>;
+  if (definition.isError) return <p className="text-bad p-8.5">{definition.error.message}</p>;
   if (!current) {
     return (
       <div className="course-inline-form">
@@ -335,7 +335,7 @@ function PathEditor({ slug, onClose }: { slug: string; onClose: () => void }) {
       </div>
       <MetaFields draft={current} onChange={setDraft} small />
       <Members draft={current} onChange={setDraft} />
-      <div className="flex gap-2 mt-4">
+      <div className="flex gap-compact mt-default">
         <button
           className="btn btn-primary btn-sm"
           disabled={save.isPending}
@@ -446,7 +446,7 @@ function Enrollments({ paths }: { paths: LearningPath[] }) {
   const candidates = (users.data?.users ?? []).filter((u) => !enrolled.has(u.id));
   const row = (text: string, className = 'text-soft') => (
     <tr>
-      <td colSpan={4} className={`p-8 text-center ${className}`}>
+      <td colSpan={4} className={`p-17 text-center ${className}`}>
         {text}
       </td>
     </tr>
@@ -454,11 +454,11 @@ function Enrollments({ paths }: { paths: LearningPath[] }) {
 
   return (
     <section>
-      <div className="flex items-center gap-3 mb-5 flex-wrap">
+      <div className="flex items-center gap-6.5 mb-10.5 flex-wrap">
         <label className="label m-0 whitespace-nowrap" htmlFor="path-select">
           Parcours :
         </label>
-        <select id="path-select" className="input w-auto min-w-51.75" value={slug} onChange={(event) => setSlug(event.target.value)}>
+        <select id="path-select" className="input w-auto min-w-110" value={slug} onChange={(event) => setSlug(event.target.value)}>
           <option value="">— Choisir un parcours —</option>
           {paths.map((p) => (
             <option key={p.slug} value={p.slug}>
@@ -473,9 +473,9 @@ function Enrollments({ paths }: { paths: LearningPath[] }) {
         )}
       </div>
       {slug && (
-        <div className="card mb-5 !px-5 !py-4">
+        <div className="card mb-10.5 !px-10.5 !py-8.5">
           <div className="flex-row-gap3-wrap">
-            <select className="input flex-1 min-w-47" aria-label="Utilisateur" value={userId} onChange={(event) => setUserId(event.target.value)}>
+            <select className="input flex-1 min-w-100" aria-label="Utilisateur" value={userId} onChange={(event) => setUserId(event.target.value)}>
               <option value="">Sélectionner un utilisateur…</option>
               {candidates.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -578,14 +578,14 @@ export function AdminPaths() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Parcours</h1>
-          <p className="text-soft text-sm mt-1">{paths.isSuccess ? `${all.length} parcours` : 'Chargement…'}</p>
+          <p className="text-soft text-sm mt-2">{paths.isSuccess ? `${all.length} parcours` : 'Chargement…'}</p>
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setCreating(true)}>
           + Nouveau parcours
         </button>
       </div>
 
-      <div className="tab-bar !px-0 mb-5" role="tablist">
+      <div className="tab-bar !px-0 mb-10.5" role="tablist">
         <button className={`tab-btn${view === 'paths' ? ' active' : ''}`} role="tab" aria-selected={view === 'paths'} onClick={() => setView('paths')}>
           Parcours <span className="tab-count">{paths.isSuccess ? all.length : '…'}</span>
         </button>
@@ -599,9 +599,9 @@ export function AdminPaths() {
       ) : (
         <section>
           {creating && <NewPathPanel onClose={() => setCreating(false)} />}
-          <div className="mb-4">
+          <div className="mb-default">
             <input
-              className="input w-full max-w-70.5"
+              className="input w-full max-w-149.75"
               placeholder="Rechercher un parcours…"
               aria-label="Rechercher un parcours"
               value={search}
@@ -614,9 +614,9 @@ export function AdminPaths() {
               <span className="text-soft text-sm">Chargement…</span>
             </div>
           ) : paths.isError ? (
-            <p className="text-bad p-6">{paths.error.message}</p>
+            <p className="text-bad p-12.75">{paths.error.message}</p>
           ) : shown.length === 0 ? (
-            <div className="card text-center p-10 text-ink-soft">
+            <div className="card text-center p-21.25 text-ink-soft">
               {all.length ? (
                 'Aucun parcours trouvé'
               ) : (

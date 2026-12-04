@@ -94,7 +94,7 @@ function SessionItem({
           {/* The attendance page is in the admin app. */}
           <SiteLink
             to={`/admin/courses/sessions/${course.slug}/${session.id}`}
-            className="btn btn-secondary btn-sm w-full text-center no-underline block mt-1.5"
+            className="btn btn-secondary btn-sm w-full text-center no-underline block mt-3.25"
           >
             {brandIcon('people')} Présence
           </SiteLink>
@@ -321,7 +321,7 @@ export function Agenda() {
                   </div>
                 ))}
                 {sessions.length > 3 && (
-                  <div className="text-(length:--text-caption) text-ink-soft pl-1">+{sessions.length - 3} autres</div>
+                  <div className="text-(length:--text-caption) text-ink-soft pl-2">+{sessions.length - 3} autres</div>
                 )}
               </div>
             );

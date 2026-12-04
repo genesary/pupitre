@@ -133,7 +133,7 @@ export function QuestionOptions(props: OptionsProps) {
 
   if (question.type === 'boolean') {
     return (
-      <div className="flex gap-3">
+      <div className="flex gap-6.5">
         {[
           { v: true, label: 'Vrai' },
           { v: false, label: 'Faux' },

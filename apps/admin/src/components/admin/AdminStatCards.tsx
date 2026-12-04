@@ -28,8 +28,8 @@ export function AdminStatCards({ className = '' }: { className?: string }) {
     <div className={`stats-grid ${className}`}>
       {CARDS.map(({ key, label, className: colour }) =>
         stats.isPending ? (
-          <div key={key} className="card-sm text-center p-5">
-            <div className="spinner mx-auto mb-2" />
+          <div key={key} className="card-sm text-center p-10.5">
+            <div className="spinner mx-auto mb-compact" />
             <div className="text-soft text-xs">Chargement…</div>
           </div>
         ) : (

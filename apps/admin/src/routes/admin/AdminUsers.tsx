@@ -46,9 +46,9 @@ function EditUserModal({ user, isSelf, onClose }: { user: ScopeUser; isSelf: boo
       title={`Modifier — ${user.username}`}
       overlayClassName="modal-overlay"
       contentClassName="card modal-box-md"
-      titleClassName="mb-5"
+      titleClassName="mb-10.5"
     >
-      <div className="stack gap-3.25">
+      <div className="stack gap-7">
         <div className="form-group">
           <label className="label" htmlFor="user-role">
             Rôle
@@ -66,10 +66,10 @@ function EditUserModal({ user, isSelf, onClose }: { user: ScopeUser; isSelf: boo
           </select>
         </div>
         <div className="form-group">
-          <label className="label flex items-center gap-2 cursor-pointer">
+          <label className="label flex items-center gap-compact cursor-pointer">
             <input
               type="checkbox"
-              className="w-4 h-4 accent-blue"
+              className="w-8.5 h-8.5 accent-blue"
               checked={active}
               disabled={isSelf}
               onChange={(event) => setActive(event.target.checked)}
@@ -130,7 +130,7 @@ export function AdminUsers() {
 
   const message = (text: string, className = 'text-soft') => (
     <tr>
-      <td colSpan={6} className={`p-8 text-center ${className}`}>
+      <td colSpan={6} className={`p-17 text-center ${className}`}>
         {text}
       </td>
     </tr>
@@ -141,15 +141,15 @@ export function AdminUsers() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Utilisateurs</h1>
-          <p className="text-soft text-sm mt-1">
+          <p className="text-soft text-sm mt-2">
             {users.isSuccess ? `${users.data.total ?? all.length} utilisateurs` : 'Chargement…'}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2.25 mb-5 flex-wrap">
+      <div className="flex items-center gap-4.75 mb-10.5 flex-wrap">
         <input
-          className="input w-full max-w-61.25"
+          className="input w-full max-w-130.25"
           placeholder="Rechercher par nom ou email…"
           aria-label="Rechercher un utilisateur"
           value={search}
@@ -158,7 +158,7 @@ export function AdminUsers() {
             setPage(0);
           }}
         />
-        <div className="flex gap-1.5 flex-wrap">
+        <div className="flex gap-3.25 flex-wrap">
           {users.isSuccess &&
             tabs.map((tab) => (
               <button
@@ -191,7 +191,7 @@ export function AdminUsers() {
           <tbody>
             {users.isPending ? (
               <tr>
-                <td colSpan={6} className="p-8 text-center">
+                <td colSpan={6} className="p-17 text-center">
                   <div className="loading-state !p-0">
                     <div className="spinner" />
                     <span className="text-soft text-sm">Chargement…</span>
@@ -221,7 +221,7 @@ export function AdminUsers() {
                     </td>
                     <td className="admin-td">
                       <span className={`badge ${badge.className}`}>{badge.label}</span>
-                      {!u.isActive && <span className="badge badge-gray ml-1">Inactif</span>}
+                      {!u.isActive && <span className="badge badge-gray ml-2">Inactif</span>}
                     </td>
                     <td className="admin-td">
                       <span className="badge badge-gray">{u.authProvider || 'local'}</span>
@@ -233,7 +233,7 @@ export function AdminUsers() {
                         Modifier
                       </button>
                       <button
-                        className="btn btn-sm btn-danger ml-1"
+                        className="btn btn-sm btn-danger ml-2"
                         disabled={isSelf}
                         title={isSelf ? 'Vous ne pouvez pas supprimer votre propre compte' : undefined}
                         onClick={() => setToDelete(u)}
@@ -250,7 +250,7 @@ export function AdminUsers() {
       </div>
 
       {pages > 1 && (
-        <div className="flex items-center justify-center gap-3 mt-4">
+        <div className="flex items-center justify-center gap-6.5 mt-default">
           <button className="btn btn-secondary btn-sm" disabled={current === 0} onClick={() => setPage(current - 1)}>
             ‹ Précédent
           </button>

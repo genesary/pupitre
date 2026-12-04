@@ -29,7 +29,7 @@ import { brandIcon } from '@pupitre/ui/lib/branding';
 
 function SearchIcon() {
   return (
-    <svg className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+    <svg className="size-7.5 absolute left-6.5 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.35-4.35" />
     </svg>
@@ -120,11 +120,11 @@ export function Catalogue() {
       <div className="page-inner cat-panel">
         <h1 className="cat-page-title">Catalogue</h1>
 
-        <div className="flex items-center gap-2.5 mb-3.5 flex-wrap" data-tour="catalogue-search">
-          <div className="relative flex-1 min-w-37.75 max-w-98.75">
+        <div className="flex items-center gap-5.25 mb-7.5 flex-wrap" data-tour="catalogue-search">
+          <div className="relative flex-1 min-w-80.25 max-w-209.75">
             <SearchIcon />
             <input
-              className="input pl-9 w-full h-9 text-(length:--text-body) backdrop-blur-[8px]"
+              className="input pl-19 w-full h-19 text-(length:--text-body) backdrop-blur-[8px]"
               type="search"
               placeholder="Rechercher un cours…"
               aria-label="Rechercher un cours"
@@ -204,7 +204,7 @@ export function Catalogue() {
           <div className="cat-empty">
             <div className="cat-empty-icon">{brandIcon('warning')}</div>
             <h3 className="cat-empty-title">Impossible de charger le catalogue</h3>
-            <p className="text-soft text-sm mb-4">{courses.error.message}</p>
+            <p className="text-soft text-sm mb-default">{courses.error.message}</p>
             <button className="btn btn-primary" onClick={() => courses.refetch()}>
               Réessayer
             </button>

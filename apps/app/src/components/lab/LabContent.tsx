@@ -27,7 +27,7 @@ function CheckOutcome({ result, error }: { result?: CheckResult; error?: string 
       {violations.length > 0 && (
         <ul className="check-fail-items">
           {violations.map((violation, i) => (
-            <li key={i} className="mb-1">
+            <li key={i} className="mb-2">
               {violation}
             </li>
           ))}
@@ -147,7 +147,7 @@ export function LabContent({ slug, module, patterns, onTocChange, onCompleted }:
   return (
     <>
       {labUrl && (
-        <p className="mb-4">
+        <p className="mb-default">
           <a href={labUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
             Ouvrir le lab {brandIcon('external')}
           </a>

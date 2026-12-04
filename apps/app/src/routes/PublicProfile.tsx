@@ -36,7 +36,7 @@ export function PublicProfile() {
         {user.isPending || badges.isPending ? (
           <LoadingState />
         ) : user.isError ? (
-          <p className="text-center text-ink-soft p-10">Profil introuvable.</p>
+          <p className="text-center text-ink-soft p-21.25">Profil introuvable.</p>
         ) : (
           <div>
             <div className="up-header">

@@ -72,7 +72,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
 
   if (users.isPending || groups.isPending) {
     return (
-      <div className="loading-state !py-5 !px-0">
+      <div className="loading-state !py-10.5 !px-0">
         <div className="spinner" />
       </div>
     );
@@ -89,12 +89,12 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
       <div>
         <p className="section-label">Groupes</p>
         {enrolledGroups.length > 0 && (
-          <div className="stack-sm mb-2.5">
+          <div className="stack-sm mb-5.25">
             {enrolledGroups.map((g) => (
               <div key={g.id} className="enroll-row">
                 <span className="text-(length:--text-body)">
                   <strong>{g.name}</strong>
-                  <span className="text-soft text-sm ml-1.5">
+                  <span className="text-soft text-sm ml-3.25">
                     {g.memberCount} membre{g.memberCount !== 1 ? 's' : ''}
                   </span>
                 </span>
@@ -126,7 +126,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
       <hr className="border-0 border-t border-line" />
       <div>
         <p className="section-label">Utilisateurs individuels</p>
-        <div className="flex-row mb-3 relative">
+        <div className="flex-row mb-6.5 relative">
           <div className="flex-1 relative">
             <input
               className="input"
@@ -148,7 +148,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
                     type="button"
                     role="option"
                     aria-selected={false}
-                    className="block w-full text-left px-3 py-2 hover:bg-fill text-(length:--text-body)"
+                    className="block w-full text-left px-6.5 py-4.25 hover:bg-fill text-(length:--text-body)"
                     onClick={() => {
                       setPicked({ id: u.id, username: u.username });
                       setSearch(u.username);
@@ -176,9 +176,9 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
               <div key={e.userId} className="enroll-row">
                 <div>
                   <span className="font-medium text-(length:--text-body)">{e.username}</span>
-                  <span className="text-soft text-sm ml-1.5">{e.email}</span>
+                  <span className="text-soft text-sm ml-3.25">{e.email}</span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-6.5">
                   <span className="text-soft text-sm">{new Date(e.enrolledAt).toLocaleDateString('fr-FR')}</span>
                   <button className="link-btn red" onClick={() => setToRemove({ kind: 'user', id: e.userId, name: e.username })}>
                     Retirer

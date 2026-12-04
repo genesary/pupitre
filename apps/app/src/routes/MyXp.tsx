@@ -32,8 +32,8 @@ export function MyXp() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <h1 data-tour="page-title" className="page-title mb-1">Mon XP</h1>
-        <p className="text-(length:--text-lede) text-ink-soft mb-7">
+        <h1 data-tour="page-title" className="page-title mb-2">Mon XP</h1>
+        <p className="text-(length:--text-lede) text-ink-soft mb-15">
           {xp.isSuccess ? `${total.toLocaleString('fr-FR')} points accumulés` : 'Chargement…'}
         </p>
 

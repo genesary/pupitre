@@ -12,7 +12,7 @@ export function QuizReview({ questions, results }: { questions: QuizQuestion[]; 
       {results.map((result, i) => {
         const question = questions.find((q) => q.id === result.questionId);
         return (
-          <div key={result.questionId} className={`review-item ${result.isCorrect ? 'correct' : 'wrong'} mb-2`}>
+          <div key={result.questionId} className={`review-item ${result.isCorrect ? 'correct' : 'wrong'} mb-compact`}>
             <div className="review-item-inner">
               <span className={`review-status-icon ${result.isCorrect ? 'correct' : 'wrong'}`}>{result.isCorrect ? brandIcon('check') : brandIcon('wrong')}</span>
               <div className="review-item-body">

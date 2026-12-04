@@ -9,20 +9,20 @@
 
   /* ── Top nav ── */
   .topnav {
-    @apply h-14 bg-paper border-b border-line flex items-center gap-2 px-4 sm:px-6 sticky top-0 z-sticky;
+    @apply h-29.75 bg-paper border-b border-line flex items-center gap-compact px-8.5 sm:px-12.75 sticky top-0 z-sticky;
   }
   .topnav .brand {
-    @apply flex items-center gap-2 mr-2 no-underline;
+    @apply flex items-center gap-compact mr-4.25 no-underline;
   }
   .topnav .brand img {
-    @apply w-8 h-8 object-contain;
+    @apply w-17 h-17 object-contain;
   }
   .topnav .brand span {
     font-family: var(--font-brand);
     @apply text-(length:--text-title) font-bold text-ink;
   }
   .navlink {
-    @apply hidden text-(length:--text-lede) font-medium text-ink-soft px-3 py-1.5 rounded-lg transition-colors duration-150 no-underline;
+    @apply hidden text-(length:--text-lede) font-medium text-ink-soft px-6.5 py-3.25 rounded-lg transition-colors duration-150 no-underline;
     @media (min-width: 640px) {
       @apply inline-flex;
     }
@@ -40,13 +40,13 @@
     @apply flex-1;
   }
   .nav-avatar {
-    @apply w-8 h-8 rounded-full object-cover border-2 border-line;
+    @apply w-17 h-17 rounded-full object-cover border-2 border-line;
   }
   .nav-avatar-initial {
-    @apply w-8 h-8 rounded-full bg-blue-soft text-blue font-bold text-(length:--text-body) flex items-center justify-center border-2 border-line;
+    @apply w-17 h-17 rounded-full bg-blue-soft text-blue font-bold text-(length:--text-body) flex items-center justify-center border-2 border-line;
   }
   .nav-hamburger {
-    @apply flex items-center justify-center w-9 h-9 rounded-lg shrink-0 text-ink transition-colors duration-150 hover:bg-fill;
+    @apply flex items-center justify-center size-icon-button rounded-lg shrink-0 text-ink transition-colors duration-150 hover:bg-fill;
   }
 
   /* ── Drawer ── */
@@ -58,7 +58,7 @@
   }
 
   .nav-drawer {
-    @apply fixed top-0 left-0 w-64 h-dvh flex flex-col overflow-y-auto z-modal will-change-transform;
+    @apply fixed top-0 left-0 w-136 h-dvh flex flex-col overflow-y-auto z-modal will-change-transform;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 55%, var(--color-tint-green) 100%);
     box-shadow: var(--elevation-side) color-mix(in srgb, var(--color-indigo) 16%, transparent);
     transform: translateX(-100%);
@@ -69,32 +69,32 @@
   }
 
   .nav-drawer-header {
-    @apply flex items-center justify-between px-4 py-3.5 shrink-0 border-b border-line-cool overflow-visible;
+    @apply flex items-center justify-between px-8.5 py-7.5 shrink-0 border-b border-line-cool overflow-visible;
     background: color-mix(in srgb, var(--color-paper) 75%, transparent);
     backdrop-filter: blur(12px);
   }
   .nav-drawer-close {
-    @apply flex items-center justify-center w-8 h-8 rounded-lg text-ink-soft transition-colors duration-150 hover:bg-fill-cool hover:text-ink;
+    @apply flex items-center justify-center w-17 h-17 rounded-lg text-ink-soft transition-colors duration-150 hover:bg-fill-cool hover:text-ink;
   }
   .nav-drawer-body {
-    @apply flex flex-col gap-2.5 flex-1 px-3 pt-3.5 pb-8;
+    @apply flex flex-col gap-5.25 flex-1 px-6.5 pt-7.5 pb-17;
   }
   .nav-drawer-section {
-    @apply rounded-2xl overflow-hidden px-1.5 pt-1 pb-2 border-[1.5px] border-line-cool;
+    @apply rounded-2xl overflow-hidden px-3.25 pt-2 pb-4.25 border-[1.5px] border-line-cool;
     background: color-mix(in srgb, var(--color-paper) 70%, transparent);
     backdrop-filter: blur(8px);
   }
   .nav-drawer-label {
-    @apply text-(length:--text-micro) font-bold uppercase tracking-[.1em] text-ink-soft px-2.5 pt-2 pb-1;
+    @apply text-(length:--text-micro) font-bold uppercase tracking-[.1em] text-ink-soft px-5.25 pt-4.25 pb-2;
   }
   .nav-drawer-link {
-    @apply flex items-center gap-2.5 px-2.5 py-2.5 rounded no-underline text-ink text-(length:--text-body) font-medium transition-colors duration-150 bg-none border-0 cursor-pointer w-full;
+    @apply flex items-center gap-5.25 px-5.25 py-5.25 rounded no-underline text-ink text-(length:--text-body) font-medium transition-colors duration-150 bg-none border-0 cursor-pointer w-full;
   }
   .nav-drawer-link:hover {
     @apply bg-blue/[.07] text-blue;
   }
   .nav-drawer-link.active {
-    @apply font-bold text-indigo border-l-[3px] border-indigo pl-1.75;
+    @apply font-bold text-indigo border-l-[3px] border-indigo pl-3.75;
     background: linear-gradient(
       135deg,
       color-mix(in srgb, var(--color-indigo) 12%, transparent),
@@ -102,7 +102,7 @@
     );
   }
   .nav-drawer-icon {
-    @apply text-base w-5.25 text-center shrink-0;
+    @apply text-base w-11.25 text-center shrink-0;
   }
 
   /* ── Drawer dark mode ── */
@@ -138,17 +138,17 @@
 
   /* ── Cards ── */
   .card {
-    @apply bg-paper border border-line rounded-2xl p-6;
+    @apply bg-paper border border-line rounded-2xl p-card;
     box-shadow: var(--shadow-sm);
   }
   .card-sm {
-    @apply bg-paper border border-line rounded p-4;
+    @apply bg-paper border border-line rounded p-8.5;
     box-shadow: var(--shadow-sm);
   }
 
   /* ── Buttons ── */
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 text-(length:--text-lede) font-semibold px-5 py-2 rounded border-0 cursor-pointer transition-[background,box-shadow,transform] duration-150 no-underline whitespace-nowrap;
+    @apply inline-flex items-center justify-center gap-3.25 text-(length:--text-lede) font-semibold px-10.5 py-4.25 rounded border-0 cursor-pointer transition-[background,box-shadow,transform] duration-150 no-underline whitespace-nowrap;
   }
   .btn:active {
     @apply translate-y-px;
@@ -183,21 +183,21 @@
     @apply bg-bad-deep;
   }
   .btn-lg {
-    @apply px-7 py-3 text-base rounded-xl;
+    @apply px-15 py-6.5 text-base rounded-xl;
   }
   .btn-sm {
-    @apply px-3.5 py-1.5 text-(length:--text-body);
+    @apply px-7.5 py-3.25 text-(length:--text-body);
   }
 
   /* ── Form ── */
   .form-group {
-    @apply flex flex-col gap-1.5;
+    @apply flex flex-col gap-3.25;
   }
   .label {
     @apply text-(length:--text-body) font-semibold text-ink;
   }
   .input {
-    @apply w-full px-3.5 py-2.5 border-[1.5px] border-line rounded text-(length:--text-lede) text-ink bg-paper outline-none transition-[border-color,box-shadow] duration-150;
+    @apply w-full px-7.5 py-5.25 border-[1.5px] border-line rounded text-(length:--text-lede) text-ink bg-paper outline-none transition-[border-color,box-shadow] duration-150;
   }
   .input:focus {
     @apply border-blue;
@@ -207,12 +207,12 @@
     @apply text-ink-soft opacity-70;
   }
   textarea.input {
-    @apply resize-y min-h-21.25;
+    @apply resize-y min-h-45.25;
   }
 
   /* ── Badges ── */
   .badge {
-    @apply inline-flex items-center gap-1 text-(length:--text-label) font-semibold px-2.5 py-0.75 rounded-full;
+    @apply inline-flex items-center gap-2 text-(length:--text-label) font-semibold px-5.25 py-1.5 rounded-full;
   }
   .badge-blue {
     @apply bg-blue-soft text-blue-text;
@@ -235,15 +235,15 @@
 
   /* ── Loading ── */
   .spinner {
-    @apply inline-block w-5 h-5 border-2 border-line rounded-full animate-spin border-t-blue;
+    @apply inline-block w-10.5 h-10.5 border-2 border-line rounded-full animate-spin border-t-blue;
   }
   .loading-state {
-    @apply flex items-center justify-center gap-3 py-16 px-6 text-ink-soft;
+    @apply flex items-center justify-center gap-6.5 py-34 px-12.75 text-ink-soft;
   }
 
   /* ── Toast ── */
   .toast {
-    @apply flex items-center gap-2.5 px-4.25 py-3 rounded text-(length:--text-body) font-medium max-w-84.75;
+    @apply flex items-center gap-5.25 px-9 py-6.5 rounded text-(length:--text-body) font-medium max-w-180;
     box-shadow: var(--shadow-lg);
     animation: slideInToast 0.25s ease;
   }
@@ -262,7 +262,7 @@
 
   /* ── Progress bar ── */
   .progress-bar {
-    @apply w-full h-1.5 bg-fill rounded-full overflow-hidden;
+    @apply w-full h-3.25 bg-fill rounded-full overflow-hidden;
   }
   .progress-bar-fill {
     @apply h-full bg-blue rounded-full transition-[width] duration-[400ms];
@@ -273,10 +273,10 @@
 
   /* ── Sidebar nav ── */
   .sidebar-nav {
-    @apply flex flex-col gap-0.5;
+    @apply flex flex-col gap-1;
   }
   .sidebar-link {
-    @apply flex items-center gap-2 px-3.5 py-2 rounded text-(length:--text-body) font-medium text-ink-soft transition-colors duration-150 no-underline;
+    @apply flex items-center gap-compact px-7.5 py-4.25 rounded text-(length:--text-body) font-medium text-ink-soft transition-colors duration-150 no-underline;
   }
   .sidebar-link:hover {
     @apply text-ink bg-fill;
@@ -290,10 +290,10 @@
 
   /* ── Divider ── */
   .divider {
-    @apply h-px bg-line my-5;
+    @apply h-px bg-line my-10.5;
   }
   .divider-text {
-    @apply flex items-center gap-3 text-ink-soft text-(length:--text-body) my-5;
+    @apply flex items-center gap-6.5 text-ink-soft text-(length:--text-body) my-10.5;
   }
   .divider-text::before,
   .divider-text::after {
@@ -307,14 +307,14 @@
     box-shadow: var(--shadow-sm);
   }
   .course-card:hover {
-    @apply -translate-y-0.5;
+    @apply -translate-y-1;
     box-shadow: var(--shadow-lg);
   }
   .course-card-thumb {
-    @apply h-33 bg-gradient-to-br from-blue-soft to-blue-light flex items-center justify-center text-jumbo;
+    @apply h-70 bg-gradient-to-br from-blue-soft to-blue-light flex items-center justify-center text-jumbo;
   }
   .course-card-body {
-    @apply p-4.25 flex-1 flex flex-col gap-2.5;
+    @apply p-9 flex-1 flex flex-col gap-5.25;
   }
   .course-card-title {
     @apply text-(length:--text-lede) font-semibold text-ink leading-snug;
@@ -323,15 +323,15 @@
     @apply text-(length:--text-body) text-ink-soft leading-relaxed flex-1;
   }
   .course-card-meta {
-    @apply flex items-center gap-2 flex-wrap;
+    @apply flex items-center gap-compact flex-wrap;
   }
   .course-card-footer {
-    @apply px-4.25 py-3.5 border-t border-line;
+    @apply px-9 py-7.5 border-t border-line;
   }
 
   /* ── Module item ── */
   .module-item {
-    @apply flex items-center gap-3.5 px-4.25 py-3.5 border border-line rounded bg-paper transition-[box-shadow,background] duration-150 no-underline text-inherit;
+    @apply flex items-center gap-7.5 px-9 py-7.5 border border-line rounded bg-paper transition-[box-shadow,background] duration-150 no-underline text-inherit;
   }
   .module-item:hover {
     @apply bg-fill;
@@ -342,7 +342,7 @@
   }
 
   .module-icon {
-    @apply w-9 h-9 rounded-full bg-fill flex items-center justify-center text-(length:--text-title) shrink-0;
+    @apply w-19 h-19 rounded-full bg-fill flex items-center justify-center text-(length:--text-title) shrink-0;
   }
   .module-icon.quiz {
     @apply bg-orange-soft;
@@ -356,25 +356,25 @@
     @apply text-(length:--text-body);
   }
   .toc-title {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft mb-2.5;
+    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft mb-5.25;
   }
   .toc a {
-    @apply block py-1 text-ink-soft transition-colors duration-150 no-underline;
+    @apply block py-2 text-ink-soft transition-colors duration-150 no-underline;
   }
   .toc a:hover,
   .toc a.active {
     @apply text-blue;
   }
   .toc .toc-h3 {
-    @apply pl-3.5;
+    @apply pl-7.5;
   }
 
   /* ── Quiz ── */
   .quiz-dots {
-    @apply flex items-center gap-1.5 justify-center mb-6;
+    @apply flex items-center gap-3.25 justify-center mb-12.75;
   }
   .quiz-dot {
-    @apply w-2.5 h-2.5 rounded-full bg-line transition-[background,transform] duration-200;
+    @apply w-5.25 h-5.25 rounded-full bg-line transition-[background,transform] duration-200;
   }
   .quiz-dot.answered {
     @apply bg-blue-soft border-2 border-blue;
@@ -390,7 +390,7 @@
   }
 
   .answer-option {
-    @apply flex items-center gap-3 px-4 py-3 border-2 border-line rounded bg-paper cursor-pointer transition-[border-color,background] duration-150 w-full text-left text-(length:--text-lede) text-ink;
+    @apply flex items-center gap-6.5 px-8.5 py-6.5 border-2 border-line rounded bg-paper cursor-pointer transition-[border-color,background] duration-150 w-full text-left text-(length:--text-lede) text-ink;
   }
   .answer-option:hover:not(:disabled) {
     @apply border-blue bg-blue-soft;
@@ -409,18 +409,18 @@
   }
 
   .radio-circle {
-    @apply w-4.25 h-4.25 rounded-full border-2 border-line shrink-0 flex items-center justify-center transition-[border-color] duration-150;
+    @apply w-9 h-9 rounded-full border-2 border-line shrink-0 flex items-center justify-center transition-[border-color] duration-150;
   }
   .answer-option.selected .radio-circle,
   .answer-option:hover:not(:disabled) .radio-circle {
     @apply border-blue;
   }
   .radio-dot {
-    @apply w-2 h-2 rounded-full bg-blue;
+    @apply w-4.25 h-4.25 rounded-full bg-blue;
   }
 
   .score-ring {
-    @apply w-23.5 h-23.5 rounded-full flex flex-col items-center justify-center font-bold mx-auto mb-4;
+    @apply w-50 h-50 rounded-full flex flex-col items-center justify-center font-bold mx-auto mb-default;
   }
   .score-ring.pass {
     @apply bg-good-soft text-good-text border-[3px] border-good;
@@ -437,18 +437,18 @@
 
   /* ── Page layouts ── */
   .page-content {
-    @apply max-w-282.25 mx-auto px-6 py-8 sm:px-6 md:px-8;
+    @apply max-w-599.75 mx-auto px-page py-17 md:px-17;
   }
 
   /* ── Profile ── */
   .profile-layout {
-    @apply grid grid-cols-1 gap-8 md:grid-cols-[230px_1fr] items-start;
+    @apply grid grid-cols-1 gap-17 md:grid-cols-[230px_1fr] items-start;
   }
   .avatar-circle {
-    @apply w-20 h-20 rounded-full object-cover border-[3px] border-line;
+    @apply w-42.5 h-42.5 rounded-full object-cover border-[3px] border-line;
   }
   .avatar-initial {
-    @apply w-20 h-20 rounded-full bg-blue-soft text-blue text-(length:--text-display) font-bold flex items-center justify-center border-[3px] border-line shrink-0;
+    @apply w-42.5 h-42.5 rounded-full bg-blue-soft text-blue text-(length:--text-display) font-bold flex items-center justify-center border-[3px] border-line shrink-0;
   }
 
   /* ── Login split screen ── */
@@ -456,14 +456,14 @@
     @apply min-h-screen grid grid-cols-1 md:grid-cols-[45%_55%];
   }
   .login-left {
-    @apply hidden md:flex flex-col justify-center px-12 py-16 text-on-color;
+    @apply hidden md:flex flex-col justify-center px-25.5 py-34 text-on-color;
     background: linear-gradient(160deg, var(--color-blue-deep) 0%, var(--color-blue) 60%, var(--color-blue-bright) 100%);
   }
   .login-right {
-    @apply flex items-center justify-center px-6 py-12 bg-fill;
+    @apply flex items-center justify-center px-12.75 py-25.5 bg-fill;
   }
   .login-panel {
-    @apply w-full max-w-98.75 bg-paper rounded-2xl p-10;
+    @apply w-full max-w-209.75 bg-paper rounded-2xl p-21.25;
     box-shadow: var(--shadow-lg);
   }
   .seg-btn {
@@ -475,7 +475,7 @@
 
   /* ── SSO ── */
   .sso-btn {
-    @apply flex items-center justify-center gap-2.5 px-4 py-2.25 border-[1.5px] border-line rounded bg-paper text-(length:--text-body) font-medium text-ink cursor-pointer w-full transition-[background,border-color] duration-150;
+    @apply flex items-center justify-center gap-5.25 px-8.5 py-4.75 border-[1.5px] border-line rounded bg-paper text-(length:--text-body) font-medium text-ink cursor-pointer w-full transition-[background,border-color] duration-150;
   }
   .sso-btn:hover {
     @apply bg-fill border-ink-soft;
@@ -490,7 +490,7 @@
   /* ── Prose (@tailwindcss/typography) ── */
   /* h2 divider */
   .prose :where(h2):not(:where([class~="not-prose"] *)) {
-    @apply border-b border-line pb-1.5;
+    @apply border-b border-line pb-3.25;
   }
   /* blockquote sans guillemets, style carte bleue */
   .prose :where(blockquote):not(:where([class~="not-prose"] *)) {
@@ -508,7 +508,7 @@
   }
   /* inline code : pas de backticks, fond discret */
   .prose :where(code):not(:where([class~="not-prose"] *)) {
-    @apply font-normal bg-fill py-0.5 px-1.5 rounded border border-line;
+    @apply font-normal bg-fill py-1 px-3.25 rounded border border-line;
     font-family: var(--font-mono);
     font-size: var(--text-code);
   }
@@ -544,10 +544,10 @@
   }
   /* code-wrapper & copy-btn (injectés par le JS leçon) */
   .prose .code-wrapper {
-    @apply relative my-4;
+    @apply relative my-default;
   }
   .code-wrapper .copy-btn {
-    @apply absolute top-2 right-2 px-2 py-1 rounded-md text-(length:--text-caption) cursor-pointer select-none z-1 transition-[background,color] duration-150 bg-on-color/[0.08] border border-on-color/[0.12] text-ink-faint leading-none;
+    @apply absolute top-4.25 right-4.25 px-4.25 py-2 rounded-md text-(length:--text-caption) cursor-pointer select-none z-1 transition-[background,color] duration-150 bg-on-color/[0.08] border border-on-color/[0.12] text-ink-faint leading-none;
     font-family: var(--font-mono);
   }
   .code-wrapper .copy-btn:hover {
@@ -559,19 +559,19 @@
 
   /* ── Utility stacks ── */
   .stack {
-    @apply flex flex-col gap-3;
+    @apply flex flex-col gap-6.5;
   }
   .stack-lg {
-    @apply flex flex-col gap-6;
+    @apply flex flex-col gap-12.75;
   }
 
   /* ── Page outer/inner (gradient pages) ── */
   .page-outer {
-    @apply min-h-[calc(100vh-56px)] px-3.5 pt-5 pb-20 sm:px-8 sm:pt-10;
+    @apply min-h-[calc(100vh-56px)] px-7.5 pt-10.5 pb-42.5 sm:px-17 sm:pt-21.25;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .page-inner {
-    @apply max-w-329.5 mx-auto;
+    @apply max-w-700.25 mx-auto;
   }
 
   /* ── Gradient page title ── */
@@ -584,7 +584,7 @@
 
   /* ── Stat card (JS-rendered stats) ── */
   .stat-card {
-    @apply bg-paper/80 backdrop-blur-[8px] border-[1.5px] border-line rounded-2xl px-5 py-3.5 flex flex-col gap-0.5 min-w-0;
+    @apply bg-paper/80 backdrop-blur-[8px] border-[1.5px] border-line rounded-2xl px-10.5 py-7.5 flex flex-col gap-1 min-w-0;
   }
   .stat-val {
     @apply text-(length:--text-display) font-extrabold text-blue leading-none;
@@ -604,7 +604,7 @@
 
   /* ── Section heading with trailing line ── */
   .section-title {
-    @apply text-(length:--text-body) font-bold uppercase tracking-[.06em] text-ink-soft my-7 flex items-center gap-2.5;
+    @apply text-(length:--text-body) font-bold uppercase tracking-[.06em] text-ink-soft my-15 flex items-center gap-5.25;
   }
   .section-title::after {
     content: "";
@@ -613,47 +613,47 @@
 
   /* ── Auto-fill responsive grid ── */
   .auto-grid {
-    @apply grid gap-4;
+    @apply grid gap-default;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
   .auto-grid-lg {
-    @apply grid gap-5;
+    @apply grid gap-10.5;
     grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   }
 
   /* ── Modal overlays ──────────────────────────────────────────────────── */
   .modal-overlay {
-    @apply hidden fixed inset-0 bg-overlay z-overlay items-center justify-center p-4;
+    @apply hidden fixed inset-0 bg-overlay z-overlay items-center justify-center p-8.5;
   }
   .modal-overlay.open {
     @apply flex;
   }
   .modal-box-sm {
-    @apply w-full max-w-89.5 p-7 bg-paper rounded-lg;
+    @apply w-full max-w-190.25 p-15 bg-paper rounded-lg;
     box-shadow: var(--shadow-lg);
   }
   .modal-box-md {
-    @apply w-full max-w-98.75 p-7 bg-paper rounded-lg;
+    @apply w-full max-w-209.75 p-15 bg-paper rounded-lg;
     box-shadow: var(--shadow-lg);
   }
   .modal-box-lg {
-    @apply w-full max-w-127 p-7 bg-paper rounded-lg max-h-[90vh] overflow-y-auto;
+    @apply w-full max-w-270 p-15 bg-paper rounded-lg max-h-[90vh] overflow-y-auto;
     box-shadow: var(--shadow-lg);
   }
   .modal-header {
-    @apply flex items-center justify-between mb-5;
+    @apply flex items-center justify-between mb-10.5;
   }
   .modal-footer {
-    @apply flex gap-2 mt-6 justify-end;
+    @apply flex gap-compact mt-12.75 justify-end;
   }
   .modal-section {
-    @apply mb-5;
+    @apply mb-10.5;
   }
   .modal-section-title {
-    @apply text-(length:--text-body) font-semibold uppercase tracking-[0.05em] text-ink-soft mb-2.5;
+    @apply text-(length:--text-body) font-semibold uppercase tracking-[0.05em] text-ink-soft mb-5.25;
   }
   .modal-divider {
-    @apply border-t border-line pt-5;
+    @apply border-t border-line pt-10.5;
   }
   .modal-close-btn {
     @apply text-(length:--text-title) text-ink-soft cursor-pointer bg-transparent border-0;
@@ -661,10 +661,10 @@
 
   /* ── User avatar circles ─────────────────────────────────────────────── */
   .user-avatar-sm {
-    @apply w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0;
+    @apply w-15 h-15 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0;
   }
   .user-avatar-md {
-    @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-(length:--text-body) shrink-0;
+    @apply w-17 h-17 rounded-full flex items-center justify-center font-bold text-(length:--text-body) shrink-0;
   }
   .user-avatar-md.regular,
   .user-avatar-md.blue {
@@ -674,18 +674,18 @@
     @apply bg-bad-soft text-bad;
   }
   .user-avatar-34 {
-    @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-(length:--text-body) shrink-0;
+    @apply w-17 h-17 rounded-full flex items-center justify-center font-bold text-(length:--text-body) shrink-0;
   }
 
   /* ── List row patterns ───────────────────────────────────────────────── */
   .list-row {
-    @apply flex items-center gap-2.5 px-4 py-3 border-b border-line;
+    @apply flex items-center gap-5.25 px-8.5 py-6.5 border-b border-line;
   }
   .list-row-compact {
-    @apply flex items-center gap-2.5 py-2 border-b border-line;
+    @apply flex items-center gap-5.25 py-4.25 border-b border-line;
   }
   .list-row-lg {
-    @apply flex items-center gap-2.5 px-4.25 py-3.5 border-b border-line;
+    @apply flex items-center gap-5.25 px-9 py-7.5 border-b border-line;
   }
   .row-info {
     @apply flex-1 min-w-0;
@@ -697,23 +697,23 @@
     @apply text-(length:--text-label) text-ink-soft;
   }
   .row-sub-xs {
-    @apply text-(length:--text-label) text-ink-soft mt-0.5;
+    @apply text-(length:--text-label) text-ink-soft mt-1;
   }
 
   /* ── Responsive auto-fit stats grid ─────────────────────────────────── */
   .auto-grid-160 {
-    @apply grid gap-3 mb-6;
+    @apply grid gap-6.5 mb-12.75;
     grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
   }
 
   /* ── Violation / error items in lab results ──────────────────────────── */
   .violation-item {
-    @apply text-(length:--text-body) text-bad mb-0.5;
+    @apply text-(length:--text-body) text-bad mb-1;
   }
 
   /* ── Sidebar admin layout ────────────────────────────────────────────── */
   .admin-layout {
-    @apply grid gap-7 items-start;
+    @apply grid gap-15 items-start;
     grid-template-columns: 230px 1fr;
   }
   @media (max-width: 768px) {
@@ -722,42 +722,42 @@
     }
   }
   .admin-sidebar-card {
-    @apply mb-3 p-3.5;
+    @apply mb-6.5 p-7.5;
   }
   .admin-sidebar-label {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft mb-2.5;
+    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft mb-5.25;
   }
 
   /* ── Admin notice card ───────────────────────────────────────────────── */
   .notice-card {
-    @apply flex items-start gap-3.5;
+    @apply flex items-start gap-7.5;
   }
   .notice-card-title {
-    @apply text-blue-deep mb-1.5;
+    @apply text-blue-deep mb-3.25;
   }
 
   /* ── Flex row helpers for JS-rendered content ───────────────────────── */
   .flex-row        { @apply flex items-center; }
-  .flex-row-gap2   { @apply flex items-center gap-2; }
-  .flex-row-gap3   { @apply flex items-center gap-2.5; }
-  .flex-row-gap3-wrap { @apply flex items-center gap-2.5 flex-wrap; }
-  .flex-end-gap2   { @apply flex gap-2 justify-end; }
+  .flex-row-gap2   { @apply flex items-center gap-compact; }
+  .flex-row-gap3   { @apply flex items-center gap-5.25; }
+  .flex-row-gap3-wrap { @apply flex items-center gap-5.25 flex-wrap; }
+  .flex-end-gap2   { @apply flex gap-compact justify-end; }
   .flex-1-min0     { @apply flex-1 min-w-0; }
   .username-text   { @apply font-medium; }
   .email-text      { @apply text-(length:--text-label) text-ink-soft; }
-  .code-tag        { @apply text-(length:--text-body) bg-fill px-1.75 py-0.75 rounded overflow-hidden text-ellipsis whitespace-nowrap flex-1; }
+  .code-tag        { @apply text-(length:--text-body) bg-fill px-3.75 py-1.5 rounded overflow-hidden text-ellipsis whitespace-nowrap flex-1; }
 
   /* ── Inline select sizing ────────────────────────────────────────────── */
   select.input {
-    @apply h-auto py-2 px-3.5;
+    @apply h-auto py-4.25 px-7.5;
   }
   select.input.select-sm {
-    @apply py-2 px-3;
+    @apply py-4.25 px-6.5;
   }
 
   /* ── Badge extra-small ───────────────────────────────────────────────── */
   .badge-xs {
-    @apply text-(length:--text-caption) px-1.25 py-px;
+    @apply text-(length:--text-caption) px-2.75 py-px;
   }
 
   /* ── Map / separator arrow ───────────────────────────────────────────── */
@@ -767,7 +767,7 @@
 
   /* ── Progress bar track ──────────────────────────────────────────────── */
   .progress-track {
-    @apply flex-1 h-1 bg-line rounded overflow-hidden;
+    @apply flex-1 h-2 bg-line rounded overflow-hidden;
   }
   .progress-fill {
     @apply h-full rounded;
@@ -776,35 +776,35 @@
   .progress-fill.partial  { @apply bg-blue; }
 
   /* ── Table cell helpers ───────────────────────────────────────────────── */
-  .admin-td-center  { @apply px-4 py-2.5 text-center; }
-  .admin-th-center  { @apply px-4 py-2.5 text-center font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
-  .admin-th-sm      { @apply px-4 py-2.5 text-left font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
-  .admin-th-right   { @apply px-4 py-3 text-right font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
-  .admin-td-right   { @apply px-4 py-3 text-right; }
+  .admin-td-center  { @apply px-8.5 py-5.25 text-center; }
+  .admin-th-center  { @apply px-8.5 py-5.25 text-center font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
+  .admin-th-sm      { @apply px-8.5 py-5.25 text-left font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
+  .admin-th-right   { @apply px-8.5 py-6.5 text-right font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
+  .admin-td-right   { @apply px-8.5 py-6.5 text-right; }
 
   /* ── Course status tags (paths page) ─────────────────────────────────── */
   .course-tag {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-3xl text-(length:--text-caption) font-semibold;
+    @apply inline-flex items-center gap-2 px-4.25 py-1 rounded-3xl text-(length:--text-caption) font-semibold;
   }
   .course-tag-count    { @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap; }
-  .path-progress-row   { @apply mt-1.5 flex items-center gap-2; }
+  .path-progress-row   { @apply mt-3.25 flex items-center gap-compact; }
   .path-progress-pct   { @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap; }
 
   /* ── Admin notice box ────────────────────────────────────────────────── */
   .notice-box       { @apply bg-blue-soft border-blue; }
-  .notice-box-title { @apply text-blue-deep mb-1.5; }
-  .notice-actions   { @apply mt-3.5 flex gap-2 flex-wrap; }
+  .notice-box-title { @apply text-blue-deep mb-3.25; }
+  .notice-actions   { @apply mt-7.5 flex gap-compact flex-wrap; }
 
   /* ── Forbidden page ──────────────────────────────────────────────────── */
   .forbidden-page    { @apply min-h-[calc(100vh-56px)] flex items-center justify-center; }
-  .forbidden-content { @apply text-center p-12; }
-  .forbidden-icon    { @apply text-(length:--text-jumbo) mb-4; }
-  .forbidden-title   { @apply mb-2; }
-  .forbidden-text    { @apply mb-5; }
+  .forbidden-content { @apply text-center p-25.5; }
+  .forbidden-icon    { @apply text-(length:--text-jumbo) mb-default; }
+  .forbidden-title   { @apply mb-compact; }
+  .forbidden-text    { @apply mb-10.5; }
 
   /* ── Brand gradient text (nav drawer logo) ───────────────────────────── */
   .brand-logo-text {
-    @apply bg-clip-text leading-[1.6] inline-block pt-0.5 pr-1.5 pb-1 pl-0.5;
+    @apply bg-clip-text leading-[1.6] inline-block pt-1 pr-3.25 pb-2 pl-1;
     background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -823,7 +823,7 @@
 
   /* ── Small spinner override ──────────────────────────────────────────── */
   .spinner-sm {
-    @apply w-5 h-5;
+    @apply w-10.5 h-10.5;
   }
 
   /* ── Course status tag variants (paths admin) ───────────────────────── */

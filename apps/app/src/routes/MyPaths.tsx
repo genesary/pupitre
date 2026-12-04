@@ -70,7 +70,7 @@ function PathDetail({ path }: { path: MyPath }) {
         <div className="detail-title">{path.title || path.slug}</div>
         {path.description && <div className="detail-desc">{path.description}</div>}
         {!isSkillPath && (path.skills?.length ?? 0) > 0 && (
-          <div className="flex flex-wrap gap-1.25 my-1.5">
+          <div className="flex flex-wrap gap-2.75 my-3.25">
             {path.skills!.map((skill) => (
               <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-micro) no-underline">
                 {brandIcon('skill')} {skill}
@@ -91,7 +91,7 @@ function PathDetail({ path }: { path: MyPath }) {
       <div className="snake-wrap">
         <PathMap path={path} />
       </div>
-      {allDone && <div className="text-center py-2.5 text-base font-bold text-good">{brandIcon('trophy')} Parcours terminé !</div>}
+      {allDone && <div className="text-center py-5.25 text-base font-bold text-good">{brandIcon('trophy')} Parcours terminé !</div>}
     </>
   );
 }
@@ -109,8 +109,8 @@ export function MyPaths() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <h1 data-tour="page-title" className="page-title mb-1.5">Mes parcours</h1>
-        <p className="text-(length:--text-lede) text-ink-soft mb-7">{paths.isSuccess ? `${list.length} parcours en cours` : ''}</p>
+        <h1 data-tour="page-title" className="page-title mb-3.25">Mes parcours</h1>
+        <p className="text-(length:--text-lede) text-ink-soft mb-15">{paths.isSuccess ? `${list.length} parcours en cours` : ''}</p>
 
         {paths.isPending ? (
           <LoadingState />
@@ -124,10 +124,10 @@ export function MyPaths() {
             <PathDetail path={selected} />
           </div>
         ) : list.length === 0 ? (
-          <div className="text-center py-20 px-6">
-            <div className="text-(length:--text-jumbo) mb-3.5">{brandIcon('path')}</div>
-            <h2 className="text-(length:--text-title) mb-2">Aucun parcours en cours</h2>
-            <p className="text-ink-soft text-(length:--text-body) mb-5">
+          <div className="text-center py-42.5 px-12.75">
+            <div className="text-(length:--text-jumbo) mb-7.5">{brandIcon('path')}</div>
+            <h2 className="text-(length:--text-title) mb-compact">Aucun parcours en cours</h2>
+            <p className="text-ink-soft text-(length:--text-body) mb-10.5">
               Vous n'êtes inscrit à aucun parcours. Contactez un administrateur pour être inscrit.
             </p>
             <Link to="/courses" className="btn btn-primary">
@@ -135,7 +135,7 @@ export function MyPaths() {
             </Link>
           </div>
         ) : (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-default">
             {list.map((path, index) => (
               <PathListCard key={path.slug} path={path} index={index} onOpen={() => setParams({ path: path.slug })} />
             ))}

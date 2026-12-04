@@ -7,7 +7,7 @@ import { brandIcon } from "../../lib/branding"
 const Toaster = (props: ToasterProps) => (
   <Sonner
     position="bottom-right"
-    offset="calc(var(--spacing) * 5.75)"
+    offset="calc(var(--spacing) * 12.25)"
     duration={4000}
     icons={{
       success: <span>{brandIcon("toast.success")}</span>,

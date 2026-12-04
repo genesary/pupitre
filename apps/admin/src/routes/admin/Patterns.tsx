@@ -47,10 +47,10 @@ function Preview({ draft }: { draft: PatternInput }) {
   usePatternStyles(name ? deferred.css : '');
 
   return (
-    <div className="form-card sticky top-4">
-      <h3 className="mb-3">Aperçu</h3>
+    <div className="form-card sticky top-8.5">
+      <h3 className="mb-6.5">Aperçu</h3>
       {name && (
-        <div className="mb-3 flex gap-2 flex-wrap">
+        <div className="mb-6.5 flex gap-compact flex-wrap">
           <code className="code-snippet">|||{name}\n…\n|||</code>
           <code className="code-snippet">|||{name} texte|||</code>
         </div>
@@ -133,10 +133,10 @@ function PatternForm({
   };
 
   return (
-    <div className="mb-6">
+    <div className="mb-12.75">
       <div className="pat-grid">
         <div className="form-card">
-          <h3 className="mb-4">{editing ? `Modifier — ${initial.name}` : 'Nouveau pattern'}</h3>
+          <h3 className="mb-default">{editing ? `Modifier — ${initial.name}` : 'Nouveau pattern'}</h3>
           <div className="form-stack">
             <div className="form-grid2">
               <div>
@@ -274,10 +274,10 @@ export function Patterns() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between mb-12.75">
         <div>
           <h1 className="text-2xl">Markdown Patterns</h1>
-          <p className="text-soft text-sm mt-1">Stockés en base et gérés depuis cette page.</p>
+          <p className="text-soft text-sm mt-2">Stockés en base et gérés depuis cette page.</p>
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setForm({ initial: EMPTY, editing: false })}>
           + Nouveau pattern
@@ -300,20 +300,20 @@ export function Patterns() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : patterns.isError ? (
-        <p className="text-bad p-6">{patterns.error.message}</p>
+        <p className="text-bad p-12.75">{patterns.error.message}</p>
       ) : list.length === 0 ? (
-        <div className="card text-center p-10">
+        <div className="card text-center p-21.25">
           <p className="text-soft">
             Aucun pattern. Cliquez <strong>+ Nouveau pattern</strong>.
           </p>
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-compact">
           {list.map((p) => (
             <div key={p.name} className={`pat-item${form?.editing && form.initial.name === p.name ? ' open' : ''}`}>
               <div className="pat-row">
                 <div className="pat-info">
-                  <div className="flex items-center gap-2 flex-wrap">
+                  <div className="flex items-center gap-compact flex-wrap">
                     <span className="pat-name">|||{p.name}</span>
                     {p.label && <span className="text-soft text-sm">{p.label}</span>}
                     {p.scope && p.scope !== 'global' ? (

@@ -14,15 +14,15 @@ import { brandIcon } from '@pupitre/ui/lib/branding';
 const MEDALS: Record<number, string> = { 1: brandIcon('medal.1'), 2: brandIcon('medal.2'), 3: brandIcon('medal.3') };
 
 const AVATAR_SIZES: Record<number, string> = {
-  1: 'w-20.75 h-20.75 text-(length:--text-display) border-gold-line bg-gradient-to-br from-gold-from to-gold-to text-gold-text',
-  2: 'w-17 h-17 text-(length:--text-headline) border-silver-line bg-gradient-to-br from-silver-from to-silver-to text-silver-text',
-  3: 'w-16 h-16 text-(length:--text-title) border-bronze-line bg-gradient-to-br from-bronze-from to-bronze-to text-bronze-text',
+  1: 'w-44 h-44 text-(length:--text-display) border-gold-line bg-gradient-to-br from-gold-from to-gold-to text-gold-text',
+  2: 'w-36 h-36 text-(length:--text-headline) border-silver-line bg-gradient-to-br from-silver-from to-silver-to text-silver-text',
+  3: 'w-34 h-34 text-(length:--text-title) border-bronze-line bg-gradient-to-br from-bronze-from to-bronze-to text-bronze-text',
 };
 
 const BLOCKS: Record<number, string> = {
-  1: 'h-20 bg-gradient-to-b from-gold-bar-from to-gold-bar-to text-gold-text',
-  2: 'h-14 bg-gradient-to-b from-silver-bar-from to-silver-bar-to text-silver-bar-text',
-  3: 'h-10 bg-gradient-to-b from-bronze-bar-from to-bronze-bar-to text-bronze-bar-text',
+  1: 'h-42.5 bg-gradient-to-b from-gold-bar-from to-gold-bar-to text-gold-text',
+  2: 'h-29.75 bg-gradient-to-b from-silver-bar-from to-silver-bar-to text-silver-bar-text',
+  3: 'h-21.25 bg-gradient-to-b from-bronze-bar-from to-bronze-bar-to text-bronze-bar-text',
 };
 
 const ORDER: Record<number, string> = { 1: 'order-2', 2: 'order-1', 3: 'order-3' };
@@ -45,7 +45,7 @@ function PodiumCard({ entry }: { entry: LeaderboardEntry }) {
   const first = entry.rank === 1;
   return (
     <Link to={`/users/${entry.userId}`} className={`lb-podium-card ${ORDER[entry.rank] ?? ''}`}>
-      <div className={`lb-podium-avatar ${AVATAR_SIZES[entry.rank] ?? 'w-16 h-16 text-lg border-line bg-fill'}`}>
+      <div className={`lb-podium-avatar ${AVATAR_SIZES[entry.rank] ?? 'w-34 h-34 text-lg border-line bg-fill'}`}>
         <Avatar entry={entry} />
       </div>
       <div className={`lb-podium-medal ${first ? 'text-(length:--text-display)' : 'text-(length:--text-display)'}`}>
@@ -53,7 +53,7 @@ function PodiumCard({ entry }: { entry: LeaderboardEntry }) {
       </div>
       <div className={`lb-podium-name ${first ? 'text-base' : 'text-(length:--text-lede)'}`}>{entry.username}</div>
       <div className="lb-podium-count">{badges(entry.count)}</div>
-      <div className={`lb-podium-block ${BLOCKS[entry.rank] ?? 'h-8 bg-fill text-ink-soft'}`}>{entry.rank}</div>
+      <div className={`lb-podium-block ${BLOCKS[entry.rank] ?? 'h-17 bg-fill text-ink-soft'}`}>{entry.rank}</div>
     </Link>
   );
 }
@@ -87,8 +87,8 @@ export function Leaderboard() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="text-center mb-12">
-          <h1 data-tour="page-title" className="page-title mb-1.5">Classement</h1>
+        <div className="text-center mb-25.5">
+          <h1 data-tour="page-title" className="page-title mb-3.25">Classement</h1>
           <p className="text-(length:--text-lede) text-ink-soft">badges obtenus</p>
         </div>
 
@@ -97,14 +97,14 @@ export function Leaderboard() {
         ) : board.isError ? (
           <LoadError error={board.error} onRetry={() => board.refetch()} />
         ) : entries.length === 0 ? (
-          <div className="text-center py-20 px-6 text-ink-soft">
-            <div className="text-(length:--text-jumbo) mb-3">{brandIcon('badge')}</div>
+          <div className="text-center py-42.5 px-12.75 text-ink-soft">
+            <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('badge')}</div>
             <p>Aucun badge décerné pour l'instant.</p>
           </div>
         ) : (
           <>
             {top.length > 0 && (
-              <div className="flex justify-center items-end gap-2 mb-10 sm:gap-4">
+              <div className="flex justify-center items-end gap-compact mb-21.25 sm:gap-default">
                 {top.map((entry) => (
                   <PodiumCard key={entry.userId} entry={entry} />
                 ))}
@@ -112,8 +112,8 @@ export function Leaderboard() {
             )}
             {rest.length > 0 && (
               <>
-                <div className="divider-text mb-4">Autres participants</div>
-                <div className="flex flex-col gap-2">
+                <div className="divider-text mb-default">Autres participants</div>
+                <div className="flex flex-col gap-compact">
                   {rest.map((entry) => (
                     <ListRow key={entry.userId} entry={entry} />
                   ))}

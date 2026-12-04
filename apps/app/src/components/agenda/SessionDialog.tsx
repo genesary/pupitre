@@ -87,7 +87,7 @@ function SessionForm({
 
   const error = (field: keyof Errors) =>
     errors[field] && (
-      <p id={`session-${field}-error`} className="text-bad text-(length:--text-body) mt-1">
+      <p id={`session-${field}-error`} className="text-bad text-(length:--text-body) mt-2">
         {errors[field]}
       </p>
     );

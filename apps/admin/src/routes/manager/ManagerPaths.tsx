@@ -34,7 +34,7 @@ function EnrollmentRow({ user, onUnenroll }: { user: PathEnrolledUser; onUnenrol
         </div>
       </td>
       <td className="admin-td">
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-2">
           {(user.courses ?? []).map((course) => (
             <span key={course.slug} className={`course-tag ${STATUS_CLASSES[course.status] ?? ''}`}>
               {STATUS_ICONS[course.status]} {course.slug}
@@ -104,7 +104,7 @@ export function ManagerPaths() {
 
   const message = (text: string, className = 'text-soft') => (
     <tr>
-      <td colSpan={4} className={`p-8 text-center ${className}`}>
+      <td colSpan={4} className={`p-17 text-center ${className}`}>
         {text}
       </td>
     </tr>
@@ -115,17 +115,17 @@ export function ManagerPaths() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Parcours</h1>
-          <p className="text-soft text-sm mt-1">Inscrire vos membres à des parcours d'apprentissage</p>
+          <p className="text-soft text-sm mt-2">Inscrire vos membres à des parcours d'apprentissage</p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 mb-5 flex-wrap">
+      <div className="flex items-center gap-6.5 mb-10.5 flex-wrap">
         <label className="label m-0 whitespace-nowrap" htmlFor="path-select">
           Parcours :
         </label>
         <select
           id="path-select"
-          className="input w-auto min-w-51.75"
+          className="input w-auto min-w-110"
           value={slug}
           disabled={!paths.isSuccess}
           onChange={(event) => {
@@ -158,10 +158,10 @@ export function ManagerPaths() {
       </div>
 
       {slug && (
-        <div className="card mb-5 !px-5 !py-4">
+        <div className="card mb-10.5 !px-10.5 !py-8.5">
           <div className="flex-row-gap3-wrap">
             <select
-              className="input flex-1 min-w-47"
+              className="input flex-1 min-w-100"
               aria-label="Membre"
               value={userId}
               onChange={(event) => setUserId(event.target.value)}
@@ -199,7 +199,7 @@ export function ManagerPaths() {
               message('Sélectionnez un parcours')
             ) : enrollments.isPending ? (
               <tr>
-                <td colSpan={4} className="p-8 text-center">
+                <td colSpan={4} className="p-17 text-center">
                   <div className="loading-state !p-0">
                     <div className="spinner" />
                   </div>

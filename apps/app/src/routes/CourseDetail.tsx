@@ -82,7 +82,7 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
         </div>
       </div>
       <Link to="/my-xp" className="course-xp-card no-underline cursor-pointer">
-        <div className={`course-xp-row ${pct < 100 ? 'mb-1.25' : ''}`}>
+        <div className={`course-xp-row ${pct < 100 ? 'mb-2.75' : ''}`}>
           <span>{brandIcon('xp')} XP de ce cours</span>
           <span className="course-xp-amount">{pct === 100 ? `+${COURSE_XP} XP ${brandIcon('check')}` : `${xpEarned} / ${COURSE_XP} XP`}</span>
         </div>
@@ -136,7 +136,7 @@ export function CourseDetail() {
         <div className="not-found-state">
           <div className="not-found-icon">{brandIcon('sad')}</div>
           <h2>Cours introuvable</h2>
-          <Link to="/courses" className="btn btn-primary mt-4 inline-flex">
+          <Link to="/courses" className="btn btn-primary mt-default inline-flex">
             Retour au catalogue
           </Link>
         </div>
@@ -210,11 +210,11 @@ export function CourseDetail() {
 
           {prereqBlocked ? (
             <div className="prereq-blocked">
-              <div className="text-(length:--text-display) mb-2.5">{brandIcon('lock')}</div>
-              <p className="font-semibold mb-1">Prérequis non satisfaits</p>
+              <div className="text-(length:--text-display) mb-5.25">{brandIcon('lock')}</div>
+              <p className="font-semibold mb-2">Prérequis non satisfaits</p>
               <p className="text-soft text-sm">Terminez les cours prérequis pour accéder à ce contenu.</p>
               {(data.prerequisites ?? []).length > 0 && (
-                <p className="text-sm mt-2.5 flex flex-wrap gap-1.5 justify-center">
+                <p className="text-sm mt-5.25 flex flex-wrap gap-3.25 justify-center">
                   {data.prerequisites!.map((prereq) => (
                     <Link key={prereq.course} to={`/courses/${prereq.course}`} className="badge badge-blue no-underline">
                       {prereq.course}
@@ -235,13 +235,13 @@ export function CourseDetail() {
             </div>
           ) : (
             <div className="modules-empty">
-              <div className="text-(length:--text-hero) mb-3">{brandIcon('empty')}</div>
+              <div className="text-(length:--text-hero) mb-6.5">{brandIcon('empty')}</div>
               <p>{enrolled ? 'Aucun contenu disponible pour le moment.' : 'Inscrivez-vous pour accéder aux modules.'}</p>
             </div>
           )}
 
           {hasSessions && (
-            <div className="mt-8">
+            <div className="mt-17">
               <div className="sessions-section-header">
                 <span className="text-(length:--text-title)">{brandIcon('location')}</span>
                 <h2 className="text-(length:--text-lede) font-bold">Sessions en présentiel</h2>

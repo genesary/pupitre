@@ -4,17 +4,17 @@
 @layer components {
   /* ── Leaderboard ── */
   .lb-row {
-    @apply flex items-center gap-4 py-3.5 px-5 rounded-2xl bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
+    @apply flex items-center gap-default py-7.5 px-10.5 rounded-2xl bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
   }
   .lb-row:hover {
-    @apply border-indigo/33 translate-x-1;
+    @apply border-indigo/33 translate-x-2;
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-indigo) 10%, transparent);
   }
   .lb-rank {
-    @apply text-(length:--text-lede) font-bold w-8 text-center shrink-0 text-ink-soft bg-fill rounded-lg py-1;
+    @apply text-(length:--text-lede) font-bold w-17 text-center shrink-0 text-ink-soft bg-fill rounded-lg py-2;
   }
   .lb-avatar {
-    @apply w-11 h-11 rounded-full flex items-center justify-center text-(length:--text-title) font-bold text-indigo shrink-0 overflow-hidden;
+    @apply w-23.5 h-23.5 rounded-full flex items-center justify-center text-(length:--text-title) font-bold text-indigo shrink-0 overflow-hidden;
     background: linear-gradient(135deg, var(--color-tone-indigo-100), var(--color-tone-violet-200));
   }
   .lb-avatar img {
@@ -27,24 +27,24 @@
     @apply font-semibold text-(length:--text-lede) truncate;
   }
   .lb-count {
-    @apply text-(length:--text-label) text-ink-soft mt-0.5;
+    @apply text-(length:--text-label) text-ink-soft mt-1;
   }
   .lb-icons {
-    @apply flex gap-1 flex-wrap justify-end max-w-56.5 text-(length:--text-title) leading-none;
+    @apply flex gap-2 flex-wrap justify-end max-w-120 text-(length:--text-title) leading-none;
   }
   @media (max-width: 480px) {
     .lb-row {
-      @apply pl-3 pr-3 gap-2.5;
+      @apply pl-6.5 pr-6.5 gap-5.25;
     }
     .lb-icons {
-      @apply max-w-23.5;
+      @apply max-w-50;
     }
     .lb-podium-block {
-      @apply w-16.5;
+      @apply w-35;
     }
   }
   .lb-podium-card {
-    @apply flex flex-col items-center no-underline text-inherit transition-transform duration-200 hover:-translate-y-1;
+    @apply flex flex-col items-center no-underline text-inherit transition-transform duration-200 hover:-translate-y-2;
   }
   .lb-podium-avatar {
     @apply rounded-full flex items-center justify-center font-extrabold shrink-0 overflow-hidden border-4 border-transparent;
@@ -54,21 +54,21 @@
     @apply w-full h-full object-cover;
   }
   .lb-podium-medal {
-    @apply text-(length:--text-display) my-2;
+    @apply text-(length:--text-display) my-compact;
   }
   .lb-podium-name {
-    @apply font-bold text-(length:--text-lede) text-center max-w-23.5 truncate;
+    @apply font-bold text-(length:--text-lede) text-center max-w-50 truncate;
   }
   .lb-podium-count {
-    @apply text-(length:--text-label) text-ink-soft mt-0.5;
+    @apply text-(length:--text-label) text-ink-soft mt-1;
   }
   .lb-podium-block {
-    @apply mt-2.5 rounded-t-2xl flex items-center justify-center text-(length:--text-title) font-extrabold text-on-color w-21.25;
+    @apply mt-5.25 rounded-t-2xl flex items-center justify-center text-(length:--text-title) font-extrabold text-on-color w-45.25;
   }
 
   /* ── Badge cards ── */
   .mb-card {
-    @apply border-[1.5px] border-tone-green-500/20 rounded-2xl bg-glass/80 backdrop-blur-[8px] px-4 py-6 flex flex-col items-center gap-2.5 text-center no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
+    @apply border-[1.5px] border-tone-green-500/20 rounded-2xl bg-glass/80 backdrop-blur-[8px] px-8.5 py-12.75 flex flex-col items-center gap-5.25 text-center no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
   }
   .mb-card:hover {
     @apply border-tone-green-500;
@@ -76,7 +76,7 @@
     transform: translateY(-3px);
   }
   .mb-card-icon {
-    @apply w-20 h-20 rounded-full flex items-center justify-center text-(length:--text-hero) border-[3px] border-tone-green-500/27;
+    @apply w-42.5 h-42.5 rounded-full flex items-center justify-center text-(length:--text-hero) border-[3px] border-tone-green-500/27;
     background: linear-gradient(135deg, var(--color-tint-green), var(--color-tone-green-100));
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
   }
@@ -87,16 +87,16 @@
     @apply text-(length:--text-label) text-ink-soft line-clamp-2 min-h-[2.4em];
   }
   .mb-card-earned-by {
-    @apply text-(length:--text-caption) text-tone-green-700 bg-tint-green border border-tone-green-500/20 rounded-full px-2.5 py-0.5 mt-auto;
+    @apply text-(length:--text-caption) text-tone-green-700 bg-tint-green border border-tone-green-500/20 rounded-full px-5.25 py-1 mt-auto;
   }
   .mb-card-date {
     @apply text-(length:--text-caption) text-ink-soft;
   }
   .mb-card-locked {
-    @apply border-[1.5px] border-line rounded-2xl bg-glass/60 backdrop-blur-[8px] px-4 py-6 flex flex-col items-center gap-2.5 text-center opacity-55 grayscale;
+    @apply border-[1.5px] border-line rounded-2xl bg-glass/60 backdrop-blur-[8px] px-8.5 py-12.75 flex flex-col items-center gap-5.25 text-center opacity-55 grayscale;
   }
   .mb-card-locked-icon {
-    @apply w-20 h-20 rounded-full bg-fill border-[3px] border-line flex items-center justify-center text-(length:--text-hero);
+    @apply w-42.5 h-42.5 rounded-full bg-fill border-[3px] border-line flex items-center justify-center text-(length:--text-hero);
   }
   .mb-card-locked-name {
     @apply font-bold text-(length:--text-lede) text-ink-soft;
@@ -105,15 +105,15 @@
     @apply text-(length:--text-label) text-ink-soft line-clamp-2 min-h-[2.4em];
   }
   .mb-lock-label {
-    @apply text-(length:--text-caption) text-tone-slate-400 bg-fill border border-line rounded-full px-2.5 py-0.5 mt-auto;
+    @apply text-(length:--text-caption) text-tone-slate-400 bg-fill border border-line rounded-full px-5.25 py-1 mt-auto;
   }
 
   /* ── XP page ── */
   .xp-hero {
-    @apply flex flex-col items-center text-center gap-4 bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-3xl px-6 py-6 mb-5 sm:flex-row sm:text-left sm:gap-7 sm:px-8 sm:py-7;
+    @apply flex flex-col items-center text-center gap-default bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-3xl px-12.75 py-12.75 mb-10.5 sm:flex-row sm:text-left sm:gap-15 sm:px-17 sm:py-15;
   }
   .xp-orb {
-    @apply w-20.75 h-20.75 rounded-full flex items-center justify-center text-(length:--text-hero) shrink-0 border-[3px] border-tone-amber-300;
+    @apply w-44 h-44 rounded-full flex items-center justify-center text-(length:--text-hero) shrink-0 border-[3px] border-tone-amber-300;
     background: linear-gradient(135deg, var(--color-tone-yellow-50), var(--color-tone-yellow-200));
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-amber-400) 25%, transparent);
   }
@@ -124,47 +124,47 @@
     -webkit-text-fill-color: transparent;
   }
   .xp-total-label {
-    @apply text-(length:--text-body) text-ink-soft mt-0.5;
+    @apply text-(length:--text-body) text-ink-soft mt-1;
   }
   .xp-level-chip {
-    @apply inline-flex items-center gap-1.5 bg-tone-yellow-100 text-tone-yellow-800 border-[1.5px] border-tone-yellow-300 rounded-full px-3.5 py-1 text-(length:--text-body) font-semibold mt-2.5;
+    @apply inline-flex items-center gap-3.25 bg-tone-yellow-100 text-tone-yellow-800 border-[1.5px] border-tone-yellow-300 rounded-full px-7.5 py-2 text-(length:--text-body) font-semibold mt-5.25;
   }
   .xp-progress-bar {
-    @apply h-2 bg-tone-yellow-100 rounded overflow-hidden mt-3.5;
+    @apply h-4.25 bg-tone-yellow-100 rounded overflow-hidden mt-7.5;
   }
   .xp-progress-fill {
     @apply h-full rounded transition-[width] duration-[400ms] w-[0%];
     background: linear-gradient(90deg, var(--color-tone-amber-400), var(--color-tone-amber-500));
   }
   .xp-next-label {
-    @apply text-(length:--text-label) text-ink-soft mt-1.5;
+    @apply text-(length:--text-label) text-ink-soft mt-3.25;
   }
   .xp-level-card {
-    @apply bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-2xl py-4 px-2.5 text-center transition-[border-color,transform] duration-150;
+    @apply bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-2xl py-8.5 px-5.25 text-center transition-[border-color,transform] duration-150;
   }
   .xp-level-card.current {
-    @apply border-tone-yellow-300 -translate-y-0.5;
+    @apply border-tone-yellow-300 -translate-y-1;
     background: var(--color-tone-amber-50);
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-amber-400) 20%, transparent);
   }
   .xp-level-icon {
-    @apply text-(length:--text-headline) mb-1.5;
+    @apply text-(length:--text-headline) mb-3.25;
   }
   .xp-level-name {
     @apply text-(length:--text-body) font-bold;
   }
   .xp-level-thresh {
-    @apply text-(length:--text-caption) text-ink-soft mt-0.5;
+    @apply text-(length:--text-caption) text-ink-soft mt-1;
   }
   .xp-hist-item {
-    @apply flex items-center gap-3.5 py-3 px-4.25 bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-2xl mb-2 no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
+    @apply flex items-center gap-7.5 py-6.5 px-9 bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-2xl mb-compact no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
   }
   .xp-hist-item:hover {
-    @apply border-tone-yellow-300 translate-x-0.75;
+    @apply border-tone-yellow-300 translate-x-1.5;
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-amber-400) 12%, transparent);
   }
   .xp-hist-icon {
-    @apply w-10 h-10 rounded-full flex items-center justify-center text-(length:--text-title) shrink-0 border-[1.5px] border-tone-amber-300/27;
+    @apply w-21.25 h-21.25 rounded-full flex items-center justify-center text-(length:--text-title) shrink-0 border-[1.5px] border-tone-amber-300/27;
     background: linear-gradient(135deg, var(--color-tone-yellow-50), var(--color-tone-yellow-200));
   }
   .xp-hist-icon-inprogress {
@@ -187,10 +187,10 @@
     -webkit-text-fill-color: transparent;
   }
   .xp-empty {
-    @apply text-center text-ink-soft py-12 text-(length:--text-lede);
+    @apply text-center text-ink-soft py-25.5 text-(length:--text-lede);
   }
   .xp-levels {
-    @apply grid grid-cols-3 gap-2.5 mb-6 sm:grid-cols-5;
+    @apply grid grid-cols-3 gap-5.25 mb-12.75 sm:grid-cols-5;
   }
 
   /* ── Paths page ── */
@@ -199,15 +199,15 @@
     border-color: var(--p-a25, var(--color-line));
   }
   .path-list-card:hover {
-    @apply -translate-y-0.5;
+    @apply -translate-y-1;
     box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-shadow) 10%, transparent);
     border-color: var(--p-accent, var(--color-blue));
   }
   .path-list-banner {
-    @apply py-5 px-6 flex items-center gap-4 bg-glass;
+    @apply py-10.5 px-12.75 flex items-center gap-default bg-glass;
   }
   .path-list-icon {
-    @apply w-14 h-14 rounded-2xl flex items-center justify-center text-(length:--text-display) shrink-0;
+    @apply w-29.75 h-29.75 rounded-2xl flex items-center justify-center text-(length:--text-display) shrink-0;
     background: var(--p-icon-bg, var(--color-fill));
   }
   .path-list-body {
@@ -217,18 +217,18 @@
     @apply font-bold text-(length:--text-title);
   }
   .path-list-sub {
-    @apply text-(length:--text-body) opacity-75 mt-1;
+    @apply text-(length:--text-body) opacity-75 mt-2;
   }
   .path-list-pct {
     @apply text-(length:--text-headline) font-extrabold shrink-0;
     color: var(--p-accent, var(--color-blue));
   }
   .path-list-chevron {
-    @apply text-(length:--text-title) ml-1 shrink-0 opacity-25;
+    @apply text-(length:--text-title) ml-2 shrink-0 opacity-25;
     color: var(--p-accent, var(--color-blue));
   }
   .path-list-progress {
-    @apply h-2;
+    @apply h-4.25;
     background: var(--p-a12, var(--color-fill));
   }
   .path-list-progress-fill {
@@ -267,7 +267,7 @@
     --p-icon-bg: var(--color-tone-amber-100);
   }
   .level-badge {
-    @apply inline-flex items-center gap-1 text-(length:--text-caption) font-bold px-2 py-0.5 rounded-full;
+    @apply inline-flex items-center gap-2 text-(length:--text-caption) font-bold px-4.25 py-1 rounded-full;
   }
   .level-1 {
     @apply bg-tone-green-100 text-tone-green-700;
@@ -279,22 +279,22 @@
     @apply bg-tone-red-100 text-tone-red-700;
   }
   .detail-back {
-    @apply inline-flex items-center gap-1.5 text-(length:--text-body) font-semibold text-blue cursor-pointer mb-5 bg-transparent border-0 p-0 hover:underline;
+    @apply inline-flex items-center gap-3.25 text-(length:--text-body) font-semibold text-blue cursor-pointer mb-10.5 bg-transparent border-0 p-0 hover:underline;
   }
   .detail-title {
     @apply text-(length:--text-title) font-bold;
   }
   .detail-desc {
-    @apply text-(length:--text-body) text-ink-soft mt-1 leading-[1.45];
+    @apply text-(length:--text-body) text-ink-soft mt-2 leading-[1.45];
   }
   .detail-prog {
-    @apply flex items-center gap-2.5 mt-3 py-2.5 px-3.5 bg-fill rounded text-(length:--text-body) text-ink-soft;
+    @apply flex items-center gap-5.25 mt-6.5 py-5.25 px-7.5 bg-fill rounded text-(length:--text-body) text-ink-soft;
   }
   .detail-prog-pct {
     @apply font-bold text-base;
   }
   .snake-wrap {
-    @apply w-full py-2 flex justify-start;
+    @apply w-full py-4.25 flex justify-start;
   }
   .snake-wrap svg {
     @apply block h-auto overflow-visible max-w-full;
@@ -302,10 +302,10 @@
 
   /* ── Skills page ── */
   .ms-card {
-    @apply border-[1.5px] border-line rounded-2xl bg-glass/80 backdrop-blur-[8px] px-4.25 pt-4.25 pb-3.5 flex flex-col gap-2.5 no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
+    @apply border-[1.5px] border-line rounded-2xl bg-glass/80 backdrop-blur-[8px] px-9 pt-9 pb-7.5 flex flex-col gap-5.25 no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
   }
   .ms-card:hover {
-    @apply border-indigo-light -translate-y-0.5;
+    @apply border-indigo-light -translate-y-1;
     box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 12%, transparent);
   }
   .ms-card.card-maitre {
@@ -316,14 +316,14 @@
     box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-tone-amber-600) 18%, transparent);
   }
   .ms-card-skill {
-    @apply text-(length:--text-lede) font-bold text-ink flex items-center gap-1.5;
+    @apply text-(length:--text-lede) font-bold text-ink flex items-center gap-3.25;
   }
   .ms-card-skill::before {
     content: var(--icon-skill);
     font-size: var(--text-lede);
   }
   .ms-level {
-    @apply inline-flex items-center gap-1.5 text-(length:--text-label) font-bold py-1 px-2.5 rounded-full w-fit;
+    @apply inline-flex items-center gap-3.25 text-(length:--text-label) font-bold py-2 px-5.25 rounded-full w-fit;
   }
   .level-beginner {
     @apply bg-tone-green-100 text-tone-green-700;
@@ -341,10 +341,10 @@
     @apply bg-fill text-tone-slate-500;
   }
   .ms-progress-wrap {
-    @apply flex items-center gap-2 mt-0.5;
+    @apply flex items-center gap-compact mt-1;
   }
   .ms-progress-bar {
-    @apply flex-1 h-1.25 bg-line rounded overflow-hidden;
+    @apply flex-1 h-2.75 bg-line rounded overflow-hidden;
   }
   .ms-progress-fill {
     @apply h-full bg-blue rounded transition-[width] duration-[400ms] w-[0%];
@@ -364,17 +364,17 @@
 
   /* ── Groups page ── */
   .mg-card {
-    @apply bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-3xl p-6 transition-[box-shadow,transform] duration-200;
+    @apply bg-glass/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-3xl p-12.75 transition-[box-shadow,transform] duration-200;
   }
   .mg-card:hover {
-    @apply -translate-y-0.5;
+    @apply -translate-y-1;
     box-shadow: var(--elevation-5) color-mix(in srgb, var(--color-indigo) 10%, transparent);
   }
   .mg-card-top {
-    @apply flex items-center gap-3.5 mb-4.25;
+    @apply flex items-center gap-7.5 mb-9;
   }
   .mg-icon {
-    @apply w-12.25 h-12.25 rounded-2xl flex items-center justify-center text-(length:--text-headline) shrink-0;
+    @apply w-26 h-26 rounded-2xl flex items-center justify-center text-(length:--text-headline) shrink-0;
   }
   .mg-icon.local {
     background: linear-gradient(135deg, var(--color-tone-indigo-100), var(--color-tone-indigo-200));
@@ -386,10 +386,10 @@
     @apply font-bold text-(length:--text-title);
   }
   .mg-source {
-    @apply text-(length:--text-body) text-ink-soft mt-0.5;
+    @apply text-(length:--text-body) text-ink-soft mt-1;
   }
   .mg-role-badge {
-    @apply ml-auto text-(length:--text-caption) font-bold py-0.75 px-2.5 rounded-full shrink-0;
+    @apply ml-auto text-(length:--text-caption) font-bold py-1.5 px-5.25 rounded-full shrink-0;
   }
   .mg-role-admin {
     @apply bg-tone-red-100 text-tone-red-700;
@@ -401,10 +401,10 @@
     @apply bg-tone-blue-100 text-tone-blue-700;
   }
   .mg-courses-label {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[.06em] text-ink-soft mb-2.5;
+    @apply text-(length:--text-caption) font-bold uppercase tracking-[.06em] text-ink-soft mb-5.25;
   }
   .mg-course-link {
-    @apply flex items-center gap-2.5 no-underline text-inherit py-2.5 px-3 rounded bg-tone-slate-50 border border-line mb-2 transition-[background,border-color] duration-150;
+    @apply flex items-center gap-5.25 no-underline text-inherit py-5.25 px-6.5 rounded bg-tone-slate-50 border border-line mb-compact transition-[background,border-color] duration-150;
   }
   .mg-course-link:hover {
     @apply bg-tone-indigo-100 border-indigo-light;
@@ -416,53 +416,53 @@
     @apply text-(length:--text-body) font-medium;
   }
   .mg-empty-card {
-    @apply col-span-full text-center py-14 px-6 bg-glass/80 border-[1.5px] border-dashed border-tone-slate-300 rounded-3xl text-ink-soft;
+    @apply col-span-full text-center py-29.75 px-12.75 bg-glass/80 border-[1.5px] border-dashed border-tone-slate-300 rounded-3xl text-ink-soft;
   }
 
   /* ── Skills detail page ────────────────────────────────────────────── */
   .skill-outer {
-    @apply min-h-[calc(100vh-64px)] pt-10 pr-8 pb-20 pl-8;
+    @apply min-h-[calc(100vh-64px)] pt-21.25 pr-17 pb-42.5 pl-17;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   @media (max-width: 640px) {
     .skill-outer {
-      @apply pt-5 pr-3.5 pb-20 pl-3.5;
+      @apply pt-10.5 pr-7.5 pb-42.5 pl-7.5;
     }
   }
   .skill-back {
-    @apply inline-flex items-center gap-1.5 text-(length:--text-body) font-semibold text-blue cursor-pointer mb-6 no-underline bg-none border-0 p-0;
+    @apply inline-flex items-center gap-3.25 text-(length:--text-body) font-semibold text-blue cursor-pointer mb-12.75 no-underline bg-none border-0 p-0;
   }
   .skill-back:hover {
     @apply underline;
   }
   .skill-chip {
-    @apply inline-flex items-center gap-1.5 font-bold text-(length:--text-lede) mb-3 bg-tone-purple-100 text-purple py-1.5 px-3.5 rounded-3xl;
+    @apply inline-flex items-center gap-3.25 font-bold text-(length:--text-lede) mb-6.5 bg-tone-purple-100 text-purple py-3.25 px-7.5 rounded-3xl;
   }
   .skill-prog {
-    @apply flex items-center gap-2.5 mt-3 pt-3 pr-4 pb-3 pl-4 text-(length:--text-body) text-ink-soft bg-glass/80 border-[1.5px] border-line-cool rounded-2xl;
+    @apply flex items-center gap-5.25 mt-6.5 pt-6.5 pr-8.5 pb-6.5 pl-8.5 text-(length:--text-body) text-ink-soft bg-glass/80 border-[1.5px] border-line-cool rounded-2xl;
     backdrop-filter: blur(8px);
   }
   .skill-prog-pct {
     @apply font-bold text-base;
   }
   .level-section {
-    @apply mt-8;
+    @apply mt-17;
   }
   .level-section-title {
-    @apply text-(length:--text-label) font-bold uppercase tracking-[0.07em] text-ink-soft mb-3 flex items-center gap-2;
+    @apply text-(length:--text-label) font-bold uppercase tracking-[0.07em] text-ink-soft mb-6.5 flex items-center gap-compact;
   }
   .level-section-title::after {
     content: "";
     flex: 1;
-    height: calc(var(--spacing) * 0.25);
+    height: calc(var(--spacing) * 0.5);
     background: var(--color-line-cool);
   }
   .sk-courses-grid {
-    @apply grid gap-4;
+    @apply grid gap-default;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
   .sk-card {
-    @apply no-underline text-inherit flex flex-col gap-2 bg-glass/80 border-[1.5px] border-line-cool rounded-2xl py-4.25 px-5;
+    @apply no-underline text-inherit flex flex-col gap-compact bg-glass/80 border-[1.5px] border-line-cool rounded-2xl py-9 px-10.5;
     backdrop-filter: blur(8px);
     transition:
       box-shadow 0.15s,
@@ -491,13 +491,13 @@
     @apply text-(length:--text-body) text-ink-soft leading-[1.5];
   }
   .sk-card-meta {
-    @apply flex gap-2 flex-wrap items-center mt-0.5;
+    @apply flex gap-compact flex-wrap items-center mt-1;
   }
   .sk-modules-hint {
     @apply text-(length:--text-label) text-ink-soft;
   }
   .badge-diff {
-    @apply text-(length:--text-caption) font-bold py-px px-2 rounded-3xl;
+    @apply text-(length:--text-caption) font-bold py-px px-4.25 rounded-3xl;
   }
   .diff-beginner {
     @apply bg-tone-green-100 text-tone-green-700;
@@ -512,7 +512,7 @@
     @apply bg-fill text-ink-soft;
   }
   .badge-status {
-    @apply text-(length:--text-caption) font-bold py-px px-2 rounded-3xl;
+    @apply text-(length:--text-caption) font-bold py-px px-4.25 rounded-3xl;
   }
   .badge-done {
     @apply bg-tone-green-100 text-tone-green-700;
@@ -521,10 +521,10 @@
     @apply bg-tone-blue-100 text-tone-blue-700;
   }
   .cc-progress-wrap {
-    @apply flex items-center gap-2 mt-0.5;
+    @apply flex items-center gap-compact mt-1;
   }
   .cc-progress-bar {
-    @apply flex-1 h-1 bg-line rounded overflow-hidden;
+    @apply flex-1 h-2 bg-line rounded overflow-hidden;
   }
   .cc-progress-fill {
     @apply h-full w-[0%] bg-blue rounded;
@@ -533,29 +533,29 @@
     @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap;
   }
   .cc-cta {
-    @apply text-(length:--text-label) font-semibold text-blue mt-0.5;
+    @apply text-(length:--text-label) font-semibold text-blue mt-1;
   }
   .skill-empty {
-    @apply text-center py-14 px-6 text-ink-soft;
+    @apply text-center py-29.75 px-12.75 text-ink-soft;
   }
 
   /* ── User profile page ─────────────────────────────────────────────── */
   .up-outer {
-    @apply min-h-[calc(100vh-64px)] pt-10 pr-8 pb-20 pl-8;
+    @apply min-h-[calc(100vh-64px)] pt-21.25 pr-17 pb-42.5 pl-17;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .up-back {
-    @apply inline-flex items-center gap-1.5 mb-4.25 text-(length:--text-body) font-semibold text-blue no-underline;
+    @apply inline-flex items-center gap-3.25 mb-9 text-(length:--text-body) font-semibold text-blue no-underline;
   }
   .up-back:hover {
     @apply underline;
   }
   .up-header {
-    @apply flex items-center gap-5 mb-8 p-6 border-[1.5px] border-line-cool rounded-2xl bg-glass/80;
+    @apply flex items-center gap-10.5 mb-17 p-12.75 border-[1.5px] border-line-cool rounded-2xl bg-glass/80;
     backdrop-filter: blur(8px);
   }
   .up-avatar {
-    @apply w-17 h-17 rounded-full flex items-center justify-center text-(length:--text-display) font-bold text-blue shrink-0 overflow-hidden;
+    @apply w-36 h-36 rounded-full flex items-center justify-center text-(length:--text-display) font-bold text-blue shrink-0 overflow-hidden;
     background: linear-gradient(135deg, var(--blue-soft), var(--color-blue-mist));
   }
   .up-avatar img {
@@ -568,17 +568,17 @@
     -webkit-text-fill-color: transparent;
   }
   .up-subtitle {
-    @apply text-(length:--text-body) text-ink-soft mt-0.5;
+    @apply text-(length:--text-body) text-ink-soft mt-1;
   }
   .up-section-title {
-    @apply text-(length:--text-label) font-semibold mb-4 text-ink-soft uppercase tracking-[0.05em];
+    @apply text-(length:--text-label) font-semibold mb-default text-ink-soft uppercase tracking-[0.05em];
   }
   .up-grid {
-    @apply grid gap-4;
+    @apply grid gap-default;
     grid-template-columns: repeat(3, 1fr);
   }
   .up-card {
-    @apply flex flex-col items-center gap-2.5 text-center no-underline text-inherit border-[1.5px] border-tone-green-500/20 rounded-2xl bg-glass/80 pt-5 px-4 pb-4;
+    @apply flex flex-col items-center gap-5.25 text-center no-underline text-inherit border-[1.5px] border-tone-green-500/20 rounded-2xl bg-glass/80 pt-10.5 px-8.5 pb-8.5;
     backdrop-filter: blur(8px);
     transition:
       box-shadow 0.15s,
@@ -589,7 +589,7 @@
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-tone-green-500) 12%, transparent);
   }
   .up-card-icon {
-    @apply flex items-center justify-center text-(length:--text-display) w-14 h-14 rounded-full border-2 border-tone-green-500/27;
+    @apply flex items-center justify-center text-(length:--text-display) w-29.75 h-29.75 rounded-full border-2 border-tone-green-500/27;
     background: linear-gradient(135deg, var(--color-tint-green), var(--color-tone-green-100));
   }
   .up-card-name {
@@ -599,10 +599,10 @@
     @apply text-(length:--text-label) text-ink-soft;
   }
   .up-card-earners {
-    @apply text-(length:--text-caption) mt-auto text-tone-green-600 bg-tint-green border border-tone-green-500/20 rounded-3xl py-px px-2.25;
+    @apply text-(length:--text-caption) mt-auto text-tone-green-600 bg-tint-green border border-tone-green-500/20 rounded-3xl py-px px-4.75;
   }
   .up-empty {
-    @apply text-center py-12 px-6 text-ink-soft text-(length:--text-lede);
+    @apply text-center py-25.5 px-12.75 text-ink-soft text-(length:--text-lede);
   }
   @media (max-width: 768px) {
     .up-grid {
@@ -611,7 +611,7 @@
   }
   @media (max-width: 480px) {
     .up-outer {
-      @apply pt-5 pr-3.5 pb-20 pl-3.5;
+      @apply pt-10.5 pr-7.5 pb-42.5 pl-7.5;
     }
     .up-grid {
       grid-template-columns: 1fr;

@@ -21,7 +21,7 @@ export function SortableList<T>({ items, keyOf, onMove, render, locked = false, 
   const [over, setOver] = useState<number | null>(null);
 
   return (
-    <div className="stack-sm mb-3">
+    <div className="stack-sm mb-6.5">
       {items.map((item, index) => {
         const label = labelOf?.(item) ?? `élément ${index + 1}`;
         return (

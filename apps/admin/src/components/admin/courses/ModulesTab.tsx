@@ -53,7 +53,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
 
   if (definition.isPending) {
     return (
-      <div className="loading-state !py-5 !px-0">
+      <div className="loading-state !py-10.5 !px-0">
         <div className="spinner" />
       </div>
     );
@@ -64,9 +64,9 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
 
   return (
     <>
-      <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
+      <div className="flex items-center justify-between mb-6.5 gap-compact flex-wrap">
         {reordering ? (
-          <div className="flex gap-1.5">
+          <div className="flex gap-3.25">
             <button
               className="btn btn-primary btn-sm"
               disabled={save.isPending}
@@ -88,7 +88,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
             {brandIcon('reorder')} Réordonner
           </button>
         )}
-        <div className="flex gap-1.5">
+        <div className="flex gap-3.25">
           {!reordering && editing === null && (
             <button className="btn btn-primary btn-sm" onClick={() => setEditing('new')}>
               + Ajouter
@@ -102,7 +102,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
 
       {editing === 'new' && (
         <div className="mod-form">
-          <p className="text-(length:--text-label) font-bold text-blue mb-2.5">Nouveau module</p>
+          <p className="text-(length:--text-label) font-bold text-blue mb-5.25">Nouveau module</p>
           <ModuleForm
             initial={EMPTY}
             isNew
@@ -127,7 +127,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
           render={(module, index) => (
             <>
               <div className="mod-info">
-                <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="flex items-center gap-3.25 flex-wrap">
                   <span className="mod-name">{module.name}</span>
                   <span className={`badge ${MODULE_TYPE_BADGES[module.type] ?? 'badge-gray'} text-(length:--text-caption)`}>{module.type}</span>
                   {module.hidden && <span className="badge badge-red text-(length:--text-caption)">masqué</span>}
@@ -135,7 +135,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
                   {module.src && <span className="badge badge-gray text-(length:--text-caption)">git</span>}
                 </div>
                 {module.src && (
-                  <div className="text-(length:--text-caption) text-ink-soft mt-0.5 font-mono">
+                  <div className="text-(length:--text-caption) text-ink-soft mt-1 font-mono">
                     {module.path ? `${module.path} · ` : ''}
                     {module.src} @ {module.ref || 'main'}
                   </div>

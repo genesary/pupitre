@@ -25,7 +25,7 @@ import { brandIcon } from '@pupitre/ui/lib/branding';
 const MODE_KEY = 'pupitre.readingMode';
 
 const ICON_FOCUS = (
-  <svg className="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg className="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="5" y="3" width="14" height="18" rx="2" />
     <line x1="9" y1="8" x2="15" y2="8" />
     <line x1="9" y1="12" x2="15" y2="12" />
@@ -33,7 +33,7 @@ const ICON_FOCUS = (
   </svg>
 );
 const ICON_DOCS = (
-  <svg className="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg className="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="3" width="6" height="18" rx="1" />
     <rect x="11" y="3" width="10" height="18" rx="1" />
   </svg>
@@ -137,7 +137,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
       <div className="lesson-layout">
         <aside className={`lesson-left${drawerOpen ? ' nav-open' : ''}`} data-tour="lesson-modules">
           <Link to={`/courses/${slug}`} className="lesson-back-link">
-            <svg className="size-2.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="size-5.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
             Retour
@@ -145,14 +145,14 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           <div className="left-inner">
             <div className="lesson-sidebar-inner">
               <div className="lesson-sidebar-label">Modules</div>
-              <div className="progress-bar mb-1">
+              <div className="progress-bar mb-2">
                 <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
               </div>
               <div className="lesson-progress-text">
                 {completed}/{total} complétés
               </div>
             </div>
-            <nav className="sidebar-nav px-2" onClick={() => setDrawerOpen(false)}>
+            <nav className="sidebar-nav px-4.25" onClick={() => setDrawerOpen(false)}>
               {navModules.map((m) =>
                 m.locked ? (
                   <span key={m.index} className="sidebar-link locked">
@@ -257,7 +257,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
               ))}
             </nav>
           </div>
-          <div className="divider my-4" />
+          <div className="divider my-default" />
         </aside>
       </div>
 
@@ -310,9 +310,9 @@ export function LessonPage() {
 
   if (module.isError || modules.isError) {
     return (
-      <div className="text-center py-16">
+      <div className="text-center py-34">
         <h2>Module introuvable</h2>
-        <Link to="/courses" className="btn btn-primary mt-4 inline-flex">
+        <Link to="/courses" className="btn btn-primary mt-default inline-flex">
           Catalogue
         </Link>
       </div>

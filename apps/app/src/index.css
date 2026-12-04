@@ -26,7 +26,7 @@
    `.courses-grid-lg`, which stays untouched in the pupitre CSS. Unlayered, so these rules
    win over the `@layer components` ones. */
 .cat-grid {
-  gap: calc(var(--spacing) * 4.25);
+  gap: calc(var(--spacing) * 9);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (min-width: 768px) {
@@ -41,13 +41,13 @@
 }
 @media (min-width: 1280px) {
   .cat-grid {
-    gap: calc(var(--spacing) * 4.75);
+    gap: calc(var(--spacing) * 10);
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 @media (max-width: 640px) {
   .cat-grid {
-    gap: calc(var(--spacing) * 2.75);
+    gap: calc(var(--spacing) * 5.75);
   }
 }
 
@@ -55,33 +55,33 @@
   border-radius: var(--radius-2xl);
 }
 .cat-grid .rail-card-thumb {
-  height: calc(var(--spacing) * 33);
+  height: calc(var(--spacing) * 70);
 }
 .cat-grid .rail-card-thumb > span {
   font-size: var(--text-jumbo);
 }
 .cat-grid .rail-card-cat {
-  top: calc(var(--spacing) * 2);
-  right: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 0.75) calc(var(--spacing) * 2) calc(var(--spacing) * 0.75) calc(var(--spacing) * 1.75);
+  top: calc(var(--spacing) * 4.25);
+  right: calc(var(--spacing) * 4.25);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4.25) calc(var(--spacing) * 1.5) calc(var(--spacing) * 3.75);
   font-size: var(--text-caption);
 }
 .cat-grid .rail-card-body {
-  padding: calc(var(--spacing) * 3.25);
-  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 7);
+  gap: calc(var(--spacing) * 4.25);
 }
 .cat-grid .rail-card-title {
   font-size: var(--text-lede);
 }
 @media (max-width: 640px) {
   .cat-grid .rail-card-thumb {
-    height: calc(var(--spacing) * 24.5);
+    height: calc(var(--spacing) * 52);
   }
   .cat-grid .rail-card-thumb > span {
     font-size: var(--text-hero);
   }
   .cat-grid .rail-card-body {
-    padding: calc(var(--spacing) * 2.25);
+    padding: calc(var(--spacing) * 4.75);
   }
   .cat-grid .rail-card-title {
     font-size: var(--text-body);
@@ -110,9 +110,9 @@
 .cat-diff-range {
   display: flex;
   align-items: center;
-  gap: calc(var(--spacing) * 2.75);
-  height: calc(var(--spacing) * 9);
-  padding: 0 calc(var(--spacing) * 3.25);
+  gap: calc(var(--spacing) * 5.75);
+  height: calc(var(--spacing) * 19);
+  padding: 0 calc(var(--spacing) * 7);
   border: 1.5px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-paper);
@@ -131,7 +131,7 @@
   white-space: nowrap;
 }
 .cat-diff-range-slider {
-  width: calc(var(--spacing) * 30.5);
+  width: calc(var(--spacing) * 64.75);
   flex-shrink: 0;
 }
 .cat-diff-range-value {
@@ -157,7 +157,7 @@
 /* The catalogue's content sits on a white panel over the background drawing, which made the
    cards and filters hard to read. Light mode only: dark mode has no drawing. */
 :root:not(.dark) .cat-panel {
-  padding: calc(var(--spacing) * 6.5) calc(var(--spacing) * 7.5) calc(var(--spacing) * 8.5);
+  padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-3xl);
   background: var(--color-paper);
@@ -165,7 +165,7 @@
 }
 @media (max-width: 640px) {
   :root:not(.dark) .cat-panel {
-    padding: calc(var(--spacing) * 3.75) calc(var(--spacing) * 3.25) calc(var(--spacing) * 5.75);
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
     border-radius: var(--radius-2xl);
   }
 }
@@ -175,7 +175,7 @@
    instead of pupitre's blurred, translucent white. */
 :root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
 :root:not(.dark) .page-content {
-  padding: calc(var(--spacing) * 6.5) calc(var(--spacing) * 7.5) calc(var(--spacing) * 8.5);
+  padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-3xl);
   background: var(--color-paper);
@@ -184,13 +184,13 @@
 @media (max-width: 640px) {
   :root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
   :root:not(.dark) .page-content {
-    padding: calc(var(--spacing) * 3.75) calc(var(--spacing) * 3.25) calc(var(--spacing) * 5.75);
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
     border-radius: var(--radius-2xl);
   }
 }
 /* The profile has no outer wrapper: the panel needs its own room under the top bar. */
 :root:not(.dark) .page-content {
-  margin-block: calc(var(--spacing) * 7.5);
+  margin-block: calc(var(--spacing) * 16);
 }
 :root:not(.dark) .course-sidebar {
   background: var(--color-paper);
@@ -206,7 +206,7 @@
 @media (min-width: 641px) {
   :root:not(.dark) :is(.course-main, .lesson-center, .quiz-main) {
     width: auto;
-    margin: calc(var(--spacing) * 4.75);
+    margin: calc(var(--spacing) * 10);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-3xl);
     box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
@@ -216,9 +216,9 @@
     margin-inline: auto;
   }
   :root:not(.dark) .lesson-right {
-    top: calc(var(--spacing) * 18);
-    height: calc(100vh - calc(var(--spacing) * 13.25) - calc(var(--spacing) * 9.5));
-    margin: calc(var(--spacing) * 4.75) calc(var(--spacing) * 4.75) calc(var(--spacing) * 4.75) 0;
+    top: calc(var(--spacing) * 38.25);
+    height: calc(100vh - calc(var(--spacing) * 28.25) - calc(var(--spacing) * 20.25));
+    margin: calc(var(--spacing) * 10) calc(var(--spacing) * 10) calc(var(--spacing) * 10) 0;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-2xl);
     box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
@@ -230,6 +230,8 @@
    opaque card with a dashed border, only its icon in grey, and its colours back on hover.
    `:is(:root, :root.dark)` outranks the dark-mode rules of the pupitre CSS. */
 :is(:root, :root.dark) .mb-card {
+  /* The name is also Tailwind's mb-card (margin-bottom: var(--spacing-card)): this card has none. */
+  margin-bottom: 0;
   position: relative;
   background: var(--color-paper);
   border: 2px solid color-mix(in srgb, var(--color-good) 60%, transparent);
@@ -241,9 +243,9 @@
 }
 .mb-card-ribbon {
   position: absolute;
-  top: calc(var(--spacing) * 2.25);
-  right: calc(var(--spacing) * 2.25);
-  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2);
+  top: calc(var(--spacing) * 4.75);
+  right: calc(var(--spacing) * 4.75);
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 4.25);
   border-radius: var(--radius-full);
   background: var(--color-good);
   color: var(--color-on-color);

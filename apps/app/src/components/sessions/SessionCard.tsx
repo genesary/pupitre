@@ -33,7 +33,7 @@ export function SessionCard({ slug, session, booked }: { slug: string; session: 
             {brandIcon('calendar')} {date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} à{' '}
             {date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
           </div>
-          {session.location && <div className="session-meta-text mt-0.5">{brandIcon('location')} {session.location}</div>}
+          {session.location && <div className="session-meta-text mt-1">{brandIcon('location')} {session.location}</div>}
           {(session.capacity ?? 0) > 0 && <div className="session-capacity">{brandIcon('seats')} {session.capacity} places</div>}
         </div>
         {!past && signedIn && (

@@ -17,15 +17,15 @@ export function Dashboard() {
 
   return (
     <div>
-      <div className="mb-7">
+      <div className="mb-15">
         <h1 className="text-2xl">Tableau de bord</h1>
-        <p className="text-soft text-sm mt-1">Vue d'ensemble de la plateforme pupitre</p>
+        <p className="text-soft text-sm mt-2">Vue d'ensemble de la plateforme pupitre</p>
       </div>
 
       <AdminStatCards />
 
-      <div className="card mb-7">
-        <div className="flex items-center justify-between mb-6">
+      <div className="card mb-15">
+        <div className="flex items-center justify-between mb-12.75">
           <h2 className="text-(length:--text-title)">Classement</h2>
           <Link to="/admin/leaderboard" className="btn btn-secondary btn-sm">
             Voir tout {brandIcon('arrow-right')}
@@ -64,14 +64,14 @@ export function Dashboard() {
         )}
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6.5">
         {shortcuts.map((item) => {
           const Icon = item.icon;
           return (
             <Link
               key={item.to}
               to={item.to}
-              className="card-sm flex flex-col items-center gap-2 p-4 text-center no-underline text-inherit hover:border-blue"
+              className="card-sm flex flex-col items-center gap-compact p-8.5 text-center no-underline text-inherit hover:border-blue"
             >
               <span className="sidebar-icon" style={{ color: item.color }}>
                 {typeof Icon === 'string' ? <AdminIcon name={Icon} /> : <Icon strokeWidth={1.5} />}

@@ -32,8 +32,8 @@ export function MyBadges() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="mb-8">
-          <h1 data-tour="page-title" className="page-title mb-1">Mes badges</h1>
+        <div className="mb-17">
+          <h1 data-tour="page-title" className="page-title mb-2">Mes badges</h1>
           <p className="text-(length:--text-lede) text-ink-soft">
             {pending || error
               ? 'Chargement…'
@@ -53,7 +53,7 @@ export function MyBadges() {
           />
         ) : (
           <div>
-            <div className="flex gap-6 flex-wrap mb-8">
+            <div className="flex gap-12.75 flex-wrap mb-17">
               <div className="stat-card items-center">
                 <span className="stat-val">{earned.length}</span>
                 <span className="stat-label">

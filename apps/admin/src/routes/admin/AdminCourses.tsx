@@ -204,9 +204,9 @@ export function AdminCourses() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Cours</h1>
-          <p className="text-soft text-sm mt-1">{courses.isSuccess ? `${all.length} cours` : 'Chargement…'}</p>
+          <p className="text-soft text-sm mt-2">{courses.isSuccess ? `${all.length} cours` : 'Chargement…'}</p>
         </div>
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-compact flex-wrap">
           <button className="btn btn-primary btn-sm" onClick={() => setCreating(true)}>
             + Nouveau cours
           </button>
@@ -231,9 +231,9 @@ export function AdminCourses() {
         />
       )}
 
-      <div className="mb-4">
+      <div className="mb-default">
         <input
-          className="input w-full max-w-70.5"
+          className="input w-full max-w-149.75"
           placeholder="Rechercher un cours…"
           aria-label="Rechercher un cours"
           value={search}
@@ -247,9 +247,9 @@ export function AdminCourses() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : courses.isError ? (
-        <p className="text-bad p-6">{courses.error.message}</p>
+        <p className="text-bad p-12.75">{courses.error.message}</p>
       ) : shown.length === 0 ? (
-        <div className="card text-center p-10 text-ink-soft">{all.length ? 'Aucun cours trouvé' : 'Aucun cours.'}</div>
+        <div className="card text-center p-21.25 text-ink-soft">{all.length ? 'Aucun cours trouvé' : 'Aucun cours.'}</div>
       ) : (
         shown.map((course) => (
           <CourseItem

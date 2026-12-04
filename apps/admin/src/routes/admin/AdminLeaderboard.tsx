@@ -15,11 +15,11 @@ export function AdminLeaderboard() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Classement</h1>
-          <p className="text-soft text-sm mt-1">Progression globale des apprenants sur la plateforme</p>
+          <p className="text-soft text-sm mt-2">Progression globale des apprenants sur la plateforme</p>
         </div>
       </div>
       <div className="card !p-0 overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4.25 border-b border-line">
+        <div className="flex items-center justify-between px-10.5 py-9 border-b border-line">
           <h2 className="text-(length:--text-title)">Classement général</h2>
           {board.isSuccess && <span className="badge badge-gray">{entries.length} participants</span>}
         </div>
@@ -29,9 +29,9 @@ export function AdminLeaderboard() {
             <span className="text-soft text-sm">Chargement…</span>
           </div>
         ) : board.isError ? (
-          <p className="text-bad p-6">{board.error.message}</p>
+          <p className="text-bad p-12.75">{board.error.message}</p>
         ) : entries.length === 0 ? (
-          <p className="text-soft text-sm p-6">Aucune donnée de classement.</p>
+          <p className="text-soft text-sm p-12.75">Aucune donnée de classement.</p>
         ) : (
           <ScoreLeaderboardRows entries={entries} showEmail />
         )}

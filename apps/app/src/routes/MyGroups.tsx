@@ -29,7 +29,7 @@ function GroupCard({ group, courses }: { group: MyGroup; courses: Map<string, Co
         </div>
         {role && <span className={`mg-role-badge ${role.className}`}>{role.label}</span>}
       </div>
-      <div className="h-px bg-line mb-3.5" />
+      <div className="h-px bg-line mb-7.5" />
       <div className="mg-courses-label">Cours du groupe</div>
       {linked.length > 0 ? (
         linked.map((course) => (
@@ -55,8 +55,8 @@ export function MyGroups() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="mb-9">
-          <h1 data-tour="page-title" className="page-title mb-1">Mes groupes</h1>
+        <div className="mb-19">
+          <h1 data-tour="page-title" className="page-title mb-2">Mes groupes</h1>
           <p className="text-(length:--text-lede) text-ink-soft">
             {!groups.isSuccess
               ? 'Chargement…'
@@ -67,16 +67,16 @@ export function MyGroups() {
         </div>
 
         {groups.isPending ? (
-          <div className="loading-state py-10">
+          <div className="loading-state py-21.25">
             <div className="spinner" />
           </div>
         ) : groups.isError ? (
           <LoadError error={groups.error} onRetry={() => groups.refetch()} />
         ) : list.length === 0 ? (
           <div className="mg-empty-card">
-            <div className="text-(length:--text-jumbo) mb-3">{brandIcon('people')}</div>
+            <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('people')}</div>
             <p>Vous n'appartenez à aucun groupe pour le moment.</p>
-            <p className="text-(length:--text-body) text-ink-soft mt-1.5">Un administrateur peut vous ajouter à un groupe.</p>
+            <p className="text-(length:--text-body) text-ink-soft mt-3.25">Un administrateur peut vous ajouter à un groupe.</p>
           </div>
         ) : (
           <div className="auto-grid-lg">

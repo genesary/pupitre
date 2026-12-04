@@ -35,7 +35,7 @@
 
 /* ── Toast container (fixed) ──────────────────────────────────────────*/
 #toast-container {
-  @apply fixed bottom-6 right-6 z-toast flex flex-col gap-2 pointer-events-none;
+  @apply fixed bottom-12.75 right-12.75 z-toast flex flex-col gap-compact pointer-events-none;
 }
 
 /* ── Manager link always visible once JS activates it (all screen sizes) ── */

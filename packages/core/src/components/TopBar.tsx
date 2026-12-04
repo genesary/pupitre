@@ -40,8 +40,8 @@ export function TopBar({
   iconButtonClassName = 'nav-hamburger',
   brandClassName = 'brand',
   navLinkClassName = 'navlink',
-  userClassName = 'flex items-center gap-2 no-underline text-inherit',
-  usernameClassName = 'text-(length:--text-body) font-medium text-ink-soft max-w-28.25 overflow-hidden text-ellipsis whitespace-nowrap hidden sm:inline',
+  userClassName = 'flex items-center gap-compact no-underline text-inherit',
+  usernameClassName = 'text-(length:--text-body) font-medium text-ink-soft max-w-60 overflow-hidden text-ellipsis whitespace-nowrap hidden sm:inline',
   adminLinkClassName = 'btn btn-sm btn-admin-nav',
   logoutClassName = 'btn btn-ghost btn-sm',
   loginClassName = 'btn btn-secondary btn-sm',
@@ -91,7 +91,7 @@ export function TopBar({
         >
           {theme === 'dark' ? lightIcon : darkIcon}
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-compact">
           {user ? (
             <>
               <SiteLink to="/profile" data-tour="nav-profile" className={userClassName} title={user.username}>

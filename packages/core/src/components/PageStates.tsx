@@ -34,10 +34,10 @@ export function LoadError({
   error,
   onRetry,
   icon = brandIcon('page.error'),
-  className = 'text-center py-16 px-6',
-  iconClassName = 'text-(length:--text-hero) mb-3',
-  titleClassName = 'text-(length:--text-title) mb-2',
-  messageClassName = 'text-ink-soft text-(length:--text-body) mb-5',
+  className = 'text-center py-34 px-12.75',
+  iconClassName = 'text-(length:--text-hero) mb-6.5',
+  titleClassName = 'text-(length:--text-title) mb-compact',
+  messageClassName = 'text-ink-soft text-(length:--text-body) mb-10.5',
   buttonClassName = 'btn btn-primary',
 }: LoadErrorProps) {
   return (

@@ -80,7 +80,7 @@ export function ModuleRow({ slug, module, inlineQuiz }: { slug: string; module: 
       </div>
       <ModuleBadges module={module} inlineQuiz={inlineQuiz} />
       {!module.locked && (
-        <svg className="size-3.25" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" strokeWidth="2">
+        <svg className="size-7" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" strokeWidth="2">
           <path d="M9 5l7 7-7 7" />
         </svg>
       )}

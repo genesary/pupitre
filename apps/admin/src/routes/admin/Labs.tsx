@@ -34,15 +34,15 @@ export function Labs() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Suivi des Labs</h1>
-          <p className="text-soft text-sm mt-1">
+          <p className="text-soft text-sm mt-2">
             {checks.isSuccess
               ? `${plural(rows.length, 'vérification')} — ${plural(learners, 'apprenant')}`
               : 'Chargement…'}
           </p>
         </div>
-        <div className="flex gap-2 items-center flex-wrap">
+        <div className="flex gap-compact items-center flex-wrap">
           <select
-            className="input select-sm min-w-47"
+            className="input select-sm min-w-100"
             aria-label="Cours"
             value={course}
             onChange={(event) => setCourse(event.target.value)}
@@ -87,7 +87,7 @@ export function Labs() {
           <tbody>
             {checks.isPending ? (
               <tr>
-                <td colSpan={7} className="p-8 text-center">
+                <td colSpan={7} className="p-17 text-center">
                   <div className="loading-state !p-0">
                     <div className="spinner" />
                   </div>
@@ -95,13 +95,13 @@ export function Labs() {
               </tr>
             ) : checks.isError ? (
               <tr>
-                <td colSpan={7} className="p-8 text-center text-bad">
+                <td colSpan={7} className="p-17 text-center text-bad">
                   Erreur : {checks.error.message}
                 </td>
               </tr>
             ) : rows.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-10 text-center text-soft">
+                <td colSpan={7} className="p-21.25 text-center text-soft">
                   Aucune vérification enregistrée.
                 </td>
               </tr>
@@ -121,7 +121,7 @@ export function Labs() {
                     <td className="admin-td">
                       {row.allow ? <span className="labs-status-ok">{brandIcon('check')} Validé</span> : <span className="labs-status-fail">{brandIcon('wrong')} Échec</span>}
                     </td>
-                    <td className="admin-td max-w-80">
+                    <td className="admin-td max-w-170">
                       {violations.length === 0 ? (
                         <span className="text-soft text-sm">—</span>
                       ) : violations.length === 1 ? (
