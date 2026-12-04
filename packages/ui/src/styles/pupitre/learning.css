@@ -24,7 +24,7 @@
     -webkit-text-fill-color: transparent;
   }
   .continue-hero {
-    @apply flex items-center gap-10.5 rounded-lg p-10.5 cursor-pointer mb-12.75 border border-line bg-surface-card/80;
+    @apply flex items-center gap-10.5 rounded-lg p-10.5 cursor-pointer mb-12.75 border border-line bg-surface-glass;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -84,7 +84,7 @@
     @apply flex flex-wrap gap-3.75 mb-11.25 items-center;
   }
   .cat-chip {
-    @apply inline-flex items-center gap-2.75 rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none whitespace-nowrap text-ink-muted h-15 px-6.5 border border-line bg-surface-card/80;
+    @apply inline-flex items-center gap-2.75 rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none whitespace-nowrap text-ink-muted h-15 px-6.5 border border-line bg-surface-glass;
     backdrop-filter: blur(4px);
     transition: all 0.15s;
   }
@@ -104,12 +104,15 @@
     @apply opacity-80;
   }
   .chip-reset {
-    @apply inline-flex items-center rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none text-ink-muted h-15 px-6.5 border border-line bg-surface-card/80;
+    @apply inline-flex items-center rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none text-ink-muted h-15 px-6.5 border border-line bg-surface-glass;
     backdrop-filter: blur(4px);
     transition: all 0.15s;
   }
   .chip-reset.has-filter {
     @apply border-indigo text-indigo bg-tone-blue-50;
+  }
+  :root.dark .chip-reset.has-filter {
+    @apply border-info text-info-ink bg-info-soft;
   }
   .chip-reset.has-filter:hover {
     @apply bg-indigo text-on-primary;
@@ -146,7 +149,7 @@
     }
   }
   .rail-card {
-    @apply overflow-hidden cursor-pointer flex flex-col rounded-card border border-line bg-surface-card/80;
+    @apply overflow-hidden cursor-pointer flex flex-col rounded-card border border-line bg-surface-glass;
     border-top: var(--border-width-thick) solid var(--cat-color, var(--color-line));
     backdrop-filter: blur(8px);
     transition:
@@ -224,7 +227,7 @@
     @apply flex items-center justify-between mb-10.5;
   }
   .mod-row {
-    @apply flex items-center gap-7.5 rounded no-underline mb-compact py-7.5 px-9 text-inherit border border-line bg-surface-card/80;
+    @apply flex items-center gap-7.5 rounded no-underline mb-compact py-7.5 px-9 text-inherit border border-line bg-surface-glass;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -238,8 +241,19 @@
   .mod-row.current {
     @apply border-info bg-info-soft;
   }
+  /* A locked module stays readable: the lock icon, the « Verrouillé » badge and a dashed
+     border say it is locked, and only the icon is faded (pupitre dimmed the whole row to 2:1). */
   .mod-row.locked {
-    @apply opacity-50 pointer-events-none;
+    @apply pointer-events-none border-dashed;
+  }
+  .mod-row.locked .mod-name {
+    @apply text-ink-muted;
+  }
+  .mod-row.locked .badge-gray {
+    @apply text-ink;
+  }
+  .mod-row.locked .mod-icon {
+    @apply opacity-60;
   }
   .mod-icon {
     @apply rounded-full bg-surface-inset flex items-center justify-center text-base shrink-0 w-19 h-19;
@@ -759,7 +773,7 @@
     @apply flex-1 overflow-y-auto py-7.5 px-8.5;
   }
   .ev-card {
-    @apply rounded-card mb-4.75 py-7.5 px-8.5 border border-line bg-surface-card/80;
+    @apply rounded-card mb-4.75 py-7.5 px-8.5 border border-line bg-surface-glass;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -1231,6 +1245,15 @@
     background: var(--color-surface-page);
   }
   .cal-dow-row {
+    background: var(--color-surface-inset);
+  }
+  :is(.cal-cell, .cal-dow-cell, .cal-dow-row) {
+    border-color: var(--color-line);
+  }
+  :is(.cal-area, .side-panel) {
+    background: var(--color-surface-card);
+  }
+  .ev-card {
     background: var(--color-surface-inset);
   }
   .cal-cell.other-month {

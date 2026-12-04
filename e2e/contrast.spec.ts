@@ -58,51 +58,58 @@ async function expectReadable(page: Page, locator: Locator, name: string) {
   expect(await contrast(locator), `${name} on ${page.url()}`).toBeGreaterThanOrEqual(4.5);
 }
 
-for (const colorScheme of ['light', 'dark'] as const) {
-  test(`locked modules and the current module stay readable (${colorScheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
-    await signIn(page, ACCOUNTS.alice, '/courses/pupitre-demo');
-    await expectReadable(page, page.locator('.mod-row.locked .mod-name').first(), 'locked module name');
-    await expectReadable(page, page.locator('.mod-row.locked .badge').getByText('Verrouillé').first(), '« Verrouillé »');
+// The three themes: light, dark, and the demonstration theme of @pupitre/theme (theme.demo.css).
+const THEMES = [
+  { name: 'light', colorScheme: 'light', demo: false },
+  { name: 'dark', colorScheme: 'dark', demo: false },
+  { name: 'demo', colorScheme: 'light', demo: true },
+] as const;
 
-    await page.goto('/courses/kubernetes-basics');
-    await page.getByRole('link', { name: /Continuer le cours/ }).click();
-    await expectReadable(page, page.locator('.sidebar-link.locked .sidebar-link-text').first(), 'locked sidebar module');
-    await expectReadable(page, page.locator('.sidebar-link.active .sidebar-link-text').first(), 'current sidebar module');
+for (const theme of THEMES) {
+  test.describe(`${theme.name} theme`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme.colorScheme });
+      if (theme.demo) await page.addInitScript(() => (document.documentElement.dataset.theme = 'demo'));
+    });
+
+    test('locked modules and the current module stay readable', async ({ page }) => {
+      await signIn(page, ACCOUNTS.alice, '/courses/pupitre-demo');
+      await expectReadable(page, page.locator('.mod-row.locked .mod-name').first(), 'locked module name');
+      await expectReadable(page, page.locator('.mod-row.locked .badge').getByText('Verrouillé').first(), '« Verrouillé »');
+
+      await page.goto('/courses/kubernetes-basics');
+      await page.getByRole('link', { name: /Continuer le cours/ }).click();
+      await expectReadable(page, page.locator('.sidebar-link.locked .sidebar-link-text').first(), 'locked sidebar module');
+      await expectReadable(page, page.locator('.sidebar-link.active .sidebar-link-text').first(), 'current sidebar module');
+    });
+
+    test('the learner pages stay readable', async ({ page }) => {
+      await signIn(page, ACCOUNTS.alice, '/courses');
+      await expectReadable(page, page.locator('.chip-reset'), '« Tout » chip');
+
+      await page.goto('/courses/kubernetes-basics');
+      await expectReadable(page, page.locator('.mod-name').first(), 'module name');
+
+      await page.goto('/courses/atelier-kubernetes');
+      await expectReadable(page, page.locator('.session-title').first(), 'session title');
+
+      await page.goto('/agenda');
+      await expectReadable(page, page.locator('.cal-today-btn'), '« Aujourd’hui »');
+      await expectReadable(page, page.locator('.cal-month-btn'), 'month');
+      await expectReadable(page, page.locator('.cal-cell:not(.other-month):not(.today) .cal-day-num').first(), 'day number');
+      await expectReadable(page, page.locator('.ev-course').first(), 'upcoming session');
+    });
+
+    test('the admin and manager pages stay readable', async ({ page }) => {
+      await signIn(page, ACCOUNTS.admin, '/admin/courses');
+      await expectReadable(page, page.locator('.link-btn.violet').first(), '« Définition » link');
+
+      await page.goto('/admin/settings');
+      await expectReadable(page, page.locator('.info-box').first(), 'info box');
+
+      await page.getByRole('button', { name: 'Déconnexion' }).click();
+      await signIn(page, ACCOUNTS.manager, '/manager/users');
+      await expectReadable(page, page.locator('.mu-table tbody td').getByText('alice', { exact: true }), 'member name');
+    });
   });
 }
-
-test.describe('dark mode', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' });
-  });
-
-  test('the learner pages stay readable in dark mode', async ({ page }) => {
-    await signIn(page, ACCOUNTS.alice, '/courses');
-    await expectReadable(page, page.locator('.chip-reset'), '« Tout » chip');
-
-    await page.goto('/courses/kubernetes-basics');
-    await expectReadable(page, page.locator('.mod-name').first(), 'module name');
-
-    await page.goto('/courses/atelier-kubernetes');
-    await expectReadable(page, page.locator('.session-title').first(), 'session title');
-
-    await page.goto('/agenda');
-    await expectReadable(page, page.locator('.cal-today-btn'), '« Aujourd’hui »');
-    await expectReadable(page, page.locator('.cal-month-btn'), 'month');
-    await expectReadable(page, page.locator('.cal-cell:not(.other-month):not(.today) .cal-day-num').first(), 'day number');
-    await expectReadable(page, page.locator('.ev-course').first(), 'upcoming session');
-  });
-
-  test('the admin and manager pages stay readable in dark mode', async ({ page }) => {
-    await signIn(page, ACCOUNTS.admin, '/admin/courses');
-    await expectReadable(page, page.locator('.link-btn.violet').first(), '« Définition » link');
-
-    await page.goto('/admin/settings');
-    await expectReadable(page, page.locator('.info-box').first(), 'info box');
-
-    await page.getByRole('button', { name: 'Déconnexion' }).click();
-    await signIn(page, ACCOUNTS.manager, '/manager/users');
-    await expectReadable(page, page.locator('.mu-table tbody td').getByText('alice', { exact: true }), 'member name');
-  });
-});

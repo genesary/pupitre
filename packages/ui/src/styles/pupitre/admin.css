@@ -13,7 +13,7 @@
     @apply text-sm text-ink-muted;
   }
   .mu-table-wrap {
-    @apply rounded-lg overflow-x-auto border border-line bg-surface-card/80;
+    @apply rounded-lg overflow-x-auto border border-line bg-surface-glass;
     backdrop-filter: blur(8px);
   }
   .mu-table {
@@ -113,10 +113,10 @@
     @apply bg-none border-0 cursor-pointer font-semibold whitespace-nowrap text-(length:--text-label) py-2 px-4.25 rounded-md;
   }
   .link-btn.violet {
-    @apply text-purple;
+    @apply text-purple-text;
   }
   .link-btn.violet:hover {
-    @apply bg-tone-violet-100;
+    @apply bg-tone-violet-100 dark:bg-purple-soft;
   }
   .link-btn.gray {
     @apply text-ink-muted;
@@ -134,7 +134,7 @@
     @apply bg-warning-soft text-tone-amber-800;
   }
   .link-btn.orange:hover {
-    @apply bg-tone-amber-200;
+    @apply bg-tone-amber-200 dark:bg-warning-soft;
   }
   .modal-overlay {
     @apply hidden fixed inset-0 items-center justify-center z-modal p-12.75 bg-shadow/45;
@@ -747,10 +747,10 @@
     @apply bg-tone-yellow-100 text-tone-yellow-800;
   }
   .session-card-booked {
-    @apply border border-tone-green-500 bg-tint-green/80;
+    @apply border border-tone-green-500 bg-tint-green/80 dark:border-tone-green-800 dark:bg-success-soft;
   }
   .session-card-default {
-    @apply border border-line bg-surface-card/80;
+    @apply border border-line bg-surface-glass;
   }
   .preview-area {
     @apply border-thin border-line rounded bg-surface-inset p-8.5 min-h-39.75 mt-6.5;

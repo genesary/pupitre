@@ -331,8 +331,7 @@
 }
 :root.dark :is(.continue-badge, .badge-xp-reward) {
   @apply bg-warning-soft;
-  border-color: var(--fix-amber-border);
-  color: var(--fix-amber-ink);
+  @apply border-tone-amber-800 text-tone-amber-400;
 }
 :root.dark .continue-prog {
   @apply bg-line;

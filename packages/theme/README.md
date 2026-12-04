@@ -20,6 +20,7 @@ A theme, and `.dark`, only redefine these variables.
 | `--color-surface-card` | `#ffffff` | `#1e2128` | Cards, panels |
 | `--color-surface-raised` | `#ffffff` | `#1e2128` | Popovers, menus, modals |
 | `--color-surface-inset` | `#f3f5f9` | `#1a1d24` | Fields, wells, grey badges |
+| `--color-surface-glass` | card at 80 % | `--color-surface-card` | Translucent cards over the background drawing; solid in dark mode |
 | `--color-surface-backdrop` | `rgb(0 0 0 / .4)` | same | Veil behind a modal |
 | `--color-line` | `#e2e6ef` | `#252830` | Borders |
 | `--color-line-strong` | `#cdd3e0` | `#343844` | Borders that must show: fields, dividers |
@@ -39,7 +40,7 @@ Each status has two companions:
 | success | `#1d7a4a` | `#4ade80` |
 | warning | `#9a5a00` | `#fb923c` |
 | danger | `#b93a3a` | `#f87171` |
-| info | `#1466c4` | `#60a5fa` |
+| info | `#1466c4` | `#7db8f7` |
 
 Components use these roles only. The rest of `tokens.css` (purple, tints, podium, categories,
 admin sections, path map) is decoration with no role; the path map's colours are built on the

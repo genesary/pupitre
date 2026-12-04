@@ -19,6 +19,7 @@
   --color-surface-card: #ffffff;
   --color-surface-raised: #ffffff;
   --color-surface-inset: #f3f5f9;
+  --color-surface-glass: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
   --color-surface-backdrop: rgb(0 0 0 / 0.4);
   /* Borders */
   --color-line: #e2e6ef;

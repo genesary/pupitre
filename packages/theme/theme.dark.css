@@ -9,27 +9,22 @@
   --color-surface-card: #1e2128;
   --color-surface-raised: #1e2128;
   --color-surface-inset: #1a1d24;
+  --color-surface-glass: var(--color-surface-card);
   --color-line: #252830;
   --color-line-strong: #343844;
   --color-line-subtle: #1f2229;
   --color-success-ink: #4ade80;
   --color-warning-ink: #fb923c;
   --color-danger-ink: #f87171;
-  --color-info-ink: #60a5fa;
+  --color-info-ink: #7db8f7;
 
   --color-purple-soft: #1a0e38;
-
   --color-purple-text: #a78bfa;
 
-  /* Dark-mode colours of the contrast fixes (contrast-fixes.css, apps/app/src/index.css). */
-  --fix-blue-ink: #7db8f7;
-  --fix-violet-ink: #a78bfa;
-  --fix-cyan-ink: #67d4ea;
-  --fix-cyan-soft: #0b2a33;
-  --fix-amber-ink: #fbbf24;
-  --fix-amber-border: #92400e;
-  --fix-good-border: #166534;
-  --fix-hover-border: #4f5d9a;
+  /* Palette shades that stay readable on the dark surfaces: hover borders, the in-person badge. */
+  --color-indigo-light: #4f5d9a;
+  --color-cyan-pale: #0b2a33;
+  --color-tone-cyan-600: #67d4ea;
 
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.3);

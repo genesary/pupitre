@@ -28,7 +28,6 @@
 @import './pupitre/admin.css';
 @import './pupitre/compat.css';
 /* Contrast fixes the pupitre CSS needs: dark mode, locked modules. */
-@import './contrast-fixes.css';
 /* Dark mode, then themes selected by data-theme on <html>. */
 @import '@pupitre/theme/theme.dark.css';
 @import '@pupitre/theme/theme.demo.css';

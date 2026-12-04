@@ -125,11 +125,11 @@
     background: var(--color-surface-page);
   }
   :root.dark .stat-card {
-    background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
+    background: var(--color-surface-glass);
     border-color: var(--color-line);
   }
   :root.dark .glass-card {
-    background: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
+    background: var(--color-surface-glass);
     border-color: var(--color-line);
   }
   :root.dark .course-card-thumb {
@@ -282,10 +282,14 @@
     @apply text-ink bg-surface-inset;
   }
   .sidebar-link.active {
-    @apply text-info bg-info-soft font-semibold;
+    @apply text-info-ink bg-info-soft font-semibold;
   }
+  /* A locked module stays readable: only its icon is faded. */
   .sidebar-link.locked {
-    @apply opacity-[0.55] pointer-events-none;
+    @apply pointer-events-none;
+  }
+  .sidebar-link.locked .sidebar-link-icon {
+    @apply opacity-60;
   }
 
   /* ── Divider ── */
@@ -585,7 +589,7 @@
 
   /* ── Stat card (JS-rendered stats) ── */
   .stat-card {
-    @apply bg-surface-card/80 backdrop-blur-[8px] border border-line rounded-card px-10.5 py-7.5 flex flex-col gap-1 min-w-0;
+    @apply bg-surface-glass backdrop-blur-[8px] border border-line rounded-card px-10.5 py-7.5 flex flex-col gap-1 min-w-0;
   }
   .stat-val {
     @apply text-(length:--text-display) font-extrabold text-info leading-none;
@@ -596,7 +600,7 @@
 
   /* ── Glass card (cards with backdrop-blur on gradient pages) ── */
   .glass-card {
-    @apply bg-surface-card/80 backdrop-blur-[8px] border border-line rounded-card overflow-hidden transition-[border-color,box-shadow] duration-150;
+    @apply bg-surface-glass backdrop-blur-[8px] border border-line rounded-card overflow-hidden transition-[border-color,box-shadow] duration-150;
   }
   .glass-card:hover {
     @apply border-indigo-light;
