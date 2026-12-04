@@ -1,0 +1,22 @@
+/* Base rules of the theme: the root font size and reduced motion. */
+
+/* 100 %: the browser's default size, which the user may change. Theme sizes are in px. */
+html {
+  font-size: 100%;
+}
+
+/* Body text at the theme's base size. */
+body {
+  font-size: var(--text-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

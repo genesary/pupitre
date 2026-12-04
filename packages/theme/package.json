@@ -1,0 +1,12 @@
+{
+  "name": "@pupitre/theme",
+  "private": true,
+  "version": "0.0.0",
+  "description": "pupitre's theme: CSS variables only, no JavaScript.",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./base.css": "./base.css",
+    "./theme.dark.css": "./theme.dark.css",
+    "./theme.demo.css": "./theme.demo.css"
+  }
+}

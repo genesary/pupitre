@@ -1,9 +1,9 @@
 /*
- * Contrast fixes the pupitre CSS needs. The values are theme variables (pupitre/tokens.css).
+ * Contrast fixes the pupitre CSS needs. The values are theme variables (@pupitre/theme).
  * Unlayered, so they win over the layered rules.
  */
 
-/* The dark-mode --fix-* colours used below are defined in pupitre/tokens.css. */
+/* The dark-mode --fix-* colours used below are defined in @pupitre/theme (theme.dark.css). */
 
 /*
  * Both modes: a locked module stays readable. pupitre dims the whole row to 50 % (55 % in
