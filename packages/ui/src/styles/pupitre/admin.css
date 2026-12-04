@@ -722,7 +722,7 @@
     @apply text-on-color font-bold text-(length:--text-2xs);
   }
   .user-suggest-dropdown {
-    @apply hidden absolute bg-paper border border-line rounded-lg overflow-y-auto z-[100] max-h-47 mt-1 top-full left-0 right-0;
+    @apply absolute bg-paper border border-line rounded-lg overflow-y-auto z-[100] max-h-47 mt-1 top-full left-0 right-0;
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-shadow) 12%, transparent);
   }
   .user-suggest-row {

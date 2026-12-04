@@ -30,3 +30,13 @@ test('an admin creates a public course with a module, shown in the catalogue', a
   await page.getByLabel('Rechercher un cours').fill('bout en bout');
   await expect(page.locator('.rail-card-title', { hasText: 'Cours de bout en bout' })).toBeVisible();
 });
+
+test('the user search of the enrollments tab shows its suggestions', async ({ page }) => {
+  await signIn(page, ACCOUNTS.admin, '/admin/courses');
+
+  await page.locator('.course-header').first().click();
+  await page.getByRole('tab', { name: 'Inscriptions' }).click();
+  await page.getByLabel('Rechercher un utilisateur').fill('marc');
+  await expect(page.getByRole('listbox')).toBeVisible();
+  await expect(page.getByRole('option', { name: /marc.manager/ })).toBeVisible();
+});
