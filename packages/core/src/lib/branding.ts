@@ -1,5 +1,5 @@
 // What a fork may rename or redraw without editing a component: the product name, its mascot
-// and every icon (docs/adr/0001-ui-theming-v1.md). Colours and sizes stay in the theme.
+// and every icon (docs/theming.md). Colours and sizes stay in the theme.
 //
 // A fork calls configureBranding() in a module its entry point imports first: some menus read
 // their icons when they load.

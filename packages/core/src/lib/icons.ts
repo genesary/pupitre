@@ -1,5 +1,5 @@
 // pupitre's icons, by name: the only place where an icon is written
-// (docs/adr/0001-ui-theming-v1.md). A fork replaces some with configureBranding({ icons }).
+// (docs/theming.md). A fork replaces some with configureBranding({ icons }).
 
 export const DEFAULT_ICONS = {
   // Course categories (category.<slug>) and the icon of a category with none.
