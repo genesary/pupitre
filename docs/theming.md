@@ -76,7 +76,7 @@ Tasks are written in French. Write the right column, never the left one:
 - one sentence is 20 words at most;
 - one checkbox is one commit;
 - six checkboxes at most per task;
-- the body has three blocks: `Pourquoi` (3 lines at most), `À faire`, `Fait quand`;
-- `Fait quand` is a command or an observable state, never an intention;
+- the body has three blocks: Why (3 lines at most), To do, Done when;
+- Done when is a command or an observable state, never an intention;
 - no ADR in this work;
-- no regression tooling: regression checks are manual, written in each task's `Fait quand`.
+- no regression tooling: regression checks are manual, written in each task's Done when.
