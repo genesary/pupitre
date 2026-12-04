@@ -19,6 +19,7 @@
  * frontend/src/styles/global.css.
  */
 @import '@pupitre/theme/tokens.css';
+@import '@pupitre/theme/compat.css';
 @import './pupitre/base.css';
 @import '@pupitre/theme/base.css';
 @import './pupitre/components.css';

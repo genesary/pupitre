@@ -2,15 +2,45 @@
    file (theme.demo.css is an example) and never edits a component. Dark mode: theme.dark.css.
    Sizes are in px: the root font size is 100 % (base.css). */
 /* ── Design tokens ──────────────────────────────────────────────────── */
-@theme {
-  /* Colors */
+@theme static {
+  /* Colour roles: what a colour is for. A theme or .dark redefines these; components use them
+     (bg-surface-card, text-ink-muted, border-line-strong). The table is in README.md. "static" keeps
+     every role in the output, used or not, so that a theme can always redefine it. */
+  /* Text */
   --color-ink: #2b2f36;
-  --color-ink-soft: #6b7280;
+  --color-ink-muted: #69707e;
+  --color-ink-subtle: #7c8492;
+  --color-ink-disabled: #a0a8b6;
+  --color-on-primary: #ffffff;
+  /* Primary action: on-primary is readable on it. */
+  --color-primary: #1466c4;
+  /* Surfaces */
+  --color-surface-page: #fefefe;
+  --color-surface-card: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-inset: #f3f5f9;
+  --color-surface-backdrop: rgb(0 0 0 / 0.4);
+  /* Borders */
   --color-line: #e2e6ef;
-  --color-fill: #f3f5f9;
-  --color-paper: #ffffff;
-  --color-page: #fefefe;
+  --color-line-strong: #cdd3e0;
+  --color-line-subtle: #e8edf5;
+  /* Status: soft is the same hue at 10 % alpha, ink the dark text readable on it. */
+  --color-success: #3bb273;
+  --color-success-soft: color-mix(in oklab, var(--color-success) 10%, transparent);
+  --color-success-ink: #1d7a4a;
+  --color-warning: #ff9d18;
+  --color-warning-soft: color-mix(in oklab, var(--color-warning) 10%, transparent);
+  --color-warning-ink: #9a5a00;
+  --color-danger: #e5534b;
+  --color-danger-soft: color-mix(in oklab, var(--color-danger) 10%, transparent);
+  --color-danger-ink: #b93a3a;
+  --color-info: #1b86f2;
+  --color-info-soft: color-mix(in oklab, var(--color-info) 10%, transparent);
+  --color-info-ink: #1466c4;
+}
 
+@theme {
+  /* Palette: colours with no role yet. */
   --color-blue: #1b86f2;
   --color-blue-deep: #1466c4;
   --color-blue-soft: #e2f0fd;
@@ -18,10 +48,8 @@
   --color-orange: #ff9d18;
   --color-orange-soft: #fff3e0;
 
-  --color-good: #3bb273;
   --color-good-soft: #dcf2e6;
 
-  --color-bad: #e5534b;
   --color-bad-soft: #fde8e7;
 
   --color-purple: #7c3aed;
@@ -39,8 +67,6 @@
   --color-shadow: #000000;
 
   /* Text on a soft background (badges, toasts): lighter in dark mode. */
-  --color-blue-text: var(--color-blue-deep);
-  --color-good-text: #1d7a4a;
   --color-good-bright: #4ade80;
   --color-orange-text: #b86800;
   --color-bad-text: var(--color-bad);
@@ -86,10 +112,8 @@
   --color-code-fg: #e2e8f0;
   --color-code-bg: #1e2330;
 
-  /* Text on a coloured background, and the veil behind a modal. */
-  --color-on-color: #ffffff;
+  /* Text on a coloured background, half visible. */
   --color-on-color-soft: rgb(255 255 255 / 0.53);
-  --color-overlay: rgb(0 0 0 / 0.4);
   --color-scrim: #0f172a;
 
   /* Typography */
@@ -290,12 +314,11 @@
   --color-blue-wash: #f0f7ff;
   --color-code-green: #7ee787;
   --color-code-night: #1a1a2e;
+  --color-cat-none: #888888;
   --color-cyan-pale: #e0f7fa;
   --color-glass: #ffffff;
   --color-good-deep: #1f6e47;
   --color-good-night: #0d2218;
-  --color-ink-muted: #888888;
-  --color-line-soft: #e8edf5;
   --color-orange-night: #271a08;
   --color-pink-night: #270f1e;
   --color-shadow-blue: #1e3c78;
@@ -405,22 +428,21 @@
 /* The colours shadcn components read (bg-background, text-muted-foreground…): pupitre's colours. Not
    `@theme inline`, which would copy the values at build time, out of reach of .dark and themes. */
 @theme {
-  --color-background: var(--color-page);
+  --color-background: var(--color-surface-page);
   --color-foreground: var(--color-ink);
-  --color-card: var(--color-paper);
+  --color-card: var(--color-surface-card);
   --color-card-foreground: var(--color-ink);
-  --color-popover: var(--color-paper);
+  --color-popover: var(--color-surface-raised);
   --color-popover-foreground: var(--color-ink);
-  --color-primary: var(--color-blue);
-  --color-primary-foreground: var(--color-on-color);
-  --color-secondary: var(--color-fill);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--color-surface-inset);
   --color-secondary-foreground: var(--color-ink);
-  --color-muted: var(--color-fill);
-  --color-muted-foreground: var(--color-ink-soft);
+  --color-muted: var(--color-surface-inset);
+  --color-muted-foreground: var(--color-ink-muted);
   --color-accent: var(--color-blue-soft);
   --color-accent-foreground: var(--color-blue-deep);
-  --color-destructive: var(--color-bad);
-  --color-destructive-foreground: var(--color-on-color);
+  --color-destructive: var(--color-danger);
+  --color-destructive-foreground: var(--color-on-primary);
   --color-border: var(--color-line);
   --color-input: var(--color-line);
   --color-ring: var(--color-blue);

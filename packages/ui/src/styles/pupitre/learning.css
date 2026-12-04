@@ -170,7 +170,7 @@
   }
   .rail-card-cat {
     @apply absolute inline-flex items-center gap-1.5 font-bold text-on-color whitespace-nowrap top-3.25 right-3.25 py-1 pr-3.75 pl-2.75 rounded-full text-(length:--text-micro) tracking-[0.01em];
-    background: var(--cat-color, var(--color-ink-muted));
+    background: var(--cat-color, var(--color-cat-none));
     box-shadow: var(--shadow-sm);
   }
   .rail-card-body {

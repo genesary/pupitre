@@ -1,0 +1,15 @@
+/* The palette names the code still uses, on the colour roles of tokens.css. Removed once the
+   components use the roles (#286). */
+@theme {
+  --color-ink-soft: var(--color-ink-muted);
+  --color-page: var(--color-surface-page);
+  --color-paper: var(--color-surface-card);
+  --color-fill: var(--color-surface-inset);
+  --color-overlay: var(--color-surface-backdrop);
+  --color-line-soft: var(--color-line-subtle);
+  --color-on-color: var(--color-on-primary);
+  --color-good: var(--color-success);
+  --color-good-text: var(--color-success-ink);
+  --color-bad: var(--color-danger);
+  --color-blue-text: var(--color-info-ink);
+}
