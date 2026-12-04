@@ -9,7 +9,7 @@
 
   /* ── Top nav ── */
   .topnav {
-    @apply h-14 bg-paper border-b border-line flex items-center gap-2 px-4 sm:px-6 sticky top-0 z-[100];
+    @apply h-14 bg-paper border-b border-line flex items-center gap-2 px-4 sm:px-6 sticky top-0 z-sticky;
   }
   .topnav .brand {
     @apply flex items-center gap-2 mr-2 no-underline;
@@ -51,14 +51,14 @@
 
   /* ── Drawer ── */
   .nav-drawer-overlay {
-    @apply fixed inset-0 bg-scrim/30 backdrop-blur-sm z-[300] opacity-0 pointer-events-none transition-opacity duration-[380ms];
+    @apply fixed inset-0 bg-scrim/30 backdrop-blur-sm z-modal opacity-0 pointer-events-none transition-opacity duration-[380ms];
   }
   .nav-drawer-overlay.open {
     @apply opacity-100 pointer-events-auto;
   }
 
   .nav-drawer {
-    @apply fixed top-0 left-0 w-64 h-dvh flex flex-col overflow-y-auto z-[301] will-change-transform;
+    @apply fixed top-0 left-0 w-64 h-dvh flex flex-col overflow-y-auto z-modal will-change-transform;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 55%, var(--color-tint-green) 100%);
     box-shadow: var(--elevation-side) color-mix(in srgb, var(--color-indigo) 16%, transparent);
     transform: translateX(-100%);
@@ -546,7 +546,7 @@
     @apply relative my-4;
   }
   .code-wrapper .copy-btn {
-    @apply absolute top-2 right-2 px-2 py-1 rounded-md text-(length:--text-2xs) cursor-pointer select-none z-[1] transition-[background,color] duration-150 bg-on-color/[0.08] border border-on-color/[0.12] text-ink-faint leading-none;
+    @apply absolute top-2 right-2 px-2 py-1 rounded-md text-(length:--text-2xs) cursor-pointer select-none z-1 transition-[background,color] duration-150 bg-on-color/[0.08] border border-on-color/[0.12] text-ink-faint leading-none;
     font-family: var(--font-mono);
   }
   .code-wrapper .copy-btn:hover {
@@ -622,7 +622,7 @@
 
   /* ── Modal overlays ──────────────────────────────────────────────────── */
   .modal-overlay {
-    @apply hidden fixed inset-0 bg-overlay z-[200] items-center justify-center p-4;
+    @apply hidden fixed inset-0 bg-overlay z-overlay items-center justify-center p-4;
   }
   .modal-overlay.open {
     @apply flex;

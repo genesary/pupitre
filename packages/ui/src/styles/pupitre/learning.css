@@ -313,7 +313,7 @@
     display: none !important;
   }
   .floating-mode-btn {
-    @apply fixed z-[60] inline-flex items-center gap-1.75 font-semibold text-(length:--text-xsm) text-ink-soft bg-paper cursor-pointer whitespace-nowrap select-none left-6 bottom-6 h-8 py-0 px-3.5 rounded-full border-[1.5px] border-line;
+    @apply fixed z-60 inline-flex items-center gap-1.75 font-semibold text-(length:--text-xsm) text-ink-soft bg-paper cursor-pointer whitespace-nowrap select-none left-6 bottom-6 h-8 py-0 px-3.5 rounded-full border-[1.5px] border-line;
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-shadow-blue) 10%, transparent);
     transition:
       border-color 0.14s,
@@ -358,7 +358,8 @@
     @apply text-(length:--text-xsm) text-ink-soft;
   }
   .nav-overlay {
-    @apply hidden fixed inset-0 top-14 z-[190] bg-shadow/[0.38];
+    @apply hidden fixed inset-0 top-14 bg-shadow/[0.38];
+    z-index: calc(var(--z-index-overlay) - 10);
   }
   .nav-overlay.active {
     @apply block;
@@ -396,7 +397,7 @@
       grid-template-columns: 1fr;
     }
     .lesson-left {
-      @apply fixed bg-paper z-[200] pt-4 pb-4 w-62 h-[calc(100vh-56px)] top-14 -left-62 border-r border-line;
+      @apply fixed bg-paper z-overlay pt-4 pb-4 w-62 h-[calc(100vh-56px)] top-14 -left-62 border-r border-line;
       box-shadow: none;
       transition:
         left 0.22s ease,
@@ -651,7 +652,7 @@
     @apply relative;
   }
   .mp-popup {
-    @apply hidden absolute bg-paper rounded-2xl z-[100] select-none p-3.5 w-61.25 border-[1.5px] border-line top-[calc(100%+8px)] left-1/2;
+    @apply hidden absolute bg-paper rounded-2xl z-dropdown select-none p-3.5 w-61.25 border-[1.5px] border-line top-[calc(100%+8px)] left-1/2;
     transform: translateX(-50%);
     box-shadow: var(--elevation-5) color-mix(in srgb, var(--color-shadow) 12%, transparent);
   }
@@ -785,7 +786,7 @@
     @apply text-center text-ink-soft text-sm pt-10 px-4 pb-10;
   }
   .agenda-modal-overlay {
-    @apply hidden fixed inset-0 z-[200] items-center justify-center bg-shadow/45;
+    @apply hidden fixed inset-0 z-overlay items-center justify-center bg-shadow/45;
   }
   .agenda-modal-overlay.open {
     @apply flex;

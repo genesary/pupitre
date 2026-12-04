@@ -137,7 +137,7 @@
     @apply bg-tone-amber-200;
   }
   .modal-overlay {
-    @apply hidden fixed inset-0 items-center justify-center z-[300] p-6 bg-shadow/45;
+    @apply hidden fixed inset-0 items-center justify-center z-modal p-6 bg-shadow/45;
   }
   .modal-overlay.open {
     @apply flex items-center justify-center;
@@ -603,7 +603,7 @@
 
   /* ── Manager/Users modal ─────────────────────────────────────────────── */
   .mu-modal-overlay {
-    @apply hidden fixed inset-0 items-center justify-center z-[200] bg-shadow/40;
+    @apply hidden fixed inset-0 items-center justify-center z-overlay bg-shadow/40;
   }
   .mu-modal-box {
     @apply overflow-y-auto w-122.25 max-w-[95vw] p-7 max-h-[90vh];
@@ -722,7 +722,7 @@
     @apply text-on-color font-bold text-(length:--text-2xs);
   }
   .user-suggest-dropdown {
-    @apply absolute bg-paper border border-line rounded-lg overflow-y-auto z-[100] max-h-47 mt-1 top-full left-0 right-0;
+    @apply absolute bg-paper border border-line rounded-lg overflow-y-auto z-dropdown max-h-47 mt-1 top-full left-0 right-0;
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-shadow) 12%, transparent);
   }
   .user-suggest-row {

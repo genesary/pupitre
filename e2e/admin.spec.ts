@@ -40,3 +40,25 @@ test('the user search of the enrollments tab shows its suggestions', async ({ pa
   await expect(page.getByRole('listbox')).toBeVisible();
   await expect(page.getByRole('option', { name: /marc.manager/ })).toBeVisible();
 });
+
+test('a confirmation opened from a modal shows above it', async ({ page }) => {
+  await signIn(page, ACCOUNTS.admin, '/admin/courses');
+
+  await page.getByRole('button', { name: /Importer/ }).first().click();
+  const modal = page.getByRole('dialog', { name: 'Importer depuis du markdown' });
+  await modal.getByLabel('Destination').selectOption('replace');
+  await modal.getByLabel('Document').fill('## Module\n\nTexte.');
+  await modal.getByRole('button', { name: 'Importer' }).click();
+
+  const confirm = page.getByRole('alertdialog');
+  await expect(confirm).toBeVisible();
+  // The element under the confirm button is the button itself: nothing covers it.
+  const cancel = confirm.getByRole('button', { name: 'Annuler' });
+  const box = await cancel.boundingBox();
+  if (!box) throw new Error('No box for the cancel button');
+  const onTop = await page.evaluate(
+    ({ x, y }) => document.elementFromPoint(x, y)?.textContent?.trim(),
+    { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+  );
+  expect(onTop).toBe('Annuler');
+});
