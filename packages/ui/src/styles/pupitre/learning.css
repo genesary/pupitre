@@ -4,7 +4,7 @@
 @layer components {
   /* ── Catalogue page ──────────────────────────────────────────────────── */
   .cat-outer {
-    @apply min-h-[calc(100vh-64px)] pt-21.25 px-17 pb-42.5;
+    @apply min-h-view pt-21.25 px-17 pb-42.5;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   @media (max-width: 768px) {
@@ -116,6 +116,7 @@
   }
   .courses-grid-lg {
     @apply grid gap-6.5;
+    /* Smallest course card width before the grid wraps, per breakpoint: used once. */
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
   @media (max-width: 768px) {
@@ -134,11 +135,13 @@
   }
   @media (max-width: 640px) {
     .courses-grid-lg {
+      /* Smallest course card width on a phone: used once. */
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     }
   }
   @media (min-width: 1200px) {
     .courses-grid-lg {
+      /* Smallest course card width on a wide screen: used once. */
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     }
   }
@@ -191,15 +194,16 @@
 
   /* ── Course detail page ──────────────────────────────────────────────── */
   .course-outer {
-    @apply min-h-[calc(100vh-64px)];
+    @apply min-h-view;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .course-page {
     @apply grid items-start gap-0;
+    /* The course outline column, narrower at each breakpoint: used once. */
     grid-template-columns: 330px 1fr;
   }
   .course-sidebar {
-    @apply sticky top-34 h-[calc(100vh-64px)] overflow-y-auto flex flex-col gap-default p-12.75 border-r-thin border-line-cool;
+    @apply sticky top-34 h-view overflow-y-auto flex flex-col gap-default p-12.75 border-r-thin border-line-cool;
     background: color-mix(in srgb, var(--color-glass) 75%, transparent);
     backdrop-filter: blur(12px);
   }
@@ -254,11 +258,13 @@
   }
   @media (max-width: 900px) {
     .course-page {
+      /* The course outline column on a small laptop: used once. */
       grid-template-columns: 260px 1fr;
     }
   }
   @media (max-width: 768px) {
     .course-page {
+      /* The course outline column on a tablet: used once. */
       grid-template-columns: 220px 1fr;
     }
     .course-sidebar {
@@ -285,17 +291,18 @@
 
   /* ── Lesson 3-column layout ──────────────────────────────────────────── */
   .lesson-layout {
-    @apply grid min-h-[calc(100vh-56px)] gap-0;
-    grid-template-columns: 230px 1fr 210px;
+    @apply grid min-h-view gap-0;
+    /* 210px: the lesson outline on the right, used once. */
+    grid-template-columns: var(--container-sidebar) 1fr 210px;
   }
   .lesson-left {
-    @apply bg-paper sticky top-29.75 h-[calc(100vh-56px)] overflow-y-auto py-10.5 border-r-thin border-line;
+    @apply bg-paper sticky top-topbar h-view overflow-y-auto py-10.5 border-r-thin border-line;
   }
   .lesson-center {
     @apply w-full py-17 px-25.5;
   }
   .lesson-right {
-    @apply sticky top-29.75 h-[calc(100vh-56px)] overflow-y-auto py-12.75 px-9 border-l-thin border-line;
+    @apply sticky top-topbar h-view overflow-y-auto py-12.75 px-9 border-l-thin border-line;
   }
   body.focus-mode .lesson-layout {
     grid-template-columns: 1fr;
@@ -358,7 +365,7 @@
     @apply text-(length:--text-body) text-ink-soft;
   }
   .nav-overlay {
-    @apply hidden fixed inset-0 top-29.75 bg-shadow/[0.38];
+    @apply hidden fixed inset-0 top-topbar bg-shadow/[0.38];
     z-index: calc(var(--z-index-overlay) - 10);
   }
   .nav-overlay.active {
@@ -372,7 +379,7 @@
   }
   @media (max-width: 900px) {
     .lesson-layout {
-      grid-template-columns: 230px 1fr;
+      grid-template-columns: var(--container-sidebar) 1fr;
     }
     .lesson-right {
       @apply hidden;
@@ -383,6 +390,7 @@
   }
   @media (max-width: 768px) {
     .lesson-layout {
+      /* The lesson menu on a tablet: used once. */
       grid-template-columns: 200px 1fr;
     }
     .lesson-center {
@@ -397,7 +405,7 @@
       grid-template-columns: 1fr;
     }
     .lesson-left {
-      @apply fixed bg-paper z-overlay pt-8.5 pb-8.5 w-131.75 h-[calc(100vh-56px)] top-29.75 -left-131.75 border-r-thin border-line;
+      @apply fixed bg-paper z-overlay pt-8.5 pb-8.5 w-131.75 h-view top-topbar -left-131.75 border-r-thin border-line;
       box-shadow: none;
       transition:
         left 0.22s ease,
@@ -488,14 +496,14 @@
 
   /* ── Quiz standalone page ────────────────────────────────────────────── */
   .quiz-page-layout {
-    @apply grid min-h-[calc(100vh-56px)] items-start gap-0;
-    grid-template-columns: 1fr 230px;
+    @apply grid min-h-view items-start gap-0;
+    grid-template-columns: 1fr var(--container-sidebar);
   }
   .quiz-main {
     @apply max-w-379.75 py-15 px-17 border-r-thin border-line;
   }
   .quiz-palette {
-    @apply sticky top-29.75 h-[calc(100vh-56px)] overflow-y-auto flex flex-col gap-7.5 py-12.75 px-11.25;
+    @apply sticky top-topbar h-view overflow-y-auto flex flex-col gap-7.5 py-12.75 px-11.25;
   }
   .palette-label {
     @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft;
@@ -576,7 +584,7 @@
       @apply flex flex-col;
     }
     .quiz-palette {
-      @apply sticky top-29.75 h-auto flex-row flex-wrap items-center gap-compact bg-paper z-10 py-6.5 px-8.5 order-[-1] border-l-0 border-b-thin border-line;
+      @apply sticky top-topbar h-auto flex-row flex-wrap items-center gap-compact bg-paper z-10 py-6.5 px-8.5 order-[-1] border-l-0 border-b-thin border-line;
     }
     .palette-chips {
       @apply max-w-none gap-2;
@@ -608,7 +616,7 @@
 
   /* ── Agenda / Calendar ───────────────────────────────────────────────── */
   .agenda-wrap {
-    @apply flex h-[calc(100vh-64px)] gap-9 overflow-hidden box-border py-10.5 px-12.75;
+    @apply flex h-view gap-9 overflow-hidden box-border py-10.5 px-12.75;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .cal-area {
@@ -653,7 +661,7 @@
     @apply relative;
   }
   .mp-popup {
-    @apply hidden absolute bg-paper rounded-lg z-dropdown select-none p-7.5 w-130.25 border border-line top-[calc(100%+8px)] left-1/2;
+    @apply hidden absolute bg-paper rounded-lg z-dropdown select-none p-7.5 w-130.25 border border-line top-[calc(100%+var(--spacing)*4)] left-1/2;
     transform: translateX(-50%);
     box-shadow: var(--shadow-lg);
   }
@@ -793,7 +801,7 @@
     @apply flex;
   }
   .agenda-modal-box {
-    @apply bg-paper rounded-lg pt-15 px-15 pb-12.75 w-209.75 max-w-[calc(100vw-32px)];
+    @apply bg-paper rounded-lg pt-15 px-15 pb-12.75 w-209.75 max-w-[calc(100vw-var(--spacing)*16)];
     box-shadow: var(--shadow-lg);
   }
   .modal-title {

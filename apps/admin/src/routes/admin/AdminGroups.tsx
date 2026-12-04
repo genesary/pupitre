@@ -84,7 +84,7 @@ function NameDialog({
       open
       onOpenChange={(open) => !open && onClose()}
       title={title}
-      contentClassName="card w-190.25 max-w-[95vw] p-15"
+      contentClassName="card w-190.25 max-w-modal p-15"
       titleClassName={subtitle ? 'mb-3.25' : 'mb-10.5'}
     >
       {subtitle && <p className="text-soft text-sm mb-10.5">{subtitle}</p>}
@@ -125,7 +125,7 @@ function MoveDialog({ group, groups, onClose }: { group: Target; groups: AdminGr
     onError: (error) => toast.error(error.message || 'Erreur'),
   });
   return (
-    <Modal open onOpenChange={(open) => !open && onClose()} title="Déplacer le groupe" contentClassName="card w-209.75 max-w-[95vw] p-15" titleClassName="mb-3.25">
+    <Modal open onOpenChange={(open) => !open && onClose()} title="Déplacer le groupe" contentClassName="card w-209.75 max-w-modal p-15" titleClassName="mb-3.25">
       <p className="text-soft text-sm mb-10.5">{group.name}</p>
       <div className="form-group mb-10.5">
         <label className="label" htmlFor="move-parent">
@@ -198,7 +198,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Membres — ${group.name}`}
-      contentClassName="card w-259.75 max-w-[95vw] p-15 max-h-[90vh] overflow-y-auto"
+      contentClassName="card w-259.75 max-w-modal p-15 max-h-sheet overflow-y-auto"
       header={(title) => (
         <div className="flex items-center justify-between mb-default">
           <h3>{title}</h3>

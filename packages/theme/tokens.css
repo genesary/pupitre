@@ -193,7 +193,15 @@
   --shadow-drawer: 10px 0 48px color-mix(in srgb, var(--color-shadow) 30%, transparent);
   --shadow-float: 0 20px 50px -28px color-mix(in srgb, var(--color-shadow-blue) 45%, transparent);
 
-  /* Layout widths (max-w-sm, w-lg…). */
+  /* Layout sizes that recur. Widths (w-sidebar, max-w-modal…) are --container-*; heights are
+     --height-*, --min-height-*, --max-height-*. The top bar height is a spacing (h-topbar, top-topbar). */
+  --spacing-topbar: calc(var(--spacing) * 29.75);
+  --height-view: calc(100vh - var(--spacing-topbar));
+  --min-height-view: var(--height-view);
+  --max-height-sheet: 90vh;
+  --container-sidebar: 230px;
+  --container-modal: 95vw;
+  --container-auth: 430px;
   --container-xs: 340px;
   --container-sm: 408px;
   --container-lg: 544px;

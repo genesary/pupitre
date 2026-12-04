@@ -84,6 +84,7 @@
     @apply font-bold text-(length:--text-lede);
   }
   .mb-card-course {
+    /* 2.4em: room for the two lines of line-clamp-2, at any font size (this card only). */
     @apply text-(length:--text-label) text-ink-soft line-clamp-2 min-h-[2.4em];
   }
   .mb-card-earned-by {
@@ -102,6 +103,7 @@
     @apply font-bold text-(length:--text-lede) text-ink-soft;
   }
   .mb-card-locked-course {
+    /* 2.4em: room for the two lines of line-clamp-2, at any font size (this card only). */
     @apply text-(length:--text-label) text-ink-soft line-clamp-2 min-h-[2.4em];
   }
   .mb-lock-label {
@@ -133,7 +135,7 @@
     @apply h-4.25 bg-tone-yellow-100 rounded overflow-hidden mt-7.5;
   }
   .xp-progress-fill {
-    @apply h-full rounded transition-[width] duration-[400ms] w-[0%];
+    @apply h-full rounded transition-[width] duration-[400ms] w-0;
     background: linear-gradient(90deg, var(--color-tone-amber-400), var(--color-tone-amber-500));
   }
   .xp-next-label {
@@ -232,7 +234,7 @@
     background: var(--p-a12, var(--color-fill));
   }
   .path-list-progress-fill {
-    @apply h-full transition-[width] duration-[400ms] w-[0%];
+    @apply h-full transition-[width] duration-[400ms] w-0;
     background: var(--p-accent, var(--color-blue));
   }
   /* Palette CSS variables (5 accent colors for path cards) */
@@ -347,7 +349,7 @@
     @apply flex-1 h-2.75 bg-line rounded overflow-hidden;
   }
   .ms-progress-fill {
-    @apply h-full bg-blue rounded transition-[width] duration-[400ms] w-[0%];
+    @apply h-full bg-blue rounded transition-[width] duration-[400ms] w-0;
   }
   .ms-progress-fill.fill-maitre {
     @apply bg-tone-amber-600;
@@ -421,7 +423,7 @@
 
   /* ── Skills detail page ────────────────────────────────────────────── */
   .skill-outer {
-    @apply min-h-[calc(100vh-64px)] pt-21.25 pr-17 pb-42.5 pl-17;
+    @apply min-h-view pt-21.25 pr-17 pb-42.5 pl-17;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   @media (max-width: 640px) {
@@ -459,6 +461,7 @@
   }
   .sk-courses-grid {
     @apply grid gap-default;
+    /* Smallest course card width before the grid wraps: used once. */
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
   .sk-card {
@@ -527,7 +530,7 @@
     @apply flex-1 h-2 bg-line rounded overflow-hidden;
   }
   .cc-progress-fill {
-    @apply h-full w-[0%] bg-blue rounded;
+    @apply h-full w-0 bg-blue rounded;
   }
   .cc-progress-label {
     @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap;
@@ -541,7 +544,7 @@
 
   /* ── User profile page ─────────────────────────────────────────────── */
   .up-outer {
-    @apply min-h-[calc(100vh-64px)] pt-21.25 pr-17 pb-42.5 pl-17;
+    @apply min-h-view pt-21.25 pr-17 pb-42.5 pl-17;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .up-back {

@@ -9,7 +9,7 @@
 
   /* ── Top nav ── */
   .topnav {
-    @apply h-29.75 bg-paper border-b-thin border-line flex items-center gap-compact px-8.5 sm:px-12.75 sticky top-0 z-sticky;
+    @apply h-topbar bg-paper border-b-thin border-line flex items-center gap-compact px-8.5 sm:px-12.75 sticky top-0 z-sticky;
   }
   .topnav .brand {
     @apply flex items-center gap-compact mr-4.25 no-underline;
@@ -442,7 +442,7 @@
 
   /* ── Profile ── */
   .profile-layout {
-    @apply grid grid-cols-1 gap-17 md:grid-cols-[230px_1fr] items-start;
+    @apply grid grid-cols-1 gap-17 md:grid-cols-[var(--container-sidebar)_1fr] items-start;
   }
   .avatar-circle {
     @apply w-42.5 h-42.5 rounded-full object-cover border-thick border-line;
@@ -453,6 +453,7 @@
 
   /* ── Login split screen ── */
   .login-wrap {
+    /* The sign-in page splits the screen 45/55: used once. */
     @apply min-h-screen grid grid-cols-1 md:grid-cols-[45%_55%];
   }
   .login-left {
@@ -567,7 +568,7 @@
 
   /* ── Page outer/inner (gradient pages) ── */
   .page-outer {
-    @apply min-h-[calc(100vh-56px)] px-7.5 pt-10.5 pb-42.5 sm:px-17 sm:pt-21.25;
+    @apply min-h-view px-7.5 pt-10.5 pb-42.5 sm:px-17 sm:pt-21.25;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .page-inner {
@@ -614,10 +615,12 @@
   /* ── Auto-fill responsive grid ── */
   .auto-grid {
     @apply grid gap-default;
+    /* Smallest card width before the grid wraps: each grid has its own (used once). */
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
   .auto-grid-lg {
     @apply grid gap-10.5;
+    /* Smallest card width before the grid wraps: used once. */
     grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   }
 
@@ -637,7 +640,7 @@
     box-shadow: var(--shadow-lg);
   }
   .modal-box-lg {
-    @apply w-full max-w-270 p-15 bg-paper rounded-lg max-h-[90vh] overflow-y-auto;
+    @apply w-full max-w-270 p-15 bg-paper rounded-lg max-h-sheet overflow-y-auto;
     box-shadow: var(--shadow-lg);
   }
   .modal-header {
@@ -703,6 +706,7 @@
   /* ── Responsive auto-fit stats grid ─────────────────────────────────── */
   .auto-grid-160 {
     @apply grid gap-6.5 mb-12.75;
+    /* Smallest card width before the grid wraps: used once. */
     grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
   }
 
@@ -714,7 +718,7 @@
   /* ── Sidebar admin layout ────────────────────────────────────────────── */
   .admin-layout {
     @apply grid gap-15 items-start;
-    grid-template-columns: 230px 1fr;
+    grid-template-columns: var(--container-sidebar) 1fr;
   }
   @media (max-width: 768px) {
     .admin-layout {
@@ -796,7 +800,7 @@
   .notice-actions   { @apply mt-7.5 flex gap-compact flex-wrap; }
 
   /* ── Forbidden page ──────────────────────────────────────────────────── */
-  .forbidden-page    { @apply min-h-[calc(100vh-56px)] flex items-center justify-center; }
+  .forbidden-page    { @apply min-h-view flex items-center justify-center; }
   .forbidden-content { @apply text-center p-25.5; }
   .forbidden-icon    { @apply text-(length:--text-jumbo) mb-default; }
   .forbidden-title   { @apply mb-compact; }

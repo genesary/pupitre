@@ -143,7 +143,7 @@
     @apply flex items-center justify-center;
   }
   .modal-box {
-    @apply bg-paper w-full flex flex-col rounded-lg overflow-hidden max-w-340 max-h-[85vh];
+    @apply bg-paper w-full flex flex-col rounded-lg overflow-hidden max-w-340 max-h-sheet;
     box-shadow: var(--shadow-lg);
   }
   .modal-head {
@@ -451,7 +451,7 @@
 
   /* ── Sessions presence page ─────────────────────────────────────────── */
   .presence-outer {
-    @apply min-h-[calc(100vh-64px)] pt-21.25 px-17 pb-42.5;
+    @apply min-h-view pt-21.25 px-17 pb-42.5;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   @media (max-width: 768px) {
@@ -515,7 +515,7 @@
     @apply hidden;
   }
   .shell-forbidden {
-    @apply hidden items-center justify-center min-h-[calc(100vh-56px)];
+    @apply hidden items-center justify-center min-h-view;
   }
   .shell-forbidden-inner {
     @apply text-center p-25.5;
@@ -524,11 +524,12 @@
     @apply text-(length:--text-jumbo) mb-default;
   }
   .shell-layout {
-    @apply grid min-h-[calc(100vh-56px)];
+    @apply grid min-h-view;
+    /* The admin sidebar, narrower than --container-sidebar, shrinks at each breakpoint: used once. */
     grid-template-columns: 220px 1fr;
   }
   .shell-sidebar {
-    @apply border-r-thin border-line bg-paper sticky top-29.75 overflow-y-auto py-10.5 px-6.5 h-[calc(100vh-56px)] flex flex-col;
+    @apply border-r-thin border-line bg-paper sticky top-topbar overflow-y-auto py-10.5 px-6.5 h-view flex flex-col;
   }
   .shell-sidebar-label {
     @apply font-bold uppercase tracking-[0.08em] text-ink-soft text-(length:--text-caption) px-4.75 mb-4.75;
@@ -555,11 +556,12 @@
     @apply w-full h-full;
   }
   .shell-main {
-    @apply min-w-0 min-h-[calc(100vh-56px)] py-17 px-19;
+    @apply min-w-0 min-h-view py-17 px-19;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   @media (max-width: 1024px) {
     .shell-layout {
+      /* The admin sidebar on a small laptop: used once. */
       grid-template-columns: 180px 1fr;
     }
     .shell-main {
@@ -568,6 +570,7 @@
   }
   @media (max-width: 768px) {
     .shell-layout {
+      /* The admin sidebar on a tablet: used once. */
       grid-template-columns: 160px 1fr;
     }
     .shell-sidebar {
@@ -606,7 +609,7 @@
     @apply hidden fixed inset-0 items-center justify-center z-overlay bg-shadow/40;
   }
   .mu-modal-box {
-    @apply overflow-y-auto w-259.75 max-w-[95vw] p-15 max-h-[90vh];
+    @apply overflow-y-auto w-259.75 max-w-modal p-15 max-h-sheet;
   }
   .mu-modal-header {
     @apply flex items-center justify-between mb-10.5;
@@ -857,6 +860,7 @@
   }
   .profile-field-row {
     @apply grid items-start gap-compact;
+    /* The label column of a profile field: used once. */
     grid-template-columns: 120px 1fr;
   }
   @media (max-width: 480px) {
@@ -981,6 +985,7 @@
   /* ── Exports CSV page ────────────────────────────────────────────────── */
   .export-grid {
     @apply grid items-start gap-12.75;
+    /* The category list of the CSV exports: used once. */
     grid-template-columns: 280px 1fr;
   }
   @media (max-width: 900px) {

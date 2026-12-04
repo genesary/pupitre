@@ -18,7 +18,7 @@ export function MockKeycloakPage() {
 
   return (
     <div className="min-h-screen bg-fill flex items-start justify-center px-8.5 pt-21.25 pb-21.25 sm:items-center sm:pt-0">
-      <div className="w-full max-w-[430px] bg-paper border border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-(--shadow-float) sm:px-19 sm:pt-19 sm:pb-17">
+      <div className="w-full max-w-auth bg-paper border border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-(--shadow-float) sm:px-19 sm:pt-19 sm:pb-17">
         <div className="text-center">
           <h2>🧪 Keycloak simulé</h2>
           <p className="text-ink-soft text-(length:--text-body) mt-2">
