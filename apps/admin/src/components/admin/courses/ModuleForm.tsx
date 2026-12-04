@@ -61,11 +61,11 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
     <div>
       <div className="mod-form-grid">
         <div>
-          <label className="label text-(length:--text-xsm)" htmlFor="mf-name">
+          <label className="label text-(length:--text-label)" htmlFor="mf-name">
             Nom *
           </label>
           <input
-            className="input text-(length:--text-xsm)"
+            className="input text-(length:--text-body)"
             id="mf-name"
             type="text"
             placeholder="Introduction"
@@ -73,13 +73,13 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
             aria-invalid={Boolean(errors.name)}
             onChange={(event) => set({ name: event.target.value })}
           />
-          {errors.name && <p className="text-bad text-(length:--text-xsm) mt-1">{errors.name}</p>}
+          {errors.name && <p className="text-bad text-(length:--text-label) mt-1">{errors.name}</p>}
         </div>
         <div>
-          <label className="label text-(length:--text-xsm)" htmlFor="mf-type">
+          <label className="label text-(length:--text-label)" htmlFor="mf-type">
             Type
           </label>
-          <select className="input text-(length:--text-xsm)" id="mf-type" value={module.type} onChange={(event) => set({ type: event.target.value })}>
+          <select className="input text-(length:--text-body)" id="mf-type" value={module.type} onChange={(event) => set({ type: event.target.value })}>
             {TYPES.map((type) => (
               <option key={type} value={type}>
                 {type}
@@ -92,7 +92,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
       {markdown && (
         <div className="mb-2.5">
           <div className="flex items-center justify-between">
-            <label className="label text-(length:--text-xsm)" htmlFor="mf-content">
+            <label className="label text-(length:--text-label)" htmlFor="mf-content">
               Contenu (markdown)
             </label>
             <button type="button" className="link-btn gray" onClick={() => setPreview((value) => !value)}>
@@ -123,11 +123,11 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
         <summary>{markdown ? 'Source git — alternative au contenu markdown ci-dessus' : 'Source git / URL de la ressource'}</summary>
         <div className="mod-form-grid">
           <div>
-            <label className="label text-(length:--text-xsm)" htmlFor="mf-src">
+            <label className="label text-(length:--text-label)" htmlFor="mf-src">
               URL repo Git
             </label>
             <input
-              className="input text-(length:--text-xsm) font-mono"
+              className="input text-(length:--text-label) font-mono"
               id="mf-src"
               type="text"
               placeholder="https://github.com/org/repo"
@@ -136,11 +136,11 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
             />
           </div>
           <div>
-            <label className="label text-(length:--text-xsm)" htmlFor="mf-ref">
+            <label className="label text-(length:--text-label)" htmlFor="mf-ref">
               Branche / tag
             </label>
             <input
-              className="input text-(length:--text-xsm) font-mono"
+              className="input text-(length:--text-body) font-mono"
               id="mf-ref"
               type="text"
               placeholder="main"
@@ -150,11 +150,11 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           </div>
         </div>
         <div>
-          <label className="label text-(length:--text-xsm)" htmlFor="mf-path">
+          <label className="label text-(length:--text-label)" htmlFor="mf-path">
             Chemin dans le repo
           </label>
           <input
-            className="input text-(length:--text-xsm) font-mono"
+            className="input text-(length:--text-label) font-mono"
             id="mf-path"
             type="text"
             placeholder="modules/01-intro/index.md"
@@ -167,19 +167,19 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
         )}
       </details>
 
-      <label className="flex items-center gap-1.5 cursor-pointer mb-2 text-(length:--text-xsm)">
+      <label className="flex items-center gap-1.5 cursor-pointer mb-2 text-(length:--text-body)">
         <input type="checkbox" className="w-3.5 h-3.5" checked={Boolean(module.hidden)} onChange={(event) => set({ hidden: event.target.checked })} />
-        Masqué <span className="text-soft text-(length:--text-xs)">(non visible par les étudiants)</span>
+        Masqué <span className="text-soft text-(length:--text-label)">(non visible par les étudiants)</span>
       </label>
       {module.type === 'quiz' && (
-        <label className="flex items-center gap-1.5 cursor-pointer mb-3 text-(length:--text-xsm)">
+        <label className="flex items-center gap-1.5 cursor-pointer mb-3 text-(length:--text-body)">
           <input type="checkbox" className="w-3.5 h-3.5" checked={Boolean(module.inline)} onChange={(event) => set({ inline: event.target.checked })} />
-          Inline <span className="text-soft text-(length:--text-xs)">(mini-quiz affiché en bas du module précédent)</span>
+          Inline <span className="text-soft text-(length:--text-label)">(mini-quiz affiché en bas du module précédent)</span>
         </label>
       )}
 
       <details className="mb-3">
-        <summary className="cursor-pointer text-(length:--text-xsm) font-medium">Champs avancés (JSON)</summary>
+        <summary className="cursor-pointer text-(length:--text-body) font-medium">Champs avancés (JSON)</summary>
         <p className="label-hint mt-1.5">Questions, étapes de lab, prérequis, compétences, seuil de réussite… au format de la définition.</p>
         <textarea
           className="input import-editor"
@@ -191,7 +191,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           value={advanced}
           onChange={(event) => setAdvanced(event.target.value)}
         />
-        {errors.advanced && <p className="text-bad text-(length:--text-xsm) mt-1">{errors.advanced}</p>}
+        {errors.advanced && <p className="text-bad text-(length:--text-label) mt-1">{errors.advanced}</p>}
       </details>
 
       <div className="flex gap-1.5">

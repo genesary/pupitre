@@ -202,7 +202,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
           <button className="btn btn-primary btn-lg w-full" disabled={submit.isPending} onClick={() => submit.mutate()}>
             {submitLabel}
           </button>
-          <p className="text-soft text-(length:--text-xsm)">Cliquez sur un numéro pour accéder directement à la question.</p>
+          <p className="text-soft text-(length:--text-label)">Cliquez sur un numéro pour accéder directement à la question.</p>
         </div>
       </div>
     </div>

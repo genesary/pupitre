@@ -35,9 +35,9 @@ export function LoadError({
   onRetry,
   icon = brandIcon('page.error'),
   className = 'text-center py-16 px-6',
-  iconClassName = 'text-(length:--text-5xl) mb-3',
-  titleClassName = 'text-(length:--text-lg) mb-2',
-  messageClassName = 'text-ink-soft text-(length:--text-sm) mb-5',
+  iconClassName = 'text-(length:--text-hero) mb-3',
+  titleClassName = 'text-(length:--text-title) mb-2',
+  messageClassName = 'text-ink-soft text-(length:--text-body) mb-5',
   buttonClassName = 'btn btn-primary',
 }: LoadErrorProps) {
   return (

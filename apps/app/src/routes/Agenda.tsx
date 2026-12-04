@@ -235,7 +235,7 @@ export function Agenda() {
     <div className="agenda-wrap">
       <div className="cal-area">
         <div className="cal-topbar">
-          <span className="text-(length:--text-xl)">{brandIcon('calendar')}</span>
+          <span className="text-(length:--text-title)">{brandIcon('calendar')}</span>
           <span className="cal-topbar-title" data-tour="page-title">Agenda</span>
           <button
             className="cal-today-btn"
@@ -255,9 +255,9 @@ export function Agenda() {
               ›
             </button>
           </div>
-          {courses.isPending && <div className="text-(length:--text-xsm) text-ink-soft">Chargement…</div>}
+          {courses.isPending && <div className="text-(length:--text-body) text-ink-soft">Chargement…</div>}
           {courses.isError && (
-            <button className="text-(length:--text-xsm) text-bad underline" onClick={() => courses.refetch()}>
+            <button className="text-(length:--text-body) text-bad underline" onClick={() => courses.refetch()}>
               Erreur de chargement. Réessayer
             </button>
           )}
@@ -321,7 +321,7 @@ export function Agenda() {
                   </div>
                 ))}
                 {sessions.length > 3 && (
-                  <div className="text-(length:--text-2xs) text-ink-soft pl-1">+{sessions.length - 3} autres</div>
+                  <div className="text-(length:--text-caption) text-ink-soft pl-1">+{sessions.length - 3} autres</div>
                 )}
               </div>
             );

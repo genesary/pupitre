@@ -71,9 +71,9 @@ export function AuthCallback() {
       <div className="card w-full max-w-89.5 text-center px-10 py-12">
         {error ? (
           <div>
-            <div className="text-(length:--text-5xl) mb-4">{brandIcon('close')}</div>
+            <div className="text-(length:--text-hero) mb-4">{brandIcon('close')}</div>
             <h2 className="text-bad mb-2">Connexion échouée</h2>
-            <p className="text-ink-soft text-(length:--text-sm) mb-6">{error}</p>
+            <p className="text-ink-soft text-(length:--text-body) mb-6">{error}</p>
             <Link to="/login" className="btn btn-primary">
               Retour à la connexion
             </Link>
@@ -82,7 +82,7 @@ export function AuthCallback() {
           <div>
             <div className="spinner w-12 h-12 border-[3px] mx-auto mb-5" />
             <h2 className="mb-2">Finalisation de la connexion…</h2>
-            <p className="text-ink-soft text-(length:--text-sm)">
+            <p className="text-ink-soft text-(length:--text-body)">
               Veuillez patienter pendant la vérification de votre identité.
             </p>
           </div>

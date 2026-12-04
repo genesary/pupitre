@@ -124,7 +124,7 @@ export function Catalogue() {
           <div className="relative flex-1 min-w-37.75 max-w-98.75">
             <SearchIcon />
             <input
-              className="input pl-9 w-full h-9 text-(length:--text-sm) backdrop-blur-[8px]"
+              className="input pl-9 w-full h-9 text-(length:--text-body) backdrop-blur-[8px]"
               type="search"
               placeholder="Rechercher un cours…"
               aria-label="Rechercher un cours"

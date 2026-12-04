@@ -23,13 +23,13 @@
 }
 
 .admonition-icon {
-  font-size: var(--text-xl);
+  font-size: var(--text-title);
   flex-shrink: 0;
 }
 
 .admonition-content {
   color: var(--adm-text-content);
-  font-size: var(--text-md);
+  font-size: var(--text-lede);
   line-height: 1.6;
 
   & p {
@@ -49,7 +49,7 @@
     padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
-    font-size: 0.9em;
+    font-size: var(--text-code-admonition);
     color: var(--adm-code-color);
   }
 

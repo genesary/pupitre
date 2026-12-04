@@ -64,7 +64,7 @@ export function CourseCard({
       <div className="rail-card-thumb-wrap">
         {/* --thumb-bg, not an inline background: dark mode tints the thumbnail instead (index.css). */}
         <div className={thumbClassName} style={{ '--thumb-bg': color.thumbBg } as CSSProperties}>
-          <span className="text-(length:--text-4xl)">{icon}</span>
+          <span className="text-(length:--text-display)">{icon}</span>
         </div>
         <span className={categoryClassName}>
           {categoryIcon(course.category)} {categoryLabel(course.category)}
@@ -78,15 +78,15 @@ export function CourseCard({
               {DIFFICULTY_LABELS[difficulty] ?? difficulty}
             </span>
           )}
-          {course.inPerson && <span className="badge badge-inperson text-(length:--text-3xs)">{brandIcon('in-person')} Présentiel</span>}
+          {course.inPerson && <span className="badge badge-inperson text-(length:--text-micro)">{brandIcon('in-person')} Présentiel</span>}
           {(course.xpRequired ?? 0) > 0 && (
             <span className="badge badge-orange" title={`${course.xpRequired} XP requis`}>
               {brandIcon('xp')} {course.xpRequired} XP requis
             </span>
           )}
-          <span className="badge badge-xp-reward text-(length:--text-3xs)">+200 XP</span>
+          <span className="badge badge-xp-reward text-(length:--text-micro)">+200 XP</span>
           {(course.skills ?? []).slice(0, 3).map((skill) => (
-            <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-3xs) no-underline relative z-10">
+            <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-micro) no-underline relative z-10">
               {brandIcon('skill')} {skill}
             </Link>
           ))}

@@ -42,7 +42,7 @@ type Dialog =
   | { kind: 'delete'; group: Target }
   | null;
 
-const sectionTitle = 'text-(length:--text-xsm) font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
+const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
 
 function useRefresh() {
   const queryClient = useQueryClient();
@@ -202,11 +202,11 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
       header={(title) => (
         <div className="flex items-center justify-between mb-4">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-xl) text-ink-soft" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-soft" />
         </div>
       )}
     >
-      <label className="flex items-center gap-2 mb-4 text-(length:--text-xsm) cursor-pointer text-ink-soft">
+      <label className="flex items-center gap-2 mb-4 text-(length:--text-body) cursor-pointer text-ink-soft">
         <input type="checkbox" className="cursor-pointer" checked={recursive} onChange={(event) => setRecursive(event.target.checked)} />
         Inclure les membres des sous-groupes
       </label>
@@ -217,7 +217,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             <div className="spinner w-5 h-5" />
           </div>
         ) : members.isError ? (
-          <p className="text-bad text-(length:--text-sm)">{members.error.message}</p>
+          <p className="text-bad text-(length:--text-body)">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
@@ -225,15 +225,15 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             const direct = !recursive || u.directMembership !== false;
             return (
               <div key={u.id} className="flex items-center gap-2.5 py-2 border-b border-line">
-                <div className="w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-xsm) text-blue shrink-0">
+                <div className="w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0">
                   {(u.username.trim()[0] ?? '?').toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-(length:--text-sm) font-medium">{u.username}</div>
-                  <div className="text-(length:--text-xs) text-ink-soft">{u.email}</div>
+                  <div className="text-(length:--text-body) font-medium">{u.username}</div>
+                  <div className="text-(length:--text-label) text-ink-soft">{u.email}</div>
                 </div>
                 {recursive && (
-                  <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-(length:--text-2xs)`}>{direct ? 'Direct' : 'Hérité'}</span>
+                  <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-(length:--text-caption)`}>{direct ? 'Direct' : 'Hérité'}</span>
                 )}
                 <span className={`badge ${roleBadge(u.role)} shrink-0`}>{u.role}</span>
                 {direct && (
@@ -297,7 +297,7 @@ function GroupRow({
       <div className="flex items-center gap-3 py-4 pr-5 border-b border-line" style={{ paddingLeft: indent * 20 + 20 }}>
         {hasChildren ? (
           <button
-            className="bg-transparent border-0 cursor-pointer text-(length:--text-xs) text-ink-soft px-1 py-0.5 shrink-0"
+            className="bg-transparent border-0 cursor-pointer text-(length:--text-label) text-ink-soft px-1 py-0.5 shrink-0"
             aria-expanded={open}
             aria-label={open ? `Replier ${node.name}` : `Déplier ${node.name}`}
             onClick={() => onToggle(node.id)}
@@ -308,19 +308,19 @@ function GroupRow({
           <span className="inline-block w-5.25 shrink-0" />
         )}
         <div className="flex-1 min-w-0">
-          <div className="font-medium text-(length:--text-sm) whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
-          <div className="text-(length:--text-xs) text-ink-soft">
+          <div className="font-medium text-(length:--text-body) whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
+          <div className="text-(length:--text-label) text-ink-soft">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {!local && (
               <>
                 {' · '}
-                <span className="badge badge-orange text-(length:--text-2xs) px-1.25 py-px">SSO · {node.source}</span>
+                <span className="badge badge-orange text-(length:--text-caption) px-1.25 py-px">SSO · {node.source}</span>
               </>
             )}
             {node.depth > 0 && (
               <>
                 {' · '}
-                <span className="badge badge-gray text-(length:--text-2xs) px-1.25 py-px">sous-groupe</span>
+                <span className="badge badge-gray text-(length:--text-caption) px-1.25 py-px">sous-groupe</span>
               </>
             )}
           </div>
@@ -397,7 +397,7 @@ function Mappings() {
   return (
     <div>
       <div className="mb-4.25">
-        <h2 className="text-(length:--text-lg)">Mappings de rôles</h2>
+        <h2 className="text-(length:--text-title)">Mappings de rôles</h2>
       </div>
       <div className="card p-0 overflow-hidden mb-5">
         {mappings.isPending ? (
@@ -411,7 +411,7 @@ function Mappings() {
         ) : (
           list.map((m) => (
             <div key={m.groupName} className="flex items-center gap-3 py-4 px-5 border-b border-line">
-              <code className="flex-1 text-(length:--text-xsm) bg-fill py-0.75 px-1.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
+              <code className="flex-1 text-(length:--text-body) bg-fill py-0.75 px-1.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
               <span className="text-ink-soft shrink-0">{brandIcon('arrow-right')}</span>
               <span className={`badge ${roleBadge(m.platformRole)} shrink-0`}>{m.platformRole}</span>
               <button
@@ -427,7 +427,7 @@ function Mappings() {
         )}
       </div>
       <div className="card">
-        <h3 className="text-(length:--text-md) mb-3.5">Ajouter un mapping</h3>
+        <h3 className="text-(length:--text-lede) mb-3.5">Ajouter un mapping</h3>
         <div className="stack gap-2.5">
           <div className="form-group">
             <label className="label" htmlFor="mapping-group">
@@ -452,7 +452,7 @@ function Mappings() {
           >
             Ajouter
           </button>
-          <p className="text-soft text-(length:--text-xsm)">
+          <p className="text-soft text-(length:--text-body)">
             Le paramètre « Groupes administrateurs » (oidc_group_admins) fait foi pour le rôle admin : un utilisateur hors de ces
             groupes redevient étudiant à sa prochaine connexion.
           </p>
@@ -502,7 +502,7 @@ export function AdminGroups() {
     <>
       <div className="flex items-center justify-between mb-9 flex-wrap gap-4">
         <div>
-          <h1 className="text-(length:--text-2xl)">Groupes</h1>
+          <h1 className="text-(length:--text-headline)">Groupes</h1>
           <p className="text-soft text-sm mt-1.5">Groupes synchronisés depuis Keycloak et groupes locaux</p>
         </div>
         <button className="btn btn-primary" onClick={() => setDialog({ kind: 'create' })}>
@@ -513,7 +513,7 @@ export function AdminGroups() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <div>
           <div className="flex items-center justify-between mb-4.25">
-            <h2 className="text-(length:--text-lg)">
+            <h2 className="text-(length:--text-title)">
               Groupes {groups.isSuccess && <span className="badge badge-gray ml-1.5">{all.length}</span>}
             </h2>
           </div>

@@ -14,9 +14,9 @@ import { brandIcon } from '@pupitre/ui/lib/branding';
 const MEDALS: Record<number, string> = { 1: brandIcon('medal.1'), 2: brandIcon('medal.2'), 3: brandIcon('medal.3') };
 
 const AVATAR_SIZES: Record<number, string> = {
-  1: 'w-20.75 h-20.75 text-(length:--text-3xl) border-gold-line bg-gradient-to-br from-gold-from to-gold-to text-gold-text',
-  2: 'w-17 h-17 text-(length:--text-xlg) border-silver-line bg-gradient-to-br from-silver-from to-silver-to text-silver-text',
-  3: 'w-16 h-16 text-(length:--text-xl) border-bronze-line bg-gradient-to-br from-bronze-from to-bronze-to text-bronze-text',
+  1: 'w-20.75 h-20.75 text-(length:--text-display) border-gold-line bg-gradient-to-br from-gold-from to-gold-to text-gold-text',
+  2: 'w-17 h-17 text-(length:--text-headline) border-silver-line bg-gradient-to-br from-silver-from to-silver-to text-silver-text',
+  3: 'w-16 h-16 text-(length:--text-title) border-bronze-line bg-gradient-to-br from-bronze-from to-bronze-to text-bronze-text',
 };
 
 const BLOCKS: Record<number, string> = {
@@ -48,10 +48,10 @@ function PodiumCard({ entry }: { entry: LeaderboardEntry }) {
       <div className={`lb-podium-avatar ${AVATAR_SIZES[entry.rank] ?? 'w-16 h-16 text-lg border-line bg-fill'}`}>
         <Avatar entry={entry} />
       </div>
-      <div className={`lb-podium-medal ${first ? 'text-(length:--text-5xl)' : 'text-(length:--text-3xl)'}`}>
+      <div className={`lb-podium-medal ${first ? 'text-(length:--text-display)' : 'text-(length:--text-display)'}`}>
         {MEDALS[entry.rank] ?? `#${entry.rank}`}
       </div>
-      <div className={`lb-podium-name ${first ? 'text-base' : 'text-(length:--text-sm)'}`}>{entry.username}</div>
+      <div className={`lb-podium-name ${first ? 'text-base' : 'text-(length:--text-lede)'}`}>{entry.username}</div>
       <div className="lb-podium-count">{badges(entry.count)}</div>
       <div className={`lb-podium-block ${BLOCKS[entry.rank] ?? 'h-8 bg-fill text-ink-soft'}`}>{entry.rank}</div>
     </Link>
@@ -72,7 +72,7 @@ function ListRow({ entry }: { entry: LeaderboardEntry }) {
       </div>
       <div className="lb-icons sm:hidden">
         {icons.slice(0, 10).join(' ')}
-        {icons.length > 10 && <span className="text-(length:--text-xs) text-ink-soft">+{icons.length - 10}</span>}
+        {icons.length > 10 && <span className="text-(length:--text-label) text-ink-soft">+{icons.length - 10}</span>}
       </div>
     </Link>
   );
@@ -89,7 +89,7 @@ export function Leaderboard() {
       <div className="page-inner">
         <div className="text-center mb-12">
           <h1 data-tour="page-title" className="page-title mb-1.5">Classement</h1>
-          <p className="text-(length:--text-sm) text-ink-soft">badges obtenus</p>
+          <p className="text-(length:--text-lede) text-ink-soft">badges obtenus</p>
         </div>
 
         {board.isPending ? (
@@ -98,7 +98,7 @@ export function Leaderboard() {
           <LoadError error={board.error} onRetry={() => board.refetch()} />
         ) : entries.length === 0 ? (
           <div className="text-center py-20 px-6 text-ink-soft">
-            <div className="text-(length:--text-6xl) mb-3">{brandIcon('badge')}</div>
+            <div className="text-(length:--text-jumbo) mb-3">{brandIcon('badge')}</div>
             <p>Aucun badge décerné pour l'instant.</p>
           </div>
         ) : (

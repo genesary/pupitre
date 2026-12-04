@@ -60,7 +60,7 @@ function Preview({ draft }: { draft: PatternInput }) {
           Markdown personnalisé
         </label>
         <textarea
-          className="input font-mono text-(length:--text-xsm)"
+          className="input font-mono text-(length:--text-body)"
           id="f-preview-md"
           rows={4}
           placeholder="Tapez du markdown pour tester…"
@@ -191,7 +191,7 @@ function PatternForm({
                 <code>{'{{content}}'}</code> {brandIcon('arrow-right')} markdown rendu.
               </p>
               <textarea
-                className="input font-mono text-(length:--text-xsm)"
+                className="input font-mono text-(length:--text-body)"
                 id="f-html"
                 rows={3}
                 value={draft.html}
@@ -203,7 +203,7 @@ function PatternForm({
                 CSS
               </label>
               <textarea
-                className="input font-mono text-(length:--text-xsm)"
+                className="input font-mono text-(length:--text-body)"
                 id="f-css"
                 rows={4}
                 value={draft.css}
@@ -215,7 +215,7 @@ function PatternForm({
                 JS <span className="font-normal text-ink-soft">(non exécuté par la plateforme)</span>
               </label>
               <textarea
-                className="input font-mono text-(length:--text-xsm)"
+                className="input font-mono text-(length:--text-body)"
                 id="f-js"
                 rows={3}
                 value={draft.js}
@@ -317,11 +317,11 @@ export function Patterns() {
                     <span className="pat-name">|||{p.name}</span>
                     {p.label && <span className="text-soft text-sm">{p.label}</span>}
                     {p.scope && p.scope !== 'global' ? (
-                      <span className="badge badge-amber text-(length:--text-2xs)">{p.scope}</span>
+                      <span className="badge badge-amber text-(length:--text-caption)">{p.scope}</span>
                     ) : (
-                      <span className="badge badge-gray text-(length:--text-2xs)">global</span>
+                      <span className="badge badge-gray text-(length:--text-caption)">global</span>
                     )}
-                    {p.fromConfig && <span className="badge badge-blue text-(length:--text-2xs)">config</span>}
+                    {p.fromConfig && <span className="badge badge-blue text-(length:--text-caption)">config</span>}
                   </div>
                   <div className="pat-html">{p.html}</div>
                 </div>

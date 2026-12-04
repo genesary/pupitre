@@ -41,10 +41,10 @@ function GroupRow({
         className="flex items-center gap-2.5 py-3 pr-4.25 border-b border-line"
         style={{ paddingLeft: indent * 20 + 18 }}
       >
-        {indent > 0 && <span className="text-ink-soft text-(length:--text-xsm) shrink-0">{brandIcon('child')}</span>}
+        {indent > 0 && <span className="text-ink-soft text-(length:--text-body) shrink-0">{brandIcon('child')}</span>}
         <div className="flex-1 min-w-0">
           <div className="font-medium">{node.name}</div>
-          <div className="text-(length:--text-xsm) text-ink-soft mt-0.5">
+          <div className="text-(length:--text-label) text-ink-soft mt-0.5">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {node.depth > 0 ? ' · sous-groupe' : ''}
           </div>
@@ -172,7 +172,7 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
 
   const list = members.data?.members ?? [];
   const candidates = (scope.data?.users ?? []).filter((u) => !list.some((m) => m.id === u.id));
-  const sectionTitle = 'text-(length:--text-xsm) font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
+  const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
 
   return (
     <Modal
@@ -183,7 +183,7 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
       header={(title) => (
         <div className="flex items-center justify-between mb-5">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-xl) text-ink-soft" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-soft" />
         </div>
       )}
     >
@@ -194,18 +194,18 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
             <div className="spinner w-5 h-5" />
           </div>
         ) : members.isError ? (
-          <p className="text-bad text-(length:--text-sm)">{members.error.message}</p>
+          <p className="text-bad text-(length:--text-body)">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
           list.map((u) => (
             <div key={u.id} className="flex items-center gap-2.5 py-2 border-b border-line">
-              <div className="w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-xsm) text-blue shrink-0">
+              <div className="w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0">
                 {(u.username.trim()[0] ?? '?').toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-(length:--text-sm) font-medium">{u.username}</div>
-                <div className="text-(length:--text-xs) text-ink-soft">{u.email}</div>
+                <div className="text-(length:--text-body) font-medium">{u.username}</div>
+                <div className="text-(length:--text-label) text-ink-soft">{u.email}</div>
               </div>
               <span className={`badge ${ROLE_BADGES[u.role] ?? 'badge-blue'} shrink-0`}>{u.role}</span>
               <button
@@ -290,7 +290,7 @@ export function ManagerGroups() {
     <>
       <div className="flex items-center justify-between mb-7 flex-wrap gap-3">
         <div>
-          <h1 className="text-(length:--text-2xl)">Mes groupes</h1>
+          <h1 className="text-(length:--text-headline)">Mes groupes</h1>
           <p className="text-soft text-sm mt-1">Gérez les groupes dont vous êtes responsable et leurs membres</p>
         </div>
         <button className="btn btn-primary" onClick={() => setCreating(true)}>

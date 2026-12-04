@@ -19,10 +19,10 @@
   }
   .topnav .brand span {
     font-family: var(--font-brand);
-    @apply text-(length:--text-xl) font-bold text-ink;
+    @apply text-(length:--text-title) font-bold text-ink;
   }
   .navlink {
-    @apply hidden text-(length:--text-sm) font-medium text-ink-soft px-3 py-1.5 rounded-lg transition-colors duration-150 no-underline;
+    @apply hidden text-(length:--text-lede) font-medium text-ink-soft px-3 py-1.5 rounded-lg transition-colors duration-150 no-underline;
     @media (min-width: 640px) {
       @apply inline-flex;
     }
@@ -43,7 +43,7 @@
     @apply w-8 h-8 rounded-full object-cover border-2 border-line;
   }
   .nav-avatar-initial {
-    @apply w-8 h-8 rounded-full bg-blue-soft text-blue font-bold text-(length:--text-sm) flex items-center justify-center border-2 border-line;
+    @apply w-8 h-8 rounded-full bg-blue-soft text-blue font-bold text-(length:--text-body) flex items-center justify-center border-2 border-line;
   }
   .nav-hamburger {
     @apply flex items-center justify-center w-9 h-9 rounded-lg shrink-0 text-ink transition-colors duration-150 hover:bg-fill;
@@ -85,10 +85,10 @@
     backdrop-filter: blur(8px);
   }
   .nav-drawer-label {
-    @apply text-(length:--text-3xs) font-bold uppercase tracking-[.1em] text-ink-soft px-2.5 pt-2 pb-1;
+    @apply text-(length:--text-micro) font-bold uppercase tracking-[.1em] text-ink-soft px-2.5 pt-2 pb-1;
   }
   .nav-drawer-link {
-    @apply flex items-center gap-2.5 px-2.5 py-2.5 rounded no-underline text-ink text-(length:--text-sm) font-medium transition-colors duration-150 bg-none border-0 cursor-pointer w-full;
+    @apply flex items-center gap-2.5 px-2.5 py-2.5 rounded no-underline text-ink text-(length:--text-body) font-medium transition-colors duration-150 bg-none border-0 cursor-pointer w-full;
   }
   .nav-drawer-link:hover {
     @apply bg-blue/[.07] text-blue;
@@ -148,7 +148,7 @@
 
   /* ── Buttons ── */
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 text-(length:--text-sm) font-semibold px-5 py-2 rounded border-0 cursor-pointer transition-[background,box-shadow,transform] duration-150 no-underline whitespace-nowrap;
+    @apply inline-flex items-center justify-center gap-1.5 text-(length:--text-lede) font-semibold px-5 py-2 rounded border-0 cursor-pointer transition-[background,box-shadow,transform] duration-150 no-underline whitespace-nowrap;
   }
   .btn:active {
     @apply translate-y-px;
@@ -186,7 +186,7 @@
     @apply px-7 py-3 text-base rounded-xl;
   }
   .btn-sm {
-    @apply px-3.5 py-1.5 text-(length:--text-xsm);
+    @apply px-3.5 py-1.5 text-(length:--text-body);
   }
 
   /* ── Form ── */
@@ -194,10 +194,10 @@
     @apply flex flex-col gap-1.5;
   }
   .label {
-    @apply text-(length:--text-sm) font-semibold text-ink;
+    @apply text-(length:--text-body) font-semibold text-ink;
   }
   .input {
-    @apply w-full px-3.5 py-2.5 border-[1.5px] border-line rounded text-(length:--text-sm) text-ink bg-paper outline-none transition-[border-color,box-shadow] duration-150;
+    @apply w-full px-3.5 py-2.5 border-[1.5px] border-line rounded text-(length:--text-lede) text-ink bg-paper outline-none transition-[border-color,box-shadow] duration-150;
   }
   .input:focus {
     @apply border-blue;
@@ -212,7 +212,7 @@
 
   /* ── Badges ── */
   .badge {
-    @apply inline-flex items-center gap-1 text-(length:--text-xs) font-semibold px-2.5 py-0.75 rounded-full;
+    @apply inline-flex items-center gap-1 text-(length:--text-label) font-semibold px-2.5 py-0.75 rounded-full;
   }
   .badge-blue {
     @apply bg-blue-soft text-blue-text;
@@ -243,7 +243,7 @@
 
   /* ── Toast ── */
   .toast {
-    @apply flex items-center gap-2.5 px-4.25 py-3 rounded text-(length:--text-sm) font-medium max-w-84.75;
+    @apply flex items-center gap-2.5 px-4.25 py-3 rounded text-(length:--text-body) font-medium max-w-84.75;
     box-shadow: var(--shadow-lg);
     animation: slideInToast 0.25s ease;
   }
@@ -276,7 +276,7 @@
     @apply flex flex-col gap-0.5;
   }
   .sidebar-link {
-    @apply flex items-center gap-2 px-3.5 py-2 rounded text-(length:--text-sm) font-medium text-ink-soft transition-colors duration-150 no-underline;
+    @apply flex items-center gap-2 px-3.5 py-2 rounded text-(length:--text-body) font-medium text-ink-soft transition-colors duration-150 no-underline;
   }
   .sidebar-link:hover {
     @apply text-ink bg-fill;
@@ -293,7 +293,7 @@
     @apply h-px bg-line my-5;
   }
   .divider-text {
-    @apply flex items-center gap-3 text-ink-soft text-(length:--text-xsm) my-5;
+    @apply flex items-center gap-3 text-ink-soft text-(length:--text-body) my-5;
   }
   .divider-text::before,
   .divider-text::after {
@@ -311,16 +311,16 @@
     box-shadow: var(--shadow-lg);
   }
   .course-card-thumb {
-    @apply h-33 bg-gradient-to-br from-blue-soft to-blue-light flex items-center justify-center text-6xl;
+    @apply h-33 bg-gradient-to-br from-blue-soft to-blue-light flex items-center justify-center text-jumbo;
   }
   .course-card-body {
     @apply p-4.25 flex-1 flex flex-col gap-2.5;
   }
   .course-card-title {
-    @apply text-(length:--text-md) font-semibold text-ink leading-snug;
+    @apply text-(length:--text-lede) font-semibold text-ink leading-snug;
   }
   .course-card-desc {
-    @apply text-(length:--text-xsm) text-ink-soft leading-relaxed flex-1;
+    @apply text-(length:--text-body) text-ink-soft leading-relaxed flex-1;
   }
   .course-card-meta {
     @apply flex items-center gap-2 flex-wrap;
@@ -342,7 +342,7 @@
   }
 
   .module-icon {
-    @apply w-9 h-9 rounded-full bg-fill flex items-center justify-center text-(length:--text-lg) shrink-0;
+    @apply w-9 h-9 rounded-full bg-fill flex items-center justify-center text-(length:--text-title) shrink-0;
   }
   .module-icon.quiz {
     @apply bg-orange-soft;
@@ -353,10 +353,10 @@
 
   /* ── TOC ── */
   .toc {
-    @apply text-(length:--text-xsm);
+    @apply text-(length:--text-body);
   }
   .toc-title {
-    @apply text-(length:--text-2xs) font-bold uppercase tracking-[0.08em] text-ink-soft mb-2.5;
+    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft mb-2.5;
   }
   .toc a {
     @apply block py-1 text-ink-soft transition-colors duration-150 no-underline;
@@ -390,7 +390,7 @@
   }
 
   .answer-option {
-    @apply flex items-center gap-3 px-4 py-3 border-2 border-line rounded bg-paper cursor-pointer transition-[border-color,background] duration-150 w-full text-left text-(length:--text-sm) text-ink;
+    @apply flex items-center gap-3 px-4 py-3 border-2 border-line rounded bg-paper cursor-pointer transition-[border-color,background] duration-150 w-full text-left text-(length:--text-lede) text-ink;
   }
   .answer-option:hover:not(:disabled) {
     @apply border-blue bg-blue-soft;
@@ -429,10 +429,10 @@
     @apply bg-bad-soft text-bad border-[3px] border-bad;
   }
   .score-ring .score-num {
-    @apply text-(length:--text-3xl) leading-none;
+    @apply text-(length:--text-headline) leading-none;
   }
   .score-ring .score-den {
-    @apply text-(length:--text-xsm) opacity-75;
+    @apply text-(length:--text-body) opacity-75;
   }
 
   /* ── Page layouts ── */
@@ -448,7 +448,7 @@
     @apply w-20 h-20 rounded-full object-cover border-[3px] border-line;
   }
   .avatar-initial {
-    @apply w-20 h-20 rounded-full bg-blue-soft text-blue text-(length:--text-4xl) font-bold flex items-center justify-center border-[3px] border-line shrink-0;
+    @apply w-20 h-20 rounded-full bg-blue-soft text-blue text-(length:--text-display) font-bold flex items-center justify-center border-[3px] border-line shrink-0;
   }
 
   /* ── Login split screen ── */
@@ -475,7 +475,7 @@
 
   /* ── SSO ── */
   .sso-btn {
-    @apply flex items-center justify-center gap-2.5 px-4 py-2.25 border-[1.5px] border-line rounded bg-paper text-(length:--text-sm) font-medium text-ink cursor-pointer w-full transition-[background,border-color] duration-150;
+    @apply flex items-center justify-center gap-2.5 px-4 py-2.25 border-[1.5px] border-line rounded bg-paper text-(length:--text-body) font-medium text-ink cursor-pointer w-full transition-[background,border-color] duration-150;
   }
   .sso-btn:hover {
     @apply bg-fill border-ink-soft;
@@ -508,8 +508,9 @@
   }
   /* inline code : pas de backticks, fond discret */
   .prose :where(code):not(:where([class~="not-prose"] *)) {
-    @apply font-normal text-[0.85em] bg-fill py-0.5 px-1.5 rounded border border-line;
+    @apply font-normal bg-fill py-0.5 px-1.5 rounded border border-line;
     font-family: var(--font-mono);
+    font-size: var(--text-code);
   }
   .prose :where(code):not(:where([class~="not-prose"] *))::before,
   .prose :where(code):not(:where([class~="not-prose"] *))::after {
@@ -520,7 +521,7 @@
     @apply border border-on-color/[0.06] rounded;
   }
   .prose :where(pre code):not(:where([class~="not-prose"] *)) {
-    @apply text-(length:--text-xsm) leading-[1.7];
+    @apply text-(length:--text-body) leading-[1.7];
   }
   /* links */
   .prose :where(a):not(:where([class~="not-prose"] *)) {
@@ -546,7 +547,7 @@
     @apply relative my-4;
   }
   .code-wrapper .copy-btn {
-    @apply absolute top-2 right-2 px-2 py-1 rounded-md text-(length:--text-2xs) cursor-pointer select-none z-1 transition-[background,color] duration-150 bg-on-color/[0.08] border border-on-color/[0.12] text-ink-faint leading-none;
+    @apply absolute top-2 right-2 px-2 py-1 rounded-md text-(length:--text-caption) cursor-pointer select-none z-1 transition-[background,color] duration-150 bg-on-color/[0.08] border border-on-color/[0.12] text-ink-faint leading-none;
     font-family: var(--font-mono);
   }
   .code-wrapper .copy-btn:hover {
@@ -575,7 +576,7 @@
 
   /* ── Gradient page title ── */
   .page-title {
-    @apply text-(length:--text-4xl) font-extrabold bg-clip-text;
+    @apply text-(length:--text-display) font-extrabold bg-clip-text;
     background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -586,10 +587,10 @@
     @apply bg-paper/80 backdrop-blur-[8px] border-[1.5px] border-line rounded-2xl px-5 py-3.5 flex flex-col gap-0.5 min-w-0;
   }
   .stat-val {
-    @apply text-(length:--text-3xl) font-extrabold text-blue leading-none;
+    @apply text-(length:--text-display) font-extrabold text-blue leading-none;
   }
   .stat-label {
-    @apply text-(length:--text-xsm) text-ink-soft;
+    @apply text-(length:--text-label) text-ink-soft;
   }
 
   /* ── Glass card (cards with backdrop-blur on gradient pages) ── */
@@ -603,7 +604,7 @@
 
   /* ── Section heading with trailing line ── */
   .section-title {
-    @apply text-(length:--text-xsm) font-bold uppercase tracking-[.06em] text-ink-soft my-7 flex items-center gap-2.5;
+    @apply text-(length:--text-body) font-bold uppercase tracking-[.06em] text-ink-soft my-7 flex items-center gap-2.5;
   }
   .section-title::after {
     content: "";
@@ -649,21 +650,21 @@
     @apply mb-5;
   }
   .modal-section-title {
-    @apply text-(length:--text-xsm) font-semibold uppercase tracking-[0.05em] text-ink-soft mb-2.5;
+    @apply text-(length:--text-body) font-semibold uppercase tracking-[0.05em] text-ink-soft mb-2.5;
   }
   .modal-divider {
     @apply border-t border-line pt-5;
   }
   .modal-close-btn {
-    @apply text-(length:--text-xl) text-ink-soft cursor-pointer bg-transparent border-0;
+    @apply text-(length:--text-title) text-ink-soft cursor-pointer bg-transparent border-0;
   }
 
   /* ── User avatar circles ─────────────────────────────────────────────── */
   .user-avatar-sm {
-    @apply w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-xsm) text-blue shrink-0;
+    @apply w-7 h-7 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0;
   }
   .user-avatar-md {
-    @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-(length:--text-xsm) shrink-0;
+    @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-(length:--text-body) shrink-0;
   }
   .user-avatar-md.regular,
   .user-avatar-md.blue {
@@ -673,7 +674,7 @@
     @apply bg-bad-soft text-bad;
   }
   .user-avatar-34 {
-    @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-(length:--text-xsm) shrink-0;
+    @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-(length:--text-body) shrink-0;
   }
 
   /* ── List row patterns ───────────────────────────────────────────────── */
@@ -690,13 +691,13 @@
     @apply flex-1 min-w-0;
   }
   .row-name {
-    @apply font-medium text-(length:--text-sm) truncate;
+    @apply font-medium text-(length:--text-body) truncate;
   }
   .row-sub {
-    @apply text-(length:--text-xs) text-ink-soft;
+    @apply text-(length:--text-label) text-ink-soft;
   }
   .row-sub-xs {
-    @apply text-(length:--text-xsm) text-ink-soft mt-0.5;
+    @apply text-(length:--text-label) text-ink-soft mt-0.5;
   }
 
   /* ── Responsive auto-fit stats grid ─────────────────────────────────── */
@@ -707,7 +708,7 @@
 
   /* ── Violation / error items in lab results ──────────────────────────── */
   .violation-item {
-    @apply text-(length:--text-xsm) text-bad mb-0.5;
+    @apply text-(length:--text-body) text-bad mb-0.5;
   }
 
   /* ── Sidebar admin layout ────────────────────────────────────────────── */
@@ -724,7 +725,7 @@
     @apply mb-3 p-3.5;
   }
   .admin-sidebar-label {
-    @apply text-(length:--text-2xs) font-bold uppercase tracking-[0.08em] text-ink-soft mb-2.5;
+    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-soft mb-2.5;
   }
 
   /* ── Admin notice card ───────────────────────────────────────────────── */
@@ -743,8 +744,8 @@
   .flex-end-gap2   { @apply flex gap-2 justify-end; }
   .flex-1-min0     { @apply flex-1 min-w-0; }
   .username-text   { @apply font-medium; }
-  .email-text      { @apply text-(length:--text-xsm) text-ink-soft; }
-  .code-tag        { @apply text-(length:--text-xsm) bg-fill px-1.75 py-0.75 rounded overflow-hidden text-ellipsis whitespace-nowrap flex-1; }
+  .email-text      { @apply text-(length:--text-label) text-ink-soft; }
+  .code-tag        { @apply text-(length:--text-body) bg-fill px-1.75 py-0.75 rounded overflow-hidden text-ellipsis whitespace-nowrap flex-1; }
 
   /* ── Inline select sizing ────────────────────────────────────────────── */
   select.input {
@@ -756,7 +757,7 @@
 
   /* ── Badge extra-small ───────────────────────────────────────────────── */
   .badge-xs {
-    @apply text-(length:--text-2xs) px-1.25 py-px;
+    @apply text-(length:--text-caption) px-1.25 py-px;
   }
 
   /* ── Map / separator arrow ───────────────────────────────────────────── */
@@ -776,18 +777,18 @@
 
   /* ── Table cell helpers ───────────────────────────────────────────────── */
   .admin-td-center  { @apply px-4 py-2.5 text-center; }
-  .admin-th-center  { @apply px-4 py-2.5 text-center font-semibold text-ink-soft text-(length:--text-xs) uppercase tracking-[0.05em]; }
-  .admin-th-sm      { @apply px-4 py-2.5 text-left font-semibold text-ink-soft text-(length:--text-xs) uppercase tracking-[0.05em]; }
-  .admin-th-right   { @apply px-4 py-3 text-right font-semibold text-ink-soft text-(length:--text-xsm) uppercase tracking-[0.05em]; }
+  .admin-th-center  { @apply px-4 py-2.5 text-center font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
+  .admin-th-sm      { @apply px-4 py-2.5 text-left font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
+  .admin-th-right   { @apply px-4 py-3 text-right font-semibold text-ink-soft text-(length:--text-label) uppercase tracking-[0.05em]; }
   .admin-td-right   { @apply px-4 py-3 text-right; }
 
   /* ── Course status tags (paths page) ─────────────────────────────────── */
   .course-tag {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-3xl text-(length:--text-2xs) font-semibold;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-3xl text-(length:--text-caption) font-semibold;
   }
-  .course-tag-count    { @apply text-(length:--text-2xs) text-ink-soft whitespace-nowrap; }
+  .course-tag-count    { @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap; }
   .path-progress-row   { @apply mt-1.5 flex items-center gap-2; }
-  .path-progress-pct   { @apply text-(length:--text-2xs) text-ink-soft whitespace-nowrap; }
+  .path-progress-pct   { @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap; }
 
   /* ── Admin notice box ────────────────────────────────────────────────── */
   .notice-box       { @apply bg-blue-soft border-blue; }
@@ -797,7 +798,7 @@
   /* ── Forbidden page ──────────────────────────────────────────────────── */
   .forbidden-page    { @apply min-h-[calc(100vh-56px)] flex items-center justify-center; }
   .forbidden-content { @apply text-center p-12; }
-  .forbidden-icon    { @apply text-(length:--text-6xl) mb-4; }
+  .forbidden-icon    { @apply text-(length:--text-jumbo) mb-4; }
   .forbidden-title   { @apply mb-2; }
   .forbidden-text    { @apply mb-5; }
 
@@ -838,7 +839,7 @@
 
   /* ── Monospace ID label (course IDs in tables) ──────────────────────── */
   .mono-id {
-    @apply text-(length:--text-2xs) text-ink-soft mt-px;
+    @apply text-(length:--text-caption) text-ink-soft mt-px;
     font-family: var(--font-mono);
   }
 }
@@ -848,7 +849,7 @@
    so these overrides must live in `utilities` too or they're silently dropped. */
 @layer utilities {
   .prose {
-    @apply max-w-none text-(length:--text-sm) leading-[1.7];
+    @apply max-w-none text-(length:--text-lede) leading-[1.7];
     --tw-prose-body: var(--color-ink);
     --tw-prose-headings: var(--color-ink);
     --tw-prose-bold: var(--color-ink);

@@ -20,7 +20,7 @@ export function ManagerLayout() {
           ))}
         </nav>
         <div className="shell-sidebar-bottom">
-          <SiteLink to="/courses" className="sidebar-link text-ink-soft text-(length:--text-xsm)">
+          <SiteLink to="/courses" className="sidebar-link text-ink-soft text-(length:--text-body)">
             {brandIcon('arrow-left')} Retour au catalogue
           </SiteLink>
         </div>

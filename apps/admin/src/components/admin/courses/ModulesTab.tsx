@@ -102,7 +102,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
 
       {editing === 'new' && (
         <div className="mod-form">
-          <p className="text-(length:--text-xsm) font-bold text-blue mb-2.5">Nouveau module</p>
+          <p className="text-(length:--text-label) font-bold text-blue mb-2.5">Nouveau module</p>
           <ModuleForm
             initial={EMPTY}
             isNew
@@ -129,13 +129,13 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
               <div className="mod-info">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="mod-name">{module.name}</span>
-                  <span className={`badge ${MODULE_TYPE_BADGES[module.type] ?? 'badge-gray'} text-(length:--text-2xs)`}>{module.type}</span>
-                  {module.hidden && <span className="badge badge-red text-(length:--text-2xs)">masqué</span>}
-                  {module.inline && <span className="badge badge-blue text-(length:--text-2xs)">inline</span>}
-                  {module.src && <span className="badge badge-gray text-(length:--text-2xs)">git</span>}
+                  <span className={`badge ${MODULE_TYPE_BADGES[module.type] ?? 'badge-gray'} text-(length:--text-caption)`}>{module.type}</span>
+                  {module.hidden && <span className="badge badge-red text-(length:--text-caption)">masqué</span>}
+                  {module.inline && <span className="badge badge-blue text-(length:--text-caption)">inline</span>}
+                  {module.src && <span className="badge badge-gray text-(length:--text-caption)">git</span>}
                 </div>
                 {module.src && (
-                  <div className="text-(length:--text-2xs) text-ink-soft mt-0.5 font-mono">
+                  <div className="text-(length:--text-caption) text-ink-soft mt-0.5 font-mono">
                     {module.path ? `${module.path} · ` : ''}
                     {module.src} @ {module.ref || 'main'}
                   </div>

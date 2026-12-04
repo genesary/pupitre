@@ -46,16 +46,16 @@ function MyCourseCard({ course }: { course: MyCourse }) {
       </div>
       <div className="p-4 flex flex-col gap-2.5 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <div className="font-semibold text-(length:--text-md) leading-snug line-clamp-2">{course.title}</div>
-          <span className={`badge ${badge.className} text-(length:--text-2xs)`}>{badge.label}</span>
+          <div className="font-semibold text-(length:--text-lede) leading-snug line-clamp-2">{course.title}</div>
+          <span className={`badge ${badge.className} text-(length:--text-caption)`}>{badge.label}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="progress-bar flex-1">
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-(length:--text-xs) font-semibold text-blue shrink-0 min-w-7.5 text-right">{pct}%</span>
+          <span className="text-(length:--text-label) font-semibold text-blue shrink-0 min-w-7.5 text-right">{pct}%</span>
         </div>
-        <div className="text-(length:--text-xsm) text-ink-soft">
+        <div className="text-(length:--text-label) text-ink-soft">
           {Math.min(course.completedLabs ?? 0, course.labCount ?? 0)}/{course.labCount ?? 0} modules terminés
         </div>
         <div className="mt-auto flex gap-2">
@@ -112,9 +112,9 @@ export function MyCourses() {
           <LoadError error={mine.error} onRetry={() => mine.refetch()} />
         ) : courses.length === 0 ? (
           <div className="text-center py-20 px-6">
-            <div className="text-(length:--text-7xl) mb-4">{brandIcon('books')}</div>
-            <h2 className="text-(length:--text-xl) mb-2">Vous n'êtes inscrit à aucun cours</h2>
-            <p className="text-ink-soft text-(length:--text-sm) mb-5">
+            <div className="text-(length:--text-jumbo) mb-4">{brandIcon('books')}</div>
+            <h2 className="text-(length:--text-title) mb-2">Vous n'êtes inscrit à aucun cours</h2>
+            <p className="text-ink-soft text-(length:--text-lede) mb-5">
               Commencez par parcourir le catalogue et inscrivez-vous à vos premiers cours.
             </p>
             <Link to="/courses" className="btn btn-primary">
@@ -168,12 +168,12 @@ export function MyCourses() {
                 <option value="completed">Terminés</option>
                 <option value="not-started">Non commencés</option>
               </select>
-              <span className="text-(length:--text-sm) text-ink-soft whitespace-nowrap">{visible.length} cours</span>
+              <span className="text-(length:--text-body) text-ink-soft whitespace-nowrap">{visible.length} cours</span>
             </div>
 
             {visible.length === 0 ? (
               <div className="text-center py-10 text-ink-soft">
-                <div className="text-(length:--text-4xl) mb-2.5">{brandIcon('search')}</div>
+                <div className="text-(length:--text-display) mb-2.5">{brandIcon('search')}</div>
                 <p>Aucun cours ne correspond à votre recherche.</p>
               </div>
             ) : (

@@ -168,7 +168,7 @@ export function CourseDetail() {
             )}
             {data.category && <span className="badge badge-blue">{data.category}</span>}
             {(data.skills ?? []).map((skill) => (
-              <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-xs) no-underline">
+              <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-label) no-underline">
                 {brandIcon('skill')} {skill}
               </Link>
             ))}
@@ -178,7 +178,7 @@ export function CourseDetail() {
             <div>
               {earned ? (
                 <Link to="/my-badges" className="course-badge-card course-badge-earned">
-                  <span className="text-(length:--text-2xl)">{data.badge.icon || brandIcon('badge')}</span>
+                  <span className="text-(length:--text-headline)">{data.badge.icon || brandIcon('badge')}</span>
                   <div>
                     <div className="course-badge-label course-badge-label-earned">{brandIcon('check')} Badge obtenu</div>
                     <div className="course-badge-name">{data.badge.name || 'Badge'}</div>
@@ -186,7 +186,7 @@ export function CourseDetail() {
                 </Link>
               ) : (
                 <div className="course-badge-card course-badge-locked">
-                  <span className="text-(length:--text-2xl)">{data.badge.icon || brandIcon('badge')}</span>
+                  <span className="text-(length:--text-headline)">{data.badge.icon || brandIcon('badge')}</span>
                   <div>
                     <div className="course-badge-label course-badge-label-locked">Badge à obtenir</div>
                     <div className="course-badge-name">{data.badge.name || 'Badge'}</div>
@@ -202,7 +202,7 @@ export function CourseDetail() {
 
         <div className="course-main" data-tour="course-modules">
           <div className="course-main-header">
-            <h2 className="text-(length:--text-base) font-bold">Contenu du cours</h2>
+            <h2 className="text-(length:--text-lede) font-bold">Contenu du cours</h2>
             <span className="text-soft text-sm">
               {listed.length > 0 ? `${listed.length} module${listed.length !== 1 ? 's' : ''}` : ''}
             </span>
@@ -210,7 +210,7 @@ export function CourseDetail() {
 
           {prereqBlocked ? (
             <div className="prereq-blocked">
-              <div className="text-(length:--text-4xl) mb-2.5">{brandIcon('lock')}</div>
+              <div className="text-(length:--text-display) mb-2.5">{brandIcon('lock')}</div>
               <p className="font-semibold mb-1">Prérequis non satisfaits</p>
               <p className="text-soft text-sm">Terminez les cours prérequis pour accéder à ce contenu.</p>
               {(data.prerequisites ?? []).length > 0 && (
@@ -235,7 +235,7 @@ export function CourseDetail() {
             </div>
           ) : (
             <div className="modules-empty">
-              <div className="text-(length:--text-5xl) mb-3">{brandIcon('empty')}</div>
+              <div className="text-(length:--text-hero) mb-3">{brandIcon('empty')}</div>
               <p>{enrolled ? 'Aucun contenu disponible pour le moment.' : 'Inscrivez-vous pour accéder aux modules.'}</p>
             </div>
           )}
@@ -243,8 +243,8 @@ export function CourseDetail() {
           {hasSessions && (
             <div className="mt-8">
               <div className="sessions-section-header">
-                <span className="text-(length:--text-xl)">{brandIcon('location')}</span>
-                <h2 className="text-(length:--text-base) font-bold">Sessions en présentiel</h2>
+                <span className="text-(length:--text-title)">{brandIcon('location')}</span>
+                <h2 className="text-(length:--text-lede) font-bold">Sessions en présentiel</h2>
               </div>
               <div>
                 {data.sessions!.map((session) => (

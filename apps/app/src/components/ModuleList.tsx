@@ -12,29 +12,29 @@ function ModuleBadges({ module, inlineQuiz }: { module: ModuleSummary; inlineQui
   const typeLabel = TYPE_LABELS[module.type];
   return (
     <div className="mod-badges">
-      {typeLabel && <span className="badge badge-gray text-(length:--text-2xs)">{typeLabel}</span>}
+      {typeLabel && <span className="badge badge-gray text-(length:--text-caption)">{typeLabel}</span>}
       {module.locked ? (
-        <span className="badge badge-gray text-(length:--text-2xs)">Verrouillé</span>
+        <span className="badge badge-gray text-(length:--text-caption)">Verrouillé</span>
       ) : module.type === 'quiz' ? (
         module.passed ? (
-          <span className="badge badge-green text-(length:--text-2xs)">
+          <span className="badge badge-green text-(length:--text-caption)">
             {brandIcon('check')} {module.bestScore}/{module.maxScore} pts
           </span>
         ) : (module.attempts ?? 0) > 0 ? (
-          <span className="badge badge-orange text-(length:--text-2xs)">
+          <span className="badge badge-orange text-(length:--text-caption)">
             {module.attempts} tentative{(module.attempts ?? 0) > 1 ? 's' : ''}
           </span>
         ) : (
-          <span className="badge badge-orange text-(length:--text-2xs)">{brandIcon('star')} quiz</span>
+          <span className="badge badge-orange text-(length:--text-caption)">{brandIcon('star')} quiz</span>
         )
       ) : (
-        module.viewed && <span className="badge badge-green text-(length:--text-2xs)">{brandIcon('check')} Vu</span>
+        module.viewed && <span className="badge badge-green text-(length:--text-caption)">{brandIcon('check')} Vu</span>
       )}
       {inlineQuiz && !module.locked &&
         (inlineQuiz.passed ? (
-          <span className="badge badge-green text-(length:--text-2xs)">{brandIcon('check')} Quiz</span>
+          <span className="badge badge-green text-(length:--text-caption)">{brandIcon('check')} Quiz</span>
         ) : (
-          <span className="badge badge-orange text-(length:--text-2xs)">{brandIcon('quiz')} Quiz à valider</span>
+          <span className="badge badge-orange text-(length:--text-caption)">{brandIcon('quiz')} Quiz à valider</span>
         ))}
     </div>
   );
@@ -64,7 +64,7 @@ export function ModuleRow({ slug, module, inlineQuiz }: { slug: string; module: 
                 key={skill}
                 role="link"
                 tabIndex={0}
-                className="badge badge-purple text-(length:--text-3xs) cursor-pointer"
+                className="badge badge-purple text-(length:--text-micro) cursor-pointer"
                 onClick={(event) => {
                   event.preventDefault();
                   event.stopPropagation();

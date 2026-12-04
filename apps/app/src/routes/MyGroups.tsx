@@ -39,7 +39,7 @@ function GroupCard({ group, courses }: { group: MyGroup; courses: Map<string, Co
           </Link>
         ))
       ) : (
-        <p className="text-(length:--text-xsm) text-ink-soft italic">Aucun cours associé à ce groupe.</p>
+        <p className="text-(length:--text-body) text-ink-soft italic">Aucun cours associé à ce groupe.</p>
       )}
     </div>
   );
@@ -57,7 +57,7 @@ export function MyGroups() {
       <div className="page-inner">
         <div className="mb-9">
           <h1 data-tour="page-title" className="page-title mb-1">Mes groupes</h1>
-          <p className="text-(length:--text-sm) text-ink-soft">
+          <p className="text-(length:--text-lede) text-ink-soft">
             {!groups.isSuccess
               ? 'Chargement…'
               : list.length
@@ -74,9 +74,9 @@ export function MyGroups() {
           <LoadError error={groups.error} onRetry={() => groups.refetch()} />
         ) : list.length === 0 ? (
           <div className="mg-empty-card">
-            <div className="text-(length:--text-6xl) mb-3">{brandIcon('people')}</div>
+            <div className="text-(length:--text-jumbo) mb-3">{brandIcon('people')}</div>
             <p>Vous n'appartenez à aucun groupe pour le moment.</p>
-            <p className="text-(length:--text-xsm) text-ink-soft mt-1.5">Un administrateur peut vous ajouter à un groupe.</p>
+            <p className="text-(length:--text-body) text-ink-soft mt-1.5">Un administrateur peut vous ajouter à un groupe.</p>
           </div>
         ) : (
           <div className="auto-grid-lg">

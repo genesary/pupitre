@@ -268,7 +268,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
         <div className="floating-prog-bar">
           <div className="floating-prog-fill" style={{ width: `${pct}%` }} />
         </div>
-        <span className="text-(length:--text-xs) text-ink-soft">
+        <span className="text-(length:--text-label) text-ink-soft">
           {completed}/{total}
         </span>
       </div>

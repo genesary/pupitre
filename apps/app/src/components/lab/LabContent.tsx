@@ -70,7 +70,7 @@ function StepBlock({ step, index, run, localOnly, slug, moduleIndex, onResult }:
       <div className="step-block-header">
         <span className="step-block-title">{brandIcon('check-bold')} {step.title}</span>
         <button
-          className="btn btn-primary text-(length:--text-sm) whitespace-nowrap flex-shrink-0"
+          className="btn btn-primary text-(length:--text-body) whitespace-nowrap flex-shrink-0"
           disabled={check.isPending}
           onClick={() => {
             if (localOnly) {

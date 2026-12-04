@@ -91,7 +91,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
               )}
               {result.questionResults.length > 0 && (
                 <div className="mt-4">
-                  <p className="font-bold text-(length:--text-sm) mb-2.5">Correction</p>
+                  <p className="font-bold text-(length:--text-body) mb-2.5">Correction</p>
                   <QuizReview questions={questions} results={result.questionResults} />
                 </div>
               )}

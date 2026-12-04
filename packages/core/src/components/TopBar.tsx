@@ -41,7 +41,7 @@ export function TopBar({
   brandClassName = 'brand',
   navLinkClassName = 'navlink',
   userClassName = 'flex items-center gap-2 no-underline text-inherit',
-  usernameClassName = 'text-(length:--text-sm) font-medium text-ink-soft max-w-28.25 overflow-hidden text-ellipsis whitespace-nowrap hidden sm:inline',
+  usernameClassName = 'text-(length:--text-body) font-medium text-ink-soft max-w-28.25 overflow-hidden text-ellipsis whitespace-nowrap hidden sm:inline',
   adminLinkClassName = 'btn btn-sm btn-admin-nav',
   logoutClassName = 'btn btn-ghost btn-sm',
   loginClassName = 'btn btn-secondary btn-sm',

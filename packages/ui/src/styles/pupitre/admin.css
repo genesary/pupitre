@@ -4,7 +4,7 @@
 @layer components {
   /* ── Manager users page ────────────────────────────────────────────── */
   .mu-title {
-    @apply text-(length:--text-4xl) font-extrabold bg-clip-text;
+    @apply text-(length:--text-display) font-extrabold bg-clip-text;
     background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -39,7 +39,7 @@
     @apply bg-tint-blue/40;
   }
   .mu-avatar {
-    @apply flex items-center justify-center font-bold shrink-0 rounded-full w-9 h-9 text-(length:--text-sm) text-indigo border-[1.5px] border-tone-indigo-200;
+    @apply flex items-center justify-center font-bold shrink-0 rounded-full w-9 h-9 text-(length:--text-body) text-indigo border-[1.5px] border-tone-indigo-200;
     background: linear-gradient(135deg, var(--color-tone-indigo-100), var(--color-tone-violet-100));
   }
 
@@ -78,10 +78,10 @@
     }
   }
   .warn-box {
-    @apply rounded text-(length:--text-xsm) p-3 bg-tone-amber-50 border border-tone-amber-400 text-tone-amber-800;
+    @apply rounded text-(length:--text-body) p-3 bg-tone-amber-50 border border-tone-amber-400 text-tone-amber-800;
   }
   .info-box {
-    @apply bg-blue-soft border border-blue rounded text-(length:--text-xsm) text-blue-deep p-3;
+    @apply bg-blue-soft border border-blue rounded text-(length:--text-body) text-blue-deep p-3;
   }
   .pwd-preview {
     @apply bg-fill border border-line rounded p-3;
@@ -93,7 +93,7 @@
     @apply flex flex-col gap-0.75 list-none;
   }
   .pwd-preview li {
-    @apply flex items-center text-ink-soft text-(length:--text-xsm) gap-1.5;
+    @apply flex items-center text-ink-soft text-(length:--text-label) gap-1.5;
   }
   .pwd-preview li::before {
     content: var(--icon-check);
@@ -104,13 +104,13 @@
     @apply flex flex-wrap gap-1 mt-1.5;
   }
   .domain-chip {
-    @apply rounded-full text-(length:--text-2xs) py-0.5 px-2 bg-tone-green-100 text-tone-green-800;
+    @apply rounded-full text-(length:--text-caption) py-0.5 px-2 bg-tone-green-100 text-tone-green-800;
     font-family: var(--font-mono);
   }
 
   /* ── Shared admin components (patterns + courses) ───────────────────── */
   .link-btn {
-    @apply bg-none border-0 cursor-pointer font-semibold whitespace-nowrap text-(length:--text-xsm) py-1 px-2 rounded-md;
+    @apply bg-none border-0 cursor-pointer font-semibold whitespace-nowrap text-(length:--text-label) py-1 px-2 rounded-md;
   }
   .link-btn.violet {
     @apply text-purple;
@@ -176,7 +176,7 @@
     @apply border-t border-line;
   }
   .admin-avatar {
-    @apply flex items-center justify-center font-bold shrink-0 rounded-full w-8 h-8 text-(length:--text-xsm);
+    @apply flex items-center justify-center font-bold shrink-0 rounded-full w-8 h-8 text-(length:--text-body);
   }
   .admin-avatar.blue {
     @apply bg-blue-soft text-blue;
@@ -209,11 +209,11 @@
     @apply flex-1 min-w-0;
   }
   .pat-name {
-    @apply font-semibold text-ink text-(length:--text-sm);
+    @apply font-semibold text-ink text-(length:--text-lede);
     font-family: var(--font-mono);
   }
   .pat-html {
-    @apply whitespace-nowrap overflow-hidden text-ellipsis text-ink-soft text-(length:--text-2xs) mt-0.5;
+    @apply whitespace-nowrap overflow-hidden text-ellipsis text-ink-soft text-(length:--text-caption) mt-0.5;
     font-family: var(--font-mono);
   }
   .pat-actions {
@@ -248,7 +248,7 @@
     }
   }
   .label-hint {
-    @apply text-ink-soft text-(length:--text-2xs) mb-1 -mt-0.5;
+    @apply text-ink-soft text-(length:--text-caption) mb-1 -mt-0.5;
   }
 
   /* ── Admin courses management ────────────────────────────────────────── */
@@ -270,13 +270,13 @@
     @apply flex-1 min-w-0;
   }
   .course-title {
-    @apply font-semibold text-ink text-(length:--text-sm);
+    @apply font-semibold text-ink text-(length:--text-lede);
   }
   .course-meta {
     @apply flex items-center flex-wrap gap-1.5 mt-0.75;
   }
   .course-slug {
-    @apply text-ink-soft bg-fill text-(length:--text-2xs) py-0.25 px-1.5 rounded;
+    @apply text-ink-soft bg-fill text-(length:--text-caption) py-0.25 px-1.5 rounded;
     font-family: var(--font-mono);
   }
   .course-actions {
@@ -299,7 +299,7 @@
     @apply flex border-b border-line bg-paper px-4.25 py-0;
   }
   .tab-btn {
-    @apply font-semibold border-0 cursor-pointer bg-none text-ink-soft text-(length:--text-xsm) py-2.25 px-4 -mb-px border-b-2 border-b-transparent;
+    @apply font-semibold border-0 cursor-pointer bg-none text-ink-soft text-(length:--text-body) py-2.25 px-4 -mb-px border-b-2 border-b-transparent;
     transition:
       color 0.15s,
       border-color 0.15s;
@@ -308,7 +308,7 @@
     @apply text-blue border-b-blue;
   }
   .tab-count {
-    @apply bg-fill text-(length:--text-2xs) rounded-full ml-1 py-px px-1.5;
+    @apply bg-fill text-(length:--text-caption) rounded-full ml-1 py-px px-1.5;
   }
   .tab-btn.active .tab-count {
     @apply bg-blue-soft text-blue;
@@ -331,7 +331,7 @@
     box-shadow: 0 0 0 var(--ring-width) var(--blue-soft);
   }
   .mod-drag-handle {
-    @apply text-ink-soft shrink-0 select-none cursor-grab text-(length:--text-lg) opacity-[0.35] leading-none py-0 px-0.5;
+    @apply text-ink-soft shrink-0 select-none cursor-grab text-(length:--text-title) opacity-[0.35] leading-none py-0 px-0.5;
   }
   .mod-drag-handle:hover {
     @apply opacity-100;
@@ -371,7 +371,7 @@
     @apply flex items-center justify-between bg-fill border border-line rounded py-2 px-3;
   }
   .section-label {
-    @apply text-ink-soft font-bold uppercase tracking-[0.07em] text-(length:--text-2xs) mb-2;
+    @apply text-ink-soft font-bold uppercase tracking-[0.07em] text-(length:--text-caption) mb-2;
   }
   /* ── Markdown import ─────────────────────────────────────────────────── */
   .modal-box-wide {
@@ -387,7 +387,7 @@
     }
   }
   .import-editor {
-    @apply overflow-x-auto text-(length:--text-xsm) leading-[1.55] min-h-61.25 resize-y whitespace-pre break-normal;
+    @apply overflow-x-auto text-(length:--text-label) leading-[1.55] min-h-61.25 resize-y whitespace-pre break-normal;
     font-family: var(--font-mono);
   }
   .import-editor.dragging {
@@ -397,7 +397,7 @@
     @apply border border-line rounded bg-fill py-3.5 px-4;
   }
   .import-mod {
-    @apply flex items-center border-b border-dashed border-line gap-2 text-(length:--text-xsm) py-1.5 px-0;
+    @apply flex items-center border-b border-dashed border-line gap-2 text-(length:--text-body) py-1.5 px-0;
   }
   .import-mod:last-child {
     @apply border-b-0;
@@ -406,20 +406,20 @@
     @apply opacity-[0.55];
   }
   .import-mod .import-mod-idx {
-    @apply text-ink-soft text-(length:--text-2xs) min-w-6.5;
+    @apply text-ink-soft text-(length:--text-caption) min-w-6.5;
     font-family: var(--font-mono);
   }
   .import-mod .import-mod-name {
     @apply font-semibold flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap;
   }
   .import-warn {
-    @apply rounded text-(length:--text-xs) mt-2.25 py-2 px-2.25 text-tone-amber-800 bg-tone-amber-100;
+    @apply rounded text-(length:--text-label) mt-2.25 py-2 px-2.25 text-tone-amber-800 bg-tone-amber-100;
   }
   .mod-git-source {
     @apply border border-line rounded mb-2.25 py-2 px-2.25;
   }
   .mod-git-source > summary {
-    @apply cursor-pointer text-ink-soft text-(length:--text-xsm);
+    @apply cursor-pointer text-ink-soft text-(length:--text-label);
     list-style: revert;
   }
   .mod-git-source[open] > summary {
@@ -446,7 +446,7 @@
     @apply flex items-center gap-2;
   }
   .slug-warn {
-    @apply text-bad text-(length:--text-xs) mt-0.75;
+    @apply text-bad text-(length:--text-caption) mt-0.75;
   }
 
   /* ── Sessions presence page ─────────────────────────────────────────── */
@@ -465,13 +465,13 @@
     }
   }
   .presence-back {
-    @apply text-ink-soft no-underline inline-flex items-center text-(length:--text-sm) gap-1.5 mb-5;
+    @apply text-ink-soft no-underline inline-flex items-center text-(length:--text-body) gap-1.5 mb-5;
   }
   .presence-back:hover {
     @apply text-ink;
   }
   .presence-title {
-    @apply font-bold text-(length:--text-xlg) mb-1;
+    @apply font-bold text-(length:--text-headline) mb-1;
   }
   .presence-sub {
     @apply text-sm text-ink-soft mb-6;
@@ -480,10 +480,10 @@
     @apply flex flex-wrap gap-4 mb-6;
   }
   .stat-chip {
-    @apply bg-fill border-line rounded font-semibold text-(length:--text-xsm) py-2.25 px-4.25 border-[1.5px];
+    @apply bg-fill border-line rounded font-semibold text-(length:--text-body) py-2.25 px-4.25 border-[1.5px];
   }
   .stat-chip span {
-    @apply font-extrabold block text-(length:--text-xl);
+    @apply font-extrabold block text-(length:--text-title);
   }
   .stat-chip.green {
     @apply bg-tint-green border-tone-green-300 text-tone-green-600;
@@ -492,7 +492,7 @@
     @apply w-full text-sm border-collapse;
   }
   .presence-table th {
-    @apply text-left text-ink-soft font-bold uppercase tracking-[0.06em] text-(length:--text-2xs) py-2.25 px-3.5 border-b-2 border-line;
+    @apply text-left text-ink-soft font-bold uppercase tracking-[0.06em] text-(length:--text-caption) py-2.25 px-3.5 border-b-2 border-line;
   }
   .presence-table td {
     @apply border-b border-line align-middle py-3 px-3.5;
@@ -521,7 +521,7 @@
     @apply text-center p-12;
   }
   .shell-forbidden-icon {
-    @apply text-(length:--text-6xl) mb-4;
+    @apply text-(length:--text-jumbo) mb-4;
   }
   .shell-layout {
     @apply grid min-h-[calc(100vh-56px)];
@@ -531,7 +531,7 @@
     @apply border-r border-line bg-paper sticky top-14 overflow-y-auto py-5 px-3 h-[calc(100vh-56px)] flex flex-col;
   }
   .shell-sidebar-label {
-    @apply font-bold uppercase tracking-[0.08em] text-ink-soft text-(length:--text-2xs) px-2.25 mb-2.25;
+    @apply font-bold uppercase tracking-[0.08em] text-ink-soft text-(length:--text-caption) px-2.25 mb-2.25;
   }
   .shell-sidebar-nav {
     @apply flex flex-col gap-0.5;
@@ -540,7 +540,7 @@
     @apply border-t border-line mt-auto pt-3;
   }
   .shell-back-btn {
-    @apply flex items-center gap-2 px-2.25 py-2 rounded text-(length:--text-xsm) font-medium text-ink-soft no-underline transition-colors duration-150 w-full;
+    @apply flex items-center gap-2 px-2.25 py-2 rounded text-(length:--text-body) font-medium text-ink-soft no-underline transition-colors duration-150 w-full;
   }
   .shell-back-btn:hover {
     @apply text-ink bg-fill;
@@ -594,7 +594,7 @@
       @apply hidden;
     }
     .sidebar-link {
-      @apply whitespace-nowrap text-(length:--text-xsm) py-1.75 px-3;
+      @apply whitespace-nowrap text-(length:--text-label) py-1.75 px-3;
     }
     .shell-main {
       @apply py-4 px-3.5;
@@ -612,13 +612,13 @@
     @apply flex items-center justify-between mb-5;
   }
   .mu-modal-close {
-    @apply bg-none border-0 cursor-pointer text-ink-soft text-(length:--text-xl);
+    @apply bg-none border-0 cursor-pointer text-ink-soft text-(length:--text-title);
   }
   .mu-section {
     @apply mb-5;
   }
   .mu-section-title {
-    @apply font-semibold uppercase tracking-[0.05em] text-ink-soft text-(length:--text-sm) mb-2.25;
+    @apply font-semibold uppercase tracking-[0.05em] text-ink-soft text-(length:--text-body) mb-2.25;
   }
   .mu-section-divider {
     @apply border-t border-line mb-5 pt-5;
@@ -639,7 +639,7 @@
     @apply font-semibold;
   }
   .mu-member-email {
-    @apply text-ink-soft text-(length:--text-xsm);
+    @apply text-ink-soft text-(length:--text-label);
   }
   .mu-td-count {
     @apply text-ink-soft py-3 px-4;
@@ -701,7 +701,7 @@
     @apply flex justify-center my-6;
   }
   .order-num {
-    @apply font-semibold text-ink-soft shrink-0 text-(length:--text-xsm) w-5;
+    @apply font-semibold text-ink-soft shrink-0 text-(length:--text-body) w-5;
   }
   .order-text {
     @apply flex-1 text-sm;
@@ -719,7 +719,7 @@
     @apply border-blue bg-blue;
   }
   .quiz-cb-check {
-    @apply text-on-color font-bold text-(length:--text-2xs);
+    @apply text-on-color font-bold text-(length:--text-caption);
   }
   .user-suggest-dropdown {
     @apply absolute bg-paper border border-line rounded-lg overflow-y-auto z-dropdown max-h-47 mt-1 top-full left-0 right-0;
@@ -770,22 +770,22 @@
     @apply border-t border-line;
   }
   .lb-rank {
-    @apply text-center font-bold text-ink-soft shrink-0 w-7 text-(length:--text-base);
+    @apply text-center font-bold text-ink-soft shrink-0 w-7 text-(length:--text-lede);
   }
   .lb-rank.top {
     @apply text-orange;
   }
   .lb-rank-lg {
-    @apply text-center font-bold text-ink-soft shrink-0 w-8 text-(length:--text-base);
+    @apply text-center font-bold text-ink-soft shrink-0 w-8 text-(length:--text-lede);
   }
   .lb-rank-lg.top {
     @apply text-orange;
   }
   .lb-avatar {
-    @apply bg-blue-soft flex items-center justify-center font-bold text-blue shrink-0 rounded-full w-10 h-10 text-(length:--text-sm);
+    @apply bg-blue-soft flex items-center justify-center font-bold text-blue shrink-0 rounded-full w-10 h-10 text-(length:--text-lede);
   }
   .lb-avatar-lg {
-    @apply flex items-center justify-center font-bold shrink-0 rounded-full w-11 h-11 text-(length:--text-sm);
+    @apply flex items-center justify-center font-bold shrink-0 rounded-full w-11 h-11 text-(length:--text-lede);
   }
   .lb-avatar-user {
     @apply bg-blue-soft text-blue;
@@ -803,7 +803,7 @@
     @apply text-xs text-ink-soft mt-px;
   }
   .lb-stats {
-    @apply text-ink-soft text-(length:--text-2xs) mt-px;
+    @apply text-ink-soft text-(length:--text-caption) mt-px;
   }
   .lb-score {
     @apply font-bold text-blue shrink-0;
@@ -812,10 +812,10 @@
     @apply text-right shrink-0;
   }
   .lb-score-main {
-    @apply font-bold text-blue text-(length:--text-md);
+    @apply font-bold text-blue text-(length:--text-lede);
   }
   .lb-score-rate {
-    @apply text-ink-soft text-(length:--text-2xs);
+    @apply text-ink-soft text-(length:--text-caption);
   }
 
   /* ── Stats grid (admin/index) ────────────────────────────────────────── */
@@ -834,7 +834,7 @@
     }
   }
   .stat-value {
-    @apply text-(length:--text-4xl) font-bold;
+    @apply text-(length:--text-display) font-bold;
   }
   .stat-label {
     @apply text-sm text-ink-soft mt-1;
@@ -842,7 +842,7 @@
 
   /* ── Password rules (register) ───────────────────────────────────────── */
   .pw-rule {
-    @apply flex items-center text-ink-soft gap-1.5 text-(length:--text-xsm);
+    @apply flex items-center text-ink-soft gap-1.5 text-(length:--text-body);
   }
   .pw-rule.ok {
     @apply text-good;
@@ -853,7 +853,7 @@
     @apply relative cursor-pointer w-20 h-20 mx-auto mb-3;
   }
   .profile-avatar-overlay {
-    @apply absolute inset-0 rounded-full hidden items-center justify-center text-on-color text-center font-semibold text-(length:--text-2xs) bg-shadow/35 leading-[1.2];
+    @apply absolute inset-0 rounded-full hidden items-center justify-center text-on-color text-center font-semibold text-(length:--text-caption) bg-shadow/35 leading-[1.2];
   }
   .profile-field-row {
     @apply grid items-start gap-2;
@@ -865,10 +865,10 @@
     }
   }
   .sso-notice {
-    @apply text-blue bg-blue-soft border border-blue rounded text-(length:--text-xsm) py-2.25 px-3.5;
+    @apply text-blue bg-blue-soft border border-blue rounded text-(length:--text-body) py-2.25 px-3.5;
   }
   .avatar-pick-btn {
-    @apply rounded-full border-2 border-line bg-fill flex items-center justify-center cursor-pointer w-9 h-9 text-(length:--text-xl) p-0;
+    @apply rounded-full border-2 border-line bg-fill flex items-center justify-center cursor-pointer w-9 h-9 text-(length:--text-title) p-0;
     transition: border-color 0.15s;
   }
   .avatar-pick-btn:hover {
@@ -895,20 +895,20 @@
     @apply w-10 h-10 object-contain;
   }
   .register-logo-text {
-    @apply font-bold text-ink text-(length:--text-2xl);
+    @apply font-bold text-ink text-(length:--text-headline);
     font-family: var(--font-brand);
   }
   .register-closed {
     @apply text-center py-6;
   }
   .register-closed-icon {
-    @apply text-(length:--text-5xl) mb-3;
+    @apply text-(length:--text-hero) mb-3;
   }
   .register-footer {
     @apply text-center text-sm text-ink-soft mt-5;
   }
   .pw-error {
-    @apply text-bad text-(length:--text-xsm) mt-1;
+    @apply text-bad text-(length:--text-body) mt-1;
   }
 
   /* ── Admin table patterns ────────────────────────────────────────────── */
@@ -916,7 +916,7 @@
     @apply w-full text-sm border-collapse;
   }
   .admin-th {
-    @apply text-left font-semibold text-ink-soft uppercase tracking-[0.05em] text-(length:--text-xsm) py-3 px-4;
+    @apply text-left font-semibold text-ink-soft uppercase tracking-[0.05em] text-(length:--text-label) py-3 px-4;
   }
   .admin-td {
     @apply py-3 px-4;
@@ -942,16 +942,16 @@
 
   /* ── Labs page ───────────────────────────────────────────────────────── */
   .labs-status-ok {
-    @apply inline-flex items-center gap-1 font-semibold text-(length:--text-xsm) rounded-3xl bg-tone-emerald-100 text-tone-emerald-800 py-px px-2.25;
+    @apply inline-flex items-center gap-1 font-semibold text-(length:--text-label) rounded-3xl bg-tone-emerald-100 text-tone-emerald-800 py-px px-2.25;
   }
   .labs-status-fail {
-    @apply inline-flex items-center gap-1 font-semibold text-(length:--text-xsm) rounded-3xl bg-tone-red-100 text-tone-red-800 py-px px-2.25;
+    @apply inline-flex items-center gap-1 font-semibold text-(length:--text-label) rounded-3xl bg-tone-red-100 text-tone-red-800 py-px px-2.25;
   }
   .stat-card {
     @apply text-center py-10 px-6;
   }
   .stat-card-value {
-    @apply text-(length:--text-5xl) font-bold leading-none mb-2;
+    @apply text-(length:--text-hero) font-bold leading-none mb-2;
   }
   .stat-card-label {
     @apply text-sm text-ink-soft;
@@ -968,14 +968,14 @@
     @apply border-t border-line;
   }
   .monitor-key {
-    @apply font-medium text-(length:--text-xsm);
+    @apply font-medium text-(length:--text-body);
   }
   .monitor-val {
-    @apply text-ink-soft text-(length:--text-xsm);
+    @apply text-ink-soft text-(length:--text-body);
     font-family: var(--font-mono);
   }
   .monitor-section-title {
-    @apply font-bold uppercase tracking-[0.05em] text-ink-soft border-b border-line text-(length:--text-xsm) pt-3 px-5 pb-1.5;
+    @apply font-bold uppercase tracking-[0.05em] text-ink-soft border-b border-line text-(length:--text-body) pt-3 px-5 pb-1.5;
   }
 
   /* ── Exports CSV page ────────────────────────────────────────────────── */

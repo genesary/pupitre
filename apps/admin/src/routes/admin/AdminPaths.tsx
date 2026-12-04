@@ -53,7 +53,7 @@ const toSpec = (draft: Draft): PathSpec => ({
 });
 
 function MetaFields({ draft, onChange, small = false }: { draft: Draft; onChange: (draft: Draft) => void; small?: boolean }) {
-  const labelClass = `label${small ? ' text-(length:--text-xsm)' : ''}`;
+  const labelClass = `label${small ? ' text-(length:--text-label)' : ''}`;
   return (
     <>
       <div className="mb-3.5">
@@ -141,14 +141,14 @@ function Members({ draft, onChange }: { draft: Draft; onChange: (draft: Draft) =
                     <span className="mod-name">{course ? course.title : member}</span>
                     {missing && (
                       <span
-                        className="badge badge-red text-(length:--text-2xs)"
+                        className="badge badge-red text-(length:--text-caption)"
                         title={isSkill ? 'Aucun module ne porte cette compétence' : 'Ce cours n’existe pas'}
                       >
                         {isSkill ? 'inutilisée' : 'introuvable'}
                       </span>
                     )}
                   </div>
-                  {course && <div className="text-(length:--text-2xs) text-ink-soft mt-0.5 font-mono">{member}</div>}
+                  {course && <div className="text-(length:--text-caption) text-ink-soft mt-0.5 font-mono">{member}</div>}
                 </div>
                 <div className="mod-actions">
                   <button type="button" className="link-btn red" onClick={() => setList(list.filter((_, i) => i !== index))}>
@@ -164,7 +164,7 @@ function Members({ draft, onChange }: { draft: Draft; onChange: (draft: Draft) =
         {isSkill ? (
           <>
             <input
-              className="input text-(length:--text-sm) flex-1"
+              className="input text-(length:--text-body) flex-1"
               list="skill-options"
               placeholder="Nom de la compétence…"
               aria-label="Compétence à ajouter"
@@ -186,7 +186,7 @@ function Members({ draft, onChange }: { draft: Draft; onChange: (draft: Draft) =
         ) : available.length === 0 ? (
           <p className="text-soft text-sm flex-1">{all.length ? 'Tous les cours sont déjà dans ce parcours.' : 'Aucun cours disponible.'}</p>
         ) : (
-          <select className="input text-(length:--text-sm) flex-1" aria-label="Cours à ajouter" value={toAdd} onChange={(event) => setToAdd(event.target.value)}>
+          <select className="input text-(length:--text-body) flex-1" aria-label="Cours à ajouter" value={toAdd} onChange={(event) => setToAdd(event.target.value)}>
             <option value="">— Ajouter un cours —</option>
             {all
               .filter((c) => !list.includes(c.slug))
@@ -314,13 +314,13 @@ function PathEditor({ slug, onClose }: { slug: string; onClose: () => void }) {
     <div className="course-inline-form">
       <div className="draft-grid">
         <div>
-          <label className="label text-(length:--text-xsm)" htmlFor="pe-slug">
+          <label className="label text-(length:--text-label)" htmlFor="pe-slug">
             Slug
           </label>
-          <input className="input font-mono text-(length:--text-xsm)" id="pe-slug" type="text" value={slug} disabled />
+          <input className="input font-mono text-(length:--text-body)" id="pe-slug" type="text" value={slug} disabled />
         </div>
         <div>
-          <label className="label text-(length:--text-xsm)" htmlFor="pe-title">
+          <label className="label text-(length:--text-label)" htmlFor="pe-title">
             Titre <span className="text-bad">*</span>
           </label>
           <input
@@ -374,9 +374,9 @@ function PathItem({
           <div className="course-title">{path.title}</div>
           <div className="course-meta">
             <span className="course-slug">{path.slug}</span>
-            <span className={`badge ${isSkill ? 'badge-purple' : 'badge-blue'} text-(length:--text-2xs)`}>{isSkill ? 'compétences' : 'cours'}</span>
-            {path.level && <span className={`badge ${level?.badge ?? 'badge-gray'} text-(length:--text-2xs)`}>{level?.label ?? path.level}</span>}
-            <span className="text-soft text-(length:--text-2xs)">{isSkill ? `${count} compétence${count > 1 ? 's' : ''}` : `${count} cours`}</span>
+            <span className={`badge ${isSkill ? 'badge-purple' : 'badge-blue'} text-(length:--text-caption)`}>{isSkill ? 'compétences' : 'cours'}</span>
+            {path.level && <span className={`badge ${level?.badge ?? 'badge-gray'} text-(length:--text-caption)`}>{level?.label ?? path.level}</span>}
+            <span className="text-soft text-(length:--text-caption)">{isSkill ? `${count} compétence${count > 1 ? 's' : ''}` : `${count} cours`}</span>
           </div>
         </div>
         <div className="course-actions" onClick={(event) => event.stopPropagation()}>

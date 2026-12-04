@@ -33,7 +33,7 @@ export function Monitoring() {
 
       <div className="card !p-0 overflow-x-auto mb-7">
         <div className="px-5 py-4.25 border-b border-line">
-          <h2 className="text-(length:--text-lg)">Aperçu des cours</h2>
+          <h2 className="text-(length:--text-title)">Aperçu des cours</h2>
         </div>
         {courses.isPending ? (
           <div className="loading-state">
@@ -79,7 +79,7 @@ export function Monitoring() {
 
       <div className="card !p-0 overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4.25 border-b border-line">
-          <h2 className="text-(length:--text-lg)">Top 10 — Classement</h2>
+          <h2 className="text-(length:--text-title)">Top 10 — Classement</h2>
           <Link to="/admin/leaderboard" className="text-blue text-sm">
             Voir tout {brandIcon('arrow-right')}
           </Link>

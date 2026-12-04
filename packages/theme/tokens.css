@@ -97,24 +97,52 @@
   --font-brand: "Caveat", cursive;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
-  /* Font sizes. Classes take the size only (text-(length:--text-sm)) and keep the inherited line
-     height, as the hand-written sizes did. */
-  --text-3xs: 10.625px;
-  --text-2xs: 11.9px;
-  --text-xs: 12.75px;
-  --text-xsm: 13.6px;
-  --text-sm: 14.875px;
-  --text-md: 16.15px;
-  --text-base: 17px;
-  --text-lg: 19.125px;
-  --text-xl: 21.25px;
-  --text-xlg: 23.375px;
-  --text-2xl: 25.5px;
-  --text-3xl: 29.75px;
-  --text-4xl: 34px;
-  --text-5xl: 40.8px;
-  --text-6xl: 51px;
-  --text-7xl: 59.5px;
+  /* Font sizes, named by role: a theme may change the scale without making a name lie. Each step
+     has its line height. text-(length:--text-body) sets the size only and keeps the inherited
+     line height.
+       micro     counters, column headers
+       caption   metadata, timestamps
+       label     field labels and hints
+       body      running text
+       lede      lesson intro
+       title     section titles
+       headline, display, hero, jumbo: display sizes */
+  --text-micro: 11px;
+  --text-micro--line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-lede: 16px;
+  --text-lede--line-height: 24px;
+  --text-title: 19px;
+  --text-title--line-height: 26px;
+  --text-headline: 26px;
+  --text-headline--line-height: 32px;
+  --text-display: 34px;
+  --text-display--line-height: 40px;
+  --text-hero: 42px;
+  --text-hero--line-height: 48px;
+  --text-jumbo: 51px;
+  --text-jumbo--line-height: 1;
+
+  /* Inline code, relative to the text around it: in lessons, and in admonitions. */
+  --text-code: 0.85em;
+  --text-code-admonition: 0.9em;
+
+  /* Tailwind's names still used in the code, on the steps above. */
+  --text-xs: var(--text-caption);
+  --text-xs--line-height: var(--text-caption--line-height);
+  --text-sm: var(--text-body);
+  --text-sm--line-height: var(--text-body--line-height);
+  --text-base: var(--text-lede);
+  --text-base--line-height: var(--text-lede--line-height);
+  --text-lg: var(--text-title);
+  --text-lg--line-height: var(--text-title--line-height);
+  --text-2xl: var(--text-headline);
+  --text-2xl--line-height: var(--text-headline--line-height);
 
   /* Font weights */
   --font-weight-normal: 400;

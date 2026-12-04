@@ -109,10 +109,10 @@ function CourseItem({
           <div className="course-title">{course.title}</div>
           <div className="course-meta">
             <span className="course-slug">{course.slug}</span>
-            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-(length:--text-2xs)`}>{course.difficulty}</span>}
-            {course.category && <span className="badge badge-blue text-(length:--text-2xs)">{course.category}</span>}
-            <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-(length:--text-2xs)`}>{course.isPublic ? 'Public' : 'Privé'}</span>
-            <span className="text-soft text-(length:--text-2xs)">
+            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-(length:--text-caption)`}>{course.difficulty}</span>}
+            {course.category && <span className="badge badge-blue text-(length:--text-caption)">{course.category}</span>}
+            <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-(length:--text-caption)`}>{course.isPublic ? 'Public' : 'Privé'}</span>
+            <span className="text-soft text-(length:--text-caption)">
               {course.moduleCount} module{course.moduleCount > 1 ? 's' : ''}
             </span>
           </div>
