@@ -13,14 +13,14 @@
     @apply text-sm text-ink-soft;
   }
   .mu-table-wrap {
-    @apply rounded-lg overflow-x-auto border-[1.5px] border-line-cool bg-glass/80;
+    @apply rounded-lg overflow-x-auto border border-line-cool bg-glass/80;
     backdrop-filter: blur(8px);
   }
   .mu-table {
     @apply w-full text-sm border-collapse;
   }
   .mu-table thead tr {
-    @apply border-b-[1.5px] border-line-cool bg-tint-blue-pale;
+    @apply border-b border-line-cool bg-tint-blue-pale;
   }
   .mu-table th {
     @apply py-6.5 px-8.5 text-left font-bold text-ink-soft text-xs uppercase tracking-[0.06em];
@@ -29,7 +29,7 @@
     @apply text-right;
   }
   .mu-table tbody tr {
-    @apply border-b border-tone-slate-100;
+    @apply border-b-thin border-tone-slate-100;
     transition: background 0.12s;
   }
   .mu-table tbody tr:last-child {
@@ -39,7 +39,7 @@
     @apply bg-tint-blue/40;
   }
   .mu-avatar {
-    @apply flex items-center justify-center font-bold shrink-0 rounded-full w-19 h-19 text-(length:--text-body) text-indigo border-[1.5px] border-tone-indigo-200;
+    @apply flex items-center justify-center font-bold shrink-0 rounded-full w-19 h-19 text-(length:--text-body) text-indigo border border-tone-indigo-200;
     background: linear-gradient(135deg, var(--color-tone-indigo-100), var(--color-tone-violet-100));
   }
 
@@ -78,13 +78,13 @@
     }
   }
   .warn-box {
-    @apply rounded text-(length:--text-body) p-6.5 bg-tone-amber-50 border border-tone-amber-400 text-tone-amber-800;
+    @apply rounded text-(length:--text-body) p-6.5 bg-tone-amber-50 border-thin border-tone-amber-400 text-tone-amber-800;
   }
   .info-box {
-    @apply bg-blue-soft border border-blue rounded text-(length:--text-body) text-blue-deep p-6.5;
+    @apply bg-blue-soft border-thin border-blue rounded text-(length:--text-body) text-blue-deep p-6.5;
   }
   .pwd-preview {
-    @apply bg-fill border border-line rounded p-6.5;
+    @apply bg-fill border-thin border-line rounded p-6.5;
   }
   .pwd-preview p {
     @apply text-xs font-semibold text-ink-soft mb-3.25;
@@ -147,13 +147,13 @@
     box-shadow: var(--shadow-lg);
   }
   .modal-head {
-    @apply flex items-center justify-between border-b border-line py-10.5 px-card;
+    @apply flex items-center justify-between border-b-thin border-line py-10.5 px-card;
   }
   .modal-body {
     @apply overflow-y-auto flex-1 py-10.5 px-card;
   }
   .modal-foot {
-    @apply border-t border-line flex justify-end gap-compact py-8.5 px-card;
+    @apply border-t-thin border-line flex justify-end gap-compact py-8.5 px-card;
   }
   pre.yaml {
     @apply text-xs rounded overflow-x-auto p-9 leading-[1.6] bg-code-night text-code-green;
@@ -173,7 +173,7 @@
     @apply flex items-center gap-6.5 py-4.75 px-0;
   }
   .admin-row + .admin-row {
-    @apply border-t border-line;
+    @apply border-t-thin border-line;
   }
   .admin-avatar {
     @apply flex items-center justify-center font-bold shrink-0 rounded-full w-17 h-17 text-(length:--text-body);
@@ -195,7 +195,7 @@
     }
   }
   .pat-item {
-    @apply bg-paper border border-line rounded overflow-hidden;
+    @apply bg-paper border-thin border-line rounded overflow-hidden;
     box-shadow: var(--shadow-sm);
     transition: border-color 0.15s;
   }
@@ -220,7 +220,7 @@
     @apply flex items-center shrink-0 gap-3.25;
   }
   .pat-inline-form {
-    @apply border-t border-line bg-fill flex flex-col gap-4.75 py-9 px-10.5;
+    @apply border-t-thin border-line bg-fill flex flex-col gap-4.75 py-9 px-10.5;
   }
   .pat-inline-grid {
     @apply grid gap-4.75;
@@ -232,7 +232,7 @@
     }
   }
   .form-card {
-    @apply bg-paper border border-line rounded-card p-card;
+    @apply bg-paper border-thin border-line rounded-card p-card;
     box-shadow: var(--shadow-sm);
   }
   .form-stack {
@@ -253,7 +253,7 @@
 
   /* ── Admin courses management ────────────────────────────────────────── */
   .course-item {
-    @apply bg-paper border border-line rounded-lg overflow-hidden mb-compact;
+    @apply bg-paper border-thin border-line rounded-lg overflow-hidden mb-compact;
     box-shadow: var(--shadow-sm);
   }
   .course-header {
@@ -283,7 +283,7 @@
     @apply flex items-center shrink-0 gap-2;
   }
   .course-inline-form {
-    @apply bg-blue-soft border-t border-blue py-10.5 px-12.75;
+    @apply bg-blue-soft border-t-thin border-blue py-10.5 px-12.75;
   }
   .chevron {
     @apply text-ink-soft shrink-0 w-9 h-9;
@@ -293,13 +293,13 @@
     transform: rotate(180deg);
   }
   .panel {
-    @apply border-t border-line;
+    @apply border-t-thin border-line;
   }
   .tab-bar {
-    @apply flex border-b border-line bg-paper px-9 py-0;
+    @apply flex border-b-thin border-line bg-paper px-9 py-0;
   }
   .tab-btn {
-    @apply font-semibold border-0 cursor-pointer bg-none text-ink-soft text-(length:--text-body) py-4.75 px-8.5 -mb-px border-b-2 border-b-transparent;
+    @apply font-semibold border-0 cursor-pointer bg-none text-ink-soft text-(length:--text-body) py-4.75 px-8.5 -mb-px border-b border-b-transparent;
     transition:
       color 0.15s,
       border-color 0.15s;
@@ -317,7 +317,7 @@
     @apply bg-fill p-10.5;
   }
   .mod-item {
-    @apply bg-paper border border-line rounded flex items-start gap-4.75 py-4.75 px-7.5;
+    @apply bg-paper border-thin border-line rounded flex items-start gap-4.75 py-4.75 px-7.5;
     transition: border-color 0.12s;
   }
   .mod-item.editing {
@@ -353,10 +353,10 @@
     @apply flex items-center shrink-0 gap-2;
   }
   .mod-inline-form {
-    @apply bg-blue-soft border border-blue rounded-b py-7.5 px-8.5 mb-0 border-t-0;
+    @apply bg-blue-soft border-thin border-blue rounded-b py-7.5 px-8.5 mb-0 border-t-0;
   }
   .mod-form {
-    @apply bg-paper border border-blue rounded p-8.5 mb-6.5;
+    @apply bg-paper border-thin border-blue rounded p-8.5 mb-6.5;
   }
   .mod-form-grid {
     @apply grid gap-4.75 mb-4.75;
@@ -368,7 +368,7 @@
     }
   }
   .enroll-row {
-    @apply flex items-center justify-between bg-fill border border-line rounded py-4.25 px-6.5;
+    @apply flex items-center justify-between bg-fill border-thin border-line rounded py-4.25 px-6.5;
   }
   .section-label {
     @apply text-ink-soft font-bold uppercase tracking-[0.07em] text-(length:--text-caption) mb-compact;
@@ -394,10 +394,10 @@
     @apply border-blue bg-fill;
   }
   .import-preview {
-    @apply border border-line rounded bg-fill py-7.5 px-8.5;
+    @apply border-thin border-line rounded bg-fill py-7.5 px-8.5;
   }
   .import-mod {
-    @apply flex items-center border-b border-dashed border-line gap-compact text-(length:--text-body) py-3.25 px-0;
+    @apply flex items-center border-b-thin border-dashed border-line gap-compact text-(length:--text-body) py-3.25 px-0;
   }
   .import-mod:last-child {
     @apply border-b-0;
@@ -416,7 +416,7 @@
     @apply rounded text-(length:--text-label) mt-4.75 py-4.25 px-4.75 text-tone-amber-800 bg-tone-amber-100;
   }
   .mod-git-source {
-    @apply border border-line rounded mb-4.75 py-4.25 px-4.75;
+    @apply border-thin border-line rounded mb-4.75 py-4.25 px-4.75;
   }
   .mod-git-source > summary {
     @apply cursor-pointer text-ink-soft text-(length:--text-label);
@@ -427,7 +427,7 @@
   }
 
   .draft-panel {
-    @apply bg-paper border border-line rounded-lg p-12.75 mb-10.5;
+    @apply bg-paper border-thin border-line rounded-lg p-12.75 mb-10.5;
     box-shadow: var(--shadow-sm);
   }
   .draft-grid {
@@ -480,7 +480,7 @@
     @apply flex flex-wrap gap-default mb-12.75;
   }
   .stat-chip {
-    @apply bg-fill border-line rounded font-semibold text-(length:--text-body) py-4.75 px-9 border-[1.5px];
+    @apply bg-fill border-line rounded font-semibold text-(length:--text-body) py-4.75 px-9 border;
   }
   .stat-chip span {
     @apply font-extrabold block text-(length:--text-title);
@@ -492,10 +492,10 @@
     @apply w-full text-sm border-collapse;
   }
   .presence-table th {
-    @apply text-left text-ink-soft font-bold uppercase tracking-[0.06em] text-(length:--text-caption) py-4.75 px-7.5 border-b-2 border-line;
+    @apply text-left text-ink-soft font-bold uppercase tracking-[0.06em] text-(length:--text-caption) py-4.75 px-7.5 border-b border-line;
   }
   .presence-table td {
-    @apply border-b border-line align-middle py-6.5 px-7.5;
+    @apply border-b-thin border-line align-middle py-6.5 px-7.5;
   }
   .presence-table tr:last-child td {
     @apply border-b-0;
@@ -528,7 +528,7 @@
     grid-template-columns: 220px 1fr;
   }
   .shell-sidebar {
-    @apply border-r border-line bg-paper sticky top-29.75 overflow-y-auto py-10.5 px-6.5 h-[calc(100vh-56px)] flex flex-col;
+    @apply border-r-thin border-line bg-paper sticky top-29.75 overflow-y-auto py-10.5 px-6.5 h-[calc(100vh-56px)] flex flex-col;
   }
   .shell-sidebar-label {
     @apply font-bold uppercase tracking-[0.08em] text-ink-soft text-(length:--text-caption) px-4.75 mb-4.75;
@@ -537,7 +537,7 @@
     @apply flex flex-col gap-1;
   }
   .shell-sidebar-bottom {
-    @apply border-t border-line mt-auto pt-6.5;
+    @apply border-t-thin border-line mt-auto pt-6.5;
   }
   .shell-back-btn {
     @apply flex items-center gap-compact px-4.75 py-4.25 rounded text-(length:--text-body) font-medium text-ink-soft no-underline transition-colors duration-150 w-full;
@@ -582,7 +582,7 @@
       grid-template-columns: 1fr;
     }
     .shell-sidebar {
-      @apply static h-auto flex flex-row items-center overflow-x-auto gap-2 py-4.25 px-4.75 border-r-0 border-b border-line;
+      @apply static h-auto flex flex-row items-center overflow-x-auto gap-2 py-4.25 px-4.75 border-r-0 border-b-thin border-line;
     }
     .shell-sidebar-label {
       @apply hidden;
@@ -621,7 +621,7 @@
     @apply font-semibold uppercase tracking-[0.05em] text-ink-soft text-(length:--text-body) mb-4.75;
   }
   .mu-section-divider {
-    @apply border-t border-line mb-10.5 pt-10.5;
+    @apply border-t-thin border-line mb-10.5 pt-10.5;
   }
   .mu-select-row {
     @apply flex gap-compact;
@@ -648,7 +648,7 @@
     @apply text-right py-6.5 px-8.5;
   }
   .mu-enroll-item {
-    @apply flex items-center border-b border-line gap-4.75 py-4.25;
+    @apply flex items-center border-b-thin border-line gap-4.75 py-4.25;
   }
   .mu-enroll-name {
     @apply flex-1 text-sm font-medium;
@@ -710,7 +710,7 @@
     @apply flex gap-1;
   }
   .quiz-cb {
-    @apply border-2 border-line flex items-center justify-center w-9 h-9 rounded bg-transparent shrink-0 grow-0;
+    @apply border border-line flex items-center justify-center w-9 h-9 rounded bg-transparent shrink-0 grow-0;
     transition:
       background 0.12s,
       border-color 0.12s;
@@ -722,7 +722,7 @@
     @apply text-on-color font-bold text-(length:--text-caption);
   }
   .user-suggest-dropdown {
-    @apply absolute bg-paper border border-line rounded-lg overflow-y-auto z-dropdown max-h-100 mt-2 top-full left-0 right-0;
+    @apply absolute bg-paper border-thin border-line rounded-lg overflow-y-auto z-dropdown max-h-100 mt-2 top-full left-0 right-0;
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-shadow) 12%, transparent);
   }
   .user-suggest-row {
@@ -744,13 +744,13 @@
     @apply bg-tone-yellow-100 text-tone-yellow-800;
   }
   .session-card-booked {
-    @apply border-[1.5px] border-tone-green-500 bg-tint-green/80;
+    @apply border border-tone-green-500 bg-tint-green/80;
   }
   .session-card-default {
-    @apply border-[1.5px] border-line-cool bg-glass/80;
+    @apply border border-line-cool bg-glass/80;
   }
   .preview-area {
-    @apply border border-line rounded bg-fill p-8.5 min-h-39.75 mt-6.5;
+    @apply border-thin border-line rounded bg-fill p-8.5 min-h-39.75 mt-6.5;
   }
   .code-snippet {
     @apply bg-fill text-xs rounded py-px px-4.25;
@@ -761,13 +761,13 @@
     @apply flex items-center gap-10.5 py-10.5 px-4.25;
   }
   .lb-row + .lb-row {
-    @apply border-t border-line;
+    @apply border-t-thin border-line;
   }
   .lb-row-padded {
     @apply flex items-center gap-10.5 py-10.5 px-12.75;
   }
   .lb-row-padded + .lb-row-padded {
-    @apply border-t border-line;
+    @apply border-t-thin border-line;
   }
   .lb-rank {
     @apply text-center font-bold text-ink-soft shrink-0 w-15 text-(length:--text-lede);
@@ -865,10 +865,10 @@
     }
   }
   .sso-notice {
-    @apply text-blue bg-blue-soft border border-blue rounded text-(length:--text-body) py-4.75 px-7.5;
+    @apply text-blue bg-blue-soft border-thin border-blue rounded text-(length:--text-body) py-4.75 px-7.5;
   }
   .avatar-pick-btn {
-    @apply rounded-full border-2 border-line bg-fill flex items-center justify-center cursor-pointer w-19 h-19 text-(length:--text-title) p-0;
+    @apply rounded-full border border-line bg-fill flex items-center justify-center cursor-pointer w-19 h-19 text-(length:--text-title) p-0;
     transition: border-color 0.15s;
   }
   .avatar-pick-btn:hover {
@@ -925,10 +925,10 @@
     @apply overflow-hidden text-ellipsis whitespace-nowrap max-w-110;
   }
   .admin-tr {
-    @apply border-b border-line;
+    @apply border-b-thin border-line;
   }
   .admin-tr-head {
-    @apply border-b border-line bg-fill;
+    @apply border-b-thin border-line bg-fill;
   }
   .admin-table-wrap {
     @apply overflow-x-auto p-0;
@@ -959,13 +959,13 @@
 
   /* ── Monitoring page ─────────────────────────────────────────────────── */
   .monitor-card-header {
-    @apply flex items-center justify-between border-b border-line py-8.5 px-10.5;
+    @apply flex items-center justify-between border-b-thin border-line py-8.5 px-10.5;
   }
   .monitor-row {
     @apply flex items-center justify-between py-4.75 px-10.5;
   }
   .monitor-row + .monitor-row {
-    @apply border-t border-line;
+    @apply border-t-thin border-line;
   }
   .monitor-key {
     @apply font-medium text-(length:--text-body);
@@ -975,7 +975,7 @@
     font-family: var(--font-mono);
   }
   .monitor-section-title {
-    @apply font-bold uppercase tracking-[0.05em] text-ink-soft border-b border-line text-(length:--text-body) pt-6.5 px-10.5 pb-3.25;
+    @apply font-bold uppercase tracking-[0.05em] text-ink-soft border-b-thin border-line text-(length:--text-body) pt-6.5 px-10.5 pb-3.25;
   }
 
   /* ── Exports CSV page ────────────────────────────────────────────────── */
@@ -995,7 +995,7 @@
     @apply min-w-0 overflow-hidden p-12.75 min-h-149.75;
   }
   .export-cat-btn {
-    @apply text-left bg-fill rounded font-medium cursor-pointer text-ink text-sm py-4.75 px-7.5 border-[1.5px] border-line;
+    @apply text-left bg-fill rounded font-medium cursor-pointer text-ink text-sm py-4.75 px-7.5 border border-line;
     transition: border-color .15s, background .15s;
   }
   .export-cat-btn:hover {

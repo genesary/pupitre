@@ -24,7 +24,7 @@
     -webkit-text-fill-color: transparent;
   }
   .continue-hero {
-    @apply flex items-center gap-10.5 rounded-lg p-10.5 cursor-pointer mb-12.75 border-[1.5px] border-line-cool bg-glass/80;
+    @apply flex items-center gap-10.5 rounded-lg p-10.5 cursor-pointer mb-12.75 border border-line-cool bg-glass/80;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -35,7 +35,7 @@
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-indigo) 10%, transparent);
   }
   .continue-thumb {
-    @apply rounded overflow-hidden flex items-center justify-center shrink-0 text-(length:--text-hero) w-100 h-59 border-[1.5px] border-tone-indigo-200;
+    @apply rounded overflow-hidden flex items-center justify-center shrink-0 text-(length:--text-hero) w-100 h-59 border border-tone-indigo-200;
     background: linear-gradient(135deg, var(--color-tone-indigo-100), var(--color-tone-violet-100));
   }
   .continue-thumb img {
@@ -45,7 +45,7 @@
     @apply flex-1 min-w-0 flex flex-col gap-5.25 justify-center;
   }
   .continue-badge {
-    @apply inline-flex items-center rounded-full font-semibold text-xs h-12.75 px-5.25 bg-tone-amber-100 text-tone-yellow-700 border border-tone-amber-300 w-max;
+    @apply inline-flex items-center rounded-full font-semibold text-xs h-12.75 px-5.25 bg-tone-amber-100 text-tone-yellow-700 border-thin border-tone-amber-300 w-max;
   }
   .continue-title {
     @apply font-bold text-base whitespace-nowrap overflow-hidden text-ellipsis;
@@ -72,7 +72,7 @@
     @apply text-(length:--text-body) text-ink-soft ml-auto whitespace-nowrap;
   }
   .skill-filter-banner {
-    @apply flex items-center gap-compact mb-4.75 font-semibold text-(length:--text-body) py-3.75 px-6.5 rounded bg-tone-violet-100 border-[1.5px] border-purple text-tone-violet-800;
+    @apply flex items-center gap-compact mb-4.75 font-semibold text-(length:--text-body) py-3.75 px-6.5 rounded bg-tone-violet-100 border border-purple text-tone-violet-800;
   }
   .skill-filter-banner button {
     @apply ml-auto bg-none border-0 cursor-pointer font-bold text-(length:--text-body) py-0 px-2 text-purple;
@@ -84,7 +84,7 @@
     @apply flex flex-wrap gap-3.75 mb-11.25 items-center;
   }
   .cat-chip {
-    @apply inline-flex items-center gap-2.75 rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none whitespace-nowrap text-ink-soft h-15 px-6.5 border-[1.5px] border-line-cool bg-glass/80;
+    @apply inline-flex items-center gap-2.75 rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none whitespace-nowrap text-ink-soft h-15 px-6.5 border border-line-cool bg-glass/80;
     backdrop-filter: blur(4px);
     transition: all 0.15s;
   }
@@ -104,7 +104,7 @@
     @apply opacity-80;
   }
   .chip-reset {
-    @apply inline-flex items-center rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none text-ink-soft h-15 px-6.5 border-[1.5px] border-line-cool bg-glass/80;
+    @apply inline-flex items-center rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none text-ink-soft h-15 px-6.5 border border-line-cool bg-glass/80;
     backdrop-filter: blur(4px);
     transition: all 0.15s;
   }
@@ -143,8 +143,8 @@
     }
   }
   .rail-card {
-    @apply overflow-hidden cursor-pointer flex flex-col rounded-card border-[1.5px] border-line-cool bg-glass/80;
-    border-top: 3px solid var(--cat-color, var(--color-line-cool));
+    @apply overflow-hidden cursor-pointer flex flex-col rounded-card border border-line-cool bg-glass/80;
+    border-top: var(--border-width-thick) solid var(--cat-color, var(--color-line-cool));
     backdrop-filter: blur(8px);
     transition:
       box-shadow 0.15s,
@@ -199,7 +199,7 @@
     grid-template-columns: 330px 1fr;
   }
   .course-sidebar {
-    @apply sticky top-34 h-[calc(100vh-64px)] overflow-y-auto flex flex-col gap-default p-12.75 border-r border-line-cool;
+    @apply sticky top-34 h-[calc(100vh-64px)] overflow-y-auto flex flex-col gap-default p-12.75 border-r-thin border-line-cool;
     background: color-mix(in srgb, var(--color-glass) 75%, transparent);
     backdrop-filter: blur(12px);
   }
@@ -220,7 +220,7 @@
     @apply flex items-center justify-between mb-10.5;
   }
   .mod-row {
-    @apply flex items-center gap-7.5 rounded no-underline mb-compact py-7.5 px-9 text-inherit border-[1.5px] border-line-cool bg-glass/80;
+    @apply flex items-center gap-7.5 rounded no-underline mb-compact py-7.5 px-9 text-inherit border border-line-cool bg-glass/80;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -273,7 +273,7 @@
       grid-template-columns: 1fr;
     }
     .course-sidebar {
-      @apply static h-auto gap-6.5 overflow-y-visible pt-10.5 px-8.5 pb-10.5 border-r-0 border-b border-line-cool;
+      @apply static h-auto gap-6.5 overflow-y-visible pt-10.5 px-8.5 pb-10.5 border-r-0 border-b-thin border-line-cool;
     }
     .course-thumb {
       @apply h-89.75;
@@ -289,13 +289,13 @@
     grid-template-columns: 230px 1fr 210px;
   }
   .lesson-left {
-    @apply bg-paper sticky top-29.75 h-[calc(100vh-56px)] overflow-y-auto py-10.5 border-r border-line;
+    @apply bg-paper sticky top-29.75 h-[calc(100vh-56px)] overflow-y-auto py-10.5 border-r-thin border-line;
   }
   .lesson-center {
     @apply w-full py-17 px-25.5;
   }
   .lesson-right {
-    @apply sticky top-29.75 h-[calc(100vh-56px)] overflow-y-auto py-12.75 px-9 border-l border-line;
+    @apply sticky top-29.75 h-[calc(100vh-56px)] overflow-y-auto py-12.75 px-9 border-l-thin border-line;
   }
   body.focus-mode .lesson-layout {
     grid-template-columns: 1fr;
@@ -313,7 +313,7 @@
     display: none !important;
   }
   .floating-mode-btn {
-    @apply fixed z-60 inline-flex items-center gap-3.75 font-semibold text-(length:--text-label) text-ink-soft bg-paper cursor-pointer whitespace-nowrap select-none left-12.75 bottom-12.75 h-17 py-0 px-7.5 rounded-full border-[1.5px] border-line;
+    @apply fixed z-60 inline-flex items-center gap-3.75 font-semibold text-(length:--text-label) text-ink-soft bg-paper cursor-pointer whitespace-nowrap select-none left-12.75 bottom-12.75 h-17 py-0 px-7.5 rounded-full border border-line;
     box-shadow: var(--elevation-3) color-mix(in srgb, var(--color-shadow-blue) 10%, transparent);
     transition:
       border-color 0.14s,
@@ -330,7 +330,7 @@
     @apply bg-blue-soft border-blue text-blue-deep;
   }
   .floating-progress {
-    @apply hidden fixed z-50 bg-paper rounded-full items-center gap-5.25 text-(length:--text-body) text-ink-soft right-12.75 bottom-12.75 py-4.25 px-7.5 border-[1.5px] border-line;
+    @apply hidden fixed z-50 bg-paper rounded-full items-center gap-5.25 text-(length:--text-body) text-ink-soft right-12.75 bottom-12.75 py-4.25 px-7.5 border border-line;
     box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-shadow-blue) 18%, transparent);
   }
   body.focus-mode .floating-progress {
@@ -343,7 +343,7 @@
     @apply h-full bg-blue rounded-sm;
   }
   .mini-quiz-block {
-    @apply bg-blue-soft rounded-lg p-12.75 mt-17 border-[1.5px] border-blue;
+    @apply bg-blue-soft rounded-lg p-12.75 mt-17 border border-blue;
   }
   .mini-quiz-header {
     @apply flex items-center gap-6.5 mb-10.5;
@@ -365,7 +365,7 @@
     @apply block;
   }
   .lesson-mobile-open {
-    @apply hidden items-center gap-3.25 rounded-lg bg-fill font-semibold text-(length:--text-body) text-ink-soft cursor-pointer mb-default whitespace-nowrap h-17 py-0 px-6.5 border-[1.5px] border-line;
+    @apply hidden items-center gap-3.25 rounded-lg bg-fill font-semibold text-(length:--text-body) text-ink-soft cursor-pointer mb-default whitespace-nowrap h-17 py-0 px-6.5 border border-line;
   }
   .lesson-mobile-open:hover {
     @apply border-blue text-blue-deep;
@@ -397,7 +397,7 @@
       grid-template-columns: 1fr;
     }
     .lesson-left {
-      @apply fixed bg-paper z-overlay pt-8.5 pb-8.5 w-131.75 h-[calc(100vh-56px)] top-29.75 -left-131.75 border-r border-line;
+      @apply fixed bg-paper z-overlay pt-8.5 pb-8.5 w-131.75 h-[calc(100vh-56px)] top-29.75 -left-131.75 border-r-thin border-line;
       box-shadow: none;
       transition:
         left 0.22s ease,
@@ -423,7 +423,7 @@
     @apply flex flex-col gap-compact;
   }
   .quiz-option {
-    @apply flex items-center gap-6.5 rounded cursor-pointer text-sm bg-paper text-left w-full py-5.25 px-7.5 border-[1.5px] border-line;
+    @apply flex items-center gap-6.5 rounded cursor-pointer text-sm bg-paper text-left w-full py-5.25 px-7.5 border border-line;
     transition: 0.12s;
   }
   .quiz-option:hover {
@@ -442,17 +442,17 @@
     @apply opacity-50 cursor-not-allowed;
   }
   .radio-circle {
-    @apply rounded-full shrink-0 relative w-9 h-9 border-2 border-line;
+    @apply rounded-full shrink-0 relative w-9 h-9 border border-line;
   }
   .radio-circle::after {
     content: "";
     @apply absolute inset-1.5 rounded-full bg-transparent;
   }
   .cooldown-banner {
-    @apply bg-orange-soft border-orange rounded text-(length:--text-body) mb-compact py-4.25 px-6.5 border text-orange-text;
+    @apply bg-orange-soft border-orange rounded text-(length:--text-body) mb-compact py-4.25 px-6.5 border-thin text-orange-text;
   }
   .order-item {
-    @apply flex items-center gap-5.25 rounded bg-paper cursor-grab select-none py-4.75 px-7.5 border-[1.5px] border-line;
+    @apply flex items-center gap-5.25 rounded bg-paper cursor-grab select-none py-4.75 px-7.5 border border-line;
     transition:
       opacity 0.15s,
       border-color 0.12s,
@@ -492,7 +492,7 @@
     grid-template-columns: 1fr 230px;
   }
   .quiz-main {
-    @apply max-w-379.75 py-15 px-17 border-r border-line;
+    @apply max-w-379.75 py-15 px-17 border-r-thin border-line;
   }
   .quiz-palette {
     @apply sticky top-29.75 h-[calc(100vh-56px)] overflow-y-auto flex flex-col gap-7.5 py-12.75 px-11.25;
@@ -504,7 +504,7 @@
     @apply flex flex-wrap gap-3.25;
   }
   .palette-chip {
-    @apply rounded-full font-bold flex items-center justify-center border-[1.5px] border-line bg-paper text-ink-soft cursor-pointer w-17 h-12.75 text-xs;
+    @apply rounded-full font-bold flex items-center justify-center border border-line bg-paper text-ink-soft cursor-pointer w-17 h-12.75 text-xs;
     transition: 0.12s;
   }
   .palette-chip:hover {
@@ -526,7 +526,7 @@
     @apply text-blue-deep font-semibold;
   }
   .quiz-q-card {
-    @apply rounded-card bg-paper mb-10.5 py-11.25 px-12.75 border-[1.5px] border-line scroll-mt-42.5;
+    @apply rounded-card bg-paper mb-10.5 py-11.25 px-12.75 border border-line scroll-mt-42.5;
   }
   .quiz-q-card.has-answer {
     @apply border-good;
@@ -547,13 +547,14 @@
     @apply max-w-369.75 mx-auto pt-17 px-15 pb-42.5;
   }
   .result-hero {
-    @apply flex items-center gap-12.75 rounded-lg bg-good-soft border-good mb-12.75 py-12.75 px-15 border-[1.5px];
+    @apply flex items-center gap-12.75 rounded-lg bg-good-soft border-good mb-12.75 py-12.75 px-15 border;
   }
   .result-hero.fail {
     @apply bg-bad-soft border-bad;
   }
   .score-circle {
-    @apply rounded-full bg-paper flex flex-col items-center justify-center shrink-0 w-45.25 h-45.25 border-[8px] border-good;
+    /* 8 px today: 8/3 of the thick border width, so a theme that changes it scales the ring too. */
+    @apply rounded-full bg-paper flex flex-col items-center justify-center shrink-0 w-45.25 h-45.25 border-[length:calc(var(--border-width-thick)*8/3)] border-good;
   }
   .score-circle.fail {
     @apply border-bad;
@@ -575,7 +576,7 @@
       @apply flex flex-col;
     }
     .quiz-palette {
-      @apply sticky top-29.75 h-auto flex-row flex-wrap items-center gap-compact bg-paper z-10 py-6.5 px-8.5 order-[-1] border-l-0 border-b border-line;
+      @apply sticky top-29.75 h-auto flex-row flex-wrap items-center gap-compact bg-paper z-10 py-6.5 px-8.5 order-[-1] border-l-0 border-b-thin border-line;
     }
     .palette-chips {
       @apply max-w-none gap-2;
@@ -611,12 +612,12 @@
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .cal-area {
-    @apply flex-1 flex flex-col min-w-0 rounded-lg overflow-hidden border-[1.5px] border-line-cool bg-glass/93;
+    @apply flex-1 flex flex-col min-w-0 rounded-lg overflow-hidden border border-line-cool bg-glass/93;
     backdrop-filter: blur(12px);
     box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 8%, transparent);
   }
   .cal-topbar {
-    @apply flex items-center gap-default shrink-0 rounded-t-lg rounded-b-none py-7.5 px-10.5 border-b border-line-cool bg-glass;
+    @apply flex items-center gap-default shrink-0 rounded-t-lg rounded-b-none py-7.5 px-10.5 border-b-thin border-line-cool bg-glass;
   }
   .cal-topbar-title {
     @apply text-(length:--text-title) font-extrabold bg-clip-text;
@@ -628,7 +629,7 @@
     @apply flex items-center gap-3.25;
   }
   .cal-nav-btn {
-    @apply bg-none rounded-lg cursor-pointer text-base text-ink flex items-center justify-center w-17 h-17 border-[1.5px] border-line;
+    @apply bg-none rounded-lg cursor-pointer text-base text-ink flex items-center justify-center w-17 h-17 border border-line;
   }
   .cal-nav-btn:hover {
     @apply bg-fill;
@@ -637,7 +638,7 @@
     @apply text-base font-semibold text-center uppercase min-w-70;
   }
   .cal-today-btn {
-    @apply bg-none rounded-lg text-(length:--text-body) font-semibold cursor-pointer text-ink py-2 px-7.5 border-[1.5px] border-line;
+    @apply bg-none rounded-lg text-(length:--text-body) font-semibold cursor-pointer text-ink py-2 px-7.5 border border-line;
   }
   .cal-today-btn:hover {
     @apply bg-fill;
@@ -652,7 +653,7 @@
     @apply relative;
   }
   .mp-popup {
-    @apply hidden absolute bg-paper rounded-lg z-dropdown select-none p-7.5 w-130.25 border-[1.5px] border-line top-[calc(100%+8px)] left-1/2;
+    @apply hidden absolute bg-paper rounded-lg z-dropdown select-none p-7.5 w-130.25 border border-line top-[calc(100%+8px)] left-1/2;
     transform: translateX(-50%);
     box-shadow: var(--elevation-5) color-mix(in srgb, var(--color-shadow) 12%, transparent);
   }
@@ -663,7 +664,7 @@
     @apply flex items-center justify-between mb-4.75;
   }
   .mp-year-btn {
-    @apply bg-none rounded-lg cursor-pointer text-base text-ink flex items-center justify-center w-15 h-15 border-[1.5px] border-line;
+    @apply bg-none rounded-lg cursor-pointer text-base text-ink flex items-center justify-center w-15 h-15 border border-line;
   }
   .mp-year-btn:hover {
     @apply bg-fill;
@@ -676,7 +677,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
   .mp-month-btn {
-    @apply bg-none rounded-lg font-medium cursor-pointer text-ink text-center uppercase py-3.75 px-2 text-(length:--text-body) border-[1.5px] border-transparent;
+    @apply bg-none rounded-lg font-medium cursor-pointer text-ink text-center uppercase py-3.75 px-2 text-(length:--text-body) border border-transparent;
   }
   .mp-month-btn:hover {
     @apply bg-fill border-line;
@@ -685,11 +686,11 @@
     @apply bg-blue text-on-color border-blue;
   }
   .cal-dow-row {
-    @apply grid shrink-0 border-b border-line-soft bg-tint-blue-pale;
+    @apply grid shrink-0 border-b-thin border-line-soft bg-tint-blue-pale;
     grid-template-columns: repeat(7, 1fr);
   }
   .cal-dow-cell {
-    @apply text-center font-bold text-ink-soft uppercase tracking-[0.06em] text-(length:--text-caption) py-4.25 px-0 border-r border-line-soft;
+    @apply text-center font-bold text-ink-soft uppercase tracking-[0.06em] text-(length:--text-caption) py-4.25 px-0 border-r-thin border-line-soft;
   }
   .cal-dow-cell:last-child {
     @apply border-r-0;
@@ -700,7 +701,7 @@
     grid-auto-rows: 1fr;
   }
   .cal-cell {
-    @apply flex flex-col gap-1.5 min-h-0 overflow-hidden cursor-default py-3.25 px-4.25 border-r border-b border-line-soft;
+    @apply flex flex-col gap-1.5 min-h-0 overflow-hidden cursor-default py-3.25 px-4.25 border-r-thin border-b-thin border-line-soft;
   }
   .cal-cell:nth-child(7n) {
     @apply border-r-0;
@@ -739,18 +740,18 @@
     @apply bg-tone-green-600;
   }
   .side-panel {
-    @apply shrink-0 rounded-lg flex flex-col overflow-hidden w-149.75 border-[1.5px] border-line-cool bg-glass/93;
+    @apply shrink-0 rounded-lg flex flex-col overflow-hidden w-149.75 border border-line-cool bg-glass/93;
     backdrop-filter: blur(12px);
     box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-indigo) 8%, transparent);
   }
   .side-header {
-    @apply text-(length:--text-label) font-bold text-ink-soft uppercase tracking-[0.06em] shrink-0 rounded-t-lg rounded-b-none py-7.5 px-9 border-b border-line-cool bg-glass;
+    @apply text-(length:--text-label) font-bold text-ink-soft uppercase tracking-[0.06em] shrink-0 rounded-t-lg rounded-b-none py-7.5 px-9 border-b-thin border-line-cool bg-glass;
   }
   .side-body {
     @apply flex-1 overflow-y-auto py-7.5 px-8.5;
   }
   .ev-card {
-    @apply rounded-card mb-4.75 py-7.5 px-8.5 border-[1.5px] border-line-cool bg-glass/80;
+    @apply rounded-card mb-4.75 py-7.5 px-8.5 border border-line-cool bg-glass/80;
     backdrop-filter: blur(8px);
     transition:
       border-color 0.15s,
@@ -805,7 +806,7 @@
     @apply text-(length:--text-label) font-semibold text-ink-soft block mb-2 uppercase tracking-[0.04em];
   }
   .form-input {
-    @apply w-full rounded-lg text-sm bg-paper text-ink box-border py-4.25 px-4.75 border-[1.5px] border-line;
+    @apply w-full rounded-lg text-sm bg-paper text-ink box-border py-4.25 px-4.75 border border-line;
   }
   .form-input:focus {
     @apply outline-none border-blue;
@@ -883,7 +884,7 @@
     @apply underline;
   }
   .lesson-nav {
-    @apply flex items-center justify-between mt-21.25 pt-12.75 border-t border-line;
+    @apply flex items-center justify-between mt-21.25 pt-12.75 border-t-thin border-line;
   }
   .lesson-nav-hint {
     @apply flex-1 text-(length:--text-label) text-ink-soft text-center py-0 px-8.5;
@@ -938,7 +939,7 @@
 
   /* ── Review items (quiz correction) ─────────────────────────────────── */
   .review-item {
-    @apply rounded py-7.5 px-8.5 border-[1.5px];
+    @apply rounded py-7.5 px-8.5 border;
   }
   .review-item.correct {
     @apply border-good;
@@ -973,7 +974,7 @@
 
   /* ── Mini-quiz result ────────────────────────────────────────────────── */
   .mini-result {
-    @apply rounded flex items-center gap-10.5 flex-wrap mb-6.5 p-10.5 border-[1.5px];
+    @apply rounded flex items-center gap-10.5 flex-wrap mb-6.5 p-10.5 border;
   }
   .mini-result.pass {
     @apply bg-good-soft border-good;
@@ -982,7 +983,8 @@
     @apply bg-bad-soft border-bad;
   }
   .mini-score-circle {
-    @apply rounded-full bg-paper flex flex-col items-center justify-center shrink-0 w-35 h-35 border-[6px];
+    /* 6 px today: twice the thick border width, so a theme that changes it scales the ring too. */
+    @apply rounded-full bg-paper flex flex-col items-center justify-center shrink-0 w-35 h-35 border-[length:calc(var(--border-width-thick)*2)];
   }
   .mini-score-circle.pass {
     @apply border-good;
@@ -1041,7 +1043,7 @@
     @apply mt-compact;
   }
   .lab-success-banner {
-    @apply hidden mt-12.75 font-semibold items-center gap-compact rounded-lg py-8.5 px-10.5 bg-tint-green border border-tone-green-300 text-tone-green-600;
+    @apply hidden mt-12.75 font-semibold items-center gap-compact rounded-lg py-8.5 px-10.5 bg-tint-green border-thin border-tone-green-300 text-tone-green-600;
   }
   .check-bar {
     @apply mt-17 bg-blue-soft rounded flex items-center justify-between gap-default flex-wrap py-10.5 px-12.75;
@@ -1053,10 +1055,10 @@
     @apply mt-6.5;
   }
   .check-ok {
-    @apply font-semibold rounded-md py-4.25 px-6.5 text-(length:--text-body) bg-tint-green border border-tone-green-300 text-tone-green-600;
+    @apply font-semibold rounded-md py-4.25 px-6.5 text-(length:--text-body) bg-tint-green border-thin border-tone-green-300 text-tone-green-600;
   }
   .check-fail {
-    @apply rounded-md py-4.25 px-6.5 bg-tone-red-50 border border-tone-red-300;
+    @apply rounded-md py-4.25 px-6.5 bg-tone-red-50 border-thin border-tone-red-300;
   }
   .check-fail-title {
     @apply font-semibold mb-2 text-(length:--text-body) text-tone-red-600;
@@ -1065,7 +1067,7 @@
     @apply m-0 pl-8.5 text-(length:--text-body) text-tone-red-900;
   }
   .check-local {
-    @apply rounded-lg flex items-center gap-5.25 text-(length:--text-lede) py-4.75 px-7.5 bg-tone-blue-50 border border-tone-blue-300 text-tone-blue-700;
+    @apply rounded-lg flex items-center gap-5.25 text-(length:--text-lede) py-4.75 px-7.5 bg-tone-blue-50 border-thin border-tone-blue-300 text-tone-blue-700;
   }
   .check-local-link {
     @apply font-semibold whitespace-nowrap text-tone-blue-700;
@@ -1088,10 +1090,10 @@
     @apply leading-[1.6] text-(length:--text-body);
   }
   .course-meta-divider {
-    @apply gap-compact pt-7.5 mt-2 border-t border-line;
+    @apply gap-compact pt-7.5 mt-2 border-t-thin border-line;
   }
   .course-restricted {
-    @apply bg-fill text-ink-soft text-sm text-center rounded p-7.5 border border-line;
+    @apply bg-fill text-ink-soft text-sm text-center rounded p-7.5 border-thin border-line;
   }
   .course-enroll-progress {
     @apply mb-4.75;
@@ -1103,7 +1105,7 @@
     @apply font-semibold text-blue;
   }
   .course-xp-card {
-    @apply mb-6.5 rounded-card py-4.75 px-6.5 bg-tone-yellow-50 border-[1.5px] border-tone-amber-300/40;
+    @apply mb-6.5 rounded-card py-4.75 px-6.5 bg-tone-yellow-50 border border-tone-amber-300/40;
   }
   .course-xp-row {
     @apply flex justify-between items-center text-xs text-tone-yellow-700;
@@ -1123,10 +1125,10 @@
     @apply flex items-center gap-5.25 rounded-card mt-compact no-underline text-inherit py-4.75 px-6.5;
   }
   .course-badge-earned {
-    @apply border-[1.5px] border-tone-green-500 bg-tint-green;
+    @apply border border-tone-green-500 bg-tint-green;
   }
   .course-badge-locked {
-    @apply bg-fill border-[1.5px] border-line;
+    @apply bg-fill border border-line;
   }
   .course-badge-label {
     @apply text-(length:--text-caption) font-semibold;
@@ -1144,7 +1146,7 @@
     @apply text-center text-ink-soft py-25.5 px-12.75;
   }
   .prereq-blocked {
-    @apply bg-orange-soft rounded-lg text-center p-17 border-[1.5px] border-orange;
+    @apply bg-orange-soft rounded-lg text-center p-17 border border-orange;
   }
   .sessions-section-header {
     @apply flex items-center gap-5.25 mb-default;

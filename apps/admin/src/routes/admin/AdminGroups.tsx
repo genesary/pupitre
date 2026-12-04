@@ -224,7 +224,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
           list.map((u) => {
             const direct = !recursive || u.directMembership !== false;
             return (
-              <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b border-line">
+              <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
                 <div className="w-15 h-15 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0">
                   {(u.username.trim()[0] ?? '?').toUpperCase()}
                 </div>
@@ -246,7 +246,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
           })
         )}
       </div>
-      <div className="border-t border-line pt-10.5">
+      <div className="border-t-thin border-line pt-10.5">
         <h4 className={sectionTitle}>Ajouter un membre</h4>
         <input
           className="input mb-compact"
@@ -294,7 +294,7 @@ function GroupRow({
   const target = { id: node.id, name: node.name };
   return (
     <>
-      <div className="flex items-center gap-6.5 py-8.5 pr-10.5 border-b border-line" style={{ paddingLeft: indent * 20 + 20 }}>
+      <div className="flex items-center gap-6.5 py-8.5 pr-10.5 border-b-thin border-line" style={{ paddingLeft: indent * 20 + 20 }}>
         {hasChildren ? (
           <button
             className="bg-transparent border-0 cursor-pointer text-(length:--text-label) text-ink-soft px-2 py-1 shrink-0"
@@ -410,7 +410,7 @@ function Mappings() {
           <p className="text-soft text-sm p-10.5">Aucun mapping défini.</p>
         ) : (
           list.map((m) => (
-            <div key={m.groupName} className="flex items-center gap-6.5 py-8.5 px-10.5 border-b border-line">
+            <div key={m.groupName} className="flex items-center gap-6.5 py-8.5 px-10.5 border-b-thin border-line">
               <code className="flex-1 text-(length:--text-body) bg-fill py-1.5 px-3.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
               <span className="text-ink-soft shrink-0">{brandIcon('arrow-right')}</span>
               <span className={`badge ${roleBadge(m.platformRole)} shrink-0`}>{m.platformRole}</span>

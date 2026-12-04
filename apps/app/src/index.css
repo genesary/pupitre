@@ -113,7 +113,7 @@
   gap: calc(var(--spacing) * 5.75);
   height: calc(var(--spacing) * 19);
   padding: 0 calc(var(--spacing) * 7);
-  border: 1.5px solid var(--color-line);
+  border: var(--border-width) solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-paper);
   backdrop-filter: blur(8px);
@@ -158,7 +158,7 @@
    cards and filters hard to read. Light mode only: dark mode has no drawing. */
 :root:not(.dark) .cat-panel {
   padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
-  border: 1px solid var(--color-line);
+  border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
   box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
@@ -176,7 +176,7 @@
 :root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
 :root:not(.dark) .page-content {
   padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
-  border: 1px solid var(--color-line);
+  border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-paper);
   box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
@@ -207,7 +207,7 @@
   :root:not(.dark) :is(.course-main, .lesson-center, .quiz-main) {
     width: auto;
     margin: calc(var(--spacing) * 10);
-    border: 1px solid var(--color-line);
+    border: var(--border-width-thin) solid var(--color-line);
     border-radius: var(--radius-lg);
     box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
   }
@@ -219,7 +219,7 @@
     top: calc(var(--spacing) * 38.25);
     height: calc(100vh - calc(var(--spacing) * 28.25) - calc(var(--spacing) * 20.25));
     margin: calc(var(--spacing) * 10) calc(var(--spacing) * 10) calc(var(--spacing) * 10) 0;
-    border: 1px solid var(--color-line);
+    border: var(--border-width-thin) solid var(--color-line);
     border-radius: var(--radius-lg);
     box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
   }
@@ -234,7 +234,7 @@
   margin-bottom: 0;
   position: relative;
   background: var(--color-paper);
-  border: 2px solid color-mix(in srgb, var(--color-good) 60%, transparent);
+  border: var(--border-width) solid color-mix(in srgb, var(--color-good) 60%, transparent);
   box-shadow: var(--elevation-4) color-mix(in srgb, var(--color-good) 14%, transparent);
 }
 :is(:root, :root.dark) .mb-card:hover {
@@ -263,7 +263,7 @@
   opacity: 1;
   filter: none;
   background: var(--color-paper);
-  border: 1.5px dashed color-mix(in srgb, var(--color-ink-soft) 45%, transparent);
+  border: var(--border-width) dashed color-mix(in srgb, var(--color-ink-soft) 45%, transparent);
   transition:
     border-color 0.15s,
     box-shadow 0.15s,

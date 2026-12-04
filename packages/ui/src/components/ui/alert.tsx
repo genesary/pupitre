@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const alertVariants = cva(
-  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 rounded-lg border px-8.5 py-6.5 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*8.5)_1fr] has-[>svg]:gap-x-6.5 [&>svg]:size-8.5 [&>svg]:translate-y-1 [&>svg]:text-current",
+  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 rounded-lg border-thin px-8.5 py-6.5 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*8.5)_1fr] has-[>svg]:gap-x-6.5 [&>svg]:size-8.5 [&>svg]:translate-y-1 [&>svg]:text-current",
   {
     variants: {
       variant: {

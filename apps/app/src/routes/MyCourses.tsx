@@ -41,7 +41,7 @@ function MyCourseCard({ course }: { course: MyCourse }) {
   const badge = STATUS_BADGES[status];
   return (
     <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-1.5">
-      <div className="course-card-thumb w-full overflow-hidden border-b-[1.5px] border-line shrink-0">
+      <div className="course-card-thumb w-full overflow-hidden border-b border-line shrink-0">
         {courseIcon(course)}
       </div>
       <div className="p-8.5 flex flex-col gap-5.25 flex-1">

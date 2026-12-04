@@ -123,7 +123,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
           <p className="text-soft text-sm">{allGroups.data?.groups?.length ? 'Tous les groupes déjà inscrits.' : 'Aucun groupe disponible.'}</p>
         )}
       </div>
-      <hr className="border-0 border-t border-line" />
+      <hr className="border-0 border-t-thin border-line" />
       <div>
         <p className="section-label">Utilisateurs individuels</p>
         <div className="flex-row mb-6.5 relative">

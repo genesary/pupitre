@@ -18,7 +18,7 @@ export function MockKeycloakPage() {
 
   return (
     <div className="min-h-screen bg-fill flex items-start justify-center px-8.5 pt-21.25 pb-21.25 sm:items-center sm:pt-0">
-      <div className="w-full max-w-[430px] bg-paper border-[1.5px] border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-[0_20px_50px_-28px_rgba(30,60,120,.45)] sm:px-19 sm:pt-19 sm:pb-17">
+      <div className="w-full max-w-[430px] bg-paper border border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-[0_20px_50px_-28px_rgba(30,60,120,.45)] sm:px-19 sm:pt-19 sm:pb-17">
         <div className="text-center">
           <h2>🧪 Keycloak simulé</h2>
           <p className="text-ink-soft text-(length:--text-body) mt-2">
@@ -26,7 +26,7 @@ export function MockKeycloakPage() {
           </p>
         </div>
         {!state && (
-          <div className="bg-bad-soft border border-bad rounded-lg px-7.5 py-5.25 text-(length:--text-body) text-bad">
+          <div className="bg-bad-soft border-thin border-bad rounded-lg px-7.5 py-5.25 text-(length:--text-body) text-bad">
             Paramètre « state » manquant : repartez de la page de connexion.
           </div>
         )}

@@ -38,7 +38,7 @@ function GroupRow({
   return (
     <>
       <div
-        className="flex items-center gap-5.25 py-6.5 pr-9 border-b border-line"
+        className="flex items-center gap-5.25 py-6.5 pr-9 border-b-thin border-line"
         style={{ paddingLeft: indent * 20 + 18 }}
       >
         {indent > 0 && <span className="text-ink-soft text-(length:--text-body) shrink-0">{brandIcon('child')}</span>}
@@ -199,7 +199,7 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
           list.map((u) => (
-            <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b border-line">
+            <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
               <div className="w-15 h-15 rounded-full bg-blue-soft flex items-center justify-center font-bold text-(length:--text-label) text-blue shrink-0">
                 {(u.username.trim()[0] ?? '?').toUpperCase()}
               </div>
@@ -219,7 +219,7 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
           ))
         )}
       </div>
-      <div className="border-t border-line pt-10.5">
+      <div className="border-t-thin border-line pt-10.5">
         <h4 className={sectionTitle}>Ajouter un membre</h4>
         <div className="flex gap-compact">
           <select

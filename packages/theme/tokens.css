@@ -170,6 +170,12 @@
   --radius-card: 10px;
   --radius: var(--radius-card);
 
+  /* Border widths: border-thin, border (the default), border-thick. */
+  --border-width-thin: 1px;
+  --border-width: 1.5px;
+  --border-width-thick: 3px;
+  --default-border-width: var(--border-width);
+
   /* Shadows */
   /* Classes read them at run time (shadow-(--shadow-sm)): shadow-sm alone copies the value at
      build time, where a theme cannot change it. */

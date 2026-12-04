@@ -2,7 +2,7 @@
 
 .admonition {
   border-radius: var(--radius-md);
-  border-left: 4px solid;
+  border-left: var(--border-width-thick) solid;
   padding: calc(var(--spacing) * 5.75) calc(var(--spacing) * 8);
   margin: calc(var(--spacing) * 8.5) 0;
   background-color: var(--adm-bg);

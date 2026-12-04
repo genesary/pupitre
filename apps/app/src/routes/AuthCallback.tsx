@@ -80,7 +80,7 @@ export function AuthCallback() {
           </div>
         ) : (
           <div>
-            <div className="spinner w-25.5 h-25.5 border-[3px] mx-auto mb-10.5" />
+            <div className="spinner w-25.5 h-25.5 border-thick mx-auto mb-10.5" />
             <h2 className="mb-compact">Finalisation de la connexion…</h2>
             <p className="text-ink-soft text-(length:--text-body)">
               Veuillez patienter pendant la vérification de votre identité.
