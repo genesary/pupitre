@@ -20,6 +20,7 @@ import {
 } from '@pupitre/ui/components/ui/alert-dialog';
 import { SessionDialog, type SessionEdit } from '@/components/agenda/SessionDialog';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /agenda, markup of pupitre's agenda.astro:
 // a monthly calendar of the in-person sessions and a side panel to book them.
@@ -65,27 +66,27 @@ function SessionItem({
       </div>
       <div className="ev-title">{session.title}</div>
       <div className="ev-meta">
-        📅 {date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à{' '}
+        {brandIcon('calendar')} {date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à{' '}
         {date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
         {session.location && (
           <>
-            <br />📍 {session.location}
+            <br />{brandIcon('location')} {session.location}
           </>
         )}
         {(session.capacity ?? 0) > 0 && (
           <>
-            <br />🪑 {session.capacity} places
+            <br />{brandIcon('seats')} {session.capacity} places
           </>
         )}
       </div>
-      {booked && <div className="ev-booked-badge">✓ Inscrit(e)</div>}
+      {booked && <div className="ev-booked-badge">{brandIcon('check')} Inscrit(e)</div>}
       {!past && (
         <button
           className={`btn ${booked ? 'btn-secondary' : 'btn-primary'} btn-sm w-full`}
           disabled={booking.isPending}
           onClick={() => booking.mutate()}
         >
-          {booked ? '✓ Réservé — Annuler' : 'Réserver'}
+          {booked ? `${brandIcon('check')} Réservé — Annuler` : 'Réserver'}
         </button>
       )}
       {trainer && (
@@ -93,15 +94,15 @@ function SessionItem({
           {/* The attendance page is in the admin app. */}
           <SiteLink
             to={`/admin/courses/sessions/${course.slug}/${session.id}`}
-            className="btn btn-secondary btn-sm w-full text-center no-underline block mt-1.5"
+            className="btn btn-secondary btn-sm w-full text-center no-underline block mt-3.25"
           >
-            👥 Présence
+            {brandIcon('people')} Présence
           </SiteLink>
           <div className="ev-trainer-actions">
             <button className="btn btn-secondary btn-sm flex-1" onClick={onEdit}>
               Modifier
             </button>
-            <button className="btn btn-secondary btn-sm flex-1 text-[#dc2626]" onClick={onDelete}>
+            <button className="btn btn-secondary btn-sm flex-1 text-danger-ink" onClick={onDelete}>
               Supprimer
             </button>
           </div>
@@ -234,7 +235,7 @@ export function Agenda() {
     <div className="agenda-wrap">
       <div className="cal-area">
         <div className="cal-topbar">
-          <span className="text-[1.3rem]">📅</span>
+          <span className="text-(length:--text-title)">{brandIcon('calendar')}</span>
           <span className="cal-topbar-title" data-tour="page-title">Agenda</span>
           <button
             className="cal-today-btn"
@@ -254,9 +255,9 @@ export function Agenda() {
               ›
             </button>
           </div>
-          {courses.isPending && <div className="text-[.8rem] text-ink-soft">Chargement…</div>}
+          {courses.isPending && <div className="text-(length:--text-body) text-ink-muted">Chargement…</div>}
           {courses.isError && (
-            <button className="text-[.8rem] text-bad underline" onClick={() => courses.refetch()}>
+            <button className="text-(length:--text-body) text-danger underline" onClick={() => courses.refetch()}>
               Erreur de chargement. Réessayer
             </button>
           )}
@@ -320,7 +321,7 @@ export function Agenda() {
                   </div>
                 ))}
                 {sessions.length > 3 && (
-                  <div className="text-[.7rem] text-ink-soft pl-1">+{sessions.length - 3} autres</div>
+                  <div className="text-(length:--text-caption) text-ink-muted pl-2">+{sessions.length - 3} autres</div>
                 )}
               </div>
             );

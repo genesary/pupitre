@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router';
 
 import { listCourses, myCourses, mySkillModules } from '@pupitre/core/lib/api';
 import type { Course } from '@pupitre/core/lib/api-types';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /skills/:slug, markup of pupitre's skills/[slug].astro.
 
@@ -47,7 +48,7 @@ function SkillCourseCard({ course, modules, done, completed, enrolled }: CourseC
       <div className="sk-card-meta">
         {difficulty.label && <span className={`badge-diff ${difficulty.className}`}>{difficulty.label}</span>}
         {completed ? (
-          <span className="badge-status badge-done">✓ Terminé</span>
+          <span className="badge-status badge-done">{brandIcon('check')} Terminé</span>
         ) : enrolled ? (
           <span className="badge-status badge-ongoing">En cours</span>
         ) : null}
@@ -68,9 +69,9 @@ function SkillCourseCard({ course, modules, done, completed, enrolled }: CourseC
         </div>
       )}
       {completed ? (
-        <span className="cc-cta">Revoir →</span>
+        <span className="cc-cta">Revoir {brandIcon('arrow-right')}</span>
       ) : enrolled ? (
-        <span className="cc-cta">Continuer →</span>
+        <span className="cc-cta">Continuer {brandIcon('arrow-right')}</span>
       ) : null}
     </Link>
   );
@@ -90,7 +91,7 @@ export function SkillPage() {
   const modules = skill.data?.modules ?? [];
   const doneModules = modules.filter((m) => m.status === 'completed').length;
   const pct = modules.length > 0 ? Math.round((doneModules / modules.length) * 100) : 0;
-  const colour = pct === 100 ? 'bg-good text-good' : 'text-blue';
+  const colour = pct === 100 ? 'bg-success text-success' : 'text-info';
 
   // Per course: modules teaching the skill, and how many are completed.
   const perCourse = new Map<string, { total: number; done: number }>();
@@ -116,14 +117,14 @@ export function SkillPage() {
     <div className="skill-outer">
       <div className="page-inner">
         <button onClick={() => navigate(-1)} className="skill-back">
-          ◂ Retour
+          {brandIcon('previous')} Retour
         </button>
         <h1 className="skill-page-title">{label}</h1>
 
         {pending ? (
           <LoadingState />
         ) : error ? (
-          <LoadError
+          <LoadError icon={brandIcon('page.error')}
             error={error}
             onRetry={() => {
               void skill.refetch();
@@ -134,7 +135,7 @@ export function SkillPage() {
         ) : (
           <div>
             {modules.length > 0 && (
-              <div className="skill-prog mb-5">
+              <div className="skill-prog mb-10.5">
                 <div className="progress-bar flex-1">
                   <div className={`progress-bar-fill ${colour}`} style={{ width: `${pct}%` }} />
                 </div>
@@ -149,10 +150,10 @@ export function SkillPage() {
               <div className="skill-empty">Aucun cours trouvé pour cette compétence.</div>
             ) : (
               <>
-                <div className="text-[1.1rem] font-bold mb-1 mt-7">
+                <div className="text-(length:--text-title) font-bold mb-2 mt-15">
                   {related.length} cours impliqué{related.length > 1 ? 's' : ''}
                 </div>
-                <div className="text-[.85rem] text-ink-soft mb-2">
+                <div className="text-(length:--text-body) text-ink-muted mb-compact">
                   Ces cours contiennent des modules qui développent la compétence « {label} »
                 </div>
                 {LEVEL_SECTIONS.map((section) => {
@@ -176,7 +177,7 @@ export function SkillPage() {
                     </div>
                   );
                 })}
-                <div className="mt-6">
+                <div className="mt-12.75">
                   <Link to={`/courses?skill=${encodeURIComponent(slug)}`} className="btn btn-secondary btn-sm">
                     Voir les cours de ce niveau
                   </Link>

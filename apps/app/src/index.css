@@ -9,7 +9,7 @@
    Unlike there, it covers the viewport once and stays put: `contain` tiled it down long
    pages, with an edge between copies. */
 :root:not(.dark) body {
-  background-color: #f7f9fc; /* shown while the image loads */
+  @apply bg-surface-page; /* shown while the image loads */
   background-image: url('/images/pupitre-background.svg');
   background-size: cover;
   background-position: center;
@@ -26,7 +26,7 @@
    `.courses-grid-lg`, which stays untouched in the pupitre CSS. Unlayered, so these rules
    win over the `@layer components` ones. */
 .cat-grid {
-  gap: 18px;
+  gap: calc(var(--spacing) * 9);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (min-width: 768px) {
@@ -41,50 +41,50 @@
 }
 @media (min-width: 1280px) {
   .cat-grid {
-    gap: 20px;
+    gap: calc(var(--spacing) * 10);
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 @media (max-width: 640px) {
   .cat-grid {
-    gap: 12px;
+    gap: calc(var(--spacing) * 5.75);
   }
 }
 
 .cat-grid .rail-card {
-  border-radius: 16px;
+  border-radius: var(--radius-card);
 }
 .cat-grid .rail-card-thumb {
-  height: 140px;
+  height: calc(var(--spacing) * 70);
 }
 .cat-grid .rail-card-thumb > span {
-  font-size: 3rem;
+  font-size: var(--text-jumbo);
 }
 .cat-grid .rail-card-cat {
-  top: 8px;
-  right: 8px;
-  padding: 3px 9px 3px 7px;
-  font-size: 0.7rem;
+  top: calc(var(--spacing) * 4.25);
+  right: calc(var(--spacing) * 4.25);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4.25) calc(var(--spacing) * 1.5) calc(var(--spacing) * 3.75);
+  font-size: var(--text-caption);
 }
 .cat-grid .rail-card-body {
-  padding: 14px;
-  gap: 8px;
+  padding: calc(var(--spacing) * 7);
+  gap: calc(var(--spacing) * 4.25);
 }
 .cat-grid .rail-card-title {
-  font-size: 0.95rem;
+  font-size: var(--text-lede);
 }
 @media (max-width: 640px) {
   .cat-grid .rail-card-thumb {
-    height: 104px;
+    height: calc(var(--spacing) * 52);
   }
   .cat-grid .rail-card-thumb > span {
-    font-size: 2.3rem;
+    font-size: var(--text-hero);
   }
   .cat-grid .rail-card-body {
-    padding: 10px;
+    padding: calc(var(--spacing) * 4.75);
   }
   .cat-grid .rail-card-title {
-    font-size: 0.85rem;
+    font-size: var(--text-body);
   }
 }
 
@@ -110,35 +110,36 @@
 .cat-diff-range {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 38px;
-  padding: 0 14px;
-  border: 1.5px solid var(--color-line);
+  gap: calc(var(--spacing) * 5.75);
+  height: calc(var(--spacing) * 19);
+  padding: 0 calc(var(--spacing) * 7);
+  border: var(--border-width) solid;
+  @apply border-line;
   border-radius: var(--radius);
-  background: var(--color-paper);
+  @apply bg-surface-card;
   backdrop-filter: blur(8px);
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
 }
 .cat-diff-range:focus-within {
-  border-color: var(--color-blue);
-  box-shadow: 0 0 0 3px rgb(27 134 242 / 0.12);
+  @apply border-info;
+  box-shadow: var(--shadow-focus);
 }
 .cat-diff-range-name {
-  color: var(--color-ink-soft);
+  @apply text-ink-muted;
   white-space: nowrap;
 }
 .cat-diff-range-slider {
-  width: 130px;
+  width: calc(var(--spacing) * 64.75);
   flex-shrink: 0;
 }
 .cat-diff-range-value {
   /* Wide enough for « Intermédiaire → Avancé »: the field keeps its width while sliding. */
   min-width: 11.5em;
-  font-weight: 600;
-  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
+  @apply text-ink;
   white-space: nowrap;
 }
 @media (max-width: 640px) {
@@ -157,16 +158,17 @@
 /* The catalogue's content sits on a white panel over the background drawing, which made the
    cards and filters hard to read. Light mode only: dark mode has no drawing. */
 :root:not(.dark) .cat-panel {
-  padding: 28px 32px 36px;
-  border: 1px solid var(--color-line);
-  border-radius: 20px;
-  background: var(--color-paper);
-  box-shadow: 0 10px 40px rgb(30 41 59 / 0.08);
+  padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
+  border: var(--border-width-thin) solid;
+  @apply border-line;
+  border-radius: var(--radius-lg);
+  @apply bg-surface-card;
+  box-shadow: var(--shadow-lg);
 }
 @media (max-width: 640px) {
   :root:not(.dark) .cat-panel {
-    padding: 16px 14px 24px;
-    border-radius: 16px;
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
+    border-radius: var(--radius-lg);
   }
 }
 
@@ -175,25 +177,26 @@
    instead of pupitre's blurred, translucent white. */
 :root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
 :root:not(.dark) .page-content {
-  padding: 28px 32px 36px;
-  border: 1px solid var(--color-line);
-  border-radius: 20px;
-  background: var(--color-paper);
-  box-shadow: 0 10px 40px rgb(30 41 59 / 0.08);
+  padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
+  border: var(--border-width-thin) solid;
+  @apply border-line;
+  border-radius: var(--radius-lg);
+  @apply bg-surface-card;
+  box-shadow: var(--shadow-lg);
 }
 @media (max-width: 640px) {
   :root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
   :root:not(.dark) .page-content {
-    padding: 16px 14px 24px;
-    border-radius: 16px;
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
+    border-radius: var(--radius-lg);
   }
 }
 /* The profile has no outer wrapper: the panel needs its own room under the top bar. */
 :root:not(.dark) .page-content {
-  margin-block: 32px;
+  margin-block: calc(var(--spacing) * 16);
 }
 :root:not(.dark) .course-sidebar {
-  background: var(--color-paper);
+  @apply bg-surface-card;
   backdrop-filter: none;
 }
 
@@ -201,27 +204,29 @@
    the quiz. As for `.cat-panel`, the text sits on a white panel in light mode and the drawing
    stays visible around it; on phones the columns are simply white. Dark mode is unchanged. */
 :root:not(.dark) :is(.course-main, .lesson-center, .lesson-right, .quiz-main) {
-  background: var(--color-paper);
+  @apply bg-surface-card;
 }
 @media (min-width: 641px) {
   :root:not(.dark) :is(.course-main, .lesson-center, .quiz-main) {
     width: auto;
-    margin: 20px;
-    border: 1px solid var(--color-line);
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgb(30 41 59 / 0.08);
+    margin: calc(var(--spacing) * 10);
+    border: var(--border-width-thin) solid;
+    @apply border-line;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
   }
   /* « Lecture focus » centres the lesson column (pupitre's mx-auto, which this margin outranks). */
   :root:not(.dark) body.focus-mode .lesson-center {
     margin-inline: auto;
   }
   :root:not(.dark) .lesson-right {
-    top: 76px;
-    height: calc(100vh - 56px - 40px);
-    margin: 20px 20px 20px 0;
-    border: 1px solid var(--color-line);
-    border-radius: 16px;
-    box-shadow: 0 10px 40px rgb(30 41 59 / 0.08);
+    top: calc(var(--spacing) * 38.25);
+    height: calc(100vh - calc(var(--spacing) * 28.25) - calc(var(--spacing) * 20.25));
+    margin: calc(var(--spacing) * 10) calc(var(--spacing) * 10) calc(var(--spacing) * 10) 0;
+    border: var(--border-width-thin) solid;
+    @apply border-line;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
   }
 }
 
@@ -230,46 +235,48 @@
    opaque card with a dashed border, only its icon in grey, and its colours back on hover.
    `:is(:root, :root.dark)` outranks the dark-mode rules of the pupitre CSS. */
 :is(:root, :root.dark) .mb-card {
+  /* The name is also Tailwind's mb-card (margin-bottom: var(--spacing-card)): this card has none. */
+  margin-bottom: 0;
   position: relative;
-  background: var(--color-paper);
-  border: 2px solid color-mix(in srgb, var(--color-good) 60%, transparent);
-  box-shadow: 0 6px 20px rgb(59 178 115 / 0.14);
+  @apply bg-surface-card;
+  border: var(--border-width) solid;
+  @apply border-success/60;
+  box-shadow: var(--shadow-success);
 }
 :is(:root, :root.dark) .mb-card:hover {
-  border-color: var(--color-good);
-  box-shadow: 0 8px 26px rgb(59 178 115 / 0.25);
+  @apply border-success;
+  box-shadow: var(--shadow-success);
 }
 .mb-card-ribbon {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--color-good);
-  color: #fff;
-  font-size: 0.68rem;
-  font-weight: 700;
+  top: calc(var(--spacing) * 4.75);
+  right: calc(var(--spacing) * 4.75);
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 4.25);
+  border-radius: var(--radius-full);
+  @apply bg-success;
+  @apply text-on-primary;
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-bold);
 }
 :is(:root, :root.dark) .mb-card-icon {
-  border-color: var(--color-good);
-  box-shadow:
-    0 0 0 5px color-mix(in srgb, var(--color-good) 15%, transparent),
-    0 6px 18px rgb(59 178 115 / 0.3);
+  @apply border-success;
+  box-shadow: var(--shadow-success);
 }
 
 :is(:root, :root.dark) .mb-card-locked {
   opacity: 1;
   filter: none;
-  background: var(--color-paper);
-  border: 1.5px dashed color-mix(in srgb, var(--color-ink-soft) 45%, transparent);
+  @apply bg-surface-card;
+  border: var(--border-width) dashed;
+  @apply border-ink-muted/45;
   transition:
     border-color 0.15s,
     box-shadow 0.15s,
     transform 0.15s;
 }
 :is(:root, :root.dark) .mb-card-locked:hover {
-  border-color: var(--color-blue);
-  box-shadow: 0 6px 20px rgb(27 134 242 / 0.12);
+  @apply border-info;
+  box-shadow: var(--shadow-hover);
   transform: translateY(-3px);
 }
 .mb-card-locked-icon {
@@ -284,16 +291,16 @@
   opacity: 1;
 }
 .mb-card-locked-name {
-  color: var(--color-ink);
+  @apply text-ink;
 }
 .mb-lock-label {
-  color: var(--color-ink-soft);
+  @apply text-ink-muted;
 }
 
 :is(:root, :root.dark) .course-badge-locked {
-  background: var(--color-paper);
+  @apply bg-surface-card;
   border-style: dashed;
-  border-color: color-mix(in srgb, var(--color-ink-soft) 45%, transparent);
+  @apply border-ink-muted/45;
 }
 
 /* « XP de ce cours » on the course page is a link: pupitre's `.course-xp-card` sets no display,
@@ -304,26 +311,28 @@
 
 /* Catalogue cards: the thumbnail colour of the category, light in light mode. */
 .rail-card-thumb {
-  background: var(--thumb-bg, var(--color-fill));
+  background: var(--thumb-bg);
 }
 
 /* Catalogue in dark mode. pupitre kept the light pastel thumbnails and dimmed them with a filter,
    which made them muddy and dulled the icons; the light card borders, the pale yellow
    « Reprendre » and « +200 XP » pills and the near-white progress track glared. */
 :root.dark .rail-card-thumb {
-  background: color-mix(in srgb, var(--cat-color, var(--color-blue)) 20%, var(--color-paper));
+  /* The category colour at 20 % over the card. */
+  --thumb-tint: color-mix(in srgb, var(--cat-color) 20%, transparent);
+  @apply bg-surface-card;
+  background-image: linear-gradient(var(--thumb-tint), var(--thumb-tint));
   filter: none;
 }
 :root.dark .rail-card {
-  border-right-color: var(--color-line);
-  border-bottom-color: var(--color-line);
-  border-left-color: var(--color-line);
+  @apply border-r-line;
+  @apply border-b-line;
+  @apply border-l-line;
 }
 :root.dark :is(.continue-badge, .badge-xp-reward) {
-  background: var(--color-orange-soft);
-  border-color: var(--fix-amber-border);
-  color: var(--fix-amber-ink);
+  @apply bg-warning-soft;
+  @apply border-tone-amber-800 text-tone-amber-400;
 }
 :root.dark .continue-prog {
-  background: var(--color-line);
+  @apply bg-line;
 }

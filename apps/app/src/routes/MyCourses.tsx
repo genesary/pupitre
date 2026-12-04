@@ -5,7 +5,8 @@ import { Link } from 'react-router';
 import { myCourses } from '@pupitre/core/lib/api';
 import type { MyCourse } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /my-courses, markup of pupitre's my-courses.astro.
 
@@ -23,15 +24,15 @@ function statusOf(course: MyCourse): Status {
 }
 
 const STATUS_BADGES: Record<Status, { className: string; label: string }> = {
-  completed: { className: 'badge-green', label: '✓ Terminé' },
+  completed: { className: 'badge-green', label: `${brandIcon('check')} Terminé` },
   'in-progress': { className: 'badge-blue', label: 'En cours' },
   'not-started': { className: 'badge-gray', label: 'Non commencé' },
 };
 
 const CTA: Record<Status, string> = {
-  'not-started': 'Commencer ▸',
-  'in-progress': 'Continuer ▸',
-  completed: 'Revoir ▸',
+  'not-started': `Commencer ${brandIcon('next')}`,
+  'in-progress': `Continuer ${brandIcon('next')}`,
+  completed: `Revoir ${brandIcon('next')}`,
 };
 
 function MyCourseCard({ course }: { course: MyCourse }) {
@@ -39,25 +40,25 @@ function MyCourseCard({ course }: { course: MyCourse }) {
   const status = statusOf(course);
   const badge = STATUS_BADGES[status];
   return (
-    <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-[3px]">
-      <div className="course-card-thumb w-full overflow-hidden border-b-[1.5px] border-line shrink-0">
+    <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-1.5">
+      <div className="course-card-thumb w-full overflow-hidden border-b border-line shrink-0">
         {courseIcon(course)}
       </div>
-      <div className="p-4 flex flex-col gap-2.5 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <div className="font-semibold text-[.95rem] leading-snug line-clamp-2">{course.title}</div>
-          <span className={`badge ${badge.className} text-[.7rem]`}>{badge.label}</span>
+      <div className="p-8.5 flex flex-col gap-5.25 flex-1">
+        <div className="flex items-start justify-between gap-compact">
+          <div className="font-semibold text-(length:--text-lede) leading-snug line-clamp-2">{course.title}</div>
+          <span className={`badge ${badge.className} text-(length:--text-caption)`}>{badge.label}</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-compact">
           <div className="progress-bar flex-1">
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-[.75rem] font-semibold text-blue shrink-0 min-w-[32px] text-right">{pct}%</span>
+          <span className="text-(length:--text-label) font-semibold text-info shrink-0 min-w-16 text-right">{pct}%</span>
         </div>
-        <div className="text-[.78rem] text-ink-soft">
+        <div className="text-(length:--text-label) text-ink-muted">
           {Math.min(course.completedLabs ?? 0, course.labCount ?? 0)}/{course.labCount ?? 0} modules terminés
         </div>
-        <div className="mt-auto flex gap-2">
+        <div className="mt-auto flex gap-compact">
           <Link to={`/courses/${course.slug}`} className="btn btn-primary btn-sm flex-1 justify-center">
             {CTA[status]}
           </Link>
@@ -98,7 +99,7 @@ export function MyCourses() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="flex items-baseline justify-between gap-4 mb-7 flex-wrap">
+        <div className="flex items-baseline justify-between gap-default mb-15 flex-wrap">
           <h1 className="page-title">Mes cours</h1>
           <Link to="/courses" className="btn btn-secondary btn-sm">
             Parcourir le catalogue
@@ -108,12 +109,12 @@ export function MyCourses() {
         {mine.isPending ? (
           <LoadingState />
         ) : mine.isError ? (
-          <LoadError error={mine.error} onRetry={() => mine.refetch()} />
+          <LoadError icon={brandIcon('page.error')} error={mine.error} onRetry={() => mine.refetch()} />
         ) : courses.length === 0 ? (
-          <div className="text-center py-20 px-6">
-            <div className="text-[3.5rem] mb-4">📚</div>
-            <h2 className="text-[1.2rem] mb-2">Vous n'êtes inscrit à aucun cours</h2>
-            <p className="text-ink-soft text-[.9rem] mb-5">
+          <div className="text-center py-42.5 px-12.75">
+            <div className="text-(length:--text-jumbo) mb-default">{brandIcon('books')}</div>
+            <h2 className="text-(length:--text-title) mb-compact">Vous n'êtes inscrit à aucun cours</h2>
+            <p className="text-ink-muted text-(length:--text-lede) mb-10.5">
               Commencez par parcourir le catalogue et inscrivez-vous à vos premiers cours.
             </p>
             <Link to="/courses" className="btn btn-primary">
@@ -122,7 +123,7 @@ export function MyCourses() {
           </div>
         ) : (
           <div>
-            <div className="flex gap-4 flex-wrap mb-7">
+            <div className="flex gap-default flex-wrap mb-15">
               <div className="stat-card">
                 <span className="stat-val">{courses.length}</span>
                 <span className="stat-label">cours inscrits</span>
@@ -141,14 +142,14 @@ export function MyCourses() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 mb-5 flex-wrap">
-              <div className="relative flex-1 min-w-[180px] sm:min-w-0">
-                <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <div className="flex items-center gap-6.5 mb-10.5 flex-wrap">
+              <div className="relative flex-1 min-w-89.75 sm:min-w-0">
+                <svg className="size-7.5 absolute left-6.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
                 </svg>
                 <input
-                  className="input pl-9"
+                  className="input pl-19"
                   type="search"
                   placeholder="Filtrer mes cours…"
                   aria-label="Filtrer mes cours"
@@ -167,16 +168,16 @@ export function MyCourses() {
                 <option value="completed">Terminés</option>
                 <option value="not-started">Non commencés</option>
               </select>
-              <span className="text-[.875rem] text-ink-soft whitespace-nowrap">{visible.length} cours</span>
+              <span className="text-(length:--text-body) text-ink-muted whitespace-nowrap">{visible.length} cours</span>
             </div>
 
             {visible.length === 0 ? (
-              <div className="text-center py-10 text-ink-soft">
-                <div className="text-[2rem] mb-2.5">🔍</div>
+              <div className="text-center py-21.25 text-ink-muted">
+                <div className="text-(length:--text-display) mb-5.25">{brandIcon('search')}</div>
                 <p>Aucun cours ne correspond à votre recherche.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-9">
                 {visible.map((course) => (
                   <MyCourseCard key={course.slug} course={course} />
                 ))}

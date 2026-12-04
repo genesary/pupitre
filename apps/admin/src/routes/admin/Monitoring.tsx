@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { adminCourses, adminLeaderboard } from '@pupitre/core/lib/api';
 import { AdminStatCards } from '@/components/admin/AdminStatCards';
 import { ScoreLeaderboardRows } from '@/components/admin/ScoreLeaderboard';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/monitoring, markup of pupitre's
 // admin/monitoring/index.astro. Its « Recalculer la progression » button is not
@@ -21,18 +22,18 @@ export function Monitoring() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Monitoring</h1>
-          <p className="text-soft text-sm mt-1">Statistiques et activité de la plateforme</p>
+          <p className="text-soft text-sm mt-2">Statistiques et activité de la plateforme</p>
         </div>
         <Link to="/admin/leaderboard" className="btn btn-secondary btn-sm">
-          🏆 Classement complet
+          {brandIcon('trophy')} Classement complet
         </Link>
       </div>
 
-      <AdminStatCards className="mb-7" />
+      <AdminStatCards className="mb-15" />
 
-      <div className="card !p-0 overflow-x-auto mb-7">
-        <div className="px-5 py-[18px] border-b border-line">
-          <h2 className="text-[1.1rem]">Aperçu des cours</h2>
+      <div className="card !p-0 overflow-x-auto mb-15">
+        <div className="px-10.5 py-9 border-b-thin border-line">
+          <h2 className="text-(length:--text-title)">Aperçu des cours</h2>
         </div>
         {courses.isPending ? (
           <div className="loading-state">
@@ -40,9 +41,9 @@ export function Monitoring() {
             <span className="text-soft text-sm">Chargement…</span>
           </div>
         ) : courses.isError ? (
-          <p className="text-bad p-5">{courses.error.message}</p>
+          <p className="text-danger p-10.5">{courses.error.message}</p>
         ) : list.length === 0 ? (
-          <p className="text-soft text-sm p-5">Aucun cours.</p>
+          <p className="text-soft text-sm p-10.5">Aucun cours.</p>
         ) : (
           <table className="admin-table">
             <thead>
@@ -77,10 +78,10 @@ export function Monitoring() {
       </div>
 
       <div className="card !p-0 overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-[18px] border-b border-line">
-          <h2 className="text-[1.1rem]">Top 10 — Classement</h2>
-          <Link to="/admin/leaderboard" className="text-blue text-sm">
-            Voir tout →
+        <div className="flex items-center justify-between px-10.5 py-9 border-b-thin border-line">
+          <h2 className="text-(length:--text-title)">Top 10 — Classement</h2>
+          <Link to="/admin/leaderboard" className="text-info text-sm">
+            Voir tout {brandIcon('arrow-right')}
           </Link>
         </div>
         {board.isPending ? (
@@ -89,9 +90,9 @@ export function Monitoring() {
             <span className="text-soft text-sm">Chargement…</span>
           </div>
         ) : board.isError ? (
-          <p className="text-bad p-6">{board.error.message}</p>
+          <p className="text-danger p-12.75">{board.error.message}</p>
         ) : top.length === 0 ? (
-          <p className="text-soft text-sm p-6">Aucune donnée.</p>
+          <p className="text-soft text-sm p-12.75">Aucune donnée.</p>
         ) : (
           <ScoreLeaderboardRows entries={top} />
         )}

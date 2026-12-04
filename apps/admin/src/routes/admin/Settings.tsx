@@ -13,6 +13,7 @@ import {
   type SettingSection,
   type SettingValues,
 } from '@/lib/settings';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/settings, markup of pupitre's
 // admin/settings/index.astro. Each section saves only its changed keys; the
@@ -38,7 +39,7 @@ function SecretInput({ field, value, onChange }: { field: SettingField; value: s
   const [editing, setEditing] = useState(value !== SECRET_MASK);
   if (!editing) {
     return (
-      <div className="flex gap-2 items-center">
+      <div className="flex gap-compact items-center">
         <input className="input flex-1" id={`f-${field.key}`} type="password" value={SECRET_MASK} disabled readOnly />
         <button
           type="button"
@@ -98,7 +99,7 @@ function FieldControl({ field, value, onChange }: { field: SettingField; value: 
         <SecretInput field={field} value={value} onChange={onChange} />
       ) : (
         <input
-          className={`input${field.kind === 'number' ? ' w-20 text-center' : ''}`}
+          className={`input${field.kind === 'number' ? ' w-42.5 text-center' : ''}`}
           id={`f-${field.key}`}
           type={field.kind === 'number' ? 'number' : 'text'}
           min={field.kind === 'number' ? 4 : undefined}
@@ -122,7 +123,7 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
   const dirty = Object.keys(changes).length > 0;
 
   const body = (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-default">
       {section.fields.map((field) => (
         <FieldControl
           key={`${field.key}-${revision}`}
@@ -132,10 +133,10 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
         />
       ))}
       {section.id === 'sso' && values.sso_local_login_enabled === 'false' && initial.oidc_enabled !== 'true' && (
-        <div className="warn-box">⚠️ La connexion locale est désactivée : vérifiez que la connexion OIDC est activée.</div>
+        <div className="warn-box">{brandIcon('warning')} La connexion locale est désactivée : vérifiez que la connexion OIDC est activée.</div>
       )}
       {section.id === 'oidc' && values.oidc_enabled === 'true' && !values.oidc_provider_url?.trim() && (
-        <div className="warn-box">⚠️ OIDC est activé mais aucune Provider URL n'est définie.</div>
+        <div className="warn-box">{brandIcon('warning')} OIDC est activé mais aucune Provider URL n'est définie.</div>
       )}
       {section.id === 'oidc' && (
         <div className="info-box">Les groupes OIDC sont mappés aux rôles depuis la page Groupes.</div>
@@ -161,20 +162,20 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
 
   if (section.folded) {
     return (
-      <details className="card mb-5">
+      <details className="card mb-10.5">
         <summary className="cursor-pointer">
           <h2 className="inline">{section.title}</h2>
-          <span className="text-soft text-sm ml-2">— {section.folded}</span>
+          <span className="text-soft text-sm ml-4.25">— {section.folded}</span>
         </summary>
-        <div className="mt-4">{body}</div>
+        <div className="mt-default">{body}</div>
       </details>
     );
   }
 
   return (
-    <div className="card mb-5">
+    <div className="card mb-10.5">
       <h2>{section.title}</h2>
-      {section.intro && <p className="text-soft text-sm -mt-2.5 mb-3.5">{section.intro}</p>}
+      {section.intro && <p className="text-soft text-sm -mt-5.25 mb-7.5">{section.intro}</p>}
       {body}
     </div>
   );
@@ -188,28 +189,28 @@ export function Settings() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-7">
+      <div className="flex items-center justify-between mb-15">
         <div>
           <h1 className="text-2xl">Paramètres</h1>
-          <p className="text-soft text-sm mt-1">Configuration runtime — les changements prennent effet immédiatement.</p>
+          <p className="text-soft text-sm mt-2">Configuration runtime — les changements prennent effet immédiatement.</p>
         </div>
       </div>
 
       {settings.isPending ? (
-        <div className="loading-state !py-12 !px-0">
+        <div className="loading-state !py-25.5 !px-0">
           <div className="spinner" />
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : settings.isError ? (
-        <p className="text-bad p-6">{settings.error.message}</p>
+        <p className="text-danger p-12.75">{settings.error.message}</p>
       ) : (
-        <div className="max-w-[680px]">
+        <div className="max-w-340">
           {warnings.length > 0 && (
-            <div className="warn-box mb-5" role="alert">
-              <p className="font-semibold mb-2">⚠️ Réglages à corriger pour une connexion par Keycloak uniquement :</p>
-              <ul className="flex flex-col gap-2">
+            <div className="warn-box mb-10.5" role="alert">
+              <p className="font-semibold mb-compact">{brandIcon('warning')} Réglages à corriger pour une connexion par Keycloak uniquement :</p>
+              <ul className="flex flex-col gap-compact">
                 {warnings.map((warning) => (
-                  <li key={warning.key} className="flex items-center justify-between gap-3">
+                  <li key={warning.key} className="flex items-center justify-between gap-6.5">
                     <span>{warning.message}</span>
                     <button
                       className="btn btn-secondary btn-sm shrink-0"

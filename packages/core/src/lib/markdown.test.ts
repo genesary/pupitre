@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { sanitizeHtml } from '@pupitre/ui/lib/security';
+import { sanitizeHtml } from '../lib/security';
 
 import { applyPatterns, processAdmonitions, renderInline, renderMarkdown } from './markdown';
 

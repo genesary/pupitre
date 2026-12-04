@@ -1,24 +1,24 @@
 /* Ported unchanged from genesary/pupitre frontend/src/styles/compat.css (commit 3cdf7b2):
    the pupitre design is kept as is. */
-/* ── CSS compat aliases (old var(--blue) → var(--color-blue)) ───────── */
+/* ── CSS compat aliases (old var(--blue) → var(--color-blue)), now on the colour roles ── */
 :root {
-  --blue: var(--color-blue);
-  --blue-deep: var(--color-blue-deep);
-  --blue-soft: var(--color-blue-soft);
-  --orange: var(--color-orange);
-  --orange-soft: var(--color-orange-soft);
-  --good: var(--color-good);
-  --good-soft: var(--color-good-soft);
-  --bad: var(--color-bad);
-  --bad-soft: var(--color-bad-soft);
+  --blue: var(--color-info);
+  --blue-deep: var(--color-info-ink);
+  --blue-soft: var(--color-info-soft);
+  --orange: var(--color-warning);
+  --orange-soft: var(--color-warning-soft);
+  --good: var(--color-success);
+  --good-soft: var(--color-success-soft);
+  --bad: var(--color-danger);
+  --bad-soft: var(--color-danger-soft);
   --purple: var(--color-purple);
   --purple-soft: var(--color-purple-soft);
   --ink: var(--color-ink);
-  --ink-soft: var(--color-ink-soft);
+  --ink-soft: var(--color-ink-muted);
   --line: var(--color-line);
-  --fill: var(--color-fill);
-  --paper: var(--color-paper);
-  --page: var(--color-page);
+  --fill: var(--color-surface-inset);
+  --paper: var(--color-surface-card);
+  --page: var(--color-surface-page);
 }
 
 /* ── Animations ─────────────────────────────────────────────────────── */
@@ -35,7 +35,7 @@
 
 /* ── Toast container (fixed) ──────────────────────────────────────────*/
 #toast-container {
-  @apply fixed bottom-6 right-6 z-[9999] flex flex-col gap-2 pointer-events-none;
+  @apply fixed bottom-12.75 right-12.75 z-toast flex flex-col gap-compact pointer-events-none;
 }
 
 /* ── Manager link always visible once JS activates it (all screen sizes) ── */

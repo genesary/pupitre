@@ -6,7 +6,8 @@ import { clearFlow, recallFlow } from '@/lib/oidc-flow';
 import { landingPath } from '@pupitre/core/lib/auth-paths';
 import { useSiteNavigate } from '@pupitre/core/lib/site';
 import { openSession } from '@pupitre/core/lib/session';
-import { safeRedirect } from '@pupitre/ui/lib/security';
+import { safeRedirect } from '@pupitre/core/lib/security';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /auth/callback — Keycloak comes back here. The route must not
 // change: it is the redirect URI registered in Keycloak.
@@ -66,22 +67,22 @@ export function AuthCallback() {
 
   // Markup of pupitre's pages/auth/callback.astro.
   return (
-    <div className="min-h-screen bg-page flex items-center justify-center p-6">
-      <div className="card w-full max-w-[380px] text-center px-10 py-12">
+    <div className="min-h-screen bg-surface-page flex items-center justify-center p-12.75">
+      <div className="card w-full max-w-190.25 text-center px-21.25 py-25.5">
         {error ? (
           <div>
-            <div className="text-[2.5rem] mb-4">✕</div>
-            <h2 className="text-bad mb-2">Connexion échouée</h2>
-            <p className="text-ink-soft text-[.875rem] mb-6">{error}</p>
+            <div className="text-(length:--text-hero) mb-default">{brandIcon('close')}</div>
+            <h2 className="text-danger mb-compact">Connexion échouée</h2>
+            <p className="text-ink-muted text-(length:--text-body) mb-12.75">{error}</p>
             <Link to="/login" className="btn btn-primary">
               Retour à la connexion
             </Link>
           </div>
         ) : (
           <div>
-            <div className="spinner w-12 h-12 border-[3px] mx-auto mb-5" />
-            <h2 className="mb-2">Finalisation de la connexion…</h2>
-            <p className="text-ink-soft text-[.875rem]">
+            <div className="spinner w-25.5 h-25.5 border-thick mx-auto mb-10.5" />
+            <h2 className="mb-compact">Finalisation de la connexion…</h2>
+            <p className="text-ink-muted text-(length:--text-body)">
               Veuillez patienter pendant la vérification de votre identité.
             </p>
           </div>

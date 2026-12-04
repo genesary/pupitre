@@ -7,12 +7,13 @@ import type { Course } from '@pupitre/core/lib/api-types';
 import { DIFFICULTY_BADGES } from '@pupitre/core/lib/course-meta';
 import { metaOf, saveDefinition, toYaml, withMeta, type CourseMeta } from '@/lib/course-definition';
 import { saveBlob } from '@/lib/save-blob';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
 import { CourseForm } from '@/components/admin/courses/CourseForm';
 import { EnrollmentsTab } from '@/components/admin/courses/EnrollmentsTab';
 import { ImportDialog } from '@/components/admin/courses/ImportDialog';
 import { ModulesTab } from '@/components/admin/courses/ModulesTab';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/courses, markup of pupitre's
 // admin/courses/index.astro. A course is edited through its whole definition,
@@ -108,20 +109,20 @@ function CourseItem({
           <div className="course-title">{course.title}</div>
           <div className="course-meta">
             <span className="course-slug">{course.slug}</span>
-            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-[.7rem]`}>{course.difficulty}</span>}
-            {course.category && <span className="badge badge-blue text-[.7rem]">{course.category}</span>}
-            <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-[.7rem]`}>{course.isPublic ? 'Public' : 'Privé'}</span>
-            <span className="text-soft text-[.72rem]">
+            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-(length:--text-caption)`}>{course.difficulty}</span>}
+            {course.category && <span className="badge badge-blue text-(length:--text-caption)">{course.category}</span>}
+            <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-(length:--text-caption)`}>{course.isPublic ? 'Public' : 'Privé'}</span>
+            <span className="text-soft text-(length:--text-caption)">
               {course.moduleCount} module{course.moduleCount > 1 ? 's' : ''}
             </span>
           </div>
         </div>
         <div className="course-actions" onClick={(event) => event.stopPropagation()}>
           <button className="link-btn violet" onClick={onDefinition}>
-            ⎈ Définition
+            {brandIcon('definition')} Définition
           </button>
           <button className="link-btn violet" title="Télécharger le cours en markdown" disabled={exportMd.isPending} onClick={() => exportMd.mutate()}>
-            ↓ MD
+            {brandIcon('down')} MD
           </button>
           <button className="link-btn gray" onClick={editing ? onEditDone : onEdit}>
             {editing ? 'Annuler' : 'Modifier'}
@@ -203,17 +204,17 @@ export function AdminCourses() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Cours</h1>
-          <p className="text-soft text-sm mt-1">{courses.isSuccess ? `${all.length} cours` : 'Chargement…'}</p>
+          <p className="text-soft text-sm mt-2">{courses.isSuccess ? `${all.length} cours` : 'Chargement…'}</p>
         </div>
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-compact flex-wrap">
           <button className="btn btn-primary btn-sm" onClick={() => setCreating(true)}>
             + Nouveau cours
           </button>
           <button className="btn btn-secondary btn-sm" onClick={() => setImporting(true)}>
-            ⬆ Importer du markdown
+            {brandIcon('upload')} Importer du markdown
           </button>
           <button className="btn btn-secondary btn-sm" disabled={cache.isPending} onClick={() => setConfirmCache(true)}>
-            🗑 Vider tout le cache
+            {brandIcon('delete')} Vider tout le cache
           </button>
         </div>
       </div>
@@ -230,9 +231,9 @@ export function AdminCourses() {
         />
       )}
 
-      <div className="mb-4">
+      <div className="mb-default">
         <input
-          className="input w-full max-w-[300px]"
+          className="input w-full max-w-149.75"
           placeholder="Rechercher un cours…"
           aria-label="Rechercher un cours"
           value={search}
@@ -246,9 +247,9 @@ export function AdminCourses() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : courses.isError ? (
-        <p className="text-bad p-6">{courses.error.message}</p>
+        <p className="text-danger p-12.75">{courses.error.message}</p>
       ) : shown.length === 0 ? (
-        <div className="card text-center p-10 text-ink-soft">{all.length ? 'Aucun cours trouvé' : 'Aucun cours.'}</div>
+        <div className="card text-center p-21.25 text-ink-muted">{all.length ? 'Aucun cours trouvé' : 'Aucun cours.'}</div>
       ) : (
         shown.map((course) => (
           <CourseItem

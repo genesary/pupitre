@@ -19,8 +19,9 @@ import {
 } from '@pupitre/core/lib/api';
 import type { AdminGroup, Role } from '@pupitre/core/lib/api-types';
 import { buildTree, subtreeIds, type TreeNode } from '@/lib/group-tree';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { Modal, ModalClose } from '@pupitre/core/components/Modal';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { Modal, ModalClose } from '@pupitre/ui/components/modal';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/groups, markup of pupitre's
 // admin/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -41,7 +42,7 @@ type Dialog =
   | { kind: 'delete'; group: Target }
   | null;
 
-const sectionTitle = 'text-[.82rem] font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
+const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-muted mb-5.25';
 
 function useRefresh() {
   const queryClient = useQueryClient();
@@ -83,18 +84,18 @@ function NameDialog({
       open
       onOpenChange={(open) => !open && onClose()}
       title={title}
-      contentClassName="card w-[380px] max-w-[95vw] p-7"
-      titleClassName={subtitle ? 'mb-1.5' : 'mb-5'}
+      contentClassName="w-190.25 max-w-modal p-15"
+      titleClassName={subtitle ? 'mb-3.25' : 'mb-10.5'}
     >
-      {subtitle && <p className="text-soft text-sm mb-5">{subtitle}</p>}
+      {subtitle && <p className="text-soft text-sm mb-10.5">{subtitle}</p>}
       <form onSubmit={submit}>
-        <div className="form-group mb-5">
+        <div className="form-group mb-10.5">
           <label className="label" htmlFor="group-name">
             {label}
           </label>
           <input id="group-name" className="input" placeholder={placeholder} value={name} onChange={(event) => setName(event.target.value)} />
         </div>
-        <div className="flex gap-2 justify-end">
+        <div className="flex gap-compact justify-end">
           <button type="button" className="btn btn-secondary" onClick={onClose}>
             Annuler
           </button>
@@ -124,13 +125,13 @@ function MoveDialog({ group, groups, onClose }: { group: Target; groups: AdminGr
     onError: (error) => toast.error(error.message || 'Erreur'),
   });
   return (
-    <Modal open onOpenChange={(open) => !open && onClose()} title="Déplacer le groupe" contentClassName="card w-[420px] max-w-[95vw] p-7" titleClassName="mb-1.5">
-      <p className="text-soft text-sm mb-5">{group.name}</p>
-      <div className="form-group mb-5">
+    <Modal open onOpenChange={(open) => !open && onClose()} title="Déplacer le groupe" contentClassName="w-209.75 max-w-modal p-15" titleClassName="mb-3.25">
+      <p className="text-soft text-sm mb-10.5">{group.name}</p>
+      <div className="form-group mb-10.5">
         <label className="label" htmlFor="move-parent">
           Nouveau parent
         </label>
-        <select id="move-parent" className="input h-auto py-[9px] px-3.5" value={parent} onChange={(event) => setParent(event.target.value)}>
+        <select id="move-parent" className="input h-auto py-4.25 px-7.5" value={parent} onChange={(event) => setParent(event.target.value)}>
           <option value="">Racine (aucun parent)</option>
           {options.map((g) => (
             <option key={g.id} value={g.id}>
@@ -140,7 +141,7 @@ function MoveDialog({ group, groups, onClose }: { group: Target; groups: AdminGr
           ))}
         </select>
       </div>
-      <div className="flex gap-2 justify-end">
+      <div className="flex gap-compact justify-end">
         <button className="btn btn-secondary" onClick={onClose}>
           Annuler
         </button>
@@ -197,46 +198,46 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Membres — ${group.name}`}
-      contentClassName="card w-[520px] max-w-[95vw] p-7 max-h-[90vh] overflow-y-auto"
+      contentClassName="w-259.75 max-w-modal p-15 max-h-sheet overflow-y-auto"
       header={(title) => (
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-default">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-[1.25rem] text-ink-soft" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted">{brandIcon('close')}</ModalClose>
         </div>
       )}
     >
-      <label className="flex items-center gap-2 mb-4 text-[.82rem] cursor-pointer text-ink-soft">
+      <label className="flex items-center gap-compact mb-default text-(length:--text-body) cursor-pointer text-ink-muted">
         <input type="checkbox" className="cursor-pointer" checked={recursive} onChange={(event) => setRecursive(event.target.checked)} />
         Inclure les membres des sous-groupes
       </label>
-      <div className="mb-5">
+      <div className="mb-10.5">
         <h4 className={sectionTitle}>Membres actuels</h4>
         {members.isPending ? (
-          <div className="loading-state py-3 px-0">
-            <div className="spinner w-5 h-5" />
+          <div className="loading-state py-6.5 px-0">
+            <div className="spinner w-10.5 h-10.5" />
           </div>
         ) : members.isError ? (
-          <p className="text-bad text-[.875rem]">{members.error.message}</p>
+          <p className="text-danger text-(length:--text-body)">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
           list.map((u) => {
             const direct = !recursive || u.directMembership !== false;
             return (
-              <div key={u.id} className="flex items-center gap-2.5 py-2 border-b border-line">
-                <div className="w-[30px] h-[30px] rounded-full bg-blue-soft flex items-center justify-center font-bold text-[.78rem] text-blue shrink-0">
+              <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
+                <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-(length:--text-label) text-info shrink-0">
                   {(u.username.trim()[0] ?? '?').toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[.875rem] font-medium">{u.username}</div>
-                  <div className="text-[.75rem] text-ink-soft">{u.email}</div>
+                  <div className="text-(length:--text-body) font-medium">{u.username}</div>
+                  <div className="text-(length:--text-label) text-ink-muted">{u.email}</div>
                 </div>
                 {recursive && (
-                  <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-[.7rem]`}>{direct ? 'Direct' : 'Hérité'}</span>
+                  <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-(length:--text-caption)`}>{direct ? 'Direct' : 'Hérité'}</span>
                 )}
                 <span className={`badge ${roleBadge(u.role)} shrink-0`}>{u.role}</span>
                 {direct && (
-                  <button className="btn btn-sm bg-bad-soft text-bad shrink-0" disabled={remove.isPending} onClick={() => remove.mutate(u.id)}>
+                  <button className="btn btn-sm bg-danger-soft text-danger shrink-0" disabled={remove.isPending} onClick={() => remove.mutate(u.id)}>
                     Retirer
                   </button>
                 )}
@@ -245,18 +246,18 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
           })
         )}
       </div>
-      <div className="border-t border-line pt-5">
+      <div className="border-t-thin border-line pt-10.5">
         <h4 className={sectionTitle}>Ajouter un membre</h4>
         <input
-          className="input mb-2"
+          className="input mb-compact"
           type="search"
           placeholder="Filtrer les utilisateurs…"
           aria-label="Filtrer les utilisateurs"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
-        <div className="flex gap-2">
-          <select className="input flex-1 h-auto py-[9px] px-3.5" aria-label="Utilisateur" value={userId} onChange={(event) => setUserId(event.target.value)}>
+        <div className="flex gap-compact">
+          <select className="input flex-1 h-auto py-4.25 px-7.5" aria-label="Utilisateur" value={userId} onChange={(event) => setUserId(event.target.value)}>
             <option value="">Choisir un utilisateur…</option>
             {candidates.map((u) => (
               <option key={u.id} value={u.id}>
@@ -293,33 +294,33 @@ function GroupRow({
   const target = { id: node.id, name: node.name };
   return (
     <>
-      <div className="flex items-center gap-3 py-4 pr-5 border-b border-line" style={{ paddingLeft: indent * 20 + 20 }}>
+      <div className="flex items-center gap-6.5 py-8.5 pr-10.5 border-b-thin border-line" style={{ paddingLeft: indent * 20 + 20 }}>
         {hasChildren ? (
           <button
-            className="bg-transparent border-0 cursor-pointer text-[.75rem] text-ink-soft px-1 py-0.5 shrink-0"
+            className="bg-transparent border-0 cursor-pointer text-(length:--text-label) text-ink-muted px-2 py-1 shrink-0"
             aria-expanded={open}
             aria-label={open ? `Replier ${node.name}` : `Déplier ${node.name}`}
             onClick={() => onToggle(node.id)}
           >
-            {open ? '▼' : '▶'}
+            {open ? brandIcon('expanded') : brandIcon('collapsed')}
           </button>
         ) : (
-          <span className="inline-block w-[22px] shrink-0" />
+          <span className="inline-block w-11.25 shrink-0" />
         )}
         <div className="flex-1 min-w-0">
-          <div className="font-medium text-[.875rem] whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
-          <div className="text-[.75rem] text-ink-soft">
+          <div className="font-medium text-(length:--text-body) whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
+          <div className="text-(length:--text-label) text-ink-muted">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {!local && (
               <>
                 {' · '}
-                <span className="badge badge-orange text-[.7rem] px-[5px] py-px">SSO · {node.source}</span>
+                <span className="badge badge-orange text-(length:--text-caption) px-2.75 py-px">SSO · {node.source}</span>
               </>
             )}
             {node.depth > 0 && (
               <>
                 {' · '}
-                <span className="badge badge-gray text-[.7rem] px-[5px] py-px">sous-groupe</span>
+                <span className="badge badge-gray text-(length:--text-caption) px-2.75 py-px">sous-groupe</span>
               </>
             )}
           </div>
@@ -338,21 +339,21 @@ function GroupRow({
               +
             </button>
             <button className="btn btn-secondary btn-sm shrink-0" title="Renommer" aria-label={`Renommer ${node.name}`} onClick={() => onOpen({ kind: 'rename', group: target })}>
-              ✎
+              {brandIcon('edit')}
             </button>
             <button className="btn btn-secondary btn-sm shrink-0" title="Déplacer" aria-label={`Déplacer ${node.name}`} onClick={() => onOpen({ kind: 'move', group: target })}>
-              ⇄
+              {brandIcon('move')}
             </button>
           </>
         )}
         <button
-          className="btn btn-sm bg-bad-soft text-bad shrink-0"
+          className="btn btn-sm bg-danger-soft text-danger shrink-0"
           title={editable ? 'Supprimer' : 'Seuls les groupes locaux peuvent être supprimés'}
           aria-label={`Supprimer ${node.name}`}
           disabled={!editable}
           onClick={() => onOpen({ kind: 'delete', group: target })}
         >
-          ✕
+          {brandIcon('close')}
         </button>
       </div>
       {open &&
@@ -395,39 +396,39 @@ function Mappings() {
 
   return (
     <div>
-      <div className="mb-[18px]">
-        <h2 className="text-[1.1rem]">Mappings de rôles</h2>
+      <div className="mb-9">
+        <h2 className="text-(length:--text-title)">Mappings de rôles</h2>
       </div>
-      <div className="card p-0 overflow-hidden mb-5">
+      <div className="card p-0 overflow-hidden mb-10.5">
         {mappings.isPending ? (
-          <div className="loading-state p-6">
+          <div className="loading-state p-12.75">
             <div className="spinner" />
           </div>
         ) : mappings.isError ? (
-          <p className="text-bad p-4">{mappings.error.message}</p>
+          <p className="text-danger p-8.5">{mappings.error.message}</p>
         ) : list.length === 0 ? (
-          <p className="text-soft text-sm p-5">Aucun mapping défini.</p>
+          <p className="text-soft text-sm p-10.5">Aucun mapping défini.</p>
         ) : (
           list.map((m) => (
-            <div key={m.groupName} className="flex items-center gap-3 py-4 px-5 border-b border-line">
-              <code className="flex-1 text-[.82rem] bg-fill py-[3px] px-[7px] rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
-              <span className="text-ink-soft shrink-0">→</span>
+            <div key={m.groupName} className="flex items-center gap-6.5 py-8.5 px-10.5 border-b-thin border-line">
+              <code className="flex-1 text-(length:--text-body) bg-surface-inset py-1.5 px-3.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
+              <span className="text-ink-muted shrink-0">{brandIcon('arrow-right')}</span>
               <span className={`badge ${roleBadge(m.platformRole)} shrink-0`}>{m.platformRole}</span>
               <button
-                className="btn btn-sm bg-bad-soft text-bad shrink-0"
+                className="btn btn-sm bg-danger-soft text-danger shrink-0"
                 aria-label={`Supprimer le mapping ${m.groupName}`}
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(m.groupName)}
               >
-                ✕
+                {brandIcon('close')}
               </button>
             </div>
           ))
         )}
       </div>
       <div className="card">
-        <h3 className="text-[.95rem] mb-3.5">Ajouter un mapping</h3>
-        <div className="stack gap-2.5">
+        <h3 className="text-(length:--text-lede) mb-7.5">Ajouter un mapping</h3>
+        <div className="stack gap-5.25">
           <div className="form-group">
             <label className="label" htmlFor="mapping-group">
               Nom du groupe SSO
@@ -438,7 +439,7 @@ function Mappings() {
             <label className="label" htmlFor="mapping-role">
               Rôle plateforme
             </label>
-            <select id="mapping-role" className="input h-auto py-[9px] px-3.5" value={role} onChange={(event) => setRole(event.target.value as Role)}>
+            <select id="mapping-role" className="input h-auto py-4.25 px-7.5" value={role} onChange={(event) => setRole(event.target.value as Role)}>
               <option value="student">Étudiant</option>
               <option value="manager">Manager de groupe</option>
               <option value="admin">Administrateur</option>
@@ -451,7 +452,7 @@ function Mappings() {
           >
             Ajouter
           </button>
-          <p className="text-soft text-[.8rem]">
+          <p className="text-soft text-(length:--text-body)">
             Le paramètre « Groupes administrateurs » (oidc_group_admins) fait foi pour le rôle admin : un utilisateur hors de ces
             groupes redevient étudiant à sa prochaine connexion.
           </p>
@@ -499,32 +500,32 @@ export function AdminGroups() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-9 flex-wrap gap-4">
+      <div className="flex items-center justify-between mb-19 flex-wrap gap-default">
         <div>
-          <h1 className="text-[1.5rem]">Groupes</h1>
-          <p className="text-soft text-sm mt-1.5">Groupes synchronisés depuis Keycloak et groupes locaux</p>
+          <h1 className="text-(length:--text-headline)">Groupes</h1>
+          <p className="text-soft text-sm mt-3.25">Groupes synchronisés depuis Keycloak et groupes locaux</p>
         </div>
         <button className="btn btn-primary" onClick={() => setDialog({ kind: 'create' })}>
           + Nouveau groupe
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-17 items-start">
         <div>
-          <div className="flex items-center justify-between mb-[18px]">
-            <h2 className="text-[1.1rem]">
-              Groupes {groups.isSuccess && <span className="badge badge-gray ml-1.5">{all.length}</span>}
+          <div className="flex items-center justify-between mb-9">
+            <h2 className="text-(length:--text-title)">
+              Groupes {groups.isSuccess && <span className="badge badge-gray ml-3.25">{all.length}</span>}
             </h2>
           </div>
           <div className="card p-0 overflow-hidden">
             {groups.isPending ? (
-              <div className="loading-state p-6">
+              <div className="loading-state p-12.75">
                 <div className="spinner" />
               </div>
             ) : groups.isError ? (
-              <p className="text-bad p-4">{groups.error.message}</p>
+              <p className="text-danger p-8.5">{groups.error.message}</p>
             ) : roots.length === 0 ? (
-              <p className="text-soft text-sm p-5">Aucun groupe.</p>
+              <p className="text-soft text-sm p-10.5">Aucun groupe.</p>
             ) : (
               roots.map((node) => (
                 <GroupRow key={node.id} node={node} indent={0} expanded={expanded} onToggle={toggle} onOpen={setDialog} />

@@ -1,10 +1,11 @@
 import type { AdminLeaderboardEntry } from '@pupitre/core/lib/api-types';
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
+import { UserAvatar } from '@pupitre/core/components/UserAvatar';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Rows of the admin score leaderboard,
 // markup of pupitre's admin/leaderboard and monitoring pages.
 
-const MEDALS = ['🥇', '🥈', '🥉'];
+const MEDALS = [brandIcon('medal.1'), brandIcon('medal.2'), brandIcon('medal.3')];
 
 export function ScoreLeaderboardRows({ entries, showEmail = false }: { entries: AdminLeaderboardEntry[]; showEmail?: boolean }) {
   return entries.map((entry, index) => (
@@ -14,9 +15,7 @@ export function ScoreLeaderboardRows({ entries, showEmail = false }: { entries: 
         <UserAvatar
           username={entry.username}
           avatarUrl={entry.avatarUrl}
-          imageClassName="w-full h-full object-cover rounded-full"
-          fallbackClassName=""
-          emojiClassName=""
+          className="data-[kind=image]:size-full data-[kind=image]:object-cover data-[kind=image]:rounded-full"
         />
       </div>
       <div className="lb-info">

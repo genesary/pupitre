@@ -1,7 +1,9 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 
 import { Layout } from '@pupitre/core/components/Layout';
-import { NotFound } from '@pupitre/core/components/NotFound';
+import { brandIcon } from '@pupitre/core/lib/branding';
+import { NotFound } from '@pupitre/ui/components/not-found';
+import { BackToCatalogue } from '@pupitre/core/components/BackToCatalogue';
 import { RequireRole } from '@pupitre/core/components/RequireAuth';
 import { AdminLayout } from '@/routes/AdminLayout';
 import { Attendance } from '@/routes/Attendance';
@@ -81,7 +83,7 @@ const routes: RouteObject[] = [
         ],
       },
 
-      { path: '*', element: <NotFound /> },
+      { path: '*', element: <NotFound icon={brandIcon('page.not-found')} action={<BackToCatalogue />} /> },
     ],
   },
 ];

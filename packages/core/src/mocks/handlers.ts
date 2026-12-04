@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
 
-import { readItem, writeItem } from '@pupitre/ui/lib/storage';
+import { readItem, writeItem } from '../lib/storage';
 
 import { findAccount } from './data';
 import { adminHandlers, publicSettings } from './admin-handlers';

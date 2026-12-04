@@ -1,18 +1,12 @@
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
 // sonner, unstyled and dressed with the pupitre toast classes (components.css:
-// .toast, .toast-success…) and icons of layouts/App.astro, bottom right, 4 s.
+// .toast, .toast-success…), bottom right, 4 s. The icons come from the caller (`icons`).
 const Toaster = (props: ToasterProps) => (
   <Sonner
     position="bottom-right"
-    offset={24}
+    offset="calc(var(--spacing) * 12.25)"
     duration={4000}
-    icons={{
-      success: <span>✓</span>,
-      info: <span>ℹ️</span>,
-      warning: <span>⚠</span>,
-      error: <span>✕</span>,
-    }}
     toastOptions={{
       unstyled: true,
       classNames: {

@@ -5,6 +5,7 @@ import { SafeHtml } from '@pupitre/ui/components/safe-html';
 import { renderInline } from '@pupitre/core/lib/markdown';
 
 import type { AnswerValue } from '@/lib/use-quiz';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Question options, cooldown banner and review of the pupitre quiz screens
 // (pages/courses/[slug]/quiz/[index].astro and the lesson's mini-quiz), same
@@ -63,17 +64,17 @@ function OrderOptions({ question, value, disabled, onChange }: OptionsProps) {
               setOver(null);
             }}
           >
-            <span className="drag-handle">⠿</span>
+            <span className="drag-handle">{brandIcon('drag')}</span>
             <span className="order-num">{idx + 1}.</span>
             <span className="order-text">
               <InlineText text={item?.text ?? id} />
             </span>
             <div className="order-btns">
               <button type="button" className="order-move-btn" aria-label="Monter" disabled={disabled || idx === 0} onClick={() => move(idx, idx - 1)}>
-                ↑
+                {brandIcon('up')}
               </button>
               <button type="button" className="order-move-btn" aria-label="Descendre" disabled={disabled || idx === order.length - 1} onClick={() => move(idx, idx + 1)}>
-                ↓
+                {brandIcon('down')}
               </button>
             </div>
           </div>
@@ -121,7 +122,7 @@ export function QuestionOptions(props: OptionsProps) {
               aria-pressed={checked}
               onClick={() => onChange(checked ? selected.filter((id) => id !== answer.id) : [...selected, answer.id])}
             >
-              <span className={`quiz-cb ${checked ? 'checked' : ''}`}>{checked && <span className="quiz-cb-check">✓</span>}</span>
+              <span className={`quiz-cb ${checked ? 'checked' : ''}`}>{checked && <span className="quiz-cb-check">{brandIcon('check')}</span>}</span>
               <InlineText text={answer.text} />
             </button>
           );
@@ -132,7 +133,7 @@ export function QuestionOptions(props: OptionsProps) {
 
   if (question.type === 'boolean') {
     return (
-      <div className="flex gap-3">
+      <div className="flex gap-6.5">
         {[
           { v: true, label: 'Vrai' },
           { v: false, label: 'Faux' },
@@ -159,7 +160,7 @@ export function CooldownBanner({ cooldown }: { cooldown?: { remaining: number; l
   if (!cooldown || (!cooldown.locked && cooldown.remaining <= 0)) return null;
   return (
     <div className="cooldown-banner">
-      {cooldown.locked ? '🔒 Question verrouillée' : `⏳ Réessayez dans ${cooldown.remaining}s`}
+      {cooldown.locked ? `${brandIcon('lock')} Question verrouillée` : `${brandIcon('wait')} Réessayez dans ${cooldown.remaining}s`}
     </div>
   );
 }
