@@ -52,7 +52,7 @@
 }
 
 .cat-grid .rail-card {
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-card);
 }
 .cat-grid .rail-card-thumb {
   height: calc(var(--spacing) * 70);
@@ -159,14 +159,14 @@
 :root:not(.dark) .cat-panel {
   padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-lg);
   background: var(--color-paper);
   box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
 }
 @media (max-width: 640px) {
   :root:not(.dark) .cat-panel {
     padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-lg);
   }
 }
 
@@ -177,7 +177,7 @@
 :root:not(.dark) .page-content {
   padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-lg);
   background: var(--color-paper);
   box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
 }
@@ -185,7 +185,7 @@
   :root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
   :root:not(.dark) .page-content {
     padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-lg);
   }
 }
 /* The profile has no outer wrapper: the panel needs its own room under the top bar. */
@@ -208,7 +208,7 @@
     width: auto;
     margin: calc(var(--spacing) * 10);
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-3xl);
+    border-radius: var(--radius-lg);
     box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
   }
   /* « Lecture focus » centres the lesson column (pupitre's mx-auto, which this margin outranks). */
@@ -220,7 +220,7 @@
     height: calc(100vh - calc(var(--spacing) * 28.25) - calc(var(--spacing) * 20.25));
     margin: calc(var(--spacing) * 10) calc(var(--spacing) * 10) calc(var(--spacing) * 10) 0;
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-lg);
     box-shadow: var(--elevation-6) color-mix(in srgb, var(--color-shadow-cool) 8%, transparent);
   }
 }

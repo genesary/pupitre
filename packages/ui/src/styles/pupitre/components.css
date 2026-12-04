@@ -80,7 +80,7 @@
     @apply flex flex-col gap-5.25 flex-1 px-6.5 pt-7.5 pb-17;
   }
   .nav-drawer-section {
-    @apply rounded-2xl overflow-hidden px-3.25 pt-2 pb-4.25 border-[1.5px] border-line-cool;
+    @apply rounded-lg overflow-hidden px-3.25 pt-2 pb-4.25 border-[1.5px] border-line-cool;
     background: color-mix(in srgb, var(--color-paper) 70%, transparent);
     backdrop-filter: blur(8px);
   }
@@ -138,11 +138,11 @@
 
   /* ── Cards ── */
   .card {
-    @apply bg-paper border border-line rounded-2xl p-card;
+    @apply bg-paper border border-line rounded-card p-card;
     box-shadow: var(--shadow-sm);
   }
   .card-sm {
-    @apply bg-paper border border-line rounded p-8.5;
+    @apply bg-paper border border-line rounded-card p-8.5;
     box-shadow: var(--shadow-sm);
   }
 
@@ -183,7 +183,7 @@
     @apply bg-bad-deep;
   }
   .btn-lg {
-    @apply px-15 py-6.5 text-base rounded-xl;
+    @apply px-15 py-6.5 text-base rounded;
   }
   .btn-sm {
     @apply px-7.5 py-3.25 text-(length:--text-body);
@@ -303,7 +303,7 @@
 
   /* ── Course card ── */
   .course-card {
-    @apply bg-paper border border-line rounded-2xl overflow-hidden flex flex-col transition-[box-shadow,transform] duration-200;
+    @apply bg-paper border border-line rounded-card overflow-hidden flex flex-col transition-[box-shadow,transform] duration-200;
     box-shadow: var(--shadow-sm);
   }
   .course-card:hover {
@@ -463,7 +463,7 @@
     @apply flex items-center justify-center px-12.75 py-25.5 bg-fill;
   }
   .login-panel {
-    @apply w-full max-w-209.75 bg-paper rounded-2xl p-21.25;
+    @apply w-full max-w-209.75 bg-paper rounded-lg p-21.25;
     box-shadow: var(--shadow-lg);
   }
   .seg-btn {
@@ -584,7 +584,7 @@
 
   /* ── Stat card (JS-rendered stats) ── */
   .stat-card {
-    @apply bg-paper/80 backdrop-blur-[8px] border-[1.5px] border-line rounded-2xl px-10.5 py-7.5 flex flex-col gap-1 min-w-0;
+    @apply bg-paper/80 backdrop-blur-[8px] border-[1.5px] border-line rounded-card px-10.5 py-7.5 flex flex-col gap-1 min-w-0;
   }
   .stat-val {
     @apply text-(length:--text-display) font-extrabold text-blue leading-none;
@@ -595,7 +595,7 @@
 
   /* ── Glass card (cards with backdrop-blur on gradient pages) ── */
   .glass-card {
-    @apply bg-paper/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-2xl overflow-hidden transition-[border-color,box-shadow] duration-150;
+    @apply bg-paper/80 backdrop-blur-[8px] border-[1.5px] border-line-cool rounded-card overflow-hidden transition-[border-color,box-shadow] duration-150;
   }
   .glass-card:hover {
     @apply border-indigo-light;
@@ -784,7 +784,7 @@
 
   /* ── Course status tags (paths page) ─────────────────────────────────── */
   .course-tag {
-    @apply inline-flex items-center gap-2 px-4.25 py-1 rounded-3xl text-(length:--text-caption) font-semibold;
+    @apply inline-flex items-center gap-2 px-4.25 py-1 rounded-lg text-(length:--text-caption) font-semibold;
   }
   .course-tag-count    { @apply text-(length:--text-caption) text-ink-soft whitespace-nowrap; }
   .path-progress-row   { @apply mt-3.25 flex items-center gap-compact; }

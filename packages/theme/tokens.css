@@ -160,16 +160,15 @@
   --spacing-page: 25.5px;
   --spacing-icon-button: 38px;
 
-  /* Border radius */
-  --radius-xs: 2px;
+  /* Border radius: four sizes (rounded-none, rounded-sm, rounded-md, rounded-lg), full, and by use.
+     rounded alone is the card radius, the one most of the interface shows. */
+  --radius-*: initial;
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius: 10px;
-  --radius-xl: 12px;
+  --radius-md: 8px;
   --radius-lg: 16px;
-  --radius-2xl: 16px;
-  --radius-3xl: 20px;
   --radius-full: 9999px;
+  --radius-card: 10px;
+  --radius: var(--radius-card);
 
   /* Shadows */
   /* Classes read them at run time (shadow-(--shadow-sm)): shadow-sm alone copies the value at

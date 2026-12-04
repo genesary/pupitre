@@ -13,7 +13,7 @@
     @apply text-sm text-ink-soft;
   }
   .mu-table-wrap {
-    @apply rounded-2xl overflow-x-auto border-[1.5px] border-line-cool bg-glass/80;
+    @apply rounded-lg overflow-x-auto border-[1.5px] border-line-cool bg-glass/80;
     backdrop-filter: blur(8px);
   }
   .mu-table {
@@ -45,7 +45,7 @@
 
   /* ── Admin settings page ────────────────────────────────────────────── */
   .toggle {
-    @apply relative shrink-0 cursor-pointer border-0 rounded-xl w-23.5 h-12.75 bg-tone-gray-300;
+    @apply relative shrink-0 cursor-pointer border-0 rounded w-23.5 h-12.75 bg-tone-gray-300;
     transition: background 0.2s;
   }
   .toggle.on {
@@ -143,7 +143,7 @@
     @apply flex items-center justify-center;
   }
   .modal-box {
-    @apply bg-paper w-full flex flex-col rounded-2xl overflow-hidden max-w-340 max-h-[85vh];
+    @apply bg-paper w-full flex flex-col rounded-lg overflow-hidden max-w-340 max-h-[85vh];
     box-shadow: var(--shadow-lg);
   }
   .modal-head {
@@ -232,7 +232,7 @@
     }
   }
   .form-card {
-    @apply bg-paper border border-line rounded-2xl p-card;
+    @apply bg-paper border border-line rounded-card p-card;
     box-shadow: var(--shadow-sm);
   }
   .form-stack {
@@ -253,7 +253,7 @@
 
   /* ── Admin courses management ────────────────────────────────────────── */
   .course-item {
-    @apply bg-paper border border-line rounded-2xl overflow-hidden mb-compact;
+    @apply bg-paper border border-line rounded-lg overflow-hidden mb-compact;
     box-shadow: var(--shadow-sm);
   }
   .course-header {
@@ -427,7 +427,7 @@
   }
 
   .draft-panel {
-    @apply bg-paper border border-line rounded-2xl p-12.75 mb-10.5;
+    @apply bg-paper border border-line rounded-lg p-12.75 mb-10.5;
     box-shadow: var(--shadow-sm);
   }
   .draft-grid {
@@ -942,10 +942,10 @@
 
   /* ── Labs page ───────────────────────────────────────────────────────── */
   .labs-status-ok {
-    @apply inline-flex items-center gap-2 font-semibold text-(length:--text-label) rounded-3xl bg-tone-emerald-100 text-tone-emerald-800 py-px px-4.75;
+    @apply inline-flex items-center gap-2 font-semibold text-(length:--text-label) rounded-lg bg-tone-emerald-100 text-tone-emerald-800 py-px px-4.75;
   }
   .labs-status-fail {
-    @apply inline-flex items-center gap-2 font-semibold text-(length:--text-label) rounded-3xl bg-tone-red-100 text-tone-red-800 py-px px-4.75;
+    @apply inline-flex items-center gap-2 font-semibold text-(length:--text-label) rounded-lg bg-tone-red-100 text-tone-red-800 py-px px-4.75;
   }
   .stat-card {
     @apply text-center py-21.25 px-12.75;
