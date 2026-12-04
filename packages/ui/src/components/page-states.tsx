@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { brandIcon } from '@pupitre/ui/lib/branding';
-import { cn } from '@pupitre/ui/lib/utils';
+import { cn } from '../lib/utils';
 
 // Loading and error states shared by the pages, with the markup of the Astro pages.
 // Each node has a data-slot for the theme; the caller's class is merged last.
@@ -17,11 +16,11 @@ export function LoadingState({ label = 'Chargement…', className }: { label?: s
 type LoadErrorProps = {
   error: Error;
   onRetry: () => void;
-  icon?: ReactNode;
+  icon: ReactNode;
   className?: string;
 };
 
-export function LoadError({ error, onRetry, icon = brandIcon('page.error'), className }: LoadErrorProps) {
+export function LoadError({ error, onRetry, icon, className }: LoadErrorProps) {
   return (
     <div data-slot="load-error" className={cn('text-center py-34 px-12.75', className)}>
       <div data-slot="load-error-icon" className="text-(length:--text-hero) mb-6.5">

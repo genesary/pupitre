@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { CourseMeta } from '@/lib/course-definition';
 import { slugError } from '@/lib/slug';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Course metadata form, used by « Nouveau cours »
 // (with the slug) and « Modifier ». Markup of pupitre's draft panel.

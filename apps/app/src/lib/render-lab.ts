@@ -1,11 +1,11 @@
-import { renderMarkdown, type PatternMap, type TocEntry } from '@pupitre/core/lib/markdown';
+import { renderMarkdown, type PatternMap, type RenderedMarkdown, type TocEntry } from '@pupitre/core/lib/markdown';
 
 // Lab markdown: `<!-- check:N -->` markers split it into sanitised segments,
 // between which the step blocks are mounted.
 
 const MARKER = /<!--\s*check:(\d+)\s*-->/g;
 
-type Segment = { html: string; step: number | null };
+type Segment = { html: RenderedMarkdown['html']; step: number | null };
 
 /** Splits the lab markdown at its step markers and renders each part. */
 export function renderLab(md: string, patterns: PatternMap, stepCount: number): { segments: Segment[]; toc: TocEntry[]; placed: Set<number> } {

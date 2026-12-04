@@ -23,7 +23,7 @@ import {
   DIFFICULTY_LABELS,
   LEVEL_ORDER,
 } from '@pupitre/core/lib/course-meta';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /courses, markup of pupitre's pages/courses/index.astro.
 

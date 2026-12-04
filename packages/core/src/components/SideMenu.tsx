@@ -5,9 +5,9 @@ import { useSession } from '../lib/session';
 import type { ReactNode } from 'react';
 
 import { CloseIcon } from '@pupitre/ui/components/icons';
-import { brandIcon, branding } from '@pupitre/ui/lib/branding';
-import { toggleTheme, useTheme } from '@pupitre/ui/lib/theme';
-import { cn } from '@pupitre/ui/lib/utils';
+import { brandIcon, branding } from '../lib/branding';
+import { toggleTheme, useTheme } from '../lib/theme';
+import { cn } from '../lib/utils';
 
 import { SIDE_MENU } from '../lib/navigation';
 import { SiteNavLink } from './SiteLink';

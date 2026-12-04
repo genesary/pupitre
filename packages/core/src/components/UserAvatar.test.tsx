@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { UserAvatar } from './user-avatar';
+import { UserAvatar } from './UserAvatar';
 
 // Audit finding C4: avatarUrl is free text on the server.
 describe('UserAvatar', () => {

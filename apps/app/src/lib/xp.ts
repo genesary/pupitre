@@ -1,4 +1,4 @@
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // XP levels of user-service/internal/handlers/xp.go, duplicated as the Astro
 // my-xp.astro page did: they must stay identical to the backend.

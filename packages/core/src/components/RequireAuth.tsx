@@ -2,7 +2,10 @@ import type { ReactNode } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
 import type { Role } from '../lib/api-types';
-import { AccessDenied } from './AccessDenied';
+import { AccessDenied } from '@pupitre/ui/components/access-denied';
+
+import { brandIcon } from '../lib/branding';
+import { BackToCatalogue } from './BackToCatalogue';
 import { SiteNavigate } from './SiteLink';
 
 import { loginPath } from '../lib/auth-paths';
@@ -23,6 +26,6 @@ export function RequireRole({ roles, children }: { roles: Role[]; children?: Rea
   const session = useSession();
   const location = useLocation();
   if (!session) return <SiteNavigate to={loginPath(location)} />;
-  if (!roles.includes(session.user.role)) return <AccessDenied />;
+  if (!roles.includes(session.user.role)) return <AccessDenied icon={brandIcon('page.access-denied')} action={<BackToCatalogue />} />;
   return children ?? <Outlet />;
 }

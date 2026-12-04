@@ -13,9 +13,9 @@ import {
   managerUsers,
 } from '@pupitre/core/lib/api';
 import { buildTree, type GroupNode as Node } from '@/lib/group-tree';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { Modal, ModalClose } from '@pupitre/core/components/Modal';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { Modal, ModalClose } from '@pupitre/ui/components/modal';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /manager/groups, markup of pupitre's
 // manager/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -109,8 +109,8 @@ function NameModal({
       open
       onOpenChange={(open) => !open && onClose()}
       title={title}
-      contentClassName="w-190.25 max-w-modal p-15"
-      titleClassName={subtitle ? 'mb-3.25' : 'mb-10.5'}
+      contentClassName="w-190.25 max-w-modal"
+      titleClassName={subtitle ? 'mb-compact' : 'mb-(--spacing-card)'}
     >
       {subtitle && <p className="text-soft text-sm mb-10.5">{subtitle}</p>}
       <form onSubmit={submit}>
@@ -179,11 +179,11 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Membres — ${group.name}`}
-      contentClassName="w-270 max-w-modal p-15 max-h-sheet overflow-y-auto"
+      contentClassName="w-modal-wide max-w-[95vw] max-h-[90vh] overflow-y-auto"
       header={(title) => (
-        <div className="flex items-center justify-between mb-10.5">
+        <div className="flex items-center justify-between mb-(--spacing-card)">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted">{brandIcon('close')}</ModalClose>
         </div>
       )}
     >

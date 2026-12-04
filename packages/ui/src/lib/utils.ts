@@ -10,7 +10,7 @@ export const THEME_TOKENS = {
   spacing: ['compact', 'default', 'card', 'page', 'icon-button', 'topbar'],
   radius: ['sm', 'md', 'lg', 'full', 'card'],
   shadow: ['sm', 'md', 'lg', 'focus', 'card', 'hover', 'success', 'reward', 'accent', 'drawer', 'float'],
-  container: ['sidebar', 'modal', 'auth'],
+  container: ['sidebar', 'modal', 'modal-wide', 'auth'],
   borderWidth: ['thin', 'thick'],
   height: ['view'],
   minHeight: ['view'],

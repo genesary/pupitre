@@ -5,8 +5,8 @@ import { Link } from 'react-router';
 import { myCourses } from '@pupitre/core/lib/api';
 import type { MyCourse } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /my-courses, markup of pupitre's my-courses.astro.
 
@@ -109,7 +109,7 @@ export function MyCourses() {
         {mine.isPending ? (
           <LoadingState />
         ) : mine.isError ? (
-          <LoadError error={mine.error} onRetry={() => mine.refetch()} />
+          <LoadError icon={brandIcon('page.error')} error={mine.error} onRetry={() => mine.refetch()} />
         ) : courses.length === 0 ? (
           <div className="text-center py-42.5 px-12.75">
             <div className="text-(length:--text-jumbo) mb-default">{brandIcon('books')}</div>

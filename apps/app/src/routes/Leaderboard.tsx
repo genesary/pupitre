@@ -3,9 +3,9 @@ import { Link } from 'react-router';
 
 import { leaderboard } from '@pupitre/core/lib/api';
 import type { LeaderboardEntry } from '@pupitre/core/lib/api-types';
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { UserAvatar } from '@pupitre/core/components/UserAvatar';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /leaderboard, markup of pupitre's leaderboard.astro.
 // Usernames and avatars come from other users: rendered as text or through
@@ -93,7 +93,7 @@ export function Leaderboard() {
         {board.isPending ? (
           <LoadingState />
         ) : board.isError ? (
-          <LoadError error={board.error} onRetry={() => board.refetch()} />
+          <LoadError icon={brandIcon('page.error')} error={board.error} onRetry={() => board.refetch()} />
         ) : entries.length === 0 ? (
           <div className="text-center py-42.5 px-12.75 text-ink-muted">
             <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('badge')}</div>

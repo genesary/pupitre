@@ -1,6 +1,6 @@
 import type { AdminLeaderboardEntry } from '@pupitre/core/lib/api-types';
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { UserAvatar } from '@pupitre/core/components/UserAvatar';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Rows of the admin score leaderboard,
 // markup of pupitre's admin/leaderboard and monitoring pages.

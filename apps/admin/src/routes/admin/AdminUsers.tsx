@@ -5,8 +5,8 @@ import { toast } from 'sonner';
 import { adminUsers, authProviders, deleteUser, updateUserAdmin } from '@pupitre/core/lib/api';
 import type { Role, ScopeUser } from '@pupitre/core/lib/api-types';
 import { useCurrentUser } from '@pupitre/core/lib/session';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { Modal } from '@pupitre/core/components/Modal';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { Modal } from '@pupitre/ui/components/modal';
 
 // /admin/users, markup of pupitre's admin/users/index.astro.
 

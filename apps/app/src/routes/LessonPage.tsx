@@ -6,18 +6,18 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { completeLesson, getCourse, getModule, listModules, listPatterns } from '@pupitre/core/lib/api';
 import type { ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
-import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
+import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
 import { hostOf, isModuleDone, moduleHref, moduleIcon } from '@/lib/module-links';
 import { InlineQuiz } from '@/components/quiz/InlineQuiz';
 import { patternCss, renderMarkdown, toPatternMap, type TocEntry } from '@pupitre/core/lib/markdown';
-import { safeUrl } from '@pupitre/ui/lib/security';
-import { readItem, writeItem } from '@pupitre/ui/lib/storage';
+import { safeUrl } from '@pupitre/core/lib/security';
+import { readItem, writeItem } from '@pupitre/core/lib/storage';
 import { takeCourseReturn } from '@/lib/course-return';
 import { usePatternStyles } from '@pupitre/core/lib/use-pattern-styles';
 
 import { LabContent } from '@/components/lab/LabContent';
 import { LessonTip } from '@/components/tour/LessonTip';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /courses/:slug/lessons/:index, markup of
 // pupitre's pages/courses/[slug]/lessons/[index].astro.
@@ -203,7 +203,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
               </div>
             </div>
           ) : rendered ? (
-            <MarkdownContent html={rendered.html} />
+            <MarkdownContent copiedIcon={brandIcon('check')} html={rendered.html} />
           ) : (
             <div className="prose">
               <p className="text-ink-muted">Aucun contenu disponible.</p>

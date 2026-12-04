@@ -19,9 +19,9 @@ import {
 } from '@pupitre/core/lib/api';
 import type { AdminGroup, Role } from '@pupitre/core/lib/api-types';
 import { buildTree, subtreeIds, type TreeNode } from '@/lib/group-tree';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { Modal, ModalClose } from '@pupitre/core/components/Modal';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { Modal, ModalClose } from '@pupitre/ui/components/modal';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/groups, markup of pupitre's
 // admin/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -202,7 +202,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
       header={(title) => (
         <div className="flex items-center justify-between mb-default">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted">{brandIcon('close')}</ModalClose>
         </div>
       )}
     >

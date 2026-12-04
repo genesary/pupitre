@@ -4,9 +4,9 @@ import { Link } from 'react-router';
 import { adminLeaderboard } from '@pupitre/core/lib/api';
 import { ADMIN_MENU } from '@pupitre/core/lib/navigation';
 import { AdminIcon } from '@pupitre/ui/components/icons';
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
+import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { AdminStatCards } from '@/components/admin/AdminStatCards';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin, markup of pupitre's admin/index.astro.
 

@@ -5,10 +5,10 @@ import { toast } from 'sonner';
 import { importCourse, importPreview, type ImportPreview, type ImportRequest } from '@pupitre/core/lib/api';
 import type { Course } from '@pupitre/core/lib/api-types';
 import { DIFFICULTY_BADGES } from '@pupitre/core/lib/course-meta';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { Modal, ModalClose } from '@pupitre/core/components/Modal';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { Modal, ModalClose } from '@pupitre/ui/components/modal';
 import { MODULE_TYPE_BADGES } from '@/lib/course-definition';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // « Importer depuis du markdown », markup of
 // pupitre's admin/courses page. The server refuses documents above 10 MB.
@@ -139,7 +139,7 @@ export function ImportDialog({ courses, onClose, onImported }: { courses: Course
       header={(title) => (
         <div className="modal-head">
           <h3>{title}</h3>
-          <ModalClose className="btn btn-ghost btn-sm" />
+          <ModalClose className="btn btn-ghost btn-sm">{brandIcon('close')}</ModalClose>
         </div>
       )}
     >

@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router';
 
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
+import { UserAvatar } from '../components/UserAvatar';
 
 import { NAV_AVATAR_CLASS } from '../lib/avatar';
 import { MOCK_ACCOUNTS } from './data';

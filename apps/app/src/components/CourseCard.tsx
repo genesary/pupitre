@@ -11,7 +11,7 @@ import {
   DIFFICULTY_LABELS,
   type CategoryColor,
 } from '@pupitre/core/lib/course-meta';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // A course card of the catalogue grid. Each part takes a class, and the thumbnail an icon,
 // with pupitre's as default.

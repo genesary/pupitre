@@ -208,6 +208,7 @@
   --max-height-sheet: 90vh;
   --container-sidebar: 230px;
   --container-modal: 95vw;
+  --container-modal-wide: 540px;
   --container-auth: 430px;
   --container-xs: 340px;
   --container-sm: 408px;
@@ -233,7 +234,7 @@
 }
 
 :root {
-  /* Icons drawn by the CSS (content:). The others are in packages/ui/src/lib/icons.ts. */
+  /* Icons drawn by the CSS (content:). The others are in packages/core/src/lib/icons.ts. */
   --icon-check: "✓";
   --icon-skill: "🎯";
 }

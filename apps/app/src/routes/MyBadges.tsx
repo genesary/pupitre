@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 
 import { listCourses, myBadges } from '@pupitre/core/lib/api';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /my-badges, markup of pupitre's my-badges.astro.
 // The possible badges are those of the courses.
@@ -44,7 +44,7 @@ export function MyBadges() {
         {pending ? (
           <LoadingState />
         ) : error ? (
-          <LoadError
+          <LoadError icon={brandIcon('page.error')}
             error={error}
             onRetry={() => {
               void mine.refetch();

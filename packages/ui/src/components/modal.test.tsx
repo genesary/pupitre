@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { Modal } from './Modal';
+import { Modal } from './modal';
 
 function renderModal(props: { overlayClassName?: string; contentClassName?: string }) {
   render(

@@ -13,7 +13,7 @@ import {
   type SettingSection,
   type SettingValues,
 } from '@/lib/settings';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/settings, markup of pupitre's
 // admin/settings/index.astro. Each section saves only its changed keys; the

@@ -1,7 +1,6 @@
 import { Dialog } from 'radix-ui';
 import type { ReactNode } from 'react';
-import { brandIcon } from '@pupitre/ui/lib/branding';
-import { cn } from '@pupitre/ui/lib/utils';
+import { cn } from '../lib/utils';
 
 // A modal: an overlay holding a card, on Radix Dialog for focus trapping, Escape and outside
 // click. Each node has a data-slot for the theme; the caller's class is merged last.
@@ -45,11 +44,11 @@ export function Modal({ open, onOpenChange, title, overlayClassName, contentClas
   );
 }
 
-/** The « ✕ » button of a modal header. */
-export function ModalClose({ className }: { className?: string }) {
+/** The close button of a modal header; `children` is its icon. */
+export function ModalClose({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <Dialog.Close data-slot="modal-close" className={className} aria-label="Fermer">
-      {brandIcon('close')}
+      {children}
     </Dialog.Close>
   );
 }

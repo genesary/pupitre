@@ -5,7 +5,7 @@ import { SafeHtml } from '@pupitre/ui/components/safe-html';
 import { renderInline } from '@pupitre/core/lib/markdown';
 
 import type { AnswerValue } from '@/lib/use-quiz';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Question options, cooldown banner and review of the pupitre quiz screens
 // (pages/courses/[slug]/quiz/[index].astro and the lesson's mini-quiz), same

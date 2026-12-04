@@ -1,7 +1,7 @@
 import type { QuestionResult, QuizQuestion } from '@pupitre/core/lib/api-types';
 
 import { InlineText } from '@/components/quiz/QuizForm';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // The « Correction » of a submitted quiz.
 

@@ -6,7 +6,7 @@ import { exportCategories, exportDownload, exportPreview, type ExportSource } fr
 import type { ExportCategory, ExportRequest } from '@pupitre/core/lib/api-types';
 import { saveBlob } from '@/lib/save-blob';
 import { useDebounced } from '@/lib/use-debounced';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/exports, markup of pupitre's
 // admin/exports/index.astro. Two sources: user-service and the lab checks of

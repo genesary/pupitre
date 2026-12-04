@@ -1,7 +1,7 @@
 import { Activity, Puzzle, Settings, type LucideIcon } from 'lucide-react';
 
 import type { AdminIconName } from '@pupitre/ui/components/icons';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '../lib/branding';
 
 // Navigation entries, with the labels,
 // emojis, icons and colours of the pupitre Astro frontend.

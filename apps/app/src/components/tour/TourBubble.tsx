@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 
 import { SPOTLIGHT_MARGIN } from './TourSpotlight';
-import { branding } from '@pupitre/ui/lib/branding';
+import { branding } from '@pupitre/core/lib/branding';
 
 // The bird of the logo and its speech bubble.
 // The bubble goes below the target, above it when there is no room, and is

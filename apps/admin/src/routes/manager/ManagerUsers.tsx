@@ -14,8 +14,9 @@ import {
   managerUsers,
 } from '@pupitre/core/lib/api';
 import type { ScopeUser } from '@pupitre/core/lib/api-types';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { Modal, ModalClose } from '@pupitre/core/components/Modal';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { Modal, ModalClose } from '@pupitre/ui/components/modal';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /manager/users, markup of pupitre's
 // manager/users/index.astro. The group filter of the Astro page never worked;
@@ -95,7 +96,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
       header={(title) => (
         <div className="mu-modal-header">
           <h3>{title}</h3>
-          <ModalClose className="mu-modal-close" />
+          <ModalClose className="mu-modal-close">{brandIcon('close')}</ModalClose>
         </div>
       )}
     >

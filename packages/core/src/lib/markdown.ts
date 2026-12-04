@@ -2,8 +2,9 @@ import { marked } from 'marked';
 
 import type { MarkdownPattern } from './api-types';
 
-import { sanitizeHtml } from '@pupitre/ui/lib/security';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { sanitizeHtml } from '../lib/security';
+import type { SanitizedHtml } from '@pupitre/ui/components/safe-html';
+import { brandIcon } from '../lib/branding';
 
 // Markdown pipeline:
 //   normalise → admonitions → patterns → marked → DOMPurify → DOM pass.
@@ -12,7 +13,7 @@ import { brandIcon } from '@pupitre/ui/lib/branding';
 // HTML, after the patterns are inserted.
 
 export type TocEntry = { id: string; text: string; level: 2 | 3 };
-export type RenderedMarkdown = { html: string; toc: TocEntry[] };
+export type RenderedMarkdown = { html: SanitizedHtml; toc: TocEntry[] };
 
 export type PatternMap = Record<string, Pick<MarkdownPattern, 'html' | 'css'>>;
 
@@ -173,11 +174,12 @@ export function renderMarkdown(md: string, options: RenderOptions = {}): Rendere
     code.parentElement?.replaceWith(div);
   });
 
-  return { html: doc.body.innerHTML, toc };
+  // The DOM pass only removed nodes and set ids, classes and text: still sanitised.
+  return { html: doc.body.innerHTML as SanitizedHtml, toc };
 }
 
 /** Inline markdown (quiz questions, answers, feedback), sanitised. */
-export function renderInline(text: string): string {
+export function renderInline(text: string): SanitizedHtml {
   return sanitizeHtml(marked.parseInline(text, { async: false }));
 }
 

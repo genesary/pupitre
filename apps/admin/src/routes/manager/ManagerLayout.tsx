@@ -3,7 +3,7 @@ import { NavLink, Outlet } from 'react-router';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
 
 import { MANAGER_MENU } from '@pupitre/core/lib/navigation';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // The manager shell of layouts/Manager.astro, same markup and classes.
 

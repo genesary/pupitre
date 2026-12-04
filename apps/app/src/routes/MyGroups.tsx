@@ -4,8 +4,8 @@ import { Link } from 'react-router';
 import { listCourses, myGroups } from '@pupitre/core/lib/api';
 import type { Course, MyGroup } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
-import { LoadError } from '@pupitre/core/components/PageStates';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { LoadError } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /my-groups, markup of pupitre's my-groups.astro.
 
@@ -71,7 +71,7 @@ export function MyGroups() {
             <div className="spinner" />
           </div>
         ) : groups.isError ? (
-          <LoadError error={groups.error} onRetry={() => groups.refetch()} />
+          <LoadError icon={brandIcon('page.error')} error={groups.error} onRetry={() => groups.refetch()} />
         ) : list.length === 0 ? (
           <div className="mg-empty-card">
             <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('people')}</div>

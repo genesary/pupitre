@@ -360,15 +360,18 @@ importers:
       '@tanstack/react-query':
         specifier: 5.104.5
         version: 5.104.5(@types/react@19.3.0)(react@19.3.1)
+      clsx:
+        specifier: 2.1.1
+        version: 2.1.1
+      dompurify:
+        specifier: 3.4.17
+        version: 3.4.17
       lucide-react:
         specifier: 1.61.0
         version: 1.61.0(@types/react@19.3.0)(react@19.3.1)
       marked:
         specifier: 18.1.1
         version: 18.1.1
-      mermaid:
-        specifier: 12.2.0
-        version: 12.2.0
       msw:
         specifier: 3.0.3
         version: 3.0.3(@types/node@26.6.5)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.5)(jiti@2.7.0))
@@ -381,6 +384,9 @@ importers:
       sonner:
         specifier: 2.0.8
         version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      tailwind-merge:
+        specifier: 3.7.0
+        version: 3.7.0
     devDependencies:
       '@testing-library/jest-dom':
         specifier: 7.0.1
@@ -441,12 +447,12 @@ importers:
       clsx:
         specifier: 2.1.1
         version: 2.1.1
-      dompurify:
-        specifier: 3.4.17
-        version: 3.4.17
       lucide-react:
         specifier: 1.61.0
         version: 1.61.0(@types/react@19.3.0)(react@19.3.1)
+      mermaid:
+        specifier: 12.2.0
+        version: 12.2.0
       radix-ui:
         specifier: 1.8.1
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

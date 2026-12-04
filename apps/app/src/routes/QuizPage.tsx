@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { getCourse, getModule, listModules, submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
-import { brandIcon, branding } from '@pupitre/ui/lib/branding';
+import { brandIcon, branding } from '@pupitre/core/lib/branding';
 import { hostOf, moduleHref } from '@/lib/module-links';
 
 import { antiCopy } from '@/lib/anti-copy';

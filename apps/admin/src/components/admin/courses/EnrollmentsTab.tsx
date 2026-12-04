@@ -12,7 +12,7 @@ import {
   searchUsers,
   unenrollGroup,
 } from '@pupitre/core/lib/api';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { useDebounced } from '@/lib/use-debounced';
 
 // Enrollments tab of a course: groups, then

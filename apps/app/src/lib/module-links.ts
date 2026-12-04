@@ -1,5 +1,5 @@
 import type { ModuleSummary } from '@pupitre/core/lib/api-types';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Module navigation rules shared by the course page, the lesson player and the
 // quiz page.

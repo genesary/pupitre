@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // An ordered list with the pupitre module-row markup (.mod-item), reordered by
 // drag and drop on the handle or with the ↑ ↓ buttons, which keyboard users

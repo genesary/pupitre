@@ -7,13 +7,13 @@ import type { Course } from '@pupitre/core/lib/api-types';
 import { DIFFICULTY_BADGES } from '@pupitre/core/lib/course-meta';
 import { metaOf, saveDefinition, toYaml, withMeta, type CourseMeta } from '@/lib/course-definition';
 import { saveBlob } from '@/lib/save-blob';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
 import { CourseForm } from '@/components/admin/courses/CourseForm';
 import { EnrollmentsTab } from '@/components/admin/courses/EnrollmentsTab';
 import { ImportDialog } from '@/components/admin/courses/ImportDialog';
 import { ModulesTab } from '@/components/admin/courses/ModulesTab';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/courses, markup of pupitre's
 // admin/courses/index.astro. A course is edited through its whole definition,

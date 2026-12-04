@@ -13,7 +13,7 @@ const baselinePath = join(root, 'scripts', 'theme-baseline.json');
 const allowed = [
   /^packages\/ui\/src\/styles\/pupitre\/tokens\.css$/,
   /^packages\/ui\/src\/styles\/themes\//,
-  /^packages\/ui\/src\/lib\/icons\.ts$/,
+  /^packages\/core\/src\/lib\/icons\.ts$/,
 ];
 // Not frontend styling: tests, mock data, generated files.
 const skipped = [/\.test\.tsx?$/, /\/test\//, /\/mocks\//, /\.d\.ts$/];
@@ -40,7 +40,7 @@ const anywhere = [
   /<svg\b[^>]*\s(?:width|height)=["'{][\d.]+(?:px)?["'}]/g,
   // A length passed to a component in pixels: offset={24}.
   /\s(?:offset|gap|padding|margin)=\{\d+\}/g,
-  // An icon or emoji: brandIcon('check') (packages/ui/src/lib/icons.ts), or var(--icon-check) in CSS.
+  // An icon or emoji: brandIcon('check') (packages/core/src/lib/icons.ts), or var(--icon-check) in CSS.
   /[ℹ←-⇿⌀-⏿─-╿■-➿⠀-⣿⬀-⯿\u{1F000}-\u{1FAFF}]/gu,
 ];
 // Checked in CSS files only: named colours and literal values of the themed properties.

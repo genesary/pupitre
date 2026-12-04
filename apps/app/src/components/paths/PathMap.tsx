@@ -4,7 +4,7 @@ import type { MyPath, ProgressStatus } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
 import { setCourseReturn } from '@/lib/course-return';
 import { MAP, nodePosition, roadPath, viewBox, wrapLabel } from '@/lib/path-map';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // The SVG progress map of a learning path,
 // drawn like pupitre's my-paths.astro.

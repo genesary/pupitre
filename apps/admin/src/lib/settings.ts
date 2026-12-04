@@ -1,4 +1,4 @@
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Platform settings: sections, fields and
 // the rules that keep a Keycloak-only platform safe.

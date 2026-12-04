@@ -6,9 +6,9 @@ import { toast } from 'sonner';
 import { getMe, myBadges, updateProfile } from '@pupitre/core/lib/api';
 import type { UserPublic } from '@pupitre/core/lib/api-types';
 import { updateUser } from '@pupitre/core/lib/session';
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { UserAvatar } from '@pupitre/core/components/UserAvatar';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /profile, markup of pupitre's profile.astro.
 // Keycloak owns the username, the e-mail and the password: only the bio and an
@@ -214,7 +214,7 @@ export function Profile() {
   if (me.isError) {
     return (
       <div className="page-content">
-        <LoadError error={me.error} onRetry={() => me.refetch()} />
+        <LoadError icon={brandIcon('page.error')} error={me.error} onRetry={() => me.refetch()} />
       </div>
     );
   }

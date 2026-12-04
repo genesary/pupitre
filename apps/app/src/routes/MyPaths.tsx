@@ -5,9 +5,9 @@ import { Link, useSearchParams } from 'react-router';
 import { myPaths } from '@pupitre/core/lib/api';
 import type { MyPath } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { PathMap } from '@/components/paths/PathMap';
-import { brandIcon, iconOf } from '@pupitre/ui/lib/branding';
+import { brandIcon, iconOf } from '@pupitre/core/lib/branding';
 
 // /my-paths, markup of pupitre's my-paths.astro:
 // the list of paths, then the detail of the one chosen. The chosen path is in
@@ -115,7 +115,7 @@ export function MyPaths() {
         {paths.isPending ? (
           <LoadingState />
         ) : paths.isError ? (
-          <LoadError error={paths.error} onRetry={() => paths.refetch()} />
+          <LoadError icon={brandIcon('page.error')} error={paths.error} onRetry={() => paths.refetch()} />
         ) : selected ? (
           <div>
             <button className="detail-back" onClick={() => setParams({})}>

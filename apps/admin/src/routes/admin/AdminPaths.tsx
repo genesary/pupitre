@@ -18,10 +18,10 @@ import {
 import type { LearningPath, PathEnrolledUser } from '@pupitre/core/lib/api-types';
 import { moveItem } from '@/lib/reorder';
 import { slugError } from '@/lib/slug';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
 import { SortableList } from '@/components/admin/SortableList';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/paths, markup of pupitre's
 // admin/paths/index.astro. Definitions are read through the admin route only.

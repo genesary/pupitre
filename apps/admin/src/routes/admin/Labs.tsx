@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { labChecks } from '@pupitre/core/lib/api';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/labs, markup of pupitre's
 // admin/labs/index.astro, plus the verification column of the spec.

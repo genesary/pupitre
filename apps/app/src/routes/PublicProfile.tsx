@@ -3,9 +3,9 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { getPublicUser, userBadges } from '@pupitre/core/lib/api';
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
-import { LoadingState } from '@pupitre/core/components/PageStates';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { UserAvatar } from '@pupitre/core/components/UserAvatar';
+import { LoadingState } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /users/:id, markup of pupitre's users/[id].astro.
 

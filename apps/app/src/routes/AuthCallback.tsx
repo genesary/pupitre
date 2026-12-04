@@ -6,8 +6,8 @@ import { clearFlow, recallFlow } from '@/lib/oidc-flow';
 import { landingPath } from '@pupitre/core/lib/auth-paths';
 import { useSiteNavigate } from '@pupitre/core/lib/site';
 import { openSession } from '@pupitre/core/lib/session';
-import { safeRedirect } from '@pupitre/ui/lib/security';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { safeRedirect } from '@pupitre/core/lib/security';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /auth/callback — Keycloak comes back here. The route must not
 // change: it is the redirect URI registered in Keycloak.

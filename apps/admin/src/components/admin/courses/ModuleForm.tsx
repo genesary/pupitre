@@ -3,7 +3,8 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import type { ModuleSpec } from '@pupitre/core/lib/api';
 import { cleanModule, takesMarkdown } from '@/lib/course-definition';
 import { renderMarkdown } from '@pupitre/core/lib/markdown';
-import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
+import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // « Ajouter » / « Modifier » module form,
 // markup of pupitre's admin/courses page. The fields without a control
@@ -32,7 +33,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
   const [errors, setErrors] = useState<{ name?: string; advanced?: string }>({});
   const [preview, setPreview] = useState(false);
   const deferredContent = useDeferredValue(module.content ?? '');
-  const previewHtml = useMemo(() => (preview ? renderMarkdown(deferredContent).html : ''), [preview, deferredContent]);
+  const previewHtml = useMemo(() => (preview ? renderMarkdown(deferredContent).html : null), [preview, deferredContent]);
 
   const markdown = takesMarkdown(module.type);
   const hasGit = Boolean(module.src?.trim());
@@ -101,9 +102,9 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           </div>
           <p className="label-hint">Le contenu du module. Laissez vide pour le lire depuis un dépôt git à la place.</p>
           {hasGit && <p className="label-hint text-warning">Une source git est renseignée : elle remplacera ce contenu à l'enregistrement.</p>}
-          {preview ? (
+          {previewHtml !== null ? (
             <div className="preview-area">
-              <MarkdownContent html={previewHtml} />
+              <MarkdownContent copiedIcon={brandIcon('check')} html={previewHtml} />
             </div>
           ) : (
             <textarea

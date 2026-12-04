@@ -3,15 +3,15 @@ import { useState, type ReactNode } from 'react';
 import { NAV_AVATAR_CLASS } from '../lib/avatar';
 import { signOut } from '../lib/sign-out';
 import { useSession } from '../lib/session';
-import { Brand } from '@pupitre/ui/components/brand';
+import { Brand } from './Brand';
 import { HamburgerIcon, MoonIcon, SunIcon } from '@pupitre/ui/components/icons';
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
-import { toggleTheme, useTheme } from '@pupitre/ui/lib/theme';
-import { cn } from '@pupitre/ui/lib/utils';
+import { UserAvatar } from './UserAvatar';
+import { toggleTheme, useTheme } from '../lib/theme';
+import { cn } from '../lib/utils';
 
 import { SideMenu } from './SideMenu';
 import { SiteLink, SiteNavLink } from './SiteLink';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '../lib/branding';
 
 // The top bar of layouts/App.astro, same markup and classes, in both apps: its
 // links to the other app are page loads (SiteLink). Each node has a data-slot for the theme,

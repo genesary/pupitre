@@ -5,9 +5,9 @@ import { toast } from 'sonner';
 import { getCourse, markPresence, sessionParticipants } from '@pupitre/core/lib/api';
 import type { SessionParticipant } from '@pupitre/core/lib/api-types';
 import { useCurrentUser } from '@pupitre/core/lib/session';
-import { LoadError } from '@pupitre/core/components/PageStates';
+import { LoadError } from '@pupitre/ui/components/page-states';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/courses/sessions/:slug/:sessionId,
 // markup of pupitre's admin/courses/sessions/[slug]/[sessionId].astro. An admin
@@ -67,7 +67,7 @@ export function Attendance() {
         </div>
 
         {participants.isError ? (
-          <LoadError error={participants.error} onRetry={() => participants.refetch()} />
+          <LoadError icon={brandIcon('page.error')} error={participants.error} onRetry={() => participants.refetch()} />
         ) : participants.isSuccess ? (
           <>
             <div className="presence-stats">

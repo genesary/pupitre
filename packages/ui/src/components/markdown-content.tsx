@@ -1,15 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 
-import { SafeHtml } from '@pupitre/ui/components/safe-html';
-import { useTheme } from '@pupitre/ui/lib/theme';
-import { brandIcon } from '@pupitre/ui/lib/branding';
-import { cn } from '@pupitre/ui/lib/utils';
+import { cn } from '../lib/utils';
+import { SafeHtml, type SanitizedHtml } from './safe-html';
 
 // Sanitised lesson HTML plus the two enhancements of the Astro lesson page:
 // « Copier » buttons on code blocks and mermaid diagrams that follow the theme.
 // Both build DOM nodes with text only.
 
-function addCopyButtons(root: HTMLElement) {
+function addCopyButtons(root: HTMLElement, copiedIcon: string) {
   root.querySelectorAll('pre').forEach((pre) => {
     if (pre.parentElement?.classList.contains('code-wrapper')) return;
     const wrapper = document.createElement('div');
@@ -25,7 +23,7 @@ function addCopyButtons(root: HTMLElement) {
     button.addEventListener('click', () => {
       const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
       void navigator.clipboard.writeText(text).then(() => {
-        button.textContent = `${brandIcon('check')} Copié`;
+        button.textContent = `${copiedIcon} Copié`;
         button.classList.add('copied');
         setTimeout(() => {
           button.textContent = 'Copier';
@@ -50,17 +48,35 @@ async function renderMermaid(root: HTMLElement, dark: boolean) {
   await mermaid.run({ nodes, suppressErrors: true });
 }
 
-export function MarkdownContent({ html, className }: { html: string; className?: string }) {
+// The dark class of <html>, set by the app's theme: the diagrams follow it.
+function subscribeToDarkClass(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  return () => observer.disconnect();
+}
+
+function useDarkClass() {
+  return useSyncExternalStore(subscribeToDarkClass, () => document.documentElement.classList.contains('dark'));
+}
+
+type MarkdownContentProps = {
+  html: SanitizedHtml;
+  /** Shown before « Copié » once a code block is copied. */
+  copiedIcon: string;
+  className?: string;
+};
+
+export function MarkdownContent({ html, copiedIcon, className }: MarkdownContentProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const theme = useTheme();
+  const dark = useDarkClass();
 
   useEffect(() => {
-    if (ref.current) addCopyButtons(ref.current);
-  }, [html]);
+    if (ref.current) addCopyButtons(ref.current, copiedIcon);
+  }, [html, copiedIcon]);
 
   useEffect(() => {
-    if (ref.current) renderMermaid(ref.current, theme === 'dark').catch((error) => console.warn('Mermaid:', error));
-  }, [html, theme]);
+    if (ref.current) renderMermaid(ref.current, dark).catch((error) => console.warn('Mermaid:', error));
+  }, [html, dark]);
 
   return (
     <div ref={ref} data-slot="markdown-content">

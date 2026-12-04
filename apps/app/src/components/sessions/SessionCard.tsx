@@ -5,7 +5,7 @@ import { ApiError } from '@pupitre/core/lib/api-client';
 import { bookSession, cancelBooking } from '@pupitre/core/lib/api';
 import type { CourseSession } from '@pupitre/core/lib/api-types';
 import { useSession } from '@pupitre/core/lib/session';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // An in-person session of a course, with its booking button.
 

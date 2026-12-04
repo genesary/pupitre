@@ -3,14 +3,14 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 
 import { checkModule, checkStep, recordLocalCheck } from '@pupitre/core/lib/api';
 import type { CheckResult, CheckStep, ModuleDetail } from '@pupitre/core/lib/api-types';
-import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
+import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
 import { checkErrorMessage } from '@/lib/check-error';
 import { isTauri, resolveCheck } from '@/lib/local-check';
 import type { PatternMap, TocEntry } from '@pupitre/core/lib/markdown';
-import { safeExternalUrl } from '@pupitre/ui/lib/security';
+import { safeExternalUrl } from '@pupitre/core/lib/security';
 
 import { renderLab } from '@/lib/render-lab';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Lab modules, markup of the lab part of pupitre's
 // lesson page. `<!-- check:N -->` markers place the step blocks, which are
@@ -155,7 +155,7 @@ export function LabContent({ slug, module, patterns, onTocChange, onCompleted }:
       )}
       {lab.segments.map((segment, i) => (
         <Fragment key={i}>
-          <MarkdownContent html={segment.html} />
+          <MarkdownContent copiedIcon={brandIcon('check')} html={segment.html} />
           {segment.step !== null && stepBlock(segment.step)}
         </Fragment>
       ))}

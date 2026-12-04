@@ -1,6 +1,6 @@
 import type { Course } from '@pupitre/core/lib/api-types';
 import { DIFFICULTY_LABELS, LEVEL_ORDER } from '@pupitre/core/lib/course-meta';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // The difficulty range slider of the catalogue: levels 1 to 3, in LEVEL_ORDER.
 

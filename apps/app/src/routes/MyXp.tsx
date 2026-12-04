@@ -4,8 +4,8 @@ import { Link } from 'react-router';
 import { listCourses, myCourses, myXp } from '@pupitre/core/lib/api';
 import { COURSE_XP } from '@pupitre/core/lib/course-meta';
 import { XP_LEVELS, XP_SOURCE_ICONS, XP_SOURCE_LABELS, xpProgress } from '@/lib/xp';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /my-xp, markup of pupitre's my-xp.astro.
 
@@ -40,7 +40,7 @@ export function MyXp() {
         {xp.isPending ? (
           <LoadingState />
         ) : xp.isError ? (
-          <LoadError error={xp.error} onRetry={() => xp.refetch()} />
+          <LoadError icon={brandIcon('page.error')} error={xp.error} onRetry={() => xp.refetch()} />
         ) : (
           <div>
             <div className="xp-hero">

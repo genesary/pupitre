@@ -1,6 +1,7 @@
 import { toast } from 'sonner';
 
-import { Modal, ModalClose } from '@pupitre/core/components/Modal';
+import { Modal, ModalClose } from '@pupitre/ui/components/modal';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Read-only « Définition » dialog with « Copier »,
 // markup of the Astro admin pages' modal-box.
@@ -16,7 +17,7 @@ export function DefinitionModal({ title, text, onClose }: { title: string; text:
       header={(heading) => (
         <div className="modal-head">
           <h3>{heading}</h3>
-          <ModalClose className="btn btn-ghost btn-sm" />
+          <ModalClose className="btn btn-ghost btn-sm">{brandIcon('close')}</ModalClose>
         </div>
       )}
     >

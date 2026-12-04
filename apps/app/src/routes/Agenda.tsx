@@ -20,7 +20,7 @@ import {
 } from '@pupitre/ui/components/ui/alert-dialog';
 import { SessionDialog, type SessionEdit } from '@/components/agenda/SessionDialog';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /agenda, markup of pupitre's agenda.astro:
 // a monthly calendar of the in-person sessions and a side panel to book them.

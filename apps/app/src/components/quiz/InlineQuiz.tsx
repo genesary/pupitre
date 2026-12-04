@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, InlineQuiz as InlineQuizData } from '@pupitre/core/lib/api-types';
-import { brandIcon, branding } from '@pupitre/ui/lib/branding';
+import { brandIcon, branding } from '@pupitre/core/lib/branding';
 
 import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';

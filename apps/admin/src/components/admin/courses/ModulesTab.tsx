@@ -5,10 +5,10 @@ import { toast } from 'sonner';
 import { clearCourseCache, clearModuleCache, type CourseDefinition, type ModuleSpec } from '@pupitre/core/lib/api';
 import { MODULE_TYPE_BADGES, removeModule, saveDefinition, setModule, type DefinitionChangedError } from '@/lib/course-definition';
 import { moveItem } from '@/lib/reorder';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { ModuleForm } from '@/components/admin/courses/ModuleForm';
 import { SortableList } from '@/components/admin/SortableList';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Modules tab of a course. The list is the
 // definition's modules, hidden ones and git sources included; every change goes

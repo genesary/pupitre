@@ -6,8 +6,8 @@ import { rememberFlow } from '@/lib/oidc-flow';
 import { landingPath } from '@pupitre/core/lib/auth-paths';
 import { SiteNavigate } from '@pupitre/core/components/SiteLink';
 import { useSession } from '@pupitre/core/lib/session';
-import { safeExternalUrl, safeRedirect } from '@pupitre/ui/lib/security';
-import { branding } from '@pupitre/ui/lib/branding';
+import { safeExternalUrl, safeRedirect } from '@pupitre/core/lib/security';
+import { branding } from '@pupitre/core/lib/branding';
 
 // /login, with the card of pupitre's pages/login.astro. Keycloak
 // is the only sign-in method: the e-mail, LDAP and registration parts are gone.

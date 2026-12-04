@@ -1,7 +1,7 @@
 // Course presentation rules of the pupitre Astro frontend (pages/courses/index.astro,
 // pages/courses/[slug]/index.astro), shared by every screen that shows a course.
 
-import { brandIcon, type IconName, iconOf, isBranded } from '@pupitre/ui/lib/branding';
+import { brandIcon, type IconName, iconOf, isBranded } from '../lib/branding';
 
 type CourseLike = { category?: string; skills?: string[] };
 

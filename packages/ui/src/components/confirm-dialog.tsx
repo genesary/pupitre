@@ -7,7 +7,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@pupitre/ui/components/ui/alert-dialog';
+} from './ui/alert-dialog';
 
 // Confirmation before a destructive action, in place of the Astro pages' confirm().
 // The alert dialog's nodes carry their data-slot; the content and title take a class, merged last.

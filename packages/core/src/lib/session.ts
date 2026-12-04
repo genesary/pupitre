@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 import type { AuthResponse, UserPublic } from './api-types';
-import { readItem, removeItem, writeItem } from '@pupitre/ui/lib/storage';
+import { readItem, removeItem, writeItem } from '../lib/storage';
 
 // The session. This module is the
 // only code that knows where the token lives: moving to an HttpOnly cookie later

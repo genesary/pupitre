@@ -6,10 +6,10 @@ import { createPattern, deletePattern, listPatterns, updatePattern, type Pattern
 import type { MarkdownPattern } from '@pupitre/core/lib/api-types';
 import { renderMarkdown } from '@pupitre/core/lib/markdown';
 import { usePatternStyles } from '@pupitre/core/lib/use-pattern-styles';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /admin/patterns, markup of pupitre's
 // admin/patterns/index.astro. The preview uses the lesson pipeline (sanitized
@@ -70,7 +70,7 @@ function Preview({ draft }: { draft: PatternInput }) {
       </div>
       <div className="preview-area">
         {html ? (
-          <MarkdownContent html={html} />
+          <MarkdownContent copiedIcon={brandIcon('check')} html={html} />
         ) : (
           <p className="text-soft text-sm italic">Remplissez le nom et le HTML pour prévisualiser.</p>
         )}

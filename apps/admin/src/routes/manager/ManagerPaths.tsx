@@ -4,8 +4,8 @@ import { toast } from 'sonner';
 
 import { listPaths, managerEnrollPath, managerPathEnrollments, managerUnenrollPath, managerUsers } from '@pupitre/core/lib/api';
 import type { PathEnrolledUser } from '@pupitre/core/lib/api-types';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // /manager/paths, markup of pupitre's manager/paths/index.astro.
 

@@ -1,4 +1,4 @@
-import { readItem, writeItem } from '@pupitre/ui/lib/storage';
+import { readItem, writeItem } from '@pupitre/core/lib/storage';
 
 import { TOUR_VERSION } from '@/lib/tour-steps';
 

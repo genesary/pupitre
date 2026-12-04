@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router';
 
 import type { ModuleSummary } from '@pupitre/core/lib/api-types';
 import { moduleHref, moduleIcon, skillHref } from '@/lib/module-links';
-import { brandIcon } from '@pupitre/ui/lib/branding';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Module rows of the course page.
 
