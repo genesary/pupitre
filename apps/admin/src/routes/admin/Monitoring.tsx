@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { adminCourses, adminLeaderboard } from '@pupitre/core/lib/api';
 import { AdminStatCards } from '@/components/admin/AdminStatCards';
 import { ScoreLeaderboardRows } from '@/components/admin/ScoreLeaderboard';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/monitoring, markup of pupitre's
 // admin/monitoring/index.astro. Its « Recalculer la progression » button is not
@@ -25,7 +25,7 @@ export function Monitoring() {
           <p className="text-soft text-sm mt-2">Statistiques et activité de la plateforme</p>
         </div>
         <Link to="/admin/leaderboard" className="btn btn-secondary btn-sm">
-          {brandIcon('trophy')} Classement complet
+          <BrandIcon name="trophy" /> Classement complet
         </Link>
       </div>
 
@@ -33,7 +33,7 @@ export function Monitoring() {
 
       <div className="card !p-0 overflow-x-auto mb-15">
         <div className="px-10.5 py-9 border-b-thin border-line">
-          <h2 className="text-(length:--text-title)">Aperçu des cours</h2>
+          <h2 className="text-title">Aperçu des cours</h2>
         </div>
         {courses.isPending ? (
           <div className="loading-state">
@@ -79,9 +79,9 @@ export function Monitoring() {
 
       <div className="card !p-0 overflow-hidden">
         <div className="flex items-center justify-between px-10.5 py-9 border-b-thin border-line">
-          <h2 className="text-(length:--text-title)">Top 10 — Classement</h2>
+          <h2 className="text-title">Top 10 — Classement</h2>
           <Link to="/admin/leaderboard" className="text-info text-sm">
-            Voir tout {brandIcon('arrow-right')}
+            Voir tout <BrandIcon name="arrow-right" />
           </Link>
         </div>
         {board.isPending ? (

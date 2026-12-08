@@ -21,7 +21,7 @@ import type { AdminGroup, Role } from '@pupitre/core/lib/api-types';
 import { buildTree, subtreeIds, type TreeNode } from '@/lib/group-tree';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal, ModalClose } from '@pupitre/ui/components/modal';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/groups, markup of pupitre's
 // admin/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -42,7 +42,7 @@ type Dialog =
   | { kind: 'delete'; group: Target }
   | null;
 
-const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-muted mb-5.25';
+const sectionTitle = 'text-body font-semibold uppercase tracking-[.05em] text-ink-muted mb-5.25';
 
 function useRefresh() {
   const queryClient = useQueryClient();
@@ -202,11 +202,11 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
       header={(title) => (
         <div className="flex items-center justify-between mb-default">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted">{brandIcon('close')}</ModalClose>
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-title text-ink-muted"><BrandIcon name="close" /></ModalClose>
         </div>
       )}
     >
-      <label className="flex items-center gap-compact mb-default text-(length:--text-body) cursor-pointer text-ink-muted">
+      <label className="flex items-center gap-compact mb-default text-body cursor-pointer text-ink-muted">
         <input type="checkbox" className="cursor-pointer" checked={recursive} onChange={(event) => setRecursive(event.target.checked)} />
         Inclure les membres des sous-groupes
       </label>
@@ -217,7 +217,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             <div className="spinner w-10.5 h-10.5" />
           </div>
         ) : members.isError ? (
-          <p className="text-danger text-(length:--text-body)">{members.error.message}</p>
+          <p className="text-danger text-body">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
@@ -225,15 +225,15 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             const direct = !recursive || u.directMembership !== false;
             return (
               <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
-                <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-(length:--text-label) text-info shrink-0">
+                <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-label text-info shrink-0">
                   {(u.username.trim()[0] ?? '?').toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-(length:--text-body) font-medium">{u.username}</div>
-                  <div className="text-(length:--text-label) text-ink-muted">{u.email}</div>
+                  <div className="text-body font-medium">{u.username}</div>
+                  <div className="text-label text-ink-muted">{u.email}</div>
                 </div>
                 {recursive && (
-                  <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-(length:--text-caption)`}>{direct ? 'Direct' : 'Hérité'}</span>
+                  <span className={`badge ${direct ? 'badge-blue' : 'badge-gray'} shrink-0 text-caption`}>{direct ? 'Direct' : 'Hérité'}</span>
                 )}
                 <span className={`badge ${roleBadge(u.role)} shrink-0`}>{u.role}</span>
                 {direct && (
@@ -297,30 +297,30 @@ function GroupRow({
       <div className="flex items-center gap-6.5 py-8.5 pr-10.5 border-b-thin border-line" style={{ paddingLeft: indent * 20 + 20 }}>
         {hasChildren ? (
           <button
-            className="bg-transparent border-0 cursor-pointer text-(length:--text-label) text-ink-muted px-2 py-1 shrink-0"
+            className="bg-transparent border-0 cursor-pointer text-label text-ink-muted px-2 py-1 shrink-0"
             aria-expanded={open}
             aria-label={open ? `Replier ${node.name}` : `Déplier ${node.name}`}
             onClick={() => onToggle(node.id)}
           >
-            {open ? brandIcon('expanded') : brandIcon('collapsed')}
+            <BrandIcon name={open ? 'expanded' : 'collapsed'} />
           </button>
         ) : (
           <span className="inline-block w-11.25 shrink-0" />
         )}
         <div className="flex-1 min-w-0">
-          <div className="font-medium text-(length:--text-body) whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
-          <div className="text-(length:--text-label) text-ink-muted">
+          <div className="font-medium text-body whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
+          <div className="text-label text-ink-muted">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {!local && (
               <>
                 {' · '}
-                <span className="badge badge-orange text-(length:--text-caption) px-2.75 py-px">SSO · {node.source}</span>
+                <span className="badge badge-orange text-caption px-2.75 py-px">SSO · {node.source}</span>
               </>
             )}
             {node.depth > 0 && (
               <>
                 {' · '}
-                <span className="badge badge-gray text-(length:--text-caption) px-2.75 py-px">sous-groupe</span>
+                <span className="badge badge-gray text-caption px-2.75 py-px">sous-groupe</span>
               </>
             )}
           </div>
@@ -339,10 +339,10 @@ function GroupRow({
               +
             </button>
             <button className="btn btn-secondary btn-sm shrink-0" title="Renommer" aria-label={`Renommer ${node.name}`} onClick={() => onOpen({ kind: 'rename', group: target })}>
-              {brandIcon('edit')}
+              <BrandIcon name="edit" />
             </button>
             <button className="btn btn-secondary btn-sm shrink-0" title="Déplacer" aria-label={`Déplacer ${node.name}`} onClick={() => onOpen({ kind: 'move', group: target })}>
-              {brandIcon('move')}
+              <BrandIcon name="move" />
             </button>
           </>
         )}
@@ -353,7 +353,7 @@ function GroupRow({
           disabled={!editable}
           onClick={() => onOpen({ kind: 'delete', group: target })}
         >
-          {brandIcon('close')}
+          <BrandIcon name="close" />
         </button>
       </div>
       {open &&
@@ -397,7 +397,7 @@ function Mappings() {
   return (
     <div>
       <div className="mb-9">
-        <h2 className="text-(length:--text-title)">Mappings de rôles</h2>
+        <h2 className="text-title">Mappings de rôles</h2>
       </div>
       <div className="card p-0 overflow-hidden mb-10.5">
         {mappings.isPending ? (
@@ -411,8 +411,8 @@ function Mappings() {
         ) : (
           list.map((m) => (
             <div key={m.groupName} className="flex items-center gap-6.5 py-8.5 px-10.5 border-b-thin border-line">
-              <code className="flex-1 text-(length:--text-body) bg-surface-inset py-1.5 px-3.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
-              <span className="text-ink-muted shrink-0">{brandIcon('arrow-right')}</span>
+              <code className="flex-1 text-body bg-surface-inset py-1.5 px-3.75 rounded overflow-hidden text-ellipsis whitespace-nowrap">{m.groupName}</code>
+              <span className="text-ink-muted shrink-0"><BrandIcon name="arrow-right" /></span>
               <span className={`badge ${roleBadge(m.platformRole)} shrink-0`}>{m.platformRole}</span>
               <button
                 className="btn btn-sm bg-danger-soft text-danger shrink-0"
@@ -420,14 +420,14 @@ function Mappings() {
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(m.groupName)}
               >
-                {brandIcon('close')}
+                <BrandIcon name="close" />
               </button>
             </div>
           ))
         )}
       </div>
       <div className="card">
-        <h3 className="text-(length:--text-lede) mb-7.5">Ajouter un mapping</h3>
+        <h3 className="text-lede mb-7.5">Ajouter un mapping</h3>
         <div className="stack gap-5.25">
           <div className="form-group">
             <label className="label" htmlFor="mapping-group">
@@ -452,7 +452,7 @@ function Mappings() {
           >
             Ajouter
           </button>
-          <p className="text-soft text-(length:--text-body)">
+          <p className="text-soft text-body">
             Le paramètre « Groupes administrateurs » (oidc_group_admins) fait foi pour le rôle admin : un utilisateur hors de ces
             groupes redevient étudiant à sa prochaine connexion.
           </p>
@@ -502,7 +502,7 @@ export function AdminGroups() {
     <>
       <div className="flex items-center justify-between mb-19 flex-wrap gap-default">
         <div>
-          <h1 className="text-(length:--text-headline)">Groupes</h1>
+          <h1 className="text-headline">Groupes</h1>
           <p className="text-soft text-sm mt-3.25">Groupes synchronisés depuis Keycloak et groupes locaux</p>
         </div>
         <button className="btn btn-primary" onClick={() => setDialog({ kind: 'create' })}>
@@ -513,7 +513,7 @@ export function AdminGroups() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-17 items-start">
         <div>
           <div className="flex items-center justify-between mb-9">
-            <h2 className="text-(length:--text-title)">
+            <h2 className="text-title">
               Groupes {groups.isSuccess && <span className="badge badge-gray ml-3.25">{all.length}</span>}
             </h2>
           </div>

@@ -18,6 +18,7 @@ import { usePatternStyles } from '@pupitre/core/lib/use-pattern-styles';
 import { LabContent } from '@/components/lab/LabContent';
 import { LessonTip } from '@/components/tour/LessonTip';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug/lessons/:index, markup of
 // pupitre's pages/courses/[slug]/lessons/[index].astro.
@@ -128,8 +129,9 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
       });
   }, [finish, module.slug, refreshProgress, slug]);
 
-  const nextLabel = next?.type === 'lab' ? `Passer au Lab ${brandIcon('next')}` : `Suivant ${brandIcon('next')}`;
-  const buttonLabel = next?.type === 'lab' ? `Passer au Lab ${brandIcon('next')}` : next ? `Suivant ${brandIcon('next')}` : quizPending ? `Terminer la leçon ${brandIcon('next')}` : `Terminer le cours ${brandIcon('next')}`;
+  const nextIcon = <BrandIcon name="next" />;
+  const nextLabel = next?.type === 'lab' ? <>Passer au Lab {nextIcon}</> : <>Suivant {nextIcon}</>;
+  const buttonLabel = next?.type === 'lab' ? nextLabel : next ? nextLabel : quizPending ? <>Terminer la leçon {nextIcon}</> : <>Terminer le cours {nextIcon}</>;
   const mediaUrl = safeUrl(module.content);
 
   return (
@@ -156,14 +158,14 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
               {navModules.map((m) =>
                 m.locked ? (
                   <span key={m.index} className="sidebar-link locked">
-                    <span className="sidebar-link-icon">{treeIcon(m)}</span>
+                    <span className="sidebar-link-icon"><BrandIcon glyph={treeIcon(m)} /></span>
                     <span className="sidebar-link-text">{m.name}</span>
                   </span>
                 ) : (
                   <Link key={m.index} to={moduleHref(slug, m)} className={`sidebar-link${m.index === module.index ? ' active' : ''}`}>
-                    <span className="sidebar-link-icon">{treeIcon(m)}</span>
+                    <span className="sidebar-link-icon"><BrandIcon glyph={treeIcon(m)} /></span>
                     <span className="sidebar-link-text">{m.name}</span>
-                    {(m.viewed || m.passed) && <span className="sidebar-done-check">{brandIcon('check')}</span>}
+                    {(m.viewed || m.passed) && <span className="sidebar-done-check"><BrandIcon name="check" /></span>}
                   </Link>
                 ),
               )}
@@ -173,7 +175,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
 
         <main className="lesson-center">
           <button className="lesson-mobile-open" data-tour="lesson-modules-mobile" onClick={() => setDrawerOpen(true)}>
-            {brandIcon('menu')} Modules
+            <BrandIcon name="menu" /> Modules
           </button>
           <div className="lesson-breadcrumb">
             <Link to="/courses">Catalogue</Link>
@@ -224,11 +226,11 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           <div className="lesson-nav" data-tour="lesson-nav">
             {previous ? (
               <Link to={moduleHref(slug, previous)} className="btn btn-secondary">
-                {brandIcon('previous')} Précédent
+                <BrandIcon name="previous" /> Précédent
               </Link>
             ) : (
               <Link to={`/courses/${slug}`} className="btn btn-secondary">
-                {brandIcon('previous')} Cours
+                <BrandIcon name="previous" /> Cours
               </Link>
             )}
             {isLast && quizPending && <span className="lesson-nav-hint">Validez le quiz ci-dessous pour terminer le cours.</span>}
@@ -236,7 +238,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
               // A button, not a link: the last module must always call complete,
               // which records the end of the course on the server.
               <button className="btn btn-primary" disabled={complete.isPending} onClick={() => complete.mutate()}>
-                {complete.isSuccess ? `${brandIcon('check')} Terminé` : buttonLabel}
+                {complete.isSuccess ? <><BrandIcon name="check" /> Terminé</> : buttonLabel}
               </button>
             ) : (
               <Link to={moduleHref(slug, next!)} className="btn btn-primary">
@@ -268,7 +270,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
         <div className="floating-prog-bar">
           <div className="floating-prog-fill" style={{ width: `${pct}%` }} />
         </div>
-        <span className="text-(length:--text-label) text-ink-muted">
+        <span className="text-label text-ink-muted">
           {completed}/{total}
         </span>
       </div>

@@ -5,6 +5,7 @@ import { listCourses, myCourses, mySkillModules } from '@pupitre/core/lib/api';
 import type { Course } from '@pupitre/core/lib/api-types';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /skills/:slug, markup of pupitre's skills/[slug].astro.
 
@@ -48,7 +49,7 @@ function SkillCourseCard({ course, modules, done, completed, enrolled }: CourseC
       <div className="sk-card-meta">
         {difficulty.label && <span className={`badge-diff ${difficulty.className}`}>{difficulty.label}</span>}
         {completed ? (
-          <span className="badge-status badge-done">{brandIcon('check')} Terminé</span>
+          <span className="badge-status badge-done"><BrandIcon name="check" /> Terminé</span>
         ) : enrolled ? (
           <span className="badge-status badge-ongoing">En cours</span>
         ) : null}
@@ -69,9 +70,9 @@ function SkillCourseCard({ course, modules, done, completed, enrolled }: CourseC
         </div>
       )}
       {completed ? (
-        <span className="cc-cta">Revoir {brandIcon('arrow-right')}</span>
+        <span className="cc-cta">Revoir <BrandIcon name="arrow-right" /></span>
       ) : enrolled ? (
-        <span className="cc-cta">Continuer {brandIcon('arrow-right')}</span>
+        <span className="cc-cta">Continuer <BrandIcon name="arrow-right" /></span>
       ) : null}
     </Link>
   );
@@ -117,7 +118,7 @@ export function SkillPage() {
     <div className="skill-outer">
       <div className="page-inner">
         <button onClick={() => navigate(-1)} className="skill-back">
-          {brandIcon('previous')} Retour
+          <BrandIcon name="previous" /> Retour
         </button>
         <h1 className="skill-page-title">{label}</h1>
 
@@ -150,10 +151,10 @@ export function SkillPage() {
               <div className="skill-empty">Aucun cours trouvé pour cette compétence.</div>
             ) : (
               <>
-                <div className="text-(length:--text-title) font-bold mb-2 mt-15">
+                <div className="text-title font-bold mb-2 mt-15">
                   {related.length} cours impliqué{related.length > 1 ? 's' : ''}
                 </div>
-                <div className="text-(length:--text-body) text-ink-muted mb-compact">
+                <div className="text-body text-ink-muted mb-compact">
                   Ces cours contiennent des modules qui développent la compétence « {label} »
                 </div>
                 {LEVEL_SECTIONS.map((section) => {

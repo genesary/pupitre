@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // An ordered list with the pupitre module-row markup (.mod-item), reordered by
 // drag and drop on the handle or with the ↑ ↓ buttons, which keyboard users
@@ -56,7 +56,7 @@ export function SortableList<T>({ items, keyOf, onMove, render, locked = false, 
                   setOver(null);
                 }}
               >
-                {brandIcon('drag')}
+                <BrandIcon name="drag" />
               </span>
             )}
             <span className="mod-idx">{index + 1}</span>
@@ -70,7 +70,7 @@ export function SortableList<T>({ items, keyOf, onMove, render, locked = false, 
                   disabled={index === 0}
                   onClick={() => onMove(index, index - 1)}
                 >
-                  {brandIcon('up')}
+                  <BrandIcon name="up" />
                 </button>
                 <button
                   type="button"
@@ -79,7 +79,7 @@ export function SortableList<T>({ items, keyOf, onMove, render, locked = false, 
                   disabled={index === items.length - 1}
                   onClick={() => onMove(index, index + 1)}
                 >
-                  {brandIcon('down')}
+                  <BrandIcon name="down" />
                 </button>
               </span>
             )}

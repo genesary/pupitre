@@ -153,8 +153,8 @@ A theme, and `.dark`, only redefine these variables.
 | `--color-ink` | `#2b2f36` | `#dde1ea` | Running text |
 | `--color-ink-muted` | `#69707e` | `#8b92a0` | Secondary text: metadata, hints |
 | `--color-ink-subtle` | `#7c8492` | `#7a8190` | Icons and large text only (3:1) |
-| `--color-ink-disabled` | `#a0a8b6` | `#5c6370` | Disabled controls (no contrast required) |
-| `--color-primary` | `#1466c4` | same | Primary action: buttons, slider |
+| `--color-primary` | `#1466c4` | `#1f74d6` | Primary action: buttons, slider |
+| `--color-primary-ink` | `--color-primary` | `#7db8f7` | Text in the primary colour: links |
 | `--color-on-primary` | `#ffffff` | same | Text on the primary colour |
 | `--color-surface-page` | `#fefefe` | `#16181f` | Page background |
 | `--color-surface-card` | `#ffffff` | `#1e2128` | Cards, panels |
@@ -163,11 +163,11 @@ A theme, and `.dark`, only redefine these variables.
 | `--color-surface-glass` | card at 80 % | `--color-surface-card` | Translucent cards over the background drawing; solid in dark mode |
 | `--color-surface-backdrop` | `rgb(0 0 0 / .4)` | same | Veil behind a modal |
 | `--color-line` | `#e2e6ef` | `#252830` | Borders |
-| `--color-line-strong` | `#cdd3e0` | `#343844` | Borders that must show: fields, dividers |
+| `--color-line-strong` | `#878f9e` | `#6a7181` | Borders that must show (3:1): fields, outline buttons |
 | `--color-line-subtle` | `#e8edf5` | `#1f2229` | Lines inside a card |
 | `--color-success` | `#3bb273` | same | Success: icons, bars |
 | `--color-warning` | `#ff9d18` | same | Warning |
-| `--color-danger` | `#e5534b` | same | Error, destructive action |
+| `--color-danger` | `#c4332c` | `#d63a33` | Error, destructive action |
 | `--color-info` | `#1b86f2` | same | Information |
 
 Each status has two companions:
@@ -177,9 +177,9 @@ Each status has two companions:
 
 | Status | `-ink` light | `-ink` dark |
 | --- | --- | --- |
-| success | `#1d7a4a` | `#4ade80` |
-| warning | `#9a5a00` | `#fb923c` |
-| danger | `#b93a3a` | `#f87171` |
+| success | `#186b41` | `#4ade80` |
+| warning | `#875000` | `#fb923c` |
+| danger | `#a83434` | `#f87171` |
 | info | `#1466c4` | `#7db8f7` |
 
 Components use these roles only. The rest of `tokens.css` (purple, tints, podium, categories,
@@ -194,7 +194,7 @@ roles.
 | `--text-micro` … `--text-jumbo` | Sizes by role: counters, metadata, labels, body, intro, titles, display |
 | `--font-weight-*` | normal, medium, semibold, bold, extrabold |
 | `--spacing` | The unit: `p-4` is 4 units |
-| `--spacing-compact`, `-default`, `-card`, `-page` | Gaps and paddings by use |
+| `--spacing-compact`, `-default`, `-card`, `-page` | Gaps and paddings by use, as multiples of `--spacing` |
 | `--spacing-icon-button`, `--spacing-topbar` | Icon button size, top bar height |
 | `--radius-sm`, `-md`, `-lg`, `-full` | The radius scale |
 | `--radius-card` | Cards, and `rounded` alone |

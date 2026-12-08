@@ -8,6 +8,7 @@ import { useCurrentUser } from '@pupitre/core/lib/session';
 import { LoadError } from '@pupitre/ui/components/page-states';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/courses/sessions/:slug/:sessionId,
 // markup of pupitre's admin/courses/sessions/[slug]/[sessionId].astro. An admin
@@ -53,7 +54,7 @@ export function Attendance() {
     <div className="presence-outer">
       <div className="page-inner">
         <SiteLink to="/agenda" className="presence-back">
-          {brandIcon('arrow-left')} Retour à l'agenda
+          <BrandIcon name="arrow-left" /> Retour à l'agenda
         </SiteLink>
         <div className="presence-title">
           {participants.isPending ? 'Chargement…' : session?.title ? `Session — ${session.title}` : `Session ${sessionId}`}

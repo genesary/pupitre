@@ -20,6 +20,7 @@ import { hostOf, inlineQuizzesByHost, isModuleDone, moduleHref, skillHref } from
 import { ModuleRow } from '@/components/ModuleList';
 import { SessionCard } from '@/components/sessions/SessionCard';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug, markup of
 // pupitre's pages/courses/[slug]/index.astro.
@@ -42,7 +43,7 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
 
   if (!enrolled) {
     if (!course.isPublic) {
-      return <div className="course-restricted">{brandIcon('lock')} Accès restreint — contactez un administrateur</div>;
+      return <div className="course-restricted"><BrandIcon name="lock" /> Accès restreint — contactez un administrateur</div>;
     }
     return (
       <button
@@ -83,8 +84,8 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
       </div>
       <Link to="/my-xp" className="course-xp-card no-underline cursor-pointer">
         <div className={`course-xp-row ${pct < 100 ? 'mb-2.75' : ''}`}>
-          <span>{brandIcon('xp')} XP de ce cours</span>
-          <span className="course-xp-amount">{pct === 100 ? `+${COURSE_XP} XP ${brandIcon('check')}` : `${xpEarned} / ${COURSE_XP} XP`}</span>
+          <span><BrandIcon name="xp" /> XP de ce cours</span>
+          <span className="course-xp-amount">{pct === 100 ? <>+{COURSE_XP} XP <BrandIcon name="check" /></> : `${xpEarned} / ${COURSE_XP} XP`}</span>
         </div>
         {pct < 100 && (
           <div className="course-xp-bar">
@@ -134,7 +135,7 @@ export function CourseDetail() {
     return (
       <div className="course-outer">
         <div className="not-found-state">
-          <div className="not-found-icon">{brandIcon('sad')}</div>
+          <div className="not-found-icon"><BrandIcon name="sad" /></div>
           <h2>Cours introuvable</h2>
           <Link to="/courses" className="btn btn-primary mt-default inline-flex">
             Retour au catalogue
@@ -158,7 +159,7 @@ export function CourseDetail() {
     <div className="course-outer">
       <div className="course-page">
         <aside className="course-sidebar">
-          <div className="course-thumb">{courseIcon(data, brandIcon('lesson'))}</div>
+          <div className="course-thumb"><BrandIcon glyph={courseIcon(data, brandIcon('lesson'))} /></div>
           <h1 className="course-title-head" data-tour="page-title">{data.title}</h1>
           <div className="course-tags">
             {data.difficulty && (
@@ -168,8 +169,8 @@ export function CourseDetail() {
             )}
             {data.category && <span className="badge badge-blue">{data.category}</span>}
             {(data.skills ?? []).map((skill) => (
-              <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-label) no-underline">
-                {brandIcon('skill')} {skill}
+              <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-label no-underline">
+                <BrandIcon name="skill" /> {skill}
               </Link>
             ))}
           </div>
@@ -178,15 +179,15 @@ export function CourseDetail() {
             <div>
               {earned ? (
                 <Link to="/my-badges" className="course-badge-card course-badge-earned">
-                  <span className="text-(length:--text-headline)">{data.badge.icon || brandIcon('badge')}</span>
+                  <span className="text-headline"><BrandIcon glyph={data.badge.icon || brandIcon('badge')} /></span>
                   <div>
-                    <div className="course-badge-label course-badge-label-earned">{brandIcon('check')} Badge obtenu</div>
+                    <div className="course-badge-label course-badge-label-earned"><BrandIcon name="check" /> Badge obtenu</div>
                     <div className="course-badge-name">{data.badge.name || 'Badge'}</div>
                   </div>
                 </Link>
               ) : (
                 <div className="course-badge-card course-badge-locked">
-                  <span className="text-(length:--text-headline)">{data.badge.icon || brandIcon('badge')}</span>
+                  <span className="text-headline"><BrandIcon glyph={data.badge.icon || brandIcon('badge')} /></span>
                   <div>
                     <div className="course-badge-label course-badge-label-locked">Badge à obtenir</div>
                     <div className="course-badge-name">{data.badge.name || 'Badge'}</div>
@@ -202,7 +203,7 @@ export function CourseDetail() {
 
         <div className="course-main" data-tour="course-modules">
           <div className="course-main-header">
-            <h2 className="text-(length:--text-lede) font-bold">Contenu du cours</h2>
+            <h2 className="text-lede font-bold">Contenu du cours</h2>
             <span className="text-soft text-sm">
               {listed.length > 0 ? `${listed.length} module${listed.length !== 1 ? 's' : ''}` : ''}
             </span>
@@ -210,7 +211,7 @@ export function CourseDetail() {
 
           {prereqBlocked ? (
             <div className="prereq-blocked">
-              <div className="text-(length:--text-display) mb-5.25">{brandIcon('lock')}</div>
+              <div className="text-display mb-5.25"><BrandIcon name="lock" /></div>
               <p className="font-semibold mb-2">Prérequis non satisfaits</p>
               <p className="text-soft text-sm">Terminez les cours prérequis pour accéder à ce contenu.</p>
               {(data.prerequisites ?? []).length > 0 && (
@@ -235,7 +236,7 @@ export function CourseDetail() {
             </div>
           ) : (
             <div className="modules-empty">
-              <div className="text-(length:--text-hero) mb-6.5">{brandIcon('empty')}</div>
+              <div className="text-hero mb-6.5"><BrandIcon name="empty" /></div>
               <p>{enrolled ? 'Aucun contenu disponible pour le moment.' : 'Inscrivez-vous pour accéder aux modules.'}</p>
             </div>
           )}
@@ -243,8 +244,8 @@ export function CourseDetail() {
           {hasSessions && (
             <div className="mt-17">
               <div className="sessions-section-header">
-                <span className="text-(length:--text-title)">{brandIcon('location')}</span>
-                <h2 className="text-(length:--text-lede) font-bold">Sessions en présentiel</h2>
+                <span className="text-title"><BrandIcon name="location" /></span>
+                <h2 className="text-lede font-bold">Sessions en présentiel</h2>
               </div>
               <div>
                 {data.sessions!.map((session) => (

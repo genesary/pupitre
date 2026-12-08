@@ -28,6 +28,8 @@ describe('cn', () => {
     ['z-modal z-toast', 'z-toast'],
     ['font-brand font-mono', 'font-mono'],
     ['font-brand font-bold', 'font-brand font-bold'],
+    ['duration-fast duration-[400ms]', 'duration-[400ms]'],
+    ['duration-[400ms] duration-slow', 'duration-slow'],
   ])('knows the theme tokens: %s', (...args) => {
     const expected = args.pop()!;
     expect(cn(...args)).toBe(expected);
@@ -60,6 +62,7 @@ describe('THEME_TOKENS', () => {
     ['max-height', THEME_TOKENS.maxHeight, []],
     ['z-index', THEME_TOKENS.zIndex, []],
     ['ease', THEME_TOKENS.ease, []],
+    ['transition-duration', THEME_TOKENS.duration, []],
     ['font', THEME_TOKENS.font, [...TAILWIND.font, 'weight']],
   ])('lists every --%s-* token of tokens.css', (namespace, listed, tailwind) => {
     expect(names(namespace).length).toBeGreaterThan(0);

@@ -8,7 +8,7 @@ import { DIFFICULTY_BADGES } from '@pupitre/core/lib/course-meta';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal, ModalClose } from '@pupitre/ui/components/modal';
 import { MODULE_TYPE_BADGES } from '@/lib/course-definition';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // « Importer depuis du markdown », markup of
 // pupitre's admin/courses page. The server refuses documents above 10 MB.
@@ -23,13 +23,13 @@ function PreviewResult({ preview }: { preview: ImportPreview }) {
       <p className="section-label">
         Résultat — <span className="font-mono">{preview.slug}</span>
       </p>
-      <p className="mb-compact text-(length:--text-body) flex gap-3.25 flex-wrap items-center">
+      <p className="mb-compact text-body flex gap-3.25 flex-wrap items-center">
         {hasMeta ? (
           <>
             {course.title && <strong>{course.title}</strong>}
-            {course.category && <span className="badge badge-blue text-(length:--text-caption)">{course.category}</span>}
-            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-(length:--text-caption)`}>{course.difficulty}</span>}
-            <span className={`badge ${course.public ? 'badge-green' : 'badge-gray'} text-(length:--text-caption)`}>{course.public ? 'Public' : 'Privé'}</span>
+            {course.category && <span className="badge badge-blue text-caption">{course.category}</span>}
+            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-caption`}>{course.difficulty}</span>}
+            <span className={`badge ${course.public ? 'badge-green' : 'badge-gray'} text-caption`}>{course.public ? 'Public' : 'Privé'}</span>
           </>
         ) : (
           <span className="text-soft">Aucune métadonnée de cours dans le document.</span>
@@ -43,22 +43,22 @@ function PreviewResult({ preview }: { preview: ImportPreview }) {
           <div key={`${index}-${m.slug}`} className={`import-mod${m.existing ? ' existing' : ''}`}>
             <span className="import-mod-idx">{index}</span>
             <span className="import-mod-name">{m.name}</span>
-            <span className={`badge ${MODULE_TYPE_BADGES[m.type] ?? 'badge-gray'} text-(length:--text-caption)`}>{m.type}</span>
-            {m.existing && <span className="badge badge-gray text-(length:--text-caption)">existant</span>}
-            {m.hidden && <span className="badge badge-red text-(length:--text-caption)">masqué</span>}
+            <span className={`badge ${MODULE_TYPE_BADGES[m.type] ?? 'badge-gray'} text-caption`}>{m.type}</span>
+            {m.existing && <span className="badge badge-gray text-caption">existant</span>}
+            {m.hidden && <span className="badge badge-red text-caption">masqué</span>}
             {m.src && (
-              <span className="text-(length:--text-caption) text-ink-muted font-mono">
+              <span className="text-caption text-ink-muted font-mono">
                 {m.src}
                 {m.path ? ` · ${m.path}` : ''}
               </span>
             )}
-            <span className="text-(length:--text-caption) text-ink-muted">{m.bytes ? `${m.bytes} c.` : '—'}</span>
+            <span className="text-caption text-ink-muted">{m.bytes ? `${m.bytes} c.` : '—'}</span>
           </div>
         ))
       )}
       {(preview.warnings ?? []).map((warning, index) => (
         <div key={index} className="import-warn">
-          {brandIcon('warning-sign')} {warning}
+          <BrandIcon name="warning-sign" /> {warning}
         </div>
       ))}
     </div>
@@ -139,7 +139,7 @@ export function ImportDialog({ courses, onClose, onImported }: { courses: Course
       header={(title) => (
         <div className="modal-head">
           <h3>{title}</h3>
-          <ModalClose className="btn btn-ghost btn-sm">{brandIcon('close')}</ModalClose>
+          <ModalClose className="btn btn-ghost btn-sm"><BrandIcon name="close" /></ModalClose>
         </div>
       )}
     >
@@ -225,11 +225,11 @@ export function ImportDialog({ courses, onClose, onImported }: { courses: Course
           <input
             type="file"
             accept=".md,.markdown,.txt,text/markdown,text/plain"
-            className="text-(length:--text-label)"
+            className="text-label"
             aria-label="Fichier markdown"
             onChange={(event) => readFile(event.target.files?.[0])}
           />
-          {markdown && <span className="text-soft text-(length:--text-label)">{(bytes / 1024).toFixed(1)} Ko</span>}
+          {markdown && <span className="text-soft text-label">{(bytes / 1024).toFixed(1)} Ko</span>}
         </div>
         {preview && (
           <div className="mt-default">

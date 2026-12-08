@@ -1,17 +1,21 @@
 /* Dark mode: the `dark` class on <html> switches these variables. */
 /* ── Dark mode token overrides ──────────────────────────────────────── */
 .dark {
+  color-scheme: dark;
   --color-ink: #dde1ea;
   --color-ink-muted: #8b92a0;
   --color-ink-subtle: #7a8190;
-  --color-ink-disabled: #5c6370;
   --color-surface-page: #16181f;
   --color-surface-card: #1e2128;
   --color-surface-raised: #1e2128;
   --color-surface-inset: #1a1d24;
   --color-surface-glass: var(--color-surface-card);
+  /* White stays readable on it (4.5:1), and it shows on the card (3:1). */
+  --color-primary: #1f74d6;
+  --color-primary-ink: #7db8f7;
+  --color-danger: #d63a33;
   --color-line: #252830;
-  --color-line-strong: #343844;
+  --color-line-strong: #6a7181;
   --color-line-subtle: #1f2229;
   --color-success-ink: #4ade80;
   --color-warning-ink: #fb923c;

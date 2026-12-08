@@ -23,13 +23,13 @@ type LoadErrorProps = {
 export function LoadError({ error, onRetry, icon, className }: LoadErrorProps) {
   return (
     <div data-slot="load-error" className={cn('text-center py-34 px-12.75', className)}>
-      <div data-slot="load-error-icon" className="text-(length:--text-hero) mb-6.5">
+      <div data-slot="load-error-icon" className="text-hero mb-6.5">
         {icon}
       </div>
-      <h2 data-slot="load-error-title" className="text-(length:--text-title) mb-compact">
+      <h2 data-slot="load-error-title" className="text-title mb-compact">
         Impossible de charger la page
       </h2>
-      <p data-slot="load-error-message" className="text-ink-muted text-(length:--text-body) mb-10.5">
+      <p data-slot="load-error-message" className="text-ink-muted text-body mb-10.5">
         {error.message}
       </p>
       <button data-slot="load-error-retry" className="btn btn-primary" onClick={onRetry}>

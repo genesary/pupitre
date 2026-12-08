@@ -24,7 +24,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
   const [errors, setErrors] = useState<{ slug?: string; title?: string; xp?: string }>({});
   const set = (patch: Partial<CourseMeta>) => setMeta((current) => ({ ...current, ...patch }));
   const small = lockedSlug !== null;
-  const labelClass = `label${small ? ' text-(length:--text-label)' : ''}`;
+  const labelClass = `label${small ? ' text-label' : ''}`;
 
   const submit = () => {
     const next: typeof errors = {};
@@ -40,7 +40,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
 
   return (
     <div className={small ? 'course-inline-form' : 'draft-panel'}>
-      <h3 className={small ? 'text-(length:--text-label) font-bold text-info mb-7.5' : 'mb-default'}>{title}</h3>
+      <h3 className={small ? 'text-label font-bold text-info mb-7.5' : 'mb-default'}>{title}</h3>
       <div className="draft-grid">
         <div>
           <label className={labelClass} htmlFor="c-slug">
@@ -142,17 +142,17 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap gap-x-10.5 gap-y-compact mb-default text-(length:--text-body)">
+      <div className="flex flex-wrap gap-x-10.5 gap-y-compact mb-default text-body">
         <label className="flex items-center gap-compact cursor-pointer">
           <input type="checkbox" className="w-8.5 h-8.5" checked={meta.public} onChange={(event) => set({ public: event.target.checked })} />
           <span>
-            Public <span className="text-soft text-(length:--text-body)">(visible sans inscription)</span>
+            Public <span className="text-soft text-body">(visible sans inscription)</span>
           </span>
         </label>
         <label className="flex items-center gap-compact cursor-pointer">
           <input type="checkbox" className="w-8.5 h-8.5" checked={meta.hidden} onChange={(event) => set({ hidden: event.target.checked })} />
           <span>
-            Masqué <span className="text-soft text-(length:--text-body)">(admins uniquement)</span>
+            Masqué <span className="text-soft text-body">(admins uniquement)</span>
           </span>
         </label>
         <label className="flex items-center gap-compact cursor-pointer">

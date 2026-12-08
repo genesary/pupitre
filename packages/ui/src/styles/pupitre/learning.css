@@ -18,7 +18,7 @@
     }
   }
   .cat-page-title {
-    @apply text-(length:--text-display) font-extrabold mb-10.5 bg-clip-text;
+    @apply text-display font-extrabold mb-10.5 bg-clip-text;
     background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -35,7 +35,7 @@
     box-shadow: var(--shadow-hover);
   }
   .continue-thumb {
-    @apply rounded overflow-hidden flex items-center justify-center shrink-0 text-(length:--text-hero) w-100 h-59 border border-tone-indigo-200;
+    @apply rounded overflow-hidden flex items-center justify-center shrink-0 text-hero w-100 h-59 border border-tone-indigo-200;
     background: linear-gradient(135deg, var(--color-tone-indigo-100), var(--color-tone-violet-100));
   }
   .continue-thumb img {
@@ -58,7 +58,7 @@
     background: linear-gradient(90deg, var(--color-indigo), var(--color-purple));
   }
   .continue-sub {
-    @apply text-(length:--text-body) text-ink-muted;
+    @apply text-body text-ink-muted;
   }
   .continue-btn {
     @apply self-center shrink-0 rounded text-on-primary font-semibold cursor-pointer whitespace-nowrap h-21.25 py-0 px-10.5 text-sm border-0;
@@ -69,13 +69,13 @@
     @apply opacity-[0.88];
   }
   .cat-count-label {
-    @apply text-(length:--text-body) text-ink-muted ml-auto whitespace-nowrap;
+    @apply text-body text-ink-muted ml-auto whitespace-nowrap;
   }
   .skill-filter-banner {
-    @apply flex items-center gap-compact mb-4.75 font-semibold text-(length:--text-body) py-3.75 px-6.5 rounded bg-tone-violet-100 border border-purple text-tone-violet-800;
+    @apply flex items-center gap-compact mb-4.75 font-semibold text-body py-3.75 px-6.5 rounded bg-tone-violet-100 border border-purple text-tone-violet-800;
   }
   .skill-filter-banner button {
-    @apply ml-auto bg-none border-0 cursor-pointer font-bold text-(length:--text-body) py-0 px-2 text-purple;
+    @apply ml-auto bg-none border-0 cursor-pointer font-bold text-body py-0 px-2 text-purple;
   }
   .skill-filter-banner button:hover {
     @apply text-tone-violet-800;
@@ -84,7 +84,7 @@
     @apply flex flex-wrap gap-3.75 mb-11.25 items-center;
   }
   .cat-chip {
-    @apply inline-flex items-center gap-2.75 rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none whitespace-nowrap text-ink-muted h-15 px-6.5 border border-line bg-surface-glass;
+    @apply inline-flex items-center gap-2.75 rounded-full font-semibold text-label cursor-pointer select-none whitespace-nowrap text-ink-muted h-15 px-6.5 border border-line bg-surface-glass;
     backdrop-filter: blur(4px);
     transition: all 0.15s;
   }
@@ -95,7 +95,7 @@
     @apply rounded-full shrink-0 w-3.75 h-3.75;
   }
   .cat-chip .chip-count {
-    @apply font-bold text-(length:--text-caption) opacity-[0.55];
+    @apply font-bold text-caption opacity-[0.55];
   }
   .cat-chip.active {
     @apply text-on-primary border-transparent;
@@ -104,7 +104,7 @@
     @apply opacity-80;
   }
   .chip-reset {
-    @apply inline-flex items-center rounded-full font-semibold text-(length:--text-label) cursor-pointer select-none text-ink-muted h-15 px-6.5 border border-line bg-surface-glass;
+    @apply inline-flex items-center rounded-full font-semibold text-label cursor-pointer select-none text-ink-muted h-15 px-6.5 border border-line bg-surface-glass;
     backdrop-filter: blur(4px);
     transition: all 0.15s;
   }
@@ -166,13 +166,13 @@
     @apply relative shrink-0;
   }
   .rail-card-thumb {
-    @apply w-full overflow-hidden flex items-center justify-center text-(length:--text-display) h-44;
+    @apply w-full overflow-hidden flex items-center justify-center text-display h-44;
   }
   .rail-card-thumb img {
     @apply w-full h-full object-cover;
   }
   .rail-card-cat {
-    @apply absolute inline-flex items-center gap-1.5 font-bold text-on-primary whitespace-nowrap top-3.25 right-3.25 py-1 pr-3.75 pl-2.75 rounded-full text-(length:--text-micro) tracking-[0.01em];
+    @apply absolute inline-flex items-center gap-1.5 font-bold text-on-primary whitespace-nowrap top-3.25 right-3.25 py-1 pr-3.75 pl-2.75 rounded-full text-micro tracking-[0.01em];
     background: var(--cat-color, var(--color-cat-none));
     box-shadow: var(--shadow-sm);
   }
@@ -180,7 +180,7 @@
     @apply p-4.75 flex flex-col gap-2.75 flex-1;
   }
   .rail-card-title {
-    @apply text-(length:--text-body) font-semibold text-ink leading-[1.3] overflow-hidden;
+    @apply text-body font-semibold text-ink leading-[1.3] overflow-hidden;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -211,7 +211,7 @@
     backdrop-filter: blur(12px);
   }
   .course-thumb {
-    @apply w-full rounded flex items-center justify-center text-(length:--text-jumbo) overflow-hidden shrink-0 h-80.25;
+    @apply w-full rounded flex items-center justify-center text-jumbo overflow-hidden shrink-0 h-80.25;
     background: linear-gradient(135deg, var(--color-info-soft), var(--color-blue-light));
   }
   .course-thumb img {
@@ -334,7 +334,7 @@
     display: none !important;
   }
   .floating-mode-btn {
-    @apply fixed z-60 inline-flex items-center gap-3.75 font-semibold text-(length:--text-label) text-ink-muted bg-surface-card cursor-pointer whitespace-nowrap select-none left-12.75 bottom-12.75 h-17 py-0 px-7.5 rounded-full border border-line;
+    @apply fixed z-60 inline-flex items-center gap-3.75 font-semibold text-label text-ink-muted bg-surface-card cursor-pointer whitespace-nowrap select-none left-12.75 bottom-12.75 h-17 py-0 px-7.5 rounded-full border border-line;
     box-shadow: var(--shadow-md);
     transition:
       border-color 0.14s,
@@ -351,7 +351,7 @@
     @apply bg-info-soft border-info text-info-ink;
   }
   .floating-progress {
-    @apply hidden fixed z-50 bg-surface-card rounded-full items-center gap-5.25 text-(length:--text-body) text-ink-muted right-12.75 bottom-12.75 py-4.25 px-7.5 border border-line;
+    @apply hidden fixed z-50 bg-surface-card rounded-full items-center gap-5.25 text-body text-ink-muted right-12.75 bottom-12.75 py-4.25 px-7.5 border border-line;
     box-shadow: var(--shadow-md);
   }
   body.focus-mode .floating-progress {
@@ -373,10 +373,10 @@
     @apply w-19 h-19 object-contain;
   }
   .mini-quiz-title {
-    @apply font-bold text-info-ink text-(length:--text-lede);
+    @apply font-bold text-info-ink text-lede;
   }
   .mini-quiz-subtitle {
-    @apply text-(length:--text-body) text-ink-muted;
+    @apply text-body text-ink-muted;
   }
   .nav-overlay {
     @apply hidden fixed inset-0 top-topbar bg-shadow/[0.38];
@@ -386,7 +386,7 @@
     @apply block;
   }
   .lesson-mobile-open {
-    @apply hidden items-center gap-3.25 rounded-lg bg-surface-inset font-semibold text-(length:--text-body) text-ink-muted cursor-pointer mb-default whitespace-nowrap h-17 py-0 px-6.5 border border-line;
+    @apply hidden items-center gap-3.25 rounded-lg bg-surface-inset font-semibold text-body text-ink-muted cursor-pointer mb-default whitespace-nowrap h-17 py-0 px-6.5 border border-line;
   }
   .lesson-mobile-open:hover {
     @apply border-info text-info-ink;
@@ -471,7 +471,7 @@
     @apply absolute inset-1.5 rounded-full bg-transparent;
   }
   .cooldown-banner {
-    @apply bg-warning-soft border-warning rounded text-(length:--text-body) mb-compact py-4.25 px-6.5 border-thin text-warning-ink;
+    @apply bg-warning-soft border-warning rounded text-body mb-compact py-4.25 px-6.5 border-thin text-warning-ink;
   }
   .order-item {
     @apply flex items-center gap-5.25 rounded bg-surface-card cursor-grab select-none py-4.75 px-7.5 border border-line;
@@ -493,10 +493,10 @@
     box-shadow: var(--shadow-accent);
   }
   .drag-handle {
-    @apply text-ink-muted text-(length:--text-title) leading-none shrink-0 cursor-grab;
+    @apply text-ink-muted text-title leading-none shrink-0 cursor-grab;
   }
   .order-move-btn {
-    @apply text-ink-muted bg-none border-0 cursor-pointer text-(length:--text-body) leading-none py-1 px-2.75 rounded;
+    @apply text-ink-muted bg-none border-0 cursor-pointer text-body leading-none py-1 px-2.75 rounded;
     transition:
       background 0.1s,
       color 0.1s;
@@ -520,7 +520,7 @@
     @apply sticky top-topbar h-view overflow-y-auto flex flex-col gap-7.5 py-12.75 px-11.25;
   }
   .palette-label {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-muted;
+    @apply text-caption font-bold uppercase tracking-[0.08em] text-ink-muted;
   }
   .palette-chips {
     @apply flex flex-wrap gap-3.25;
@@ -542,7 +542,7 @@
     @apply bg-surface-inset rounded flex flex-col gap-compact p-6.5;
   }
   .palette-progress-row {
-    @apply flex justify-between text-(length:--text-body) text-ink-muted;
+    @apply flex justify-between text-body text-ink-muted;
   }
   .palette-progress-row span:last-child {
     @apply text-info-ink font-semibold;
@@ -560,10 +560,10 @@
     @apply shrink-0 rounded-full font-bold bg-primary text-on-primary flex items-center h-12.75 px-4.25 text-xs mt-1;
   }
   .quiz-q-text {
-    @apply font-semibold text-(length:--text-lede) leading-[1.5];
+    @apply font-semibold text-lede leading-[1.5];
   }
   .quiz-q-points {
-    @apply text-(length:--text-body) text-ink-muted whitespace-nowrap ml-auto shrink-0;
+    @apply text-body text-ink-muted whitespace-nowrap ml-auto shrink-0;
   }
   .result-screen {
     @apply max-w-369.75 mx-auto pt-17 px-15 pb-42.5;
@@ -582,13 +582,13 @@
     @apply border-danger;
   }
   .score-num {
-    @apply text-(length:--text-title) font-bold text-success leading-none;
+    @apply text-title font-bold text-success leading-none;
   }
   .score-circle.fail .score-num {
     @apply text-danger;
   }
   .score-den {
-    @apply text-(length:--text-caption) text-ink-muted;
+    @apply text-caption text-ink-muted;
   }
   .result-review {
     @apply flex flex-col gap-5.25;
@@ -607,7 +607,7 @@
       @apply flex-1 py-4.25 px-4.75 min-w-70;
     }
     #submit-btn {
-      @apply h-19 text-(length:--text-body) min-w-60;
+      @apply h-19 text-body min-w-60;
     }
     .quiz-main {
       @apply max-w-full p-8.5 border-r-0;
@@ -642,7 +642,7 @@
     @apply flex items-center gap-default shrink-0 rounded-t-lg rounded-b-none py-7.5 px-10.5 border-b-thin border-line bg-surface-card;
   }
   .cal-topbar-title {
-    @apply text-(length:--text-title) font-extrabold bg-clip-text;
+    @apply text-title font-extrabold bg-clip-text;
     background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -660,7 +660,7 @@
     @apply text-base font-semibold text-center uppercase min-w-70;
   }
   .cal-today-btn {
-    @apply bg-none rounded-lg text-(length:--text-body) font-semibold cursor-pointer text-ink py-2 px-7.5 border border-line;
+    @apply bg-none rounded-lg text-body font-semibold cursor-pointer text-ink py-2 px-7.5 border border-line;
   }
   .cal-today-btn:hover {
     @apply bg-surface-inset;
@@ -699,7 +699,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
   .mp-month-btn {
-    @apply bg-none rounded-lg font-medium cursor-pointer text-ink text-center uppercase py-3.75 px-2 text-(length:--text-body) border border-transparent;
+    @apply bg-none rounded-lg font-medium cursor-pointer text-ink text-center uppercase py-3.75 px-2 text-body border border-transparent;
   }
   .mp-month-btn:hover {
     @apply bg-surface-inset border-line;
@@ -712,7 +712,7 @@
     grid-template-columns: repeat(7, 1fr);
   }
   .cal-dow-cell {
-    @apply text-center font-bold text-ink-muted uppercase tracking-[0.06em] text-(length:--text-caption) py-4.25 px-0 border-r-thin border-line-subtle;
+    @apply text-center font-bold text-ink-muted uppercase tracking-[0.06em] text-caption py-4.25 px-0 border-r-thin border-line-subtle;
   }
   .cal-dow-cell:last-child {
     @apply border-r-0;
@@ -747,13 +747,13 @@
     background: var(--color-blue-pale) !important;
   }
   .cal-day-num {
-    @apply text-(length:--text-body) font-medium text-ink-muted flex items-center justify-center rounded-full shrink-0 w-12.75 h-12.75;
+    @apply text-body font-medium text-ink-muted flex items-center justify-center rounded-full shrink-0 w-12.75 h-12.75;
   }
   .cal-cell.today .cal-day-num {
     @apply bg-primary text-on-primary font-bold;
   }
   .cal-event-pill {
-    @apply text-on-primary font-semibold whitespace-nowrap overflow-hidden text-ellipsis shrink-0 cursor-pointer rounded-md text-(length:--text-caption) py-1 px-3.75 bg-primary;
+    @apply text-on-primary font-semibold whitespace-nowrap overflow-hidden text-ellipsis shrink-0 cursor-pointer rounded-md text-caption py-1 px-3.75 bg-primary;
   }
   .cal-event-pill:hover {
     @apply bg-primary/90;
@@ -767,7 +767,7 @@
     box-shadow: var(--shadow-hover);
   }
   .side-header {
-    @apply text-(length:--text-label) font-bold text-ink-muted uppercase tracking-[0.06em] shrink-0 rounded-t-lg rounded-b-none py-7.5 px-9 border-b-thin border-line bg-surface-card;
+    @apply text-label font-bold text-ink-muted uppercase tracking-[0.06em] shrink-0 rounded-t-lg rounded-b-none py-7.5 px-9 border-b-thin border-line bg-surface-card;
   }
   .side-body {
     @apply flex-1 overflow-y-auto py-7.5 px-8.5;
@@ -794,13 +794,13 @@
     @apply font-bold text-sm mb-1;
   }
   .ev-title {
-    @apply text-(length:--text-body) text-ink-muted mb-compact;
+    @apply text-body text-ink-muted mb-compact;
   }
   .ev-meta {
-    @apply text-(length:--text-label) text-ink-muted leading-[1.8] mb-4.75;
+    @apply text-label text-ink-muted leading-[1.8] mb-4.75;
   }
   .ev-booked-badge {
-    @apply text-(length:--text-label) font-semibold mb-compact text-tone-green-600;
+    @apply text-label font-semibold mb-compact text-tone-green-600;
   }
   .ev-trainer-actions {
     @apply flex gap-3.25 mt-3.25;
@@ -819,16 +819,16 @@
     box-shadow: var(--shadow-lg);
   }
   .modal-title {
-    @apply text-(length:--text-title) font-bold mb-9;
+    @apply text-title font-bold mb-9;
   }
   .form-group {
     @apply mb-7.5;
   }
   .form-label {
-    @apply text-(length:--text-label) font-semibold text-ink-muted block mb-2 uppercase tracking-[0.04em];
+    @apply text-label font-semibold text-ink-muted block mb-2 uppercase tracking-[0.04em];
   }
   .form-input {
-    @apply w-full rounded-lg text-sm bg-surface-card text-ink box-border py-4.25 px-4.75 border border-line;
+    @apply w-full rounded-lg text-sm bg-surface-card text-ink box-border py-4.25 px-4.75 border border-line-strong;
   }
   .form-input:focus {
     @apply outline-none border-info;
@@ -837,7 +837,7 @@
     @apply flex gap-5.25 mt-10.5 justify-end;
   }
   .btn-new-session {
-    @apply ml-auto bg-primary text-on-primary border-0 rounded-lg text-(length:--text-body) font-semibold cursor-pointer hidden py-3.25 px-7.5;
+    @apply ml-auto bg-primary text-on-primary border-0 rounded-lg text-body font-semibold cursor-pointer hidden py-3.25 px-7.5;
   }
   .btn-new-session:hover {
     @apply bg-primary/90;
@@ -891,13 +891,13 @@
     @apply mb-6.5 py-0 px-8.5;
   }
   .lesson-sidebar-label {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[0.08em] text-ink-muted mb-compact;
+    @apply text-caption font-bold uppercase tracking-[0.08em] text-ink-muted mb-compact;
   }
   .lesson-progress-text {
-    @apply text-(length:--text-caption) text-ink-muted;
+    @apply text-caption text-ink-muted;
   }
   .lesson-breadcrumb {
-    @apply flex items-center gap-3.25 text-(length:--text-body) text-ink-muted mb-10.5 flex-wrap;
+    @apply flex items-center gap-3.25 text-body text-ink-muted mb-10.5 flex-wrap;
   }
   .lesson-breadcrumb a {
     @apply text-info no-underline;
@@ -909,7 +909,7 @@
     @apply flex items-center justify-between mt-21.25 pt-12.75 border-t-thin border-line;
   }
   .lesson-nav-hint {
-    @apply flex-1 text-(length:--text-label) text-ink-muted text-center py-0 px-8.5;
+    @apply flex-1 text-label text-ink-muted text-center py-0 px-8.5;
   }
   .lesson-title {
     @apply mb-10.5 text-2xl;
@@ -924,15 +924,15 @@
     @apply shrink-0;
   }
   .sidebar-link-text {
-    @apply overflow-hidden text-ellipsis whitespace-nowrap text-(length:--text-body);
+    @apply overflow-hidden text-ellipsis whitespace-nowrap text-body;
   }
   .sidebar-done-check {
-    @apply ml-auto text-success shrink-0 text-(length:--text-body);
+    @apply ml-auto text-success shrink-0 text-body;
   }
 
   /* ── Quiz page structures ────────────────────────────────────────────── */
   .quiz-breadcrumb {
-    @apply text-(length:--text-body) text-ink-muted flex items-center gap-3.25 flex-wrap pt-6.5 px-17 pb-0;
+    @apply text-body text-ink-muted flex items-center gap-3.25 flex-wrap pt-6.5 px-17 pb-0;
   }
   .quiz-breadcrumb a {
     @apply text-info no-underline;
@@ -988,10 +988,10 @@
     @apply font-semibold text-sm mb-2;
   }
   .review-q-score {
-    @apply text-(length:--text-body) text-ink-muted;
+    @apply text-body text-ink-muted;
   }
   .review-q-feedback {
-    @apply text-(length:--text-body) mt-2 text-ink-muted;
+    @apply text-body mt-2 text-ink-muted;
   }
 
   /* ── Mini-quiz result ────────────────────────────────────────────────── */
@@ -1015,7 +1015,7 @@
     @apply border-danger;
   }
   .mini-score-pct {
-    @apply text-(length:--text-title) font-bold;
+    @apply text-title font-bold;
   }
   .mini-score-pct.pass {
     @apply text-success;
@@ -1024,13 +1024,13 @@
     @apply text-danger;
   }
   .mini-score-fraction {
-    @apply text-(length:--text-micro) text-ink-muted;
+    @apply text-micro text-ink-muted;
   }
   .mini-result-body {
     @apply flex-1 min-w-80.25;
   }
   .mini-result-title {
-    @apply text-(length:--text-lede) font-bold mb-2;
+    @apply text-lede font-bold mb-2;
   }
   .mini-result-title.pass {
     @apply text-success;
@@ -1039,13 +1039,13 @@
     @apply text-danger;
   }
   .mini-result-sub {
-    @apply text-(length:--text-body) text-ink-muted;
+    @apply text-body text-ink-muted;
   }
   .mini-submit-row {
     @apply flex items-center gap-6.5 flex-wrap;
   }
   .mini-answered {
-    @apply text-(length:--text-body) text-ink-muted;
+    @apply text-body text-ink-muted;
   }
   .mini-q-text {
     @apply font-semibold text-sm mb-compact;
@@ -1059,7 +1059,7 @@
     @apply flex items-center justify-between gap-6.5;
   }
   .step-block-title {
-    @apply font-medium text-ink text-(length:--text-lede);
+    @apply font-medium text-ink text-lede;
   }
   .step-result {
     @apply mt-compact;
@@ -1071,31 +1071,31 @@
     @apply mt-17 bg-info-soft rounded flex items-center justify-between gap-default flex-wrap py-10.5 px-12.75;
   }
   .check-bar-hint {
-    @apply text-ink-muted text-(length:--text-lede);
+    @apply text-ink-muted text-lede;
   }
   .check-result {
     @apply mt-6.5;
   }
   .check-ok {
-    @apply font-semibold rounded-md py-4.25 px-6.5 text-(length:--text-body) bg-tint-green border-thin border-tone-green-300 text-tone-green-600;
+    @apply font-semibold rounded-md py-4.25 px-6.5 text-body bg-tint-green border-thin border-tone-green-300 text-tone-green-600;
   }
   .check-fail {
     @apply rounded-md py-4.25 px-6.5 bg-tone-red-50 border-thin border-tone-red-300;
   }
   .check-fail-title {
-    @apply font-semibold mb-2 text-(length:--text-body) text-tone-red-600;
+    @apply font-semibold mb-2 text-body text-tone-red-600;
   }
   .check-fail-items {
-    @apply m-0 pl-8.5 text-(length:--text-body) text-tone-red-900;
+    @apply m-0 pl-8.5 text-body text-tone-red-900;
   }
   .check-local {
-    @apply rounded-lg flex items-center gap-5.25 text-(length:--text-lede) py-4.75 px-7.5 bg-info-soft border-thin border-info/50 text-info-ink;
+    @apply rounded-lg flex items-center gap-5.25 text-lede py-4.75 px-7.5 bg-info-soft border-thin border-info/50 text-info-ink;
   }
   .check-local-link {
     @apply font-semibold whitespace-nowrap text-info-ink;
   }
   .check-err {
-    @apply rounded-md text-(length:--text-body) py-4.25 px-6.5 bg-tone-red-50 text-tone-red-600;
+    @apply rounded-md text-body py-4.25 px-6.5 bg-tone-red-50 text-tone-red-600;
   }
 
   /* ── Course page — inline JS patterns ───────────────────────────────── */
@@ -1103,13 +1103,13 @@
     @apply text-center pt-42.5 px-12.75 pb-42.5;
   }
   .not-found-icon {
-    @apply text-(length:--text-jumbo) mb-default;
+    @apply text-jumbo mb-default;
   }
   .course-title-head {
-    @apply text-(length:--text-title) font-bold leading-[1.35];
+    @apply text-title font-bold leading-[1.35];
   }
   .course-desc-text {
-    @apply leading-[1.6] text-(length:--text-body);
+    @apply leading-[1.6] text-body;
   }
   .course-meta-divider {
     @apply gap-compact pt-7.5 mt-2 border-t-thin border-line;
@@ -1121,7 +1121,7 @@
     @apply mb-4.75;
   }
   .course-enroll-progress-header {
-    @apply flex justify-between text-(length:--text-body) text-ink-muted mb-3.25;
+    @apply flex justify-between text-body text-ink-muted mb-3.25;
   }
   .course-enroll-pct {
     @apply font-semibold text-info;
@@ -1153,7 +1153,7 @@
     @apply bg-surface-inset border border-line;
   }
   .course-badge-label {
-    @apply text-(length:--text-caption) font-semibold;
+    @apply text-caption font-semibold;
   }
   .course-badge-label-earned {
     @apply text-tone-green-600;
@@ -1162,7 +1162,7 @@
     @apply text-ink-muted;
   }
   .course-badge-name {
-    @apply font-semibold text-(length:--text-body);
+    @apply font-semibold text-body;
   }
   .modules-empty {
     @apply text-center text-ink-muted py-25.5 px-12.75;
@@ -1184,10 +1184,10 @@
     @apply font-semibold mb-2;
   }
   .session-meta-text {
-    @apply text-(length:--text-body) text-ink-muted;
+    @apply text-body text-ink-muted;
   }
   .session-capacity {
-    @apply text-(length:--text-body) text-ink-muted mt-1;
+    @apply text-body text-ink-muted mt-1;
   }
 
   /* ── Catalogue empty state ───────────────────────────────────────────── */
@@ -1195,13 +1195,13 @@
     @apply text-center py-34 px-12.75;
   }
   .cat-empty-icon {
-    @apply text-(length:--text-jumbo) mb-default;
+    @apply text-jumbo mb-default;
   }
   .cat-empty-title {
     @apply mb-3.25;
   }
   .cat-diff-filter {
-    @apply w-auto shrink-0 text-(length:--text-body) py-4.25 px-7.5;
+    @apply w-auto shrink-0 text-body py-4.25 px-7.5;
   }
 }
 

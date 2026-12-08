@@ -6,6 +6,7 @@ import { getPublicUser, userBadges } from '@pupitre/core/lib/api';
 import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /users/:id, markup of pupitre's users/[id].astro.
 
@@ -30,7 +31,7 @@ export function PublicProfile() {
     <div className="up-outer">
       <div className="page-inner">
         <Link to="/leaderboard" className="up-back">
-          {brandIcon('arrow-left')} Retour au classement
+          <BrandIcon name="arrow-left" /> Retour au classement
         </Link>
 
         {user.isPending || badges.isPending ? (
@@ -44,7 +45,7 @@ export function PublicProfile() {
                 <UserAvatar
                   username={username}
                   avatarUrl={user.data.avatarUrl}
-                  className="data-[kind=image]:size-full data-[kind=image]:object-cover data-[kind=emoji]:text-(length:--text-display)"
+                  className="data-[kind=image]:size-full data-[kind=image]:object-cover data-[kind=emoji]:text-display"
                 />
               </div>
               <div>
@@ -65,7 +66,7 @@ export function PublicProfile() {
                 <div className="up-grid">
                   {list.map((badge) => (
                     <Link key={badge.courseSlug} to={`/courses/${badge.courseSlug}`} className="up-card">
-                      <div className="up-card-icon">{badge.icon || brandIcon('badge')}</div>
+                      <div className="up-card-icon"><BrandIcon glyph={badge.icon || brandIcon('badge')} /></div>
                       <div className="up-card-name">{badge.name || badge.courseSlug}</div>
                       <div className="up-card-course">{badge.courseTitle || badge.courseSlug}</div>
                       <div className="up-card-earners">

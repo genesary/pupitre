@@ -11,7 +11,7 @@ import {
   DIFFICULTY_LABELS,
   type CategoryColor,
 } from '@pupitre/core/lib/course-meta';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // A course card of the catalogue grid. Each part takes a class, and the thumbnail an icon,
 // with pupitre's as default.
@@ -42,7 +42,7 @@ export function CourseCard({
   enrolled,
   index,
   tour = false,
-  icon = courseIcon(course),
+  icon = <BrandIcon glyph={courseIcon(course)} />,
   className = 'rail-card relative',
   thumbClassName = 'rail-card-thumb',
   categoryClassName = 'rail-card-cat',
@@ -64,10 +64,10 @@ export function CourseCard({
       <div className="rail-card-thumb-wrap">
         {/* --thumb-bg, not an inline background: dark mode tints the thumbnail instead (index.css). */}
         <div className={thumbClassName} style={{ '--thumb-bg': color.thumbBg } as CSSProperties}>
-          <span className="text-(length:--text-display)">{icon}</span>
+          <span className="text-display">{icon}</span>
         </div>
         <span className={categoryClassName}>
-          {categoryIcon(course.category)} {categoryLabel(course.category)}
+          <BrandIcon glyph={categoryIcon(course.category)} /> {categoryLabel(course.category)}
         </span>
       </div>
       <div className={bodyClassName}>
@@ -78,16 +78,16 @@ export function CourseCard({
               {DIFFICULTY_LABELS[difficulty] ?? difficulty}
             </span>
           )}
-          {course.inPerson && <span className="badge badge-inperson text-(length:--text-micro)">{brandIcon('in-person')} Présentiel</span>}
+          {course.inPerson && <span className="badge badge-inperson text-micro"><BrandIcon name="in-person" /> Présentiel</span>}
           {(course.xpRequired ?? 0) > 0 && (
             <span className="badge badge-orange" title={`${course.xpRequired} XP requis`}>
-              {brandIcon('xp')} {course.xpRequired} XP requis
+              <BrandIcon name="xp" /> {course.xpRequired} XP requis
             </span>
           )}
-          <span className="badge badge-xp-reward text-(length:--text-micro)">+200 XP</span>
+          <span className="badge badge-xp-reward text-micro">+200 XP</span>
           {(course.skills ?? []).slice(0, 3).map((skill) => (
-            <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-(length:--text-micro) no-underline relative z-10">
-              {brandIcon('skill')} {skill}
+            <Link key={skill} to={skillHref(skill)} className="badge badge-purple text-micro no-underline relative z-10">
+              <BrandIcon name="skill" /> {skill}
             </Link>
           ))}
         </div>

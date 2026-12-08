@@ -77,7 +77,7 @@ function EditUserModal({ user, isSelf, onClose }: { user: ScopeUser; isSelf: boo
             Compte actif
           </label>
         </div>
-        <p className="text-soft text-(length:--text-body)">
+        <p className="text-soft text-body">
           {isSelf
             ? 'Vous ne pouvez pas modifier votre propre rôle ni désactiver votre compte.'
             : "Le changement s'applique immédiatement, y compris aux sessions ouvertes."}

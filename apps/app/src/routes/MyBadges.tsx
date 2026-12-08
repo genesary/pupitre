@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { listCourses, myBadges } from '@pupitre/core/lib/api';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /my-badges, markup of pupitre's my-badges.astro.
 // The possible badges are those of the courses.
@@ -34,7 +35,7 @@ export function MyBadges() {
       <div className="page-inner">
         <div className="mb-17">
           <h1 data-tour="page-title" className="page-title mb-2">Mes badges</h1>
-          <p className="text-(length:--text-lede) text-ink-muted">
+          <p className="text-lede text-ink-muted">
             {pending || error
               ? 'Chargement…'
               : `${earned.length} ${plural(earned.length, 'badge')} obtenus sur ${available.length} disponibles`}
@@ -77,15 +78,15 @@ export function MyBadges() {
                 <div className="section-title">Obtenus ({earned.length})</div>
                 <div className="auto-grid">
                   {earned.map((badge) => (
-                    <Link key={badge.courseSlug} to={`/courses/${badge.courseSlug}`} className="mb-card">
-                      <span className="mb-card-ribbon">{brandIcon('check')} Obtenu</span>
-                      <div className="mb-card-icon">{badge.icon || brandIcon('badge')}</div>
-                      <div className="mb-card-name">{badge.name || badge.courseSlug}</div>
-                      <div className="mb-card-course">{titleOf(badge.courseSlug)}</div>
-                      <div className="mb-card-earned-by">
+                    <Link key={badge.courseSlug} to={`/courses/${badge.courseSlug}`} className="badge-card">
+                      <span className="badge-card-ribbon"><BrandIcon name="check" /> Obtenu</span>
+                      <div className="badge-card-icon"><BrandIcon glyph={badge.icon || brandIcon('badge')} /></div>
+                      <div className="badge-card-name">{badge.name || badge.courseSlug}</div>
+                      <div className="badge-card-course">{titleOf(badge.courseSlug)}</div>
+                      <div className="badge-card-earned-by">
                         {badge.earnedBy} apprenant{badge.earnedBy > 1 ? 's' : ''}
                       </div>
-                      <div className="mb-card-date">Obtenu le {formatDate(badge.earnedAt)}</div>
+                      <div className="badge-card-date">Obtenu le {formatDate(badge.earnedAt)}</div>
                     </Link>
                   ))}
                 </div>
@@ -100,12 +101,12 @@ export function MyBadges() {
                     <Link
                       key={badge.courseSlug}
                       to={`/courses/${badge.courseSlug}`}
-                      className="mb-card-locked no-underline text-inherit"
+                      className="badge-card-locked no-underline text-inherit"
                     >
-                      <div className="mb-card-locked-icon">{badge.icon || brandIcon('badge')}</div>
-                      <div className="mb-card-locked-name">{badge.name || badge.courseSlug}</div>
-                      <div className="mb-card-locked-course">{badge.courseTitle}</div>
-                      <div className="mb-lock-label">{brandIcon('lock')} Non obtenu</div>
+                      <div className="badge-card-locked-icon"><BrandIcon glyph={badge.icon || brandIcon('badge')} /></div>
+                      <div className="badge-card-locked-name">{badge.name || badge.courseSlug}</div>
+                      <div className="badge-card-locked-course">{badge.courseTitle}</div>
+                      <div className="mb-lock-label"><BrandIcon name="lock" /> Non obtenu</div>
                     </Link>
                   ))}
                 </div>

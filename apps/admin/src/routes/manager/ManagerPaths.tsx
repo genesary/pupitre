@@ -6,6 +6,7 @@ import { listPaths, managerEnrollPath, managerPathEnrollments, managerUnenrollPa
 import type { PathEnrolledUser } from '@pupitre/core/lib/api-types';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /manager/paths, markup of pupitre's manager/paths/index.astro.
 
@@ -37,7 +38,7 @@ function EnrollmentRow({ user, onUnenroll }: { user: PathEnrolledUser; onUnenrol
         <div className="flex flex-wrap gap-2">
           {(user.courses ?? []).map((course) => (
             <span key={course.slug} className={`course-tag ${STATUS_CLASSES[course.status] ?? ''}`}>
-              {STATUS_ICONS[course.status]} {course.slug}
+              <BrandIcon glyph={STATUS_ICONS[course.status]} /> {course.slug}
             </span>
           ))}
         </div>

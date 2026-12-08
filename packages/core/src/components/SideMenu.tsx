@@ -5,12 +5,13 @@ import { useSession } from '../lib/session';
 import type { ReactNode } from 'react';
 
 import { CloseIcon } from '@pupitre/ui/components/icons';
-import { brandIcon, branding } from '../lib/branding';
+import { branding } from '../lib/branding';
 import { toggleTheme, useTheme } from '../lib/theme';
 import { cn } from '../lib/utils';
 
 import { SIDE_MENU } from '../lib/navigation';
 import { SiteNavLink } from './SiteLink';
+import { BrandIcon } from './BrandIcon';
 
 // The side drawer of layouts/App.astro, same markup and classes. Radix Dialog
 // brings focus trapping, Escape and the backdrop click; the look stays pupitre's.
@@ -43,10 +44,10 @@ export function SideMenu({
   bodyClassName,
   closeClassName,
   closeIcon = <CloseIcon />,
-  tourIcon = brandIcon('nav.tour'),
-  lightIcon = brandIcon('nav.light'),
-  darkIcon = brandIcon('nav.dark'),
-  logoutIcon = brandIcon('nav.logout'),
+  tourIcon = <BrandIcon name="nav.tour" />,
+  lightIcon = <BrandIcon name="nav.light" />,
+  darkIcon = <BrandIcon name="nav.dark" />,
+  logoutIcon = <BrandIcon name="nav.logout" />,
 }: SideMenuProps) {
   const session = useSession();
   const theme = useTheme();

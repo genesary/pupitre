@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { myCourses } from '@pupitre/core/lib/api';
@@ -7,6 +7,7 @@ import type { MyCourse } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /my-courses, markup of pupitre's my-courses.astro.
 
@@ -23,16 +24,16 @@ function statusOf(course: MyCourse): Status {
   return percent(course) > 0 ? 'in-progress' : 'not-started';
 }
 
-const STATUS_BADGES: Record<Status, { className: string; label: string }> = {
-  completed: { className: 'badge-green', label: `${brandIcon('check')} Terminé` },
+const STATUS_BADGES: Record<Status, { className: string; label: ReactNode }> = {
+  completed: { className: 'badge-green', label: <><BrandIcon name="check" /> Terminé</> },
   'in-progress': { className: 'badge-blue', label: 'En cours' },
   'not-started': { className: 'badge-gray', label: 'Non commencé' },
 };
 
-const CTA: Record<Status, string> = {
-  'not-started': `Commencer ${brandIcon('next')}`,
-  'in-progress': `Continuer ${brandIcon('next')}`,
-  completed: `Revoir ${brandIcon('next')}`,
+const CTA: Record<Status, ReactNode> = {
+  'not-started': <>Commencer <BrandIcon name="next" /></>,
+  'in-progress': <>Continuer <BrandIcon name="next" /></>,
+  completed: <>Revoir <BrandIcon name="next" /></>,
 };
 
 function MyCourseCard({ course }: { course: MyCourse }) {
@@ -42,20 +43,20 @@ function MyCourseCard({ course }: { course: MyCourse }) {
   return (
     <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-1.5">
       <div className="course-card-thumb w-full overflow-hidden border-b border-line shrink-0">
-        {courseIcon(course)}
+        <BrandIcon glyph={courseIcon(course)} />
       </div>
       <div className="p-8.5 flex flex-col gap-5.25 flex-1">
         <div className="flex items-start justify-between gap-compact">
-          <div className="font-semibold text-(length:--text-lede) leading-snug line-clamp-2">{course.title}</div>
-          <span className={`badge ${badge.className} text-(length:--text-caption)`}>{badge.label}</span>
+          <div className="font-semibold text-lede leading-snug line-clamp-2">{course.title}</div>
+          <span className={`badge ${badge.className} text-caption`}>{badge.label}</span>
         </div>
         <div className="flex items-center gap-compact">
           <div className="progress-bar flex-1">
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-(length:--text-label) font-semibold text-info shrink-0 min-w-16 text-right">{pct}%</span>
+          <span className="text-label font-semibold text-info shrink-0 min-w-16 text-right">{pct}%</span>
         </div>
-        <div className="text-(length:--text-label) text-ink-muted">
+        <div className="text-label text-ink-muted">
           {Math.min(course.completedLabs ?? 0, course.labCount ?? 0)}/{course.labCount ?? 0} modules terminés
         </div>
         <div className="mt-auto flex gap-compact">
@@ -112,9 +113,9 @@ export function MyCourses() {
           <LoadError icon={brandIcon('page.error')} error={mine.error} onRetry={() => mine.refetch()} />
         ) : courses.length === 0 ? (
           <div className="text-center py-42.5 px-12.75">
-            <div className="text-(length:--text-jumbo) mb-default">{brandIcon('books')}</div>
-            <h2 className="text-(length:--text-title) mb-compact">Vous n'êtes inscrit à aucun cours</h2>
-            <p className="text-ink-muted text-(length:--text-lede) mb-10.5">
+            <div className="text-jumbo mb-default"><BrandIcon name="books" /></div>
+            <h2 className="text-title mb-compact">Vous n'êtes inscrit à aucun cours</h2>
+            <p className="text-ink-muted text-lede mb-10.5">
               Commencez par parcourir le catalogue et inscrivez-vous à vos premiers cours.
             </p>
             <Link to="/courses" className="btn btn-primary">
@@ -168,12 +169,12 @@ export function MyCourses() {
                 <option value="completed">Terminés</option>
                 <option value="not-started">Non commencés</option>
               </select>
-              <span className="text-(length:--text-body) text-ink-muted whitespace-nowrap">{visible.length} cours</span>
+              <span className="text-body text-ink-muted whitespace-nowrap">{visible.length} cours</span>
             </div>
 
             {visible.length === 0 ? (
               <div className="text-center py-21.25 text-ink-muted">
-                <div className="text-(length:--text-display) mb-5.25">{brandIcon('search')}</div>
+                <div className="text-display mb-5.25"><BrandIcon name="search" /></div>
                 <p>Aucun cours ne correspond à votre recherche.</p>
               </div>
             ) : (

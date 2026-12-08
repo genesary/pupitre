@@ -6,6 +6,7 @@ import type { LeaderboardEntry } from '@pupitre/core/lib/api-types';
 import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /leaderboard, markup of pupitre's leaderboard.astro.
 // Usernames and avatars come from other users: rendered as text or through
@@ -14,9 +15,9 @@ import { brandIcon } from '@pupitre/core/lib/branding';
 const MEDALS: Record<number, string> = { 1: brandIcon('medal.1'), 2: brandIcon('medal.2'), 3: brandIcon('medal.3') };
 
 const AVATAR_SIZES: Record<number, string> = {
-  1: 'w-44 h-44 text-(length:--text-display) border-gold-line bg-gradient-to-br from-gold-from to-gold-to text-gold-text',
-  2: 'w-36 h-36 text-(length:--text-headline) border-silver-line bg-gradient-to-br from-silver-from to-silver-to text-silver-text',
-  3: 'w-34 h-34 text-(length:--text-title) border-bronze-line bg-gradient-to-br from-bronze-from to-bronze-to text-bronze-text',
+  1: 'w-44 h-44 text-display border-gold-line bg-gradient-to-br from-gold-from to-gold-to text-gold-text',
+  2: 'w-36 h-36 text-headline border-silver-line bg-gradient-to-br from-silver-from to-silver-to text-silver-text',
+  3: 'w-34 h-34 text-title border-bronze-line bg-gradient-to-br from-bronze-from to-bronze-to text-bronze-text',
 };
 
 const BLOCKS: Record<number, string> = {
@@ -46,10 +47,10 @@ function PodiumCard({ entry }: { entry: LeaderboardEntry }) {
       <div className={`lb-podium-avatar ${AVATAR_SIZES[entry.rank] ?? 'w-34 h-34 text-lg border-line bg-surface-inset'}`}>
         <Avatar entry={entry} />
       </div>
-      <div className={`lb-podium-medal ${first ? 'text-(length:--text-display)' : 'text-(length:--text-display)'}`}>
-        {MEDALS[entry.rank] ?? `#${entry.rank}`}
+      <div className={`lb-podium-medal ${first ? 'text-display' : 'text-display'}`}>
+        {MEDALS[entry.rank] ? <BrandIcon glyph={MEDALS[entry.rank]} /> : `#${entry.rank}`}
       </div>
-      <div className={`lb-podium-name ${first ? 'text-base' : 'text-(length:--text-lede)'}`}>{entry.username}</div>
+      <div className={`lb-podium-name ${first ? 'text-base' : 'text-lede'}`}>{entry.username}</div>
       <div className="lb-podium-count">{badges(entry.count)}</div>
       <div className={`lb-podium-block ${BLOCKS[entry.rank] ?? 'h-17 bg-surface-inset text-ink-muted'}`}>{entry.rank}</div>
     </Link>
@@ -70,7 +71,7 @@ function ListRow({ entry }: { entry: LeaderboardEntry }) {
       </div>
       <div className="lb-icons sm:hidden">
         {icons.slice(0, 10).join(' ')}
-        {icons.length > 10 && <span className="text-(length:--text-label) text-ink-muted">+{icons.length - 10}</span>}
+        {icons.length > 10 && <span className="text-label text-ink-muted">+{icons.length - 10}</span>}
       </div>
     </Link>
   );
@@ -87,7 +88,7 @@ export function Leaderboard() {
       <div className="page-inner">
         <div className="text-center mb-25.5">
           <h1 data-tour="page-title" className="page-title mb-3.25">Classement</h1>
-          <p className="text-(length:--text-lede) text-ink-muted">badges obtenus</p>
+          <p className="text-lede text-ink-muted">badges obtenus</p>
         </div>
 
         {board.isPending ? (
@@ -96,7 +97,7 @@ export function Leaderboard() {
           <LoadError icon={brandIcon('page.error')} error={board.error} onRetry={() => board.refetch()} />
         ) : entries.length === 0 ? (
           <div className="text-center py-42.5 px-12.75 text-ink-muted">
-            <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('badge')}</div>
+            <div className="text-jumbo mb-6.5"><BrandIcon name="badge" /></div>
             <p>Aucun badge décerné pour l'instant.</p>
           </div>
         ) : (

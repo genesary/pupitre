@@ -11,10 +11,10 @@
     box-shadow: var(--shadow-hover);
   }
   .lb-rank {
-    @apply text-(length:--text-lede) font-bold w-17 text-center shrink-0 text-ink-muted bg-surface-inset rounded-lg py-2;
+    @apply text-lede font-bold w-17 text-center shrink-0 text-ink-muted bg-surface-inset rounded-lg py-2;
   }
   .lb-avatar {
-    @apply w-23.5 h-23.5 rounded-full flex items-center justify-center text-(length:--text-title) font-bold text-indigo shrink-0 overflow-hidden;
+    @apply w-23.5 h-23.5 rounded-full flex items-center justify-center text-title font-bold text-indigo shrink-0 overflow-hidden;
     background: linear-gradient(135deg, var(--color-tone-indigo-100), var(--color-tone-violet-200));
   }
   .lb-avatar img {
@@ -24,13 +24,13 @@
     @apply flex-1 min-w-0;
   }
   .lb-username {
-    @apply font-semibold text-(length:--text-lede) truncate;
+    @apply font-semibold text-lede truncate;
   }
   .lb-count {
-    @apply text-(length:--text-label) text-ink-muted mt-1;
+    @apply text-label text-ink-muted mt-1;
   }
   .lb-icons {
-    @apply flex gap-2 flex-wrap justify-end max-w-120 text-(length:--text-title) leading-none;
+    @apply flex gap-2 flex-wrap justify-end max-w-120 text-title leading-none;
   }
   @media (max-width: 480px) {
     .lb-row {
@@ -54,60 +54,60 @@
     @apply w-full h-full object-cover;
   }
   .lb-podium-medal {
-    @apply text-(length:--text-display) my-compact;
+    @apply text-display my-compact;
   }
   .lb-podium-name {
-    @apply font-bold text-(length:--text-lede) text-center max-w-50 truncate;
+    @apply font-bold text-lede text-center max-w-50 truncate;
   }
   .lb-podium-count {
-    @apply text-(length:--text-label) text-ink-muted mt-1;
+    @apply text-label text-ink-muted mt-1;
   }
   .lb-podium-block {
-    @apply mt-5.25 rounded-t-lg flex items-center justify-center text-(length:--text-title) font-extrabold text-on-primary w-45.25;
+    @apply mt-5.25 rounded-t-lg flex items-center justify-center text-title font-extrabold text-on-primary w-45.25;
   }
 
   /* ── Badge cards ── */
-  .mb-card {
+  .badge-card {
     @apply border border-tone-green-500/20 rounded-card bg-surface-glass backdrop-blur-[8px] px-8.5 py-12.75 flex flex-col items-center gap-5.25 text-center no-underline text-inherit transition-[box-shadow,border-color,transform] duration-150;
   }
-  .mb-card:hover {
+  .badge-card:hover {
     @apply border-tone-green-500;
     box-shadow: var(--shadow-success);
     transform: translateY(-3px);
   }
-  .mb-card-icon {
-    @apply w-42.5 h-42.5 rounded-full flex items-center justify-center text-(length:--text-hero) border-thick border-tone-green-500/27;
+  .badge-card-icon {
+    @apply w-42.5 h-42.5 rounded-full flex items-center justify-center text-hero border-thick border-tone-green-500/27;
     background: linear-gradient(135deg, var(--color-tint-green), var(--color-tone-green-100));
     box-shadow: var(--shadow-success);
   }
-  .mb-card-name {
-    @apply font-bold text-(length:--text-lede);
+  .badge-card-name {
+    @apply font-bold text-lede;
   }
-  .mb-card-course {
+  .badge-card-course {
     /* 2.4em: room for the two lines of line-clamp-2, at any font size (this card only). */
-    @apply text-(length:--text-label) text-ink-muted line-clamp-2 min-h-[2.4em];
+    @apply text-label text-ink-muted line-clamp-2 min-h-[2.4em];
   }
-  .mb-card-earned-by {
-    @apply text-(length:--text-caption) text-tone-green-700 bg-tint-green border-thin border-tone-green-500/20 rounded-full px-5.25 py-1 mt-auto;
+  .badge-card-earned-by {
+    @apply text-caption text-tone-green-700 bg-tint-green border-thin border-tone-green-500/20 rounded-full px-5.25 py-1 mt-auto;
   }
-  .mb-card-date {
-    @apply text-(length:--text-caption) text-ink-muted;
+  .badge-card-date {
+    @apply text-caption text-ink-muted;
   }
-  .mb-card-locked {
+  .badge-card-locked {
     @apply border border-line rounded-card bg-surface-card/60 backdrop-blur-[8px] px-8.5 py-12.75 flex flex-col items-center gap-5.25 text-center opacity-55 grayscale;
   }
-  .mb-card-locked-icon {
-    @apply w-42.5 h-42.5 rounded-full bg-surface-inset border-thick border-line flex items-center justify-center text-(length:--text-hero);
+  .badge-card-locked-icon {
+    @apply w-42.5 h-42.5 rounded-full bg-surface-inset border-thick border-line flex items-center justify-center text-hero;
   }
-  .mb-card-locked-name {
-    @apply font-bold text-(length:--text-lede) text-ink-muted;
+  .badge-card-locked-name {
+    @apply font-bold text-lede text-ink-muted;
   }
-  .mb-card-locked-course {
+  .badge-card-locked-course {
     /* 2.4em: room for the two lines of line-clamp-2, at any font size (this card only). */
-    @apply text-(length:--text-label) text-ink-muted line-clamp-2 min-h-[2.4em];
+    @apply text-label text-ink-muted line-clamp-2 min-h-[2.4em];
   }
   .mb-lock-label {
-    @apply text-(length:--text-caption) text-tone-slate-400 bg-surface-inset border-thin border-line rounded-full px-5.25 py-1 mt-auto;
+    @apply text-caption text-tone-slate-400 bg-surface-inset border-thin border-line rounded-full px-5.25 py-1 mt-auto;
   }
 
   /* ── XP page ── */
@@ -115,21 +115,21 @@
     @apply flex flex-col items-center text-center gap-default bg-surface-glass backdrop-blur-[8px] border border-line rounded-lg px-12.75 py-12.75 mb-10.5 sm:flex-row sm:text-left sm:gap-15 sm:px-17 sm:py-15;
   }
   .xp-orb {
-    @apply w-44 h-44 rounded-full flex items-center justify-center text-(length:--text-hero) shrink-0 border-thick border-tone-amber-300;
+    @apply w-44 h-44 rounded-full flex items-center justify-center text-hero shrink-0 border-thick border-tone-amber-300;
     background: linear-gradient(135deg, var(--color-tone-yellow-50), var(--color-tone-yellow-200));
     box-shadow: var(--shadow-reward);
   }
   .xp-total {
-    @apply text-(length:--text-display) font-extrabold leading-none bg-clip-text;
+    @apply text-display font-extrabold leading-none bg-clip-text;
     background: linear-gradient(135deg, var(--color-tone-amber-500), var(--color-tone-amber-600));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .xp-total-label {
-    @apply text-(length:--text-body) text-ink-muted mt-1;
+    @apply text-body text-ink-muted mt-1;
   }
   .xp-level-chip {
-    @apply inline-flex items-center gap-3.25 bg-tone-yellow-100 text-tone-yellow-800 border border-tone-yellow-300 rounded-full px-7.5 py-2 text-(length:--text-body) font-semibold mt-5.25;
+    @apply inline-flex items-center gap-3.25 bg-tone-yellow-100 text-tone-yellow-800 border border-tone-yellow-300 rounded-full px-7.5 py-2 text-body font-semibold mt-5.25;
   }
   .xp-progress-bar {
     @apply h-4.25 bg-tone-yellow-100 rounded overflow-hidden mt-7.5;
@@ -139,7 +139,7 @@
     background: linear-gradient(90deg, var(--color-tone-amber-400), var(--color-tone-amber-500));
   }
   .xp-next-label {
-    @apply text-(length:--text-label) text-ink-muted mt-3.25;
+    @apply text-label text-ink-muted mt-3.25;
   }
   .xp-level-card {
     @apply bg-surface-glass backdrop-blur-[8px] border border-line rounded-card py-8.5 px-5.25 text-center transition-[border-color,transform] duration-150;
@@ -150,13 +150,13 @@
     box-shadow: var(--shadow-reward);
   }
   .xp-level-icon {
-    @apply text-(length:--text-headline) mb-3.25;
+    @apply text-headline mb-3.25;
   }
   .xp-level-name {
-    @apply text-(length:--text-body) font-bold;
+    @apply text-body font-bold;
   }
   .xp-level-thresh {
-    @apply text-(length:--text-caption) text-ink-muted mt-1;
+    @apply text-caption text-ink-muted mt-1;
   }
   .xp-hist-item {
     @apply flex items-center gap-7.5 py-6.5 px-9 bg-surface-glass backdrop-blur-[8px] border border-line rounded-lg mb-compact no-underline text-inherit transition-[border-color,box-shadow,transform] duration-150;
@@ -166,7 +166,7 @@
     box-shadow: var(--shadow-reward);
   }
   .xp-hist-icon {
-    @apply w-21.25 h-21.25 rounded-full flex items-center justify-center text-(length:--text-title) shrink-0 border border-tone-amber-300/27;
+    @apply w-21.25 h-21.25 rounded-full flex items-center justify-center text-title shrink-0 border border-tone-amber-300/27;
     background: linear-gradient(135deg, var(--color-tone-yellow-50), var(--color-tone-yellow-200));
   }
   .xp-hist-icon-inprogress {
@@ -177,19 +177,19 @@
     @apply flex-1 min-w-0;
   }
   .xp-hist-slug {
-    @apply text-(length:--text-body) font-semibold truncate;
+    @apply text-body font-semibold truncate;
   }
   .xp-hist-source {
-    @apply text-(length:--text-label) text-ink-muted mt-px;
+    @apply text-label text-ink-muted mt-px;
   }
   .xp-hist-amount {
-    @apply text-(length:--text-lede) font-extrabold whitespace-nowrap bg-clip-text;
+    @apply text-lede font-extrabold whitespace-nowrap bg-clip-text;
     background: linear-gradient(135deg, var(--color-tone-amber-500), var(--color-tone-amber-600));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .xp-empty {
-    @apply text-center text-ink-muted py-25.5 text-(length:--text-lede);
+    @apply text-center text-ink-muted py-25.5 text-lede;
   }
   .xp-levels {
     @apply grid grid-cols-3 gap-5.25 mb-12.75 sm:grid-cols-5;
@@ -209,24 +209,24 @@
     @apply py-10.5 px-12.75 flex items-center gap-default bg-surface-card;
   }
   .path-list-icon {
-    @apply w-29.75 h-29.75 rounded-lg flex items-center justify-center text-(length:--text-display) shrink-0;
+    @apply w-29.75 h-29.75 rounded-lg flex items-center justify-center text-display shrink-0;
     background: var(--p-icon-bg, var(--color-surface-inset));
   }
   .path-list-body {
     @apply flex-1 min-w-0;
   }
   .path-list-title {
-    @apply font-bold text-(length:--text-title);
+    @apply font-bold text-title;
   }
   .path-list-sub {
-    @apply text-(length:--text-body) opacity-75 mt-2;
+    @apply text-body opacity-75 mt-2;
   }
   .path-list-pct {
-    @apply text-(length:--text-headline) font-extrabold shrink-0;
+    @apply text-headline font-extrabold shrink-0;
     color: var(--p-accent, var(--color-info));
   }
   .path-list-chevron {
-    @apply text-(length:--text-title) ml-2 shrink-0 opacity-25;
+    @apply text-title ml-2 shrink-0 opacity-25;
     color: var(--p-accent, var(--color-info));
   }
   .path-list-progress {
@@ -269,7 +269,7 @@
     --p-icon-bg: var(--color-tone-amber-100);
   }
   .level-badge {
-    @apply inline-flex items-center gap-2 text-(length:--text-caption) font-bold px-4.25 py-1 rounded-full;
+    @apply inline-flex items-center gap-2 text-caption font-bold px-4.25 py-1 rounded-full;
   }
   .level-1 {
     @apply bg-tone-green-100 text-tone-green-700;
@@ -281,16 +281,16 @@
     @apply bg-tone-red-100 text-tone-red-700;
   }
   .detail-back {
-    @apply inline-flex items-center gap-3.25 text-(length:--text-body) font-semibold text-info cursor-pointer mb-10.5 bg-transparent border-0 p-0 hover:underline;
+    @apply inline-flex items-center gap-3.25 text-body font-semibold text-info cursor-pointer mb-10.5 bg-transparent border-0 p-0 hover:underline;
   }
   .detail-title {
-    @apply text-(length:--text-title) font-bold;
+    @apply text-title font-bold;
   }
   .detail-desc {
-    @apply text-(length:--text-body) text-ink-muted mt-2 leading-[1.45];
+    @apply text-body text-ink-muted mt-2 leading-[1.45];
   }
   .detail-prog {
-    @apply flex items-center gap-5.25 mt-6.5 py-5.25 px-7.5 bg-surface-inset rounded text-(length:--text-body) text-ink-muted;
+    @apply flex items-center gap-5.25 mt-6.5 py-5.25 px-7.5 bg-surface-inset rounded text-body text-ink-muted;
   }
   .detail-prog-pct {
     @apply font-bold text-base;
@@ -318,14 +318,14 @@
     box-shadow: var(--shadow-reward);
   }
   .ms-card-skill {
-    @apply text-(length:--text-lede) font-bold text-ink flex items-center gap-3.25;
+    @apply text-lede font-bold text-ink flex items-center gap-3.25;
   }
   .ms-card-skill::before {
     content: var(--icon-skill);
     font-size: var(--text-lede);
   }
   .ms-level {
-    @apply inline-flex items-center gap-3.25 text-(length:--text-label) font-bold py-2 px-5.25 rounded-full w-fit;
+    @apply inline-flex items-center gap-3.25 text-label font-bold py-2 px-5.25 rounded-full w-fit;
   }
   .level-beginner {
     @apply bg-tone-green-100 text-tone-green-700;
@@ -358,10 +358,10 @@
     @apply bg-tone-slate-400;
   }
   .ms-progress-label {
-    @apply text-(length:--text-caption) text-ink-muted whitespace-nowrap shrink-0;
+    @apply text-caption text-ink-muted whitespace-nowrap shrink-0;
   }
   .ms-cta {
-    @apply text-(length:--text-label) text-info font-semibold;
+    @apply text-label text-info font-semibold;
   }
 
   /* ── Groups page ── */
@@ -376,7 +376,7 @@
     @apply flex items-center gap-7.5 mb-9;
   }
   .mg-icon {
-    @apply w-26 h-26 rounded-lg flex items-center justify-center text-(length:--text-headline) shrink-0;
+    @apply w-26 h-26 rounded-lg flex items-center justify-center text-headline shrink-0;
   }
   .mg-icon.local {
     background: linear-gradient(135deg, var(--color-tone-indigo-100), var(--color-tone-indigo-200));
@@ -385,13 +385,13 @@
     background: linear-gradient(135deg, var(--color-tone-emerald-100), var(--color-tone-emerald-200));
   }
   .mg-name {
-    @apply font-bold text-(length:--text-title);
+    @apply font-bold text-title;
   }
   .mg-source {
-    @apply text-(length:--text-body) text-ink-muted mt-1;
+    @apply text-body text-ink-muted mt-1;
   }
   .mg-role-badge {
-    @apply ml-auto text-(length:--text-caption) font-bold py-1.5 px-5.25 rounded-full shrink-0;
+    @apply ml-auto text-caption font-bold py-1.5 px-5.25 rounded-full shrink-0;
   }
   .mg-role-admin {
     @apply bg-tone-red-100 text-tone-red-700;
@@ -403,7 +403,7 @@
     @apply bg-info-soft text-info-ink;
   }
   .mg-courses-label {
-    @apply text-(length:--text-caption) font-bold uppercase tracking-[.06em] text-ink-muted mb-5.25;
+    @apply text-caption font-bold uppercase tracking-[.06em] text-ink-muted mb-5.25;
   }
   .mg-course-link {
     @apply flex items-center gap-5.25 no-underline text-inherit py-5.25 px-6.5 rounded bg-tone-slate-50 border-thin border-line mb-compact transition-[background,border-color] duration-150;
@@ -412,10 +412,10 @@
     @apply bg-tone-indigo-100 border-indigo-light;
   }
   .mg-course-icon {
-    @apply text-(length:--text-title);
+    @apply text-title;
   }
   .mg-course-title {
-    @apply text-(length:--text-body) font-medium;
+    @apply text-body font-medium;
   }
   .mg-empty-card {
     @apply col-span-full text-center py-29.75 px-12.75 bg-surface-glass border border-dashed border-tone-slate-300 rounded-card text-ink-muted;
@@ -432,16 +432,16 @@
     }
   }
   .skill-back {
-    @apply inline-flex items-center gap-3.25 text-(length:--text-body) font-semibold text-info cursor-pointer mb-12.75 no-underline bg-none border-0 p-0;
+    @apply inline-flex items-center gap-3.25 text-body font-semibold text-info cursor-pointer mb-12.75 no-underline bg-none border-0 p-0;
   }
   .skill-back:hover {
     @apply underline;
   }
   .skill-chip {
-    @apply inline-flex items-center gap-3.25 font-bold text-(length:--text-lede) mb-6.5 bg-tone-purple-100 text-purple py-3.25 px-7.5 rounded-lg;
+    @apply inline-flex items-center gap-3.25 font-bold text-lede mb-6.5 bg-tone-purple-100 text-purple py-3.25 px-7.5 rounded-lg;
   }
   .skill-prog {
-    @apply flex items-center gap-5.25 mt-6.5 pt-6.5 pr-8.5 pb-6.5 pl-8.5 text-(length:--text-body) text-ink-muted bg-surface-glass border border-line rounded-lg;
+    @apply flex items-center gap-5.25 mt-6.5 pt-6.5 pr-8.5 pb-6.5 pl-8.5 text-body text-ink-muted bg-surface-glass border border-line rounded-lg;
     backdrop-filter: blur(8px);
   }
   .skill-prog-pct {
@@ -451,7 +451,7 @@
     @apply mt-17;
   }
   .level-section-title {
-    @apply text-(length:--text-label) font-bold uppercase tracking-[0.07em] text-ink-muted mb-6.5 flex items-center gap-compact;
+    @apply text-label font-bold uppercase tracking-[0.07em] text-ink-muted mb-6.5 flex items-center gap-compact;
   }
   .level-section-title::after {
     content: "";
@@ -491,16 +491,16 @@
     @apply text-base font-bold text-ink;
   }
   .sk-card-desc {
-    @apply text-(length:--text-body) text-ink-muted leading-[1.5];
+    @apply text-body text-ink-muted leading-[1.5];
   }
   .sk-card-meta {
     @apply flex gap-compact flex-wrap items-center mt-1;
   }
   .sk-modules-hint {
-    @apply text-(length:--text-label) text-ink-muted;
+    @apply text-label text-ink-muted;
   }
   .badge-diff {
-    @apply text-(length:--text-caption) font-bold py-px px-4.25 rounded-lg;
+    @apply text-caption font-bold py-px px-4.25 rounded-lg;
   }
   .diff-beginner {
     @apply bg-tone-green-100 text-tone-green-700;
@@ -515,7 +515,7 @@
     @apply bg-surface-inset text-ink-muted;
   }
   .badge-status {
-    @apply text-(length:--text-caption) font-bold py-px px-4.25 rounded-lg;
+    @apply text-caption font-bold py-px px-4.25 rounded-lg;
   }
   .badge-done {
     @apply bg-tone-green-100 text-tone-green-700;
@@ -533,10 +533,10 @@
     @apply h-full w-0 bg-info rounded;
   }
   .cc-progress-label {
-    @apply text-(length:--text-caption) text-ink-muted whitespace-nowrap;
+    @apply text-caption text-ink-muted whitespace-nowrap;
   }
   .cc-cta {
-    @apply text-(length:--text-label) font-semibold text-info mt-1;
+    @apply text-label font-semibold text-info mt-1;
   }
   .skill-empty {
     @apply text-center py-29.75 px-12.75 text-ink-muted;
@@ -548,7 +548,7 @@
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .up-back {
-    @apply inline-flex items-center gap-3.25 mb-9 text-(length:--text-body) font-semibold text-info no-underline;
+    @apply inline-flex items-center gap-3.25 mb-9 text-body font-semibold text-info no-underline;
   }
   .up-back:hover {
     @apply underline;
@@ -558,23 +558,23 @@
     backdrop-filter: blur(8px);
   }
   .up-avatar {
-    @apply w-36 h-36 rounded-full flex items-center justify-center text-(length:--text-display) font-bold text-info shrink-0 overflow-hidden;
+    @apply w-36 h-36 rounded-full flex items-center justify-center text-display font-bold text-info shrink-0 overflow-hidden;
     background: linear-gradient(135deg, var(--color-info-soft), var(--color-blue-mist));
   }
   .up-avatar img {
     @apply w-full h-full object-cover;
   }
   .up-username {
-    @apply text-(length:--text-headline) font-extrabold bg-clip-text;
+    @apply text-headline font-extrabold bg-clip-text;
     background: linear-gradient(135deg, var(--color-indigo), var(--color-purple));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .up-subtitle {
-    @apply text-(length:--text-body) text-ink-muted mt-1;
+    @apply text-body text-ink-muted mt-1;
   }
   .up-section-title {
-    @apply text-(length:--text-label) font-semibold mb-default text-ink-muted uppercase tracking-[0.05em];
+    @apply text-label font-semibold mb-default text-ink-muted uppercase tracking-[0.05em];
   }
   .up-grid {
     @apply grid gap-default;
@@ -592,20 +592,20 @@
     box-shadow: var(--shadow-success);
   }
   .up-card-icon {
-    @apply flex items-center justify-center text-(length:--text-display) w-29.75 h-29.75 rounded-full border border-tone-green-500/27;
+    @apply flex items-center justify-center text-display w-29.75 h-29.75 rounded-full border border-tone-green-500/27;
     background: linear-gradient(135deg, var(--color-tint-green), var(--color-tone-green-100));
   }
   .up-card-name {
-    @apply font-bold text-(length:--text-lede);
+    @apply font-bold text-lede;
   }
   .up-card-course {
-    @apply text-(length:--text-label) text-ink-muted;
+    @apply text-label text-ink-muted;
   }
   .up-card-earners {
-    @apply text-(length:--text-caption) mt-auto text-tone-green-600 bg-tint-green border-thin border-tone-green-500/20 rounded-lg py-px px-4.75;
+    @apply text-caption mt-auto text-tone-green-600 bg-tint-green border-thin border-tone-green-500/20 rounded-lg py-px px-4.75;
   }
   .up-empty {
-    @apply text-center py-25.5 px-12.75 text-ink-muted text-(length:--text-lede);
+    @apply text-center py-25.5 px-12.75 text-ink-muted text-lede;
   }
   @media (max-width: 768px) {
     .up-grid {
@@ -634,21 +634,21 @@
   background: var(--color-info-soft);
 }
 
-:root.dark .mb-card {
+:root.dark .badge-card {
   background: var(--color-surface-glass);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 15%, transparent);
 }
-:root.dark .mb-card-icon {
+:root.dark .badge-card-icon {
   background: var(--color-success-soft);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
   box-shadow: var(--shadow-success);
 }
-:root.dark .mb-card-earned-by {
+:root.dark .badge-card-earned-by {
   background: var(--color-success-soft);
   color: var(--color-tone-green-400);
   border-color: color-mix(in srgb, var(--color-tone-green-500) 20%, transparent);
 }
-:root.dark .mb-card-locked {
+:root.dark .badge-card-locked {
   background: color-mix(in srgb, var(--color-surface-card) 60%, transparent);
 }
 

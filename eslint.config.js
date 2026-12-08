@@ -20,7 +20,7 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      // No raw HTML outside <SafeHtml>.
+      // No raw HTML outside <SafeHtml>, no icon outside <BrandIcon>.
       'no-restricted-syntax': [
         'error',
         {
@@ -34,6 +34,13 @@ export default tseslint.config(
         {
           selector: "TSAsExpression > TSTypeReference[typeName.name='SanitizedHtml']",
           message: 'Only the sanitizer makes SanitizedHtml: use sanitizeHtml or renderMarkdown (@pupitre/core/lib/security, markdown).',
+        },
+        {
+          selector: [
+            ":matches(JSXElement, JSXFragment) > JSXExpressionContainer > CallExpression[callee.name=/^(brandIcon|iconOf|courseIcon|categoryIcon)$/]",
+            ":matches(JSXElement, JSXFragment) > JSXExpressionContainer > :matches(ConditionalExpression, LogicalExpression, TemplateLiteral) > CallExpression[callee.name=/^(brandIcon|iconOf|courseIcon|categoryIcon)$/]",
+          ].join(', '),
+          message: 'Show an icon with <BrandIcon>: it hides the icon from screen readers.',
         },
       ],
       'no-restricted-globals': [

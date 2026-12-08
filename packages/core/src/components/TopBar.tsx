@@ -11,7 +11,7 @@ import { cn } from '../lib/utils';
 
 import { SideMenu } from './SideMenu';
 import { SiteLink, SiteNavLink } from './SiteLink';
-import { brandIcon } from '../lib/branding';
+import { BrandIcon } from './BrandIcon';
 
 // The top bar of layouts/App.astro, same markup and classes, in both apps: its
 // links to the other app are page loads (SiteLink). Each node has a data-slot for the theme,
@@ -32,7 +32,7 @@ export function TopBar({
   menuIcon = <HamburgerIcon />,
   lightIcon = <SunIcon />,
   darkIcon = <MoonIcon />,
-  adminIcon = brandIcon('nav.admin'),
+  adminIcon = <BrandIcon name="nav.admin" />,
 }: TopBarProps) {
   const linkClass = ({ isActive }: { isActive: boolean }) => `navlink${isActive ? ' active' : ''}`;
   const session = useSession();
@@ -84,7 +84,7 @@ export function TopBar({
                 <UserAvatar username={user.username} avatarUrl={user.avatarUrl} className={NAV_AVATAR_CLASS} />
                 <span
                   data-slot="topbar-username"
-                  className="text-(length:--text-body) font-medium text-ink-muted max-w-60 overflow-hidden text-ellipsis whitespace-nowrap hidden sm:inline"
+                  className="text-body font-medium text-ink-muted max-w-60 overflow-hidden text-ellipsis whitespace-nowrap hidden sm:inline"
                 >
                   {user.username}
                 </span>

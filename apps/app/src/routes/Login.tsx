@@ -53,11 +53,11 @@ export function Login() {
       <div className="w-full max-w-auth bg-surface-card border border-line rounded-lg px-10.5 pt-15 pb-12.75 flex flex-col gap-9 shadow-(--shadow-float) sm:px-19 sm:pt-19 sm:pb-17">
         <div className="flex items-center justify-center gap-6.5">
           <img src={branding().mascotSrc} alt={branding().name} className="w-29.75 h-29.75 object-contain sm:w-25.5 sm:h-25.5" />
-          <span className="brand-font text-(length:--text-display) font-bold text-ink leading-none sm:text-(length:--text-display)">pupitre</span>
+          <span className="brand-font text-display font-bold text-ink leading-none sm:text-display">pupitre</span>
         </div>
 
         {error && (
-          <div className="bg-danger-soft border-thin border-danger rounded-lg px-7.5 py-5.25 text-(length:--text-body) text-danger" role="alert">
+          <div className="bg-danger-soft border-thin border-danger rounded-lg px-7.5 py-5.25 text-body text-danger" role="alert">
             {error.message}
           </div>
         )}
@@ -80,7 +80,7 @@ export function Login() {
           </div>
         ) : (
           settings.isSuccess && (
-            <div className="bg-surface-inset border-thin border-line rounded-lg px-7.5 py-5.25 text-(length:--text-body) text-ink-muted">
+            <div className="bg-surface-inset border-thin border-line rounded-lg px-7.5 py-5.25 text-body text-ink-muted">
               La connexion n'est pas configurée. Contactez un administrateur.
             </div>
           )

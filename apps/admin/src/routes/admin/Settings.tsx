@@ -13,7 +13,7 @@ import {
   type SettingSection,
   type SettingValues,
 } from '@/lib/settings';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/settings, markup of pupitre's
 // admin/settings/index.astro. Each section saves only its changed keys; the
@@ -133,10 +133,10 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
         />
       ))}
       {section.id === 'sso' && values.sso_local_login_enabled === 'false' && initial.oidc_enabled !== 'true' && (
-        <div className="warn-box">{brandIcon('warning')} La connexion locale est désactivée : vérifiez que la connexion OIDC est activée.</div>
+        <div className="warn-box"><BrandIcon name="warning" /> La connexion locale est désactivée : vérifiez que la connexion OIDC est activée.</div>
       )}
       {section.id === 'oidc' && values.oidc_enabled === 'true' && !values.oidc_provider_url?.trim() && (
-        <div className="warn-box">{brandIcon('warning')} OIDC est activé mais aucune Provider URL n'est définie.</div>
+        <div className="warn-box"><BrandIcon name="warning" /> OIDC est activé mais aucune Provider URL n'est définie.</div>
       )}
       {section.id === 'oidc' && (
         <div className="info-box">Les groupes OIDC sont mappés aux rôles depuis la page Groupes.</div>
@@ -207,7 +207,7 @@ export function Settings() {
         <div className="max-w-340">
           {warnings.length > 0 && (
             <div className="warn-box mb-10.5" role="alert">
-              <p className="font-semibold mb-compact">{brandIcon('warning')} Réglages à corriger pour une connexion par Keycloak uniquement :</p>
+              <p className="font-semibold mb-compact"><BrandIcon name="warning" /> Réglages à corriger pour une connexion par Keycloak uniquement :</p>
               <ul className="flex flex-col gap-compact">
                 {warnings.map((warning) => (
                   <li key={warning.key} className="flex items-center justify-between gap-6.5">

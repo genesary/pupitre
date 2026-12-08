@@ -9,7 +9,7 @@ export function Brand() {
   return (
     <>
       <img data-slot="brand-mascot" src={mascotSrc} alt={name} className="w-17 h-17 object-contain" />
-      <span data-slot="brand-name" className="brand-font text-(length:--text-title) font-bold text-ink">
+      <span data-slot="brand-name" className="brand-font text-title font-bold text-ink">
         {name}
       </span>
     </>

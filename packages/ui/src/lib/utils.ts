@@ -17,6 +17,7 @@ export const THEME_TOKENS = {
   maxHeight: ['sheet'],
   zIndex: ['sticky', 'dropdown', 'overlay', 'modal', 'confirm', 'toast'],
   ease: ['standard', 'emphasized'],
+  duration: ['fast', 'base', 'slow'],
   font: ['brand'],
 };
 
@@ -40,6 +41,7 @@ const twMerge = extendTailwindMerge({
       'min-h': [{ 'min-h': THEME_TOKENS.minHeight }],
       'max-h': [{ 'max-h': THEME_TOKENS.maxHeight }],
       z: [{ z: THEME_TOKENS.zIndex }],
+      duration: [{ duration: THEME_TOKENS.duration }],
     },
   },
 });

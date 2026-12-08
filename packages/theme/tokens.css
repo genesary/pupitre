@@ -10,10 +10,10 @@
   --color-ink: #2b2f36;
   --color-ink-muted: #69707e;
   --color-ink-subtle: #7c8492;
-  --color-ink-disabled: #a0a8b6;
   --color-on-primary: #ffffff;
-  /* Primary action: on-primary is readable on it. */
+  /* Primary action: on-primary is readable on it. primary-ink is text in the primary colour. */
   --color-primary: #1466c4;
+  --color-primary-ink: var(--color-primary);
   /* Surfaces */
   --color-surface-page: #fefefe;
   --color-surface-card: #ffffff;
@@ -23,18 +23,18 @@
   --color-surface-backdrop: rgb(0 0 0 / 0.4);
   /* Borders */
   --color-line: #e2e6ef;
-  --color-line-strong: #cdd3e0;
+  --color-line-strong: #878f9e;
   --color-line-subtle: #e8edf5;
   /* Status: soft is the same hue at 10 % alpha, ink the dark text readable on it. */
   --color-success: #3bb273;
   --color-success-soft: color-mix(in oklab, var(--color-success) 10%, transparent);
-  --color-success-ink: #1d7a4a;
+  --color-success-ink: #186b41;
   --color-warning: #ff9d18;
   --color-warning-soft: color-mix(in oklab, var(--color-warning) 10%, transparent);
-  --color-warning-ink: #9a5a00;
-  --color-danger: #e5534b;
+  --color-warning-ink: #875000;
+  --color-danger: #c4332c;
   --color-danger-soft: color-mix(in oklab, var(--color-danger) 10%, transparent);
-  --color-danger-ink: #b93a3a;
+  --color-danger-ink: #a83434;
   --color-info: #1b86f2;
   --color-info-soft: color-mix(in oklab, var(--color-info) 10%, transparent);
   --color-info-ink: #1466c4;
@@ -51,7 +51,6 @@
   --color-blue-light: #c8e4fd;
   --color-blue-bright: #64b5f9;
   --color-bad-deep: #c94040;
-  --color-ink-faint: #94a3b8;
   --color-shadow: #000000;
 
   /* Text on a soft background (badges, toasts): lighter in dark mode. */
@@ -105,8 +104,7 @@
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
   /* Font sizes, named by role: a theme may change the scale without making a name lie. Each step
-     has its line height. text-(length:--text-body) sets the size only and keeps the inherited
-     line height.
+     has its line height: text-body sets both.
        micro     counters, column headers
        caption   metadata, timestamps
        label     field labels and hints
@@ -160,12 +158,13 @@
 
   /* Spacing: every padding, margin, gap and size is a multiple of this unit (p-4 = 4 units). */
   --spacing: 2px;
-  /* Spacing by use: p-card, gap-compact, size-icon-button… */
-  --spacing-compact: 8.5px;
-  --spacing-default: 17px;
-  --spacing-card: 25.5px;
-  --spacing-page: 25.5px;
-  --spacing-icon-button: 38px;
+  /* Spacing by use: p-card, gap-compact, size-icon-button… Multiples of the unit, so that a theme
+     changes the density of the whole interface with --spacing alone. */
+  --spacing-compact: calc(var(--spacing) * 4.25);
+  --spacing-default: calc(var(--spacing) * 8.5);
+  --spacing-card: calc(var(--spacing) * 12.75);
+  --spacing-page: calc(var(--spacing) * 12.75);
+  --spacing-icon-button: calc(var(--spacing) * 19);
 
   /* Border radius: four sizes (rounded-none, rounded-sm, rounded-md, rounded-lg), full, and by use.
      rounded alone is the card radius, the one most of the interface shows. */
@@ -181,7 +180,6 @@
   --border-width-thin: 1px;
   --border-width: 1.5px;
   --border-width-thick: 3px;
-  --default-border-width: var(--border-width);
 
   /* Shadows: three sizes, the focus ring and shadows by use. A theme that sets them to none
      flattens the interface. Classes read them at run time (shadow-(--shadow-md)): shadow-md alone
@@ -426,6 +424,6 @@
   --color-destructive: var(--color-danger);
   --color-destructive-foreground: var(--color-on-primary);
   --color-border: var(--color-line);
-  --color-input: var(--color-line);
+  --color-input: var(--color-line-strong);
   --color-ring: var(--color-info);
 }

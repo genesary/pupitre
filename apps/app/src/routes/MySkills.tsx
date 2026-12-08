@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 
@@ -5,14 +6,15 @@ import { listCourses, myCourses, mySkills } from '@pupitre/core/lib/api';
 import { skillHref } from '@/lib/module-links';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /my-skills, markup of pupitre's my-skills.astro.
 
-const LEVELS: Record<string, { label: string; className: string }> = {
+const LEVELS: Record<string, { label: ReactNode; className: string }> = {
   beginner: { label: 'Débutant', className: 'level-beginner' },
   intermediate: { label: 'Intermédiaire', className: 'level-intermediate' },
   advanced: { label: 'Avancé', className: 'level-advanced' },
-  'maître': { label: `${brandIcon('star')} Maître`, className: 'level-maitre' },
+  'maître': { label: <><BrandIcon name="star" /> Maître</>, className: 'level-maitre' },
 };
 
 /**
@@ -60,7 +62,7 @@ function SkillCard({ skill, level, completed, total }: SkillCardProps) {
         total={total}
         fillClass={maitre ? 'fill-maitre' : meta ? undefined : 'fill-inprogress'}
       />
-      <span className="ms-cta">Voir les modules {brandIcon('arrow-right')}</span>
+      <span className="ms-cta">Voir les modules <BrandIcon name="arrow-right" /></span>
     </Link>
   );
 }
@@ -112,7 +114,7 @@ export function MySkills() {
           />
         ) : acquired.length === 0 && learning.length === 0 ? (
           <div className="text-center py-29.75 px-12.75 text-ink-muted">
-            <div className="text-(length:--text-jumbo) mb-6.5">{brandIcon('skill')}</div>
+            <div className="text-jumbo mb-6.5"><BrandIcon name="skill" /></div>
             <h2 className="mb-compact">Aucune compétence pour l'instant</h2>
             <p className="mb-10.5">Commence un cours pour voir tes compétences évoluer.</p>
             <Link to="/courses" className="btn btn-primary">

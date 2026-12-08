@@ -6,13 +6,14 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { getCourse, getModule, listModules, submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
-import { brandIcon, branding } from '@pupitre/core/lib/branding';
+import { branding } from '@pupitre/core/lib/branding';
 import { hostOf, moduleHref } from '@/lib/module-links';
 
 import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';
 import { QuizReview } from '@/components/quiz/QuizResultPanel';
 import { isAnswered, useQuiz } from '@/lib/use-quiz';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug/quiz/:index, markup of pupitre's
 // pages/courses/[slug]/quiz/[index].astro.
@@ -94,7 +95,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
         <div className="result-actions">
           {result.passed && next && (
             <Link to={moduleHref(slug, next)} className="btn btn-primary">
-              Module suivant {brandIcon('next')}
+              Module suivant <BrandIcon name="next" />
             </Link>
           )}
           {!result.passed && state.canRetry && (
@@ -202,7 +203,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
           <button className="btn btn-primary btn-lg w-full" disabled={submit.isPending} onClick={() => submit.mutate()}>
             {submitLabel}
           </button>
-          <p className="text-soft text-(length:--text-label)">Cliquez sur un numéro pour accéder directement à la question.</p>
+          <p className="text-soft text-label">Cliquez sur un numéro pour accéder directement à la question.</p>
         </div>
       </div>
     </div>

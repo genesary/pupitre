@@ -13,7 +13,7 @@ import { CourseForm } from '@/components/admin/courses/CourseForm';
 import { EnrollmentsTab } from '@/components/admin/courses/EnrollmentsTab';
 import { ImportDialog } from '@/components/admin/courses/ImportDialog';
 import { ModulesTab } from '@/components/admin/courses/ModulesTab';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/courses, markup of pupitre's
 // admin/courses/index.astro. A course is edited through its whole definition,
@@ -109,20 +109,20 @@ function CourseItem({
           <div className="course-title">{course.title}</div>
           <div className="course-meta">
             <span className="course-slug">{course.slug}</span>
-            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-(length:--text-caption)`}>{course.difficulty}</span>}
-            {course.category && <span className="badge badge-blue text-(length:--text-caption)">{course.category}</span>}
-            <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-(length:--text-caption)`}>{course.isPublic ? 'Public' : 'Privé'}</span>
-            <span className="text-soft text-(length:--text-caption)">
+            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-caption`}>{course.difficulty}</span>}
+            {course.category && <span className="badge badge-blue text-caption">{course.category}</span>}
+            <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-caption`}>{course.isPublic ? 'Public' : 'Privé'}</span>
+            <span className="text-soft text-caption">
               {course.moduleCount} module{course.moduleCount > 1 ? 's' : ''}
             </span>
           </div>
         </div>
         <div className="course-actions" onClick={(event) => event.stopPropagation()}>
           <button className="link-btn violet" onClick={onDefinition}>
-            {brandIcon('definition')} Définition
+            <BrandIcon name="definition" /> Définition
           </button>
           <button className="link-btn violet" title="Télécharger le cours en markdown" disabled={exportMd.isPending} onClick={() => exportMd.mutate()}>
-            {brandIcon('down')} MD
+            <BrandIcon name="down" /> MD
           </button>
           <button className="link-btn gray" onClick={editing ? onEditDone : onEdit}>
             {editing ? 'Annuler' : 'Modifier'}
@@ -211,10 +211,10 @@ export function AdminCourses() {
             + Nouveau cours
           </button>
           <button className="btn btn-secondary btn-sm" onClick={() => setImporting(true)}>
-            {brandIcon('upload')} Importer du markdown
+            <BrandIcon name="upload" /> Importer du markdown
           </button>
           <button className="btn btn-secondary btn-sm" disabled={cache.isPending} onClick={() => setConfirmCache(true)}>
-            {brandIcon('delete')} Vider tout le cache
+            <BrandIcon name="delete" /> Vider tout le cache
           </button>
         </div>
       </div>

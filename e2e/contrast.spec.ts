@@ -113,3 +113,80 @@ for (const theme of THEMES) {
     });
   });
 }
+
+// Colour pairs of the theme, read from its variables: text at 4.5:1, borders and the focus outline
+// at 3:1 (WCAG 1.4.3 and 1.4.11). A background given as [colour, alpha] is composited over the card,
+// or over the surface given third: badges sit on cards and on inset surfaces.
+type Background = string | [string, number] | [string, number, string];
+const PAIRS: { name: string; fg: string; bg: Background; min: number }[] = [
+  { name: 'primary text on a card', fg: '--color-primary-ink', bg: '--color-surface-card', min: 4.5 },
+  { name: 'primary colour on a card', fg: '--color-primary', bg: '--color-surface-card', min: 3 },
+  { name: 'text on the primary colour', fg: '--color-on-primary', bg: '--color-primary', min: 4.5 },
+  { name: 'text on a hovered primary button', fg: '--color-on-primary', bg: ['--color-primary', 0.9], min: 4.5 },
+  { name: 'text on a destructive button', fg: '--color-on-primary', bg: '--color-danger', min: 4.5 },
+  { name: 'text on a hovered destructive button', fg: '--color-on-primary', bg: ['--color-danger', 0.9], min: 4.5 },
+  { name: 'success badge', fg: '--color-success-ink', bg: ['--color-success', 0.1, '--color-surface-inset'], min: 4.5 },
+  { name: 'warning badge', fg: '--color-warning-ink', bg: ['--color-warning', 0.1, '--color-surface-inset'], min: 4.5 },
+  { name: 'danger badge', fg: '--color-danger-ink', bg: ['--color-danger', 0.1, '--color-surface-inset'], min: 4.5 },
+  { name: 'info badge', fg: '--color-info-ink', bg: ['--color-info', 0.1, '--color-surface-inset'], min: 4.5 },
+  { name: 'field border on a card', fg: '--color-line-strong', bg: '--color-surface-card', min: 3 },
+  { name: 'field border on the page', fg: '--color-line-strong', bg: '--color-surface-page', min: 3 },
+  { name: 'focus outline on a card', fg: '--color-info', bg: '--color-surface-card', min: 3 },
+  { name: 'focus outline on the page', fg: '--color-info', bg: '--color-surface-page', min: 3 },
+];
+
+const PAIR_THEMES = [
+  { name: 'light', dark: false, demo: false },
+  { name: 'dark', dark: true, demo: false },
+  { name: 'demo', dark: false, demo: true },
+  { name: 'demo dark', dark: true, demo: true },
+] as const;
+
+for (const theme of PAIR_THEMES) {
+  test(`the colour pairs of the ${theme.name} theme reach their ratio`, async ({ page }) => {
+    await page.goto('/login');
+    const ratios = await page.evaluate(
+      ({ pairs, dark, demo }) => {
+        document.documentElement.classList.toggle('dark', dark);
+        if (demo) document.documentElement.dataset.theme = 'demo';
+        type Rgba = { r: number; g: number; b: number; a: number };
+        const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+        const probe = document.body.appendChild(document.createElement('div'));
+        const read = (css: string): Rgba => {
+          probe.style.color = css;
+          pixel.clearRect(0, 0, 1, 1);
+          pixel.fillStyle = getComputedStyle(probe).color;
+          pixel.fillRect(0, 0, 1, 1);
+          const [r = 0, g = 0, b = 0, a = 0] = pixel.getImageData(0, 0, 1, 1).data;
+          return { r, g, b, a: a / 255 };
+        };
+        const over = (top: Rgba, bottom: Rgba): Rgba => ({
+          r: top.r * top.a + bottom.r * (1 - top.a),
+          g: top.g * top.a + bottom.g * (1 - top.a),
+          b: top.b * top.a + bottom.b * (1 - top.a),
+          a: 1,
+        });
+        const luminance = ({ r, g, b }: Rgba) => {
+          const channel = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+          return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+        };
+        const card = read('var(--color-surface-card)');
+        return pairs.map(({ name, fg, bg }) => {
+          const back =
+            typeof bg === 'string'
+              ? over(read(`var(${bg})`), card)
+              : over(
+                  read(`color-mix(in oklab, var(${bg[0]}) ${bg[1] * 100}%, transparent)`),
+                  bg[2] ? over(read(`var(${bg[2]})`), card) : card,
+                );
+          const [light, darker] = [luminance(over(read(`var(${fg})`), back)), luminance(back)].sort((x, y) => y - x);
+          return { name, ratio: (light! + 0.05) / (darker! + 0.05) };
+        });
+      },
+      { pairs: PAIRS, dark: theme.dark, demo: theme.demo },
+    );
+    for (const [index, { name, ratio }] of ratios.entries()) {
+      expect.soft(ratio, name).toBeGreaterThanOrEqual(PAIRS[index]!.min);
+    }
+  });
+}

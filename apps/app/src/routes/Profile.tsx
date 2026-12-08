@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 
@@ -9,6 +9,7 @@ import { updateUser } from '@pupitre/core/lib/session';
 import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /profile, markup of pupitre's profile.astro.
 // Keycloak owns the username, the e-mail and the password: only the bio and an
@@ -67,11 +68,11 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
           <UserAvatar
             username={user.username}
             avatarUrl={user.avatarUrl}
-            className="size-42.5 rounded-full border-thick border-line object-cover font-bold text-info text-(length:--text-display) not-data-[kind=image]:flex not-data-[kind=image]:shrink-0 not-data-[kind=image]:items-center not-data-[kind=image]:justify-center not-data-[kind=image]:bg-info-soft"
+            className="size-42.5 rounded-full border-thick border-line object-cover font-bold text-info text-display not-data-[kind=image]:flex not-data-[kind=image]:shrink-0 not-data-[kind=image]:items-center not-data-[kind=image]:justify-center not-data-[kind=image]:bg-info-soft"
           />
         </div>
         <div className="profile-avatar-overlay" style={{ display: hover ? 'flex' : 'none' }}>
-          {brandIcon('edit-avatar')}
+          <BrandIcon name="edit-avatar" />
           <br />
           Modifier
         </div>
@@ -81,7 +82,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
           <div className="card-sm p-4.25 text-left shadow-(--shadow-md)">
             {icons.length > 0 ? (
               <>
-                <div className="text-(length:--text-caption) text-ink-muted mt-compact mb-2 px-4.25">Emoji de badge</div>
+                <div className="text-caption text-ink-muted mt-compact mb-2 px-4.25">Emoji de badge</div>
                 <div className="flex flex-wrap gap-3.25 justify-center px-2 pb-2">
                   {icons.map((icon) => (
                     <button
@@ -98,7 +99,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
                 </div>
               </>
             ) : (
-              <p className="text-(length:--text-body) text-ink-muted px-4.25 py-3.25">
+              <p className="text-body text-ink-muted px-4.25 py-3.25">
                 {badges.isPending ? 'Chargement…' : 'Obtenez des badges pour débloquer des avatars'}
               </p>
             )}
@@ -129,7 +130,7 @@ function AccountSection({ user, onSaved }: { user: UserPublic; onSaved: (user: U
   return (
     <div className="card">
       <div className="profile-section-header">
-        <h2 className="text-(length:--text-title)">Mon compte</h2>
+        <h2 className="text-title">Mon compte</h2>
         {!editing && (
           <button
             className="btn btn-secondary btn-sm"
@@ -166,21 +167,21 @@ function AccountSection({ user, onSaved }: { user: UserPublic; onSaved: (user: U
               Annuler
             </button>
           </div>
-          {save.isError && <p className="text-danger text-(length:--text-body)">{save.error.message || 'Erreur lors de la sauvegarde'}</p>}
+          {save.isError && <p className="text-danger text-body">{save.error.message || 'Erreur lors de la sauvegarde'}</p>}
         </form>
       ) : (
         <div className="stack gap-7">
           <div className="profile-field-row">
             <span className="text-soft text-sm pt-1">Nom d'utilisateur</span>
-            <span className="font-medium text-(length:--text-lede)">{user.username}</span>
+            <span className="font-medium text-lede">{user.username}</span>
           </div>
           <div className="profile-field-row">
             <span className="text-soft text-sm pt-1">Email</span>
-            <span className="text-(length:--text-lede)">{user.email}</span>
+            <span className="text-lede">{user.email}</span>
           </div>
           <div className="profile-field-row">
             <span className="text-soft text-sm pt-1">Bio</span>
-            <span className="text-(length:--text-lede) text-ink-muted whitespace-pre-line">{user.bio || '—'}</span>
+            <span className="text-lede text-ink-muted whitespace-pre-line">{user.bio || '—'}</span>
           </div>
         </div>
       )}
@@ -222,7 +223,7 @@ export function Profile() {
   const user = me.data;
   const provider = user.authProvider && user.authProvider !== 'local' ? user.authProvider : null;
   const providerLabel = provider ? (PROVIDERS[provider] ?? provider) : null;
-  const link = (name: Section, label: string) => (
+  const link = (name: Section, label: ReactNode) => (
     <a
       className={`sidebar-link${section === name ? ' active' : ''}`}
       href={`#${name}`}
@@ -242,15 +243,15 @@ export function Profile() {
           <div className="card-sm mb-default text-center p-10.5">
             <AvatarPicker user={user} onSaved={onSaved} />
             <div className="font-bold mb-1">{user.username}</div>
-            <div className="text-(length:--text-body) text-ink-muted">{user.email}</div>
+            <div className="text-body text-ink-muted">{user.email}</div>
             <div className="mt-compact">
               {user.role === 'admin' && <span className="badge badge-red">Admin</span>}{' '}
               {providerLabel && <span className="badge badge-blue">{providerLabel}</span>}
             </div>
           </div>
           <nav className="sidebar-nav">
-            {link('compte', `${brandIcon('account')} Compte`)}
-            {link('securite', `${brandIcon('lock')} Sécurité`)}
+            {link('compte', <><BrandIcon name="account" /> Compte</>)}
+            {link('securite', <><BrandIcon name="lock" /> Sécurité</>)}
           </nav>
         </aside>
 
@@ -259,7 +260,7 @@ export function Profile() {
             <AccountSection key={user.id} user={user} onSaved={onSaved} />
           ) : (
             <div className="card">
-              <h2 className="text-(length:--text-title) mb-10.5">Sécurité</h2>
+              <h2 className="text-title mb-10.5">Sécurité</h2>
               <p className="text-soft text-sm">
                 Votre compte est géré par <strong>Keycloak</strong>. La gestion du mot de passe se fait dans votre compte
                 Keycloak.

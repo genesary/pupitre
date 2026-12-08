@@ -234,20 +234,18 @@
    out (solid card, green border and ring, « ✓ Obtenu »); a badge to unlock stays readable: an
    opaque card with a dashed border, only its icon in grey, and its colours back on hover.
    `:is(:root, :root.dark)` outranks the dark-mode rules of the pupitre CSS. */
-:is(:root, :root.dark) .mb-card {
-  /* The name is also Tailwind's mb-card (margin-bottom: var(--spacing-card)): this card has none. */
-  margin-bottom: 0;
+:is(:root, :root.dark) .badge-card {
   position: relative;
   @apply bg-surface-card;
   border: var(--border-width) solid;
   @apply border-success/60;
   box-shadow: var(--shadow-success);
 }
-:is(:root, :root.dark) .mb-card:hover {
+:is(:root, :root.dark) .badge-card:hover {
   @apply border-success;
   box-shadow: var(--shadow-success);
 }
-.mb-card-ribbon {
+.badge-card-ribbon {
   position: absolute;
   top: calc(var(--spacing) * 4.75);
   right: calc(var(--spacing) * 4.75);
@@ -258,12 +256,12 @@
   font-size: var(--text-caption);
   font-weight: var(--font-weight-bold);
 }
-:is(:root, :root.dark) .mb-card-icon {
+:is(:root, :root.dark) .badge-card-icon {
   @apply border-success;
   box-shadow: var(--shadow-success);
 }
 
-:is(:root, :root.dark) .mb-card-locked {
+:is(:root, :root.dark) .badge-card-locked {
   opacity: 1;
   filter: none;
   @apply bg-surface-card;
@@ -274,23 +272,23 @@
     box-shadow 0.15s,
     transform 0.15s;
 }
-:is(:root, :root.dark) .mb-card-locked:hover {
+:is(:root, :root.dark) .badge-card-locked:hover {
   @apply border-info;
   box-shadow: var(--shadow-hover);
   transform: translateY(-3px);
 }
-.mb-card-locked-icon {
+.badge-card-locked-icon {
   filter: grayscale(1);
   opacity: 0.6;
   transition:
     filter 0.2s,
     opacity 0.2s;
 }
-.mb-card-locked:hover .mb-card-locked-icon {
+.badge-card-locked:hover .badge-card-locked-icon {
   filter: none;
   opacity: 1;
 }
-.mb-card-locked-name {
+.badge-card-locked-name {
   @apply text-ink;
 }
 .mb-lock-label {

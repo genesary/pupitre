@@ -23,7 +23,7 @@ import {
   DIFFICULTY_LABELS,
   LEVEL_ORDER,
 } from '@pupitre/core/lib/course-meta';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses, markup of pupitre's pages/courses/index.astro.
 
@@ -124,7 +124,7 @@ export function Catalogue() {
           <div className="relative flex-1 min-w-80.25 max-w-209.75">
             <SearchIcon />
             <input
-              className="input pl-19 w-full h-19 text-(length:--text-body) backdrop-blur-[8px]"
+              className="input pl-19 w-full h-19 text-body backdrop-blur-[8px]"
               type="search"
               placeholder="Rechercher un cours…"
               aria-label="Rechercher un cours"
@@ -155,7 +155,7 @@ export function Catalogue() {
         {skill && (
           <div className="skill-filter-banner">
             <span>
-              {brandIcon('skill')} Cours adaptés à ton niveau — {skill}
+              <BrandIcon name="skill" /> Cours adaptés à ton niveau — {skill}
               {skillEntry ? ` (${DIFFICULTY_LABELS[skillEntry.level] ?? skillEntry.level} et +)` : ''}
             </span>
             <button
@@ -165,7 +165,7 @@ export function Catalogue() {
                 setParams(next, { replace: true });
               }}
             >
-              {brandIcon('close')} Retirer le filtre
+              <BrandIcon name="close" /> Retirer le filtre
             </button>
           </div>
         )}
@@ -202,7 +202,7 @@ export function Catalogue() {
           </div>
         ) : courses.isError ? (
           <div className="cat-empty">
-            <div className="cat-empty-icon">{brandIcon('warning')}</div>
+            <div className="cat-empty-icon"><BrandIcon name="warning" /></div>
             <h3 className="cat-empty-title">Impossible de charger le catalogue</h3>
             <p className="text-soft text-sm mb-default">{courses.error.message}</p>
             <button className="btn btn-primary" onClick={() => courses.refetch()}>
@@ -215,7 +215,7 @@ export function Catalogue() {
             {heroCourse && <ContinueHero course={heroCourse} />}
             {visible.length === 0 ? (
               <div className="cat-empty">
-                <div className="cat-empty-icon">{brandIcon('empty')}</div>
+                <div className="cat-empty-icon"><BrandIcon name="empty" /></div>
                 <h3 className="cat-empty-title">Aucun cours trouvé</h3>
                 <p className="text-soft text-sm">Essayez d'ajuster votre recherche ou vos filtres</p>
               </div>

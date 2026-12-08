@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 
 import type { MyCourse } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // The « Reprendre » block of the catalogue. Each part takes a class, and the thumbnail an
 // icon, with pupitre's as default.
@@ -24,7 +24,7 @@ type ContinueHeroProps = {
 
 export function ContinueHero({
   course,
-  icon = courseIcon({ category: course.category }),
+  icon = <BrandIcon glyph={courseIcon({ category: course.category })} />,
   className = 'continue-hero',
   thumbClassName = 'continue-thumb',
   badgeClassName = 'continue-badge',
@@ -59,7 +59,7 @@ export function ContinueHero({
           open();
         }}
       >
-        Continuer {brandIcon('next')}
+        Continuer <BrandIcon name="next" />
       </button>
     </div>
   );

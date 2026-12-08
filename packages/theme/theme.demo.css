@@ -33,6 +33,33 @@
 
   --radius-card: 4px;
   --radius-lg: 8px;
+
+  /* Admonitions, on the colour roles: they follow the palette and dark mode. */
+  --adm-note-bg: color-mix(in srgb, var(--color-info) 8%, var(--color-surface-card));
+  --adm-note-border: var(--color-info);
+  --adm-note-text: var(--color-info-ink);
+  --adm-note-text-content: var(--color-ink);
+  --adm-info-bg: color-mix(in srgb, var(--color-info) 8%, var(--color-surface-card));
+  --adm-info-border: var(--color-info);
+  --adm-info-text: var(--color-info-ink);
+  --adm-info-text-content: var(--color-ink);
+  --adm-tip-bg: color-mix(in srgb, var(--color-success) 8%, var(--color-surface-card));
+  --adm-tip-border: var(--color-success);
+  --adm-tip-text: var(--color-success-ink);
+  --adm-tip-text-content: var(--color-ink);
+  --adm-warning-bg: color-mix(in srgb, var(--color-warning) 8%, var(--color-surface-card));
+  --adm-warning-border: var(--color-warning);
+  --adm-warning-text: var(--color-warning-ink);
+  --adm-warning-text-content: var(--color-ink);
+  --adm-caution-bg: color-mix(in srgb, var(--color-warning) 8%, var(--color-surface-card));
+  --adm-caution-border: var(--color-warning);
+  --adm-caution-text: var(--color-warning-ink);
+  --adm-caution-text-content: var(--color-ink);
+  --adm-danger-bg: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface-card));
+  --adm-danger-border: var(--color-danger);
+  --adm-danger-text: var(--color-danger-ink);
+  --adm-danger-text-content: var(--color-ink);
+  --adm-link-color: var(--color-primary-ink);
 }
 
 :root[data-theme='demo'].dark {
@@ -43,9 +70,11 @@
   --color-surface-card: #1b2524;
   --color-surface-raised: #1b2524;
   --color-surface-page: #111817;
-  --color-primary: #0f766e;
+  --color-primary: #0e7f76;
+  --color-primary-ink: #5eead4;
   --color-info: #2dd4bf;
   --color-info-ink: #5eead4;
+  --color-warning-ink: #fb923c;
 
   --color-indigo: #2dd4bf;
   --color-purple: #22d3ee;

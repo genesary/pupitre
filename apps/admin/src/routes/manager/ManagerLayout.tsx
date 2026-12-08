@@ -3,7 +3,7 @@ import { NavLink, Outlet } from 'react-router';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
 
 import { MANAGER_MENU } from '@pupitre/core/lib/navigation';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // The manager shell of layouts/Manager.astro, same markup and classes.
 
@@ -20,8 +20,8 @@ export function ManagerLayout() {
           ))}
         </nav>
         <div className="shell-sidebar-bottom">
-          <SiteLink to="/courses" className="sidebar-link text-ink-muted text-(length:--text-body)">
-            {brandIcon('arrow-left')} Retour au catalogue
+          <SiteLink to="/courses" className="sidebar-link text-ink-muted text-body">
+            <BrandIcon name="arrow-left" /> Retour au catalogue
           </SiteLink>
         </div>
       </aside>

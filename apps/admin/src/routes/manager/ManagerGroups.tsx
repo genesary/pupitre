@@ -15,7 +15,7 @@ import {
 import { buildTree, type GroupNode as Node } from '@/lib/group-tree';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal, ModalClose } from '@pupitre/ui/components/modal';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /manager/groups, markup of pupitre's
 // manager/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -41,10 +41,10 @@ function GroupRow({
         className="flex items-center gap-5.25 py-6.5 pr-9 border-b-thin border-line"
         style={{ paddingLeft: indent * 20 + 18 }}
       >
-        {indent > 0 && <span className="text-ink-muted text-(length:--text-body) shrink-0">{brandIcon('child')}</span>}
+        {indent > 0 && <span className="text-ink-muted text-body shrink-0"><BrandIcon name="child" /></span>}
         <div className="flex-1 min-w-0">
           <div className="font-medium">{node.name}</div>
-          <div className="text-(length:--text-label) text-ink-muted mt-1">
+          <div className="text-label text-ink-muted mt-1">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {node.depth > 0 ? ' · sous-groupe' : ''}
           </div>
@@ -110,7 +110,7 @@ function NameModal({
       onOpenChange={(open) => !open && onClose()}
       title={title}
       contentClassName="w-190.25 max-w-modal"
-      titleClassName={subtitle ? 'mb-compact' : 'mb-(--spacing-card)'}
+      titleClassName={subtitle ? 'mb-compact' : 'mb-card'}
     >
       {subtitle && <p className="text-soft text-sm mb-10.5">{subtitle}</p>}
       <form onSubmit={submit}>
@@ -172,18 +172,18 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
 
   const list = members.data?.members ?? [];
   const candidates = (scope.data?.users ?? []).filter((u) => !list.some((m) => m.id === u.id));
-  const sectionTitle = 'text-(length:--text-body) font-semibold uppercase tracking-[.05em] text-ink-muted mb-5.25';
+  const sectionTitle = 'text-body font-semibold uppercase tracking-[.05em] text-ink-muted mb-5.25';
 
   return (
     <Modal
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Membres — ${group.name}`}
-      contentClassName="w-modal-wide max-w-[95vw] max-h-[90vh] overflow-y-auto"
+      contentClassName="w-modal-wide max-w-modal max-h-sheet overflow-y-auto"
       header={(title) => (
-        <div className="flex items-center justify-between mb-(--spacing-card)">
+        <div className="flex items-center justify-between mb-card">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-(length:--text-title) text-ink-muted">{brandIcon('close')}</ModalClose>
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-title text-ink-muted"><BrandIcon name="close" /></ModalClose>
         </div>
       )}
     >
@@ -194,18 +194,18 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
             <div className="spinner w-10.5 h-10.5" />
           </div>
         ) : members.isError ? (
-          <p className="text-danger text-(length:--text-body)">{members.error.message}</p>
+          <p className="text-danger text-body">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
           list.map((u) => (
             <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
-              <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-(length:--text-label) text-info shrink-0">
+              <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-label text-info shrink-0">
                 {(u.username.trim()[0] ?? '?').toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-(length:--text-body) font-medium">{u.username}</div>
-                <div className="text-(length:--text-label) text-ink-muted">{u.email}</div>
+                <div className="text-body font-medium">{u.username}</div>
+                <div className="text-label text-ink-muted">{u.email}</div>
               </div>
               <span className={`badge ${ROLE_BADGES[u.role] ?? 'badge-blue'} shrink-0`}>{u.role}</span>
               <button
@@ -290,7 +290,7 @@ export function ManagerGroups() {
     <>
       <div className="flex items-center justify-between mb-15 flex-wrap gap-6.5">
         <div>
-          <h1 className="text-(length:--text-headline)">Mes groupes</h1>
+          <h1 className="text-headline">Mes groupes</h1>
           <p className="text-soft text-sm mt-2">Gérez les groupes dont vous êtes responsable et leurs membres</p>
         </div>
         <button className="btn btn-primary" onClick={() => setCreating(true)}>

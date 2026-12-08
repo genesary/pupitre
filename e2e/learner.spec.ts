@@ -34,7 +34,7 @@ test('a learner follows the lessons of a course and submits its quiz', async ({ 
 
   // The quiz of this course is inline: it shows at the bottom of the last lesson.
   const nav = page.locator('.lesson-nav');
-  const validate = page.getByRole('button', { name: 'Valider le quiz ▸' });
+  const validate = page.getByRole('button', { name: 'Valider le quiz' });
   const next = nav.getByRole('button', { name: /Suivant/ }).or(nav.getByRole('link', { name: /Suivant/ })).first();
   for (let step = 0; step < 4; step++) {
     // Wait for the lesson to render: either its quiz or the way to the next lesson.

@@ -6,7 +6,7 @@ import { ADMIN_MENU } from '@pupitre/core/lib/navigation';
 import { AdminIcon } from '@pupitre/ui/components/icons';
 import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { AdminStatCards } from '@/components/admin/AdminStatCards';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin, markup of pupitre's admin/index.astro.
 
@@ -26,9 +26,9 @@ export function Dashboard() {
 
       <div className="card mb-15">
         <div className="flex items-center justify-between mb-12.75">
-          <h2 className="text-(length:--text-title)">Classement</h2>
+          <h2 className="text-title">Classement</h2>
           <Link to="/admin/leaderboard" className="btn btn-secondary btn-sm">
-            Voir tout {brandIcon('arrow-right')}
+            Voir tout <BrandIcon name="arrow-right" />
           </Link>
         </div>
         {board.isPending ? (

@@ -92,7 +92,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
           <div className="stack-sm mb-5.25">
             {enrolledGroups.map((g) => (
               <div key={g.id} className="enroll-row">
-                <span className="text-(length:--text-body)">
+                <span className="text-body">
                   <strong>{g.name}</strong>
                   <span className="text-soft text-sm ml-3.25">
                     {g.memberCount} membre{g.memberCount !== 1 ? 's' : ''}
@@ -107,7 +107,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
         )}
         {available.length > 0 ? (
           <div className="flex-row">
-            <select className="input text-(length:--text-body) flex-1" aria-label="Groupe à inscrire" value={groupId} onChange={(event) => setGroupId(event.target.value)}>
+            <select className="input text-body flex-1" aria-label="Groupe à inscrire" value={groupId} onChange={(event) => setGroupId(event.target.value)}>
               <option value="">— Ajouter un groupe —</option>
               {available.map((g) => (
                 <option key={g.id} value={g.id}>
@@ -148,7 +148,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
                     type="button"
                     role="option"
                     aria-selected={false}
-                    className="block w-full text-left px-6.5 py-4.25 hover:bg-surface-inset text-(length:--text-body)"
+                    className="block w-full text-left px-6.5 py-4.25 hover:bg-surface-inset text-body"
                     onClick={() => {
                       setPicked({ id: u.id, username: u.username });
                       setSearch(u.username);
@@ -175,7 +175,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
             {enrolledUsers.map((e) => (
               <div key={e.userId} className="enroll-row">
                 <div>
-                  <span className="font-medium text-(length:--text-body)">{e.username}</span>
+                  <span className="font-medium text-body">{e.username}</span>
                   <span className="text-soft text-sm ml-3.25">{e.email}</span>
                 </div>
                 <div className="flex items-center gap-6.5">

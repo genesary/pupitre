@@ -16,7 +16,7 @@ import {
 import type { ScopeUser } from '@pupitre/core/lib/api-types';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal, ModalClose } from '@pupitre/ui/components/modal';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /manager/users, markup of pupitre's
 // manager/users/index.astro. The group filter of the Astro page never worked;
@@ -96,7 +96,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
       header={(title) => (
         <div className="mu-modal-header">
           <h3>{title}</h3>
-          <ModalClose className="mu-modal-close">{brandIcon('close')}</ModalClose>
+          <ModalClose className="mu-modal-close"><BrandIcon name="close" /></ModalClose>
         </div>
       )}
     >
@@ -105,7 +105,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         {enrollments.isPending ? (
           spinner
         ) : enrollments.isError ? (
-          <p className="text-danger text-(length:--text-body)">{enrollments.error.message}</p>
+          <p className="text-danger text-body">{enrollments.error.message}</p>
         ) : enrolledCourses.length === 0 ? (
           <p className="text-soft text-sm">Aucun cours inscrit.</p>
         ) : (
@@ -130,7 +130,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         {pathEnrollments.isPending ? (
           spinner
         ) : pathEnrollments.isError ? (
-          <p className="text-danger text-(length:--text-body)">{pathEnrollments.error.message}</p>
+          <p className="text-danger text-body">{pathEnrollments.error.message}</p>
         ) : enrolledPaths.length === 0 ? (
           <p className="text-soft text-sm">Aucun parcours inscrit.</p>
         ) : (
@@ -250,7 +250,7 @@ export function ManagerUsers() {
                 <span className="text-soft text-sm italic">Aucun groupe assigné</span>
               ) : (
                 <>
-                  <span className="text-soft text-(length:--text-label) mr-1">Filtrer :</span>
+                  <span className="text-soft text-label mr-1">Filtrer :</span>
                   {groups.map((g) => (
                     <button
                       key={g.id}

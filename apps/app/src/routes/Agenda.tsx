@@ -20,7 +20,7 @@ import {
 } from '@pupitre/ui/components/ui/alert-dialog';
 import { SessionDialog, type SessionEdit } from '@/components/agenda/SessionDialog';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /agenda, markup of pupitre's agenda.astro:
 // a monthly calendar of the in-person sessions and a side panel to book them.
@@ -66,27 +66,27 @@ function SessionItem({
       </div>
       <div className="ev-title">{session.title}</div>
       <div className="ev-meta">
-        {brandIcon('calendar')} {date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à{' '}
+        <BrandIcon name="calendar" /> {date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} à{' '}
         {date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
         {session.location && (
           <>
-            <br />{brandIcon('location')} {session.location}
+            <br /><BrandIcon name="location" /> {session.location}
           </>
         )}
         {(session.capacity ?? 0) > 0 && (
           <>
-            <br />{brandIcon('seats')} {session.capacity} places
+            <br /><BrandIcon name="seats" /> {session.capacity} places
           </>
         )}
       </div>
-      {booked && <div className="ev-booked-badge">{brandIcon('check')} Inscrit(e)</div>}
+      {booked && <div className="ev-booked-badge"><BrandIcon name="check" /> Inscrit(e)</div>}
       {!past && (
         <button
           className={`btn ${booked ? 'btn-secondary' : 'btn-primary'} btn-sm w-full`}
           disabled={booking.isPending}
           onClick={() => booking.mutate()}
         >
-          {booked ? `${brandIcon('check')} Réservé — Annuler` : 'Réserver'}
+          {booked ? <><BrandIcon name="check" /> Réservé — Annuler</> : 'Réserver'}
         </button>
       )}
       {trainer && (
@@ -96,7 +96,7 @@ function SessionItem({
             to={`/admin/courses/sessions/${course.slug}/${session.id}`}
             className="btn btn-secondary btn-sm w-full text-center no-underline block mt-3.25"
           >
-            {brandIcon('people')} Présence
+            <BrandIcon name="people" /> Présence
           </SiteLink>
           <div className="ev-trainer-actions">
             <button className="btn btn-secondary btn-sm flex-1" onClick={onEdit}>
@@ -235,7 +235,7 @@ export function Agenda() {
     <div className="agenda-wrap">
       <div className="cal-area">
         <div className="cal-topbar">
-          <span className="text-(length:--text-title)">{brandIcon('calendar')}</span>
+          <span className="text-title"><BrandIcon name="calendar" /></span>
           <span className="cal-topbar-title" data-tour="page-title">Agenda</span>
           <button
             className="cal-today-btn"
@@ -255,9 +255,9 @@ export function Agenda() {
               ›
             </button>
           </div>
-          {courses.isPending && <div className="text-(length:--text-body) text-ink-muted">Chargement…</div>}
+          {courses.isPending && <div className="text-body text-ink-muted">Chargement…</div>}
           {courses.isError && (
-            <button className="text-(length:--text-body) text-danger underline" onClick={() => courses.refetch()}>
+            <button className="text-body text-danger underline" onClick={() => courses.refetch()}>
               Erreur de chargement. Réessayer
             </button>
           )}
@@ -321,7 +321,7 @@ export function Agenda() {
                   </div>
                 ))}
                 {sessions.length > 3 && (
-                  <div className="text-(length:--text-caption) text-ink-muted pl-2">+{sessions.length - 3} autres</div>
+                  <div className="text-caption text-ink-muted pl-2">+{sessions.length - 3} autres</div>
                 )}
               </div>
             );

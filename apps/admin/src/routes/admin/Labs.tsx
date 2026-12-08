@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { labChecks } from '@pupitre/core/lib/api';
-import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/labs, markup of pupitre's
 // admin/labs/index.astro, plus the verification column of the spec.
@@ -119,7 +119,7 @@ export function Labs() {
                     <td className="admin-td text-soft text-sm">{row.courseSlug}</td>
                     <td className="admin-td text-sm">{row.moduleName}</td>
                     <td className="admin-td">
-                      {row.allow ? <span className="labs-status-ok">{brandIcon('check')} Validé</span> : <span className="labs-status-fail">{brandIcon('wrong')} Échec</span>}
+                      {row.allow ? <span className="labs-status-ok"><BrandIcon name="check" /> Validé</span> : <span className="labs-status-fail"><BrandIcon name="wrong" /> Échec</span>}
                     </td>
                     <td className="admin-td max-w-170">
                       {violations.length === 0 ? (

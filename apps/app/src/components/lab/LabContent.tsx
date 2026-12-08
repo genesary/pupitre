@@ -11,6 +11,7 @@ import { safeExternalUrl } from '@pupitre/core/lib/security';
 
 import { renderLab } from '@/lib/render-lab';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // Lab modules, markup of the lab part of pupitre's
 // lesson page. `<!-- check:N -->` markers place the step blocks, which are
@@ -19,11 +20,11 @@ import { brandIcon } from '@pupitre/core/lib/branding';
 function CheckOutcome({ result, error }: { result?: CheckResult; error?: string }) {
   if (error) return <div className="check-err">{error}</div>;
   if (!result) return null;
-  if (result.allow) return <div className="check-ok">{brandIcon('check')} Étape validée !</div>;
+  if (result.allow) return <div className="check-ok"><BrandIcon name="check" /> Étape validée !</div>;
   const violations = result.violations ?? [];
   return (
     <div className="check-fail">
-      <div className="check-fail-title">{brandIcon('wrong')} Pas encore</div>
+      <div className="check-fail-title"><BrandIcon name="wrong" /> Pas encore</div>
       {violations.length > 0 && (
         <ul className="check-fail-items">
           {violations.map((violation, i) => (
@@ -42,7 +43,7 @@ function LocalOnly({ slug, index }: { slug: string; index: number }) {
     <div className="check-local">
       <span>Ce lab se vérifie dans Pupitre.</span>
       <a href={`pupitre://courses/${slug}/modules/${index}`} className="check-local-link">
-        Ouvrir dans Pupitre {brandIcon('arrow-right')}
+        Ouvrir dans Pupitre <BrandIcon name="arrow-right" />
       </a>
     </div>
   );
@@ -68,9 +69,9 @@ function StepBlock({ step, index, run, localOnly, slug, moduleIndex, onResult }:
   return (
     <div className="step-block">
       <div className="step-block-header">
-        <span className="step-block-title">{brandIcon('check-bold')} {step.title}</span>
+        <span className="step-block-title"><BrandIcon name="check-bold" /> {step.title}</span>
         <button
-          className="btn btn-primary text-(length:--text-body) whitespace-nowrap flex-shrink-0"
+          className="btn btn-primary text-body whitespace-nowrap flex-shrink-0"
           disabled={check.isPending}
           onClick={() => {
             if (localOnly) {
@@ -149,7 +150,7 @@ export function LabContent({ slug, module, patterns, onTocChange, onCompleted }:
       {labUrl && (
         <p className="mb-default">
           <a href={labUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-            Ouvrir le lab {brandIcon('external')}
+            Ouvrir le lab <BrandIcon name="external" />
           </a>
         </p>
       )}
@@ -161,7 +162,7 @@ export function LabContent({ slug, module, patterns, onTocChange, onCompleted }:
       ))}
       {unplaced.map(stepBlock)}
 
-      {steps.length > 0 && allDone && <div className="lab-success-banner">{brandIcon('check')} Lab terminé ! Félicitations.</div>}
+      {steps.length > 0 && allDone && <div className="lab-success-banner"><BrandIcon name="check" /> Lab terminé ! Félicitations.</div>}
 
       {steps.length === 0 && module.hasCheck && (
         <>

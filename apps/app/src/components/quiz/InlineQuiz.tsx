@@ -5,12 +5,13 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, InlineQuiz as InlineQuizData } from '@pupitre/core/lib/api-types';
-import { brandIcon, branding } from '@pupitre/core/lib/branding';
+import { branding } from '@pupitre/core/lib/branding';
 
 import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';
 import { QuizReview } from '@/components/quiz/QuizResultPanel';
 import { useQuiz } from '@/lib/use-quiz';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // The mini-quiz shown at the bottom of a lesson,
 // markup of the Astro lesson page's renderMiniQuiz().
@@ -73,7 +74,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
                 </div>
                 <div className="mini-result-body">
                   <h3 className={`mini-result-title ${result.passed ? 'pass' : 'fail'}`}>
-                    {result.passed ? `${brandIcon('check')} Quiz réussi !` : `${brandIcon('wrong')} Quiz échoué`}
+                    {result.passed ? <><BrandIcon name="check" /> Quiz réussi !</> : <><BrandIcon name="wrong" /> Quiz échoué</>}
                   </h3>
                   <p className="mini-result-sub">
                     {result.passed
@@ -91,7 +92,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
               )}
               {result.questionResults.length > 0 && (
                 <div className="mt-default">
-                  <p className="font-bold text-(length:--text-body) mb-5.25">Correction</p>
+                  <p className="font-bold text-body mb-5.25">Correction</p>
                   <QuizReview questions={questions} results={result.questionResults} />
                 </div>
               )}
@@ -116,7 +117,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
               </div>
               <div className="mini-submit-row">
                 <button className="btn btn-primary" disabled={submit.isPending} onClick={() => submit.mutate()}>
-                  {submit.isPending ? 'Envoi…' : `Valider le quiz ${brandIcon('next')}`}
+                  {submit.isPending ? 'Envoi…' : <>Valider le quiz <BrandIcon name="next" /></>}
                 </button>
                 <span className="mini-answered">
                   {state.answeredCount}/{questions.length} répondues
