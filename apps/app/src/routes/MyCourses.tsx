@@ -54,7 +54,7 @@ function MyCourseCard({ course }: { course: MyCourse }) {
           <div className="progress-bar flex-1">
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-label font-semibold text-info shrink-0 min-w-16 text-right">{pct}%</span>
+          <span className="text-label font-semibold text-info-ink shrink-0 min-w-16 text-right">{pct}%</span>
         </div>
         <div className="text-label text-ink-muted">
           {Math.min(course.completedLabs ?? 0, course.labCount ?? 0)}/{course.labCount ?? 0} modules terminés

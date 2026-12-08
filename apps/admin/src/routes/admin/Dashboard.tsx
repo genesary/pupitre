@@ -17,9 +17,11 @@ export function Dashboard() {
 
   return (
     <div>
-      <div className="mb-15">
-        <h1 className="text-2xl">Tableau de bord</h1>
-        <p className="text-soft text-sm mt-2">Vue d'ensemble de la plateforme pupitre</p>
+      <div className="admin-page-header">
+        <div>
+          <h1 className="text-2xl">Tableau de bord</h1>
+          <p className="text-soft text-sm mt-2">Vue d'ensemble de la plateforme pupitre</p>
+        </div>
       </div>
 
       <AdminStatCards />

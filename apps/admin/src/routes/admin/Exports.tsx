@@ -105,7 +105,7 @@ export function Exports() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-15 flex-wrap gap-6.5">
+      <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Exports CSV</h1>
           <p className="text-soft text-sm mt-2">Exportez les données de la plateforme au format CSV.</p>
@@ -121,7 +121,7 @@ export function Exports() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : failed ? (
-        <p className="text-danger p-12.75">{sources[0]?.error?.message}</p>
+        <p className="text-danger-ink p-12.75">{sources[0]?.error?.message}</p>
       ) : (
         <div className="export-grid">
           <div className="card export-config-panel">

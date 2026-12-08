@@ -77,7 +77,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
       </div>
     );
   }
-  if (users.isError) return <p className="text-danger text-sm">{users.error.message}</p>;
+  if (users.isError) return <p className="text-danger-ink text-sm">{users.error.message}</p>;
 
   const enrolledGroups = groups.data?.groups ?? [];
   const enrolledUsers = users.data?.enrollments ?? [];

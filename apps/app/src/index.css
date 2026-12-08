@@ -251,8 +251,7 @@
   right: calc(var(--spacing) * 4.75);
   padding: calc(var(--spacing) * 1) calc(var(--spacing) * 4.25);
   border-radius: var(--radius-full);
-  @apply bg-success;
-  @apply text-on-primary;
+  @apply bg-success-soft text-success-ink;
   font-size: var(--text-caption);
   font-weight: var(--font-weight-bold);
 }

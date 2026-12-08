@@ -174,8 +174,8 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
 
   return (
     <div className="card mb-10.5">
-      <h2>{section.title}</h2>
-      {section.intro && <p className="text-soft text-sm -mt-5.25 mb-7.5">{section.intro}</p>}
+      <h2 className={section.intro ? 'mb-1' : 'mb-default'}>{section.title}</h2>
+      {section.intro && <p className="text-soft text-sm mb-default">{section.intro}</p>}
       {body}
     </div>
   );
@@ -189,7 +189,7 @@ export function Settings() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-15">
+      <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Paramètres</h1>
           <p className="text-soft text-sm mt-2">Configuration runtime — les changements prennent effet immédiatement.</p>
@@ -202,7 +202,7 @@ export function Settings() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : settings.isError ? (
-        <p className="text-danger p-12.75">{settings.error.message}</p>
+        <p className="text-danger-ink p-12.75">{settings.error.message}</p>
       ) : (
         <div className="max-w-340">
           {warnings.length > 0 && (

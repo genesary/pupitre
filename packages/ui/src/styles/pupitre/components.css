@@ -34,7 +34,7 @@
   }
   .navlink:hover,
   .navlink.active {
-    @apply text-info bg-info-soft;
+    @apply text-info-ink bg-info-soft;
   }
   .nav-spacer {
     @apply flex-1;
@@ -43,7 +43,7 @@
     @apply w-17 h-17 rounded-full object-cover border border-line;
   }
   .nav-avatar-initial {
-    @apply w-17 h-17 rounded-full bg-info-soft text-info font-bold text-body flex items-center justify-center border border-line;
+    @apply w-17 h-17 rounded-full bg-info-soft text-info-ink font-bold text-body flex items-center justify-center border border-line;
   }
   .nav-hamburger {
     @apply flex items-center justify-center size-icon-button rounded-lg shrink-0 text-ink transition-colors duration-150 hover:bg-surface-inset;
@@ -91,7 +91,7 @@
     @apply flex items-center gap-5.25 px-5.25 py-5.25 rounded no-underline text-ink text-body font-medium transition-colors duration-150 bg-none border-0 cursor-pointer w-full;
   }
   .nav-drawer-link:hover {
-    @apply bg-info/[.07] text-info;
+    @apply bg-info/[.07] text-info-ink;
   }
   .nav-drawer-link.active {
     @apply font-bold text-indigo border-l-thick border-indigo pl-3.75;
@@ -254,7 +254,7 @@
     @apply bg-success-soft border-thin border-success text-success-ink;
   }
   .toast-error {
-    @apply bg-danger-soft border-thin border-danger text-danger;
+    @apply bg-danger-soft border-thin border-danger text-danger-ink;
   }
   .toast-warning {
     @apply bg-warning-soft border-thin border-warning text-warning-ink;
@@ -367,7 +367,7 @@
   }
   .toc a:hover,
   .toc a.active {
-    @apply text-info;
+    @apply text-info-ink;
   }
   .toc .toc-h3 {
     @apply pl-7.5;
@@ -406,7 +406,7 @@
     @apply border-success bg-success-soft text-success-ink;
   }
   .answer-option.wrong {
-    @apply border-danger bg-danger-soft text-danger;
+    @apply border-danger bg-danger-soft text-danger-ink;
   }
   .answer-option:disabled {
     @apply opacity-60 cursor-not-allowed;
@@ -430,7 +430,7 @@
     @apply bg-success-soft text-success-ink border-thick border-success;
   }
   .score-ring.fail {
-    @apply bg-danger-soft text-danger border-thick border-danger;
+    @apply bg-danger-soft text-danger-ink border-thick border-danger;
   }
   .score-ring .score-num {
     @apply text-headline leading-none;
@@ -452,7 +452,7 @@
     @apply w-42.5 h-42.5 rounded-full object-cover border-thick border-line;
   }
   .avatar-initial {
-    @apply w-42.5 h-42.5 rounded-full bg-info-soft text-info text-display font-bold flex items-center justify-center border-thick border-line shrink-0;
+    @apply w-42.5 h-42.5 rounded-full bg-info-soft text-info-ink text-display font-bold flex items-center justify-center border-thick border-line shrink-0;
   }
 
   /* ── Login split screen ── */
@@ -668,17 +668,17 @@
 
   /* ── User avatar circles ─────────────────────────────────────────────── */
   .user-avatar-sm {
-    @apply w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-label text-info shrink-0;
+    @apply w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-label text-info-ink shrink-0;
   }
   .user-avatar-md {
     @apply w-17 h-17 rounded-full flex items-center justify-center font-bold text-body shrink-0;
   }
   .user-avatar-md.regular,
   .user-avatar-md.blue {
-    @apply bg-info-soft text-info;
+    @apply bg-info-soft text-info-ink;
   }
   .user-avatar-md.admin {
-    @apply bg-danger-soft text-danger;
+    @apply bg-danger-soft text-danger-ink;
   }
   .user-avatar-34 {
     @apply w-17 h-17 rounded-full flex items-center justify-center font-bold text-body shrink-0;
@@ -716,7 +716,7 @@
 
   /* ── Violation / error items in lab results ──────────────────────────── */
   .violation-item {
-    @apply text-body text-danger mb-1;
+    @apply text-body text-danger-ink mb-1;
   }
 
   /* ── Sidebar admin layout ────────────────────────────────────────────── */
@@ -836,10 +836,10 @@
 
   /* ── Course status tag variants (paths admin) ───────────────────────── */
   .course-tag-completed {
-    @apply bg-success-soft text-success;
+    @apply bg-success-soft text-success-ink;
   }
   .course-tag-available {
-    @apply bg-info-soft text-info;
+    @apply bg-info-soft text-info-ink;
   }
   .course-tag-locked {
     @apply bg-surface-inset text-ink-muted;
@@ -861,11 +861,11 @@
     --tw-prose-body: var(--color-ink);
     --tw-prose-headings: var(--color-ink);
     --tw-prose-bold: var(--color-ink);
-    --tw-prose-links: var(--color-info);
+    --tw-prose-links: var(--color-info-ink);
     --tw-prose-counters: var(--color-ink-muted);
     --tw-prose-bullets: var(--color-ink-muted);
     --tw-prose-hr: var(--color-line);
-    --tw-prose-quotes: var(--color-ink-muted);
+    --tw-prose-quotes: var(--color-ink);
     --tw-prose-quote-borders: var(--color-info);
     --tw-prose-code: var(--color-danger);
     --tw-prose-pre-code: var(--color-code-fg);

@@ -72,7 +72,7 @@ export function AuthCallback() {
         {error ? (
           <div>
             <div className="text-hero mb-default"><BrandIcon name="close" /></div>
-            <h2 className="text-danger mb-compact">Connexion échouée</h2>
+            <h2 className="text-danger-ink mb-compact">Connexion échouée</h2>
             <p className="text-ink-muted text-body mb-12.75">{error}</p>
             <Link to="/login" className="btn btn-primary">
               Retour à la connexion

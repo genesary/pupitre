@@ -40,11 +40,11 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
 
   return (
     <div className={small ? 'course-inline-form' : 'draft-panel'}>
-      <h3 className={small ? 'text-label font-bold text-info mb-7.5' : 'mb-default'}>{title}</h3>
+      <h3 className={small ? 'text-label font-bold text-info-ink mb-7.5' : 'mb-default'}>{title}</h3>
       <div className="draft-grid">
         <div>
           <label className={labelClass} htmlFor="c-slug">
-            Slug {lockedSlug === null && <span className="text-danger">*</span>}
+            Slug {lockedSlug === null && <span className="text-danger-ink">*</span>}
           </label>
           <input
             className="input font-mono"
@@ -65,7 +65,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
         </div>
         <div>
           <label className={labelClass} htmlFor="c-title">
-            Titre <span className="text-danger">*</span>
+            Titre <span className="text-danger-ink">*</span>
           </label>
           <input
             className="input"

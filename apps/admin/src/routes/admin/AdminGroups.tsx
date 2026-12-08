@@ -217,7 +217,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             <div className="spinner w-10.5 h-10.5" />
           </div>
         ) : members.isError ? (
-          <p className="text-danger text-body">{members.error.message}</p>
+          <p className="text-danger-ink text-body">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
@@ -225,7 +225,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
             const direct = !recursive || u.directMembership !== false;
             return (
               <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
-                <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-label text-info shrink-0">
+                <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-label text-info-ink shrink-0">
                   {(u.username.trim()[0] ?? '?').toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -237,7 +237,7 @@ function MembersDialog({ group, onClose }: { group: Target; onClose: () => void 
                 )}
                 <span className={`badge ${roleBadge(u.role)} shrink-0`}>{u.role}</span>
                 {direct && (
-                  <button className="btn btn-sm bg-danger-soft text-danger shrink-0" disabled={remove.isPending} onClick={() => remove.mutate(u.id)}>
+                  <button className="btn btn-sm bg-danger-soft text-danger-ink shrink-0" disabled={remove.isPending} onClick={() => remove.mutate(u.id)}>
                     Retirer
                   </button>
                 )}
@@ -347,7 +347,7 @@ function GroupRow({
           </>
         )}
         <button
-          className="btn btn-sm bg-danger-soft text-danger shrink-0"
+          className="btn btn-sm bg-danger-soft text-danger-ink shrink-0"
           title={editable ? 'Supprimer' : 'Seuls les groupes locaux peuvent être supprimés'}
           aria-label={`Supprimer ${node.name}`}
           disabled={!editable}
@@ -405,7 +405,7 @@ function Mappings() {
             <div className="spinner" />
           </div>
         ) : mappings.isError ? (
-          <p className="text-danger p-8.5">{mappings.error.message}</p>
+          <p className="text-danger-ink p-8.5">{mappings.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm p-10.5">Aucun mapping défini.</p>
         ) : (
@@ -415,7 +415,7 @@ function Mappings() {
               <span className="text-ink-muted shrink-0"><BrandIcon name="arrow-right" /></span>
               <span className={`badge ${roleBadge(m.platformRole)} shrink-0`}>{m.platformRole}</span>
               <button
-                className="btn btn-sm bg-danger-soft text-danger shrink-0"
+                className="btn btn-sm bg-danger-soft text-danger-ink shrink-0"
                 aria-label={`Supprimer le mapping ${m.groupName}`}
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(m.groupName)}
@@ -500,7 +500,7 @@ export function AdminGroups() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-19 flex-wrap gap-default">
+      <div className="admin-page-header">
         <div>
           <h1 className="text-headline">Groupes</h1>
           <p className="text-soft text-sm mt-3.25">Groupes synchronisés depuis Keycloak et groupes locaux</p>
@@ -523,7 +523,7 @@ export function AdminGroups() {
                 <div className="spinner" />
               </div>
             ) : groups.isError ? (
-              <p className="text-danger p-8.5">{groups.error.message}</p>
+              <p className="text-danger-ink p-8.5">{groups.error.message}</p>
             ) : roots.length === 0 ? (
               <p className="text-soft text-sm p-10.5">Aucun groupe.</p>
             ) : (

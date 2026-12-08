@@ -57,7 +57,7 @@ export function Login() {
         </div>
 
         {error && (
-          <div className="bg-danger-soft border-thin border-danger rounded-lg px-7.5 py-5.25 text-body text-danger" role="alert">
+          <div className="bg-danger-soft border-thin border-danger rounded-lg px-7.5 py-5.25 text-body text-danger-ink" role="alert">
             {error.message}
           </div>
         )}

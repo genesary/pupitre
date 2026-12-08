@@ -281,7 +281,7 @@
     @apply bg-tone-red-100 text-tone-red-700;
   }
   .detail-back {
-    @apply inline-flex items-center gap-3.25 text-body font-semibold text-info cursor-pointer mb-10.5 bg-transparent border-0 p-0 hover:underline;
+    @apply inline-flex items-center gap-3.25 text-body font-semibold text-info-ink cursor-pointer mb-10.5 bg-transparent border-0 p-0 hover:underline;
   }
   .detail-title {
     @apply text-title font-bold;
@@ -340,7 +340,7 @@
     @apply bg-tone-amber-100 text-tone-amber-800;
   }
   .level-inprogress {
-    @apply bg-surface-inset text-tone-slate-500;
+    @apply bg-surface-inset text-ink-muted;
   }
   .ms-progress-wrap {
     @apply flex items-center gap-compact mt-1;
@@ -361,7 +361,7 @@
     @apply text-caption text-ink-muted whitespace-nowrap shrink-0;
   }
   .ms-cta {
-    @apply text-label text-info font-semibold;
+    @apply text-label text-info-ink font-semibold;
   }
 
   /* ── Groups page ── */
@@ -432,7 +432,7 @@
     }
   }
   .skill-back {
-    @apply inline-flex items-center gap-3.25 text-body font-semibold text-info cursor-pointer mb-12.75 no-underline bg-none border-0 p-0;
+    @apply inline-flex items-center gap-3.25 text-body font-semibold text-info-ink cursor-pointer mb-12.75 no-underline bg-none border-0 p-0;
   }
   .skill-back:hover {
     @apply underline;
@@ -536,7 +536,7 @@
     @apply text-caption text-ink-muted whitespace-nowrap;
   }
   .cc-cta {
-    @apply text-label font-semibold text-info mt-1;
+    @apply text-label font-semibold text-info-ink mt-1;
   }
   .skill-empty {
     @apply text-center py-29.75 px-12.75 text-ink-muted;
@@ -548,7 +548,7 @@
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 50%, var(--color-tint-green) 100%);
   }
   .up-back {
-    @apply inline-flex items-center gap-3.25 mb-9 text-body font-semibold text-info no-underline;
+    @apply inline-flex items-center gap-3.25 mb-9 text-body font-semibold text-info-ink no-underline;
   }
   .up-back:hover {
     @apply underline;
@@ -558,7 +558,7 @@
     backdrop-filter: blur(8px);
   }
   .up-avatar {
-    @apply w-36 h-36 rounded-full flex items-center justify-center text-display font-bold text-info shrink-0 overflow-hidden;
+    @apply w-36 h-36 rounded-full flex items-center justify-center text-display font-bold text-info-ink shrink-0 overflow-hidden;
     background: linear-gradient(135deg, var(--color-info-soft), var(--color-blue-mist));
   }
   .up-avatar img {

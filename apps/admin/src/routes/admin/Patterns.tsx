@@ -142,7 +142,7 @@ function PatternForm({
             <div className="form-grid2">
               <div>
                 <label className="label" htmlFor="f-name">
-                  Nom <span className="text-danger">*</span>
+                  Nom <span className="text-danger-ink">*</span>
                 </label>
                 <input
                   className="input font-mono"
@@ -186,7 +186,7 @@ function PatternForm({
             </div>
             <div>
               <label className="label" htmlFor="f-html">
-                HTML <span className="text-danger">*</span>
+                HTML <span className="text-danger-ink">*</span>
               </label>
               <p className="label-hint">
                 <code>{'{{content}}'}</code> <BrandIcon name="arrow-right" /> markdown rendu.
@@ -275,7 +275,7 @@ export function Patterns() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-12.75">
+      <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Markdown Patterns</h1>
           <p className="text-soft text-sm mt-2">Stockés en base et gérés depuis cette page.</p>
@@ -301,7 +301,7 @@ export function Patterns() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : patterns.isError ? (
-        <p className="text-danger p-12.75">{patterns.error.message}</p>
+        <p className="text-danger-ink p-12.75">{patterns.error.message}</p>
       ) : list.length === 0 ? (
         <div className="card text-center p-21.25">
           <p className="text-soft">

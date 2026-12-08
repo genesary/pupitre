@@ -228,7 +228,7 @@ function NewPathPanel({ onClose }: { onClose: () => void }) {
       <div className="draft-grid">
         <div>
           <label className="label" htmlFor="d-slug">
-            Slug <span className="text-danger">*</span>
+            Slug <span className="text-danger-ink">*</span>
           </label>
           <input
             className="input font-mono"
@@ -244,7 +244,7 @@ function NewPathPanel({ onClose }: { onClose: () => void }) {
         </div>
         <div>
           <label className="label" htmlFor="d-title">
-            Titre <span className="text-danger">*</span>
+            Titre <span className="text-danger-ink">*</span>
           </label>
           <input
             className="input"
@@ -299,7 +299,7 @@ function PathEditor({ slug, onClose }: { slug: string; onClose: () => void }) {
     onError: (e) => toast.error(e.message || 'Erreur'),
   });
 
-  if (definition.isError) return <p className="text-danger p-8.5">{definition.error.message}</p>;
+  if (definition.isError) return <p className="text-danger-ink p-8.5">{definition.error.message}</p>;
   if (!current) {
     return (
       <div className="course-inline-form">
@@ -321,7 +321,7 @@ function PathEditor({ slug, onClose }: { slug: string; onClose: () => void }) {
         </div>
         <div>
           <label className="label text-label" htmlFor="pe-title">
-            Titre <span className="text-danger">*</span>
+            Titre <span className="text-danger-ink">*</span>
           </label>
           <input
             className="input"
@@ -505,7 +505,7 @@ function Enrollments({ paths }: { paths: LearningPath[] }) {
               : enrollments.isPending
                 ? row('Chargement…')
                 : enrollments.isError
-                  ? row(`Erreur : ${enrollments.error.message}`, 'text-danger')
+                  ? row(`Erreur : ${enrollments.error.message}`, 'text-danger-ink')
                   : list.length === 0
                     ? row('Aucun utilisateur inscrit à ce parcours')
                     : list.map((u) => {
@@ -614,7 +614,7 @@ export function AdminPaths() {
               <span className="text-soft text-sm">Chargement…</span>
             </div>
           ) : paths.isError ? (
-            <p className="text-danger p-12.75">{paths.error.message}</p>
+            <p className="text-danger-ink p-12.75">{paths.error.message}</p>
           ) : shown.length === 0 ? (
             <div className="card text-center p-21.25 text-ink-muted">
               {all.length ? (

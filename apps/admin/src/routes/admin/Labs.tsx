@@ -42,7 +42,7 @@ export function Labs() {
         </div>
         <div className="flex gap-compact items-center flex-wrap">
           <select
-            className="input select-sm min-w-100"
+            className="input select-sm w-auto min-w-100"
             aria-label="Cours"
             value={course}
             onChange={(event) => setCourse(event.target.value)}
@@ -95,7 +95,7 @@ export function Labs() {
               </tr>
             ) : checks.isError ? (
               <tr>
-                <td colSpan={7} className="p-17 text-center text-danger">
+                <td colSpan={7} className="p-17 text-center text-danger-ink">
                   Erreur : {checks.error.message}
                 </td>
               </tr>

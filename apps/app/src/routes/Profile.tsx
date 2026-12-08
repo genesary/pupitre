@@ -68,7 +68,7 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
           <UserAvatar
             username={user.username}
             avatarUrl={user.avatarUrl}
-            className="size-42.5 rounded-full border-thick border-line object-cover font-bold text-info text-display not-data-[kind=image]:flex not-data-[kind=image]:shrink-0 not-data-[kind=image]:items-center not-data-[kind=image]:justify-center not-data-[kind=image]:bg-info-soft"
+            className="size-42.5 rounded-full border-thick border-line object-cover font-bold text-info-ink text-display not-data-[kind=image]:flex not-data-[kind=image]:shrink-0 not-data-[kind=image]:items-center not-data-[kind=image]:justify-center not-data-[kind=image]:bg-info-soft"
           />
         </div>
         <div className="profile-avatar-overlay" style={{ display: hover ? 'flex' : 'none' }}>
@@ -167,7 +167,7 @@ function AccountSection({ user, onSaved }: { user: UserPublic; onSaved: (user: U
               Annuler
             </button>
           </div>
-          {save.isError && <p className="text-danger text-body">{save.error.message || 'Erreur lors de la sauvegarde'}</p>}
+          {save.isError && <p className="text-danger-ink text-body">{save.error.message || 'Erreur lors de la sauvegarde'}</p>}
         </form>
       ) : (
         <div className="stack gap-7">

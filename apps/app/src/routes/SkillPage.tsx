@@ -140,7 +140,7 @@ export function SkillPage() {
                 <div className="progress-bar flex-1">
                   <div className={`progress-bar-fill ${colour}`} style={{ width: `${pct}%` }} />
                 </div>
-                <span className={`skill-prog-pct ${colour}`}>{pct}%</span>
+                <span className={`skill-prog-pct ${pct === 100 ? 'text-success-ink' : 'text-info-ink'}`}>{pct}%</span>
                 <span>
                   {doneModules}/{modules.length} modules complétés
                 </span>

@@ -27,7 +27,7 @@ export function MockKeycloakPage() {
           </p>
         </div>
         {!state && (
-          <div className="bg-danger-soft border-thin border-danger rounded-lg px-7.5 py-5.25 text-body text-danger">
+          <div className="bg-danger-soft border-thin border-danger rounded-lg px-7.5 py-5.25 text-body text-danger-ink">
             Paramètre « state » manquant : repartez de la page de connexion.
           </div>
         )}

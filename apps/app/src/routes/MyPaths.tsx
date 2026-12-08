@@ -83,7 +83,7 @@ function PathDetail({ path }: { path: MyPath }) {
           <div className="progress-bar flex-1">
             <div className={`progress-bar-fill ${colour}`} style={{ width: `${pct}%` }} />
           </div>
-          <span className={`detail-prog-pct ${colour}`}>{pct}%</span>
+          <span className={`detail-prog-pct ${allDone ? 'text-success-ink' : 'text-info-ink'}`}>{pct}%</span>
           <span>
             {done}/{total} {isSkillPath ? `compétence${total > 1 ? 's' : ''}` : 'cours'}
           </span>
@@ -92,7 +92,7 @@ function PathDetail({ path }: { path: MyPath }) {
       <div className="snake-wrap">
         <PathMap path={path} />
       </div>
-      {allDone && <div className="text-center py-5.25 text-base font-bold text-success"><BrandIcon name="trophy" /> Parcours terminé !</div>}
+      {allDone && <div className="text-center py-5.25 text-base font-bold text-success-ink"><BrandIcon name="trophy" /> Parcours terminé !</div>}
     </>
   );
 }

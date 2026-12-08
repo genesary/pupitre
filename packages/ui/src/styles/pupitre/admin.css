@@ -78,7 +78,7 @@
     }
   }
   .warn-box {
-    @apply rounded text-body p-6.5 bg-tone-amber-50 border-thin border-tone-amber-400 text-tone-amber-800;
+    @apply rounded text-body p-6.5 bg-tone-amber-50 border-thin border-tone-amber-400 text-warning-ink;
   }
   .info-box {
     @apply bg-info-soft border-thin border-info rounded text-body text-info-ink p-6.5;
@@ -125,7 +125,7 @@
     @apply bg-surface-inset;
   }
   .link-btn.red {
-    @apply text-danger;
+    @apply text-danger-ink;
   }
   .link-btn.red:hover {
     @apply bg-danger-soft;
@@ -179,10 +179,10 @@
     @apply flex items-center justify-center font-bold shrink-0 rounded-full w-17 h-17 text-body;
   }
   .admin-avatar.blue {
-    @apply bg-info-soft text-info;
+    @apply bg-info-soft text-info-ink;
   }
   .admin-avatar.red {
-    @apply bg-danger-soft text-danger;
+    @apply bg-danger-soft text-danger-ink;
   }
 
   .pat-grid {
@@ -257,7 +257,7 @@
     box-shadow: var(--shadow-sm);
   }
   .course-header {
-    @apply flex items-center gap-6.5 cursor-pointer select-none py-7.5 px-9;
+    @apply flex flex-wrap items-center gap-6.5 cursor-pointer select-none py-7.5 px-9;
     transition: background 0.12s;
   }
   .course-header:hover {
@@ -267,7 +267,7 @@
     @apply bg-info-soft;
   }
   .course-info {
-    @apply flex-1 min-w-0;
+    @apply flex-1 min-w-80;
   }
   .course-title {
     @apply font-semibold text-ink text-lede;
@@ -305,13 +305,13 @@
       border-color 0.15s;
   }
   .tab-btn.active {
-    @apply text-info border-b-info;
+    @apply text-info-ink border-b-info;
   }
   .tab-count {
     @apply bg-surface-inset text-caption rounded-full ml-2 py-px px-3.25;
   }
   .tab-btn.active .tab-count {
-    @apply bg-info-soft text-info;
+    @apply bg-info-soft text-info-ink;
   }
   .tab-content {
     @apply bg-surface-inset p-10.5;
@@ -446,7 +446,7 @@
     @apply flex items-center gap-compact;
   }
   .slug-warn {
-    @apply text-danger text-caption mt-1.5;
+    @apply text-danger-ink text-caption mt-1.5;
   }
 
   /* ── Sessions presence page ─────────────────────────────────────────── */
@@ -657,7 +657,7 @@
     @apply flex-1 text-sm font-medium;
   }
   .btn-remove {
-    @apply bg-danger-soft text-danger shrink-0;
+    @apply bg-danger-soft text-danger-ink shrink-0;
   }
   .btn-remove:hover:not(:disabled) {
     @apply bg-bad-pale;
@@ -666,7 +666,7 @@
     @apply text-center p-17;
   }
   .mu-error-td {
-    @apply text-center text-danger p-12.75;
+    @apply text-center text-danger-ink p-12.75;
   }
   .mu-group-filter-btn {
     @apply cursor-pointer border-0 text-xs;
@@ -735,7 +735,7 @@
     @apply bg-surface-inset;
   }
   .badge-inperson {
-    @apply bg-cyan-pale text-tone-cyan-600;
+    @apply bg-cyan-pale text-tone-cyan-700;
   }
   .badge-xp-reward {
     @apply bg-tone-yellow-50 text-tone-yellow-700 border-tone-amber-300;
@@ -776,25 +776,25 @@
     @apply text-center font-bold text-ink-muted shrink-0 w-15 text-lede;
   }
   .lb-rank.top {
-    @apply text-warning;
+    @apply text-warning-ink;
   }
   .lb-rank-lg {
     @apply text-center font-bold text-ink-muted shrink-0 w-17 text-lede;
   }
   .lb-rank-lg.top {
-    @apply text-warning;
+    @apply text-warning-ink;
   }
   .lb-avatar {
-    @apply bg-info-soft flex items-center justify-center font-bold text-info shrink-0 rounded-full w-21.25 h-21.25 text-lede;
+    @apply bg-info-soft flex items-center justify-center font-bold text-info-ink shrink-0 rounded-full w-21.25 h-21.25 text-lede;
   }
   .lb-avatar-lg {
     @apply flex items-center justify-center font-bold shrink-0 rounded-full w-23.5 h-23.5 text-lede;
   }
   .lb-avatar-user {
-    @apply bg-info-soft text-info;
+    @apply bg-info-soft text-info-ink;
   }
   .lb-avatar-admin {
-    @apply bg-danger-soft text-danger;
+    @apply bg-danger-soft text-danger-ink;
   }
   .lb-info {
     @apply flex-1 min-w-0;
@@ -809,13 +809,13 @@
     @apply text-ink-muted text-caption mt-px;
   }
   .lb-score {
-    @apply font-bold text-info shrink-0;
+    @apply font-bold text-info-ink shrink-0;
   }
   .lb-score-col {
     @apply text-right shrink-0;
   }
   .lb-score-main {
-    @apply font-bold text-info text-lede;
+    @apply font-bold text-info-ink text-lede;
   }
   .lb-score-rate {
     @apply text-ink-muted text-caption;
@@ -848,7 +848,7 @@
     @apply flex items-center text-ink-muted gap-3.25 text-body;
   }
   .pw-rule.ok {
-    @apply text-success;
+    @apply text-success-ink;
   }
 
   /* ── Profile page ────────────────────────────────────────────────────── */
@@ -869,7 +869,7 @@
     }
   }
   .sso-notice {
-    @apply text-info bg-info-soft border-thin border-info rounded text-body py-4.75 px-7.5;
+    @apply text-info-ink bg-info-soft border-thin border-info rounded text-body py-4.75 px-7.5;
   }
   .avatar-pick-btn {
     @apply rounded-full border border-line bg-surface-inset flex items-center justify-center cursor-pointer w-19 h-19 text-title p-0;
@@ -912,7 +912,7 @@
     @apply text-center text-sm text-ink-muted mt-10.5;
   }
   .pw-error {
-    @apply text-danger text-body mt-2;
+    @apply text-danger-ink text-body mt-2;
   }
 
   /* ── Admin table patterns ────────────────────────────────────────────── */
@@ -1007,13 +1007,13 @@
     @apply border-info bg-info-soft;
   }
   .export-cat-btn.active {
-    @apply border-info bg-info-soft text-info font-semibold;
+    @apply border-info bg-info-soft text-info-ink font-semibold;
   }
   .export-field-row {
     @apply flex items-center cursor-pointer select-none gap-4.75 rounded-md py-3.25 px-0;
   }
   .export-field-row:hover {
-    @apply text-info;
+    @apply text-info-ink;
   }
 }
 

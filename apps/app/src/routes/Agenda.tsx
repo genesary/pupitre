@@ -257,7 +257,7 @@ export function Agenda() {
           </div>
           {courses.isPending && <div className="text-body text-ink-muted">Chargement…</div>}
           {courses.isError && (
-            <button className="text-body text-danger underline" onClick={() => courses.refetch()}>
+            <button className="text-body text-danger-ink underline" onClick={() => courses.refetch()}>
               Erreur de chargement. Réessayer
             </button>
           )}

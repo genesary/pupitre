@@ -69,7 +69,12 @@ for (const theme of THEMES) {
   test.describe(`${theme.name} theme`, () => {
     test.beforeEach(async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme.colorScheme });
-      if (theme.demo) await page.addInitScript(() => (document.documentElement.dataset.theme = 'demo'));
+      // An init script runs before <html> exists: set the theme once the document is parsed.
+      if (theme.demo) {
+        await page.addInitScript(() =>
+          document.addEventListener('DOMContentLoaded', () => (document.documentElement.dataset.theme = 'demo')),
+        );
+      }
     });
 
     test('locked modules and the current module stay readable', async ({ page }) => {

@@ -105,7 +105,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         {enrollments.isPending ? (
           spinner
         ) : enrollments.isError ? (
-          <p className="text-danger text-body">{enrollments.error.message}</p>
+          <p className="text-danger-ink text-body">{enrollments.error.message}</p>
         ) : enrolledCourses.length === 0 ? (
           <p className="text-soft text-sm">Aucun cours inscrit.</p>
         ) : (
@@ -130,7 +130,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         {pathEnrollments.isPending ? (
           spinner
         ) : pathEnrollments.isError ? (
-          <p className="text-danger text-body">{pathEnrollments.error.message}</p>
+          <p className="text-danger-ink text-body">{pathEnrollments.error.message}</p>
         ) : enrolledPaths.length === 0 ? (
           <p className="text-soft text-sm">Aucun parcours inscrit.</p>
         ) : (
@@ -238,7 +238,7 @@ export function ManagerUsers() {
 
   return (
     <>
-      <div className="flex items-baseline justify-between gap-default mb-15 flex-wrap">
+      <div className="admin-page-header">
         <div>
           <h1 className="mu-title">Mes membres</h1>
           <p className="mu-subtitle">

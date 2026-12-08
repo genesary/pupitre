@@ -74,7 +74,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
             aria-invalid={Boolean(errors.name)}
             onChange={(event) => set({ name: event.target.value })}
           />
-          {errors.name && <p className="text-danger text-label mt-2">{errors.name}</p>}
+          {errors.name && <p className="text-danger-ink text-label mt-2">{errors.name}</p>}
         </div>
         <div>
           <label className="label text-label" htmlFor="mf-type">
@@ -101,7 +101,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
             </button>
           </div>
           <p className="label-hint">Le contenu du module. Laissez vide pour le lire depuis un dépôt git à la place.</p>
-          {hasGit && <p className="label-hint text-warning">Une source git est renseignée : elle remplacera ce contenu à l'enregistrement.</p>}
+          {hasGit && <p className="label-hint text-warning-ink">Une source git est renseignée : elle remplacera ce contenu à l'enregistrement.</p>}
           {previewHtml !== null ? (
             <div className="preview-area">
               <MarkdownContent copiedIcon={brandIcon('check')} html={previewHtml} />
@@ -164,7 +164,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           />
         </div>
         {markdown && hasGit && (module.content ?? '').trim() && (
-          <p className="label-hint text-warning">Le contenu markdown sera retiré : le serveur lit la source git en priorité.</p>
+          <p className="label-hint text-warning-ink">Le contenu markdown sera retiré : le serveur lit la source git en priorité.</p>
         )}
       </details>
 
@@ -192,7 +192,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           value={advanced}
           onChange={(event) => setAdvanced(event.target.value)}
         />
-        {errors.advanced && <p className="text-danger text-label mt-2">{errors.advanced}</p>}
+        {errors.advanced && <p className="text-danger-ink text-label mt-2">{errors.advanced}</p>}
       </details>
 
       <div className="flex gap-3.25">

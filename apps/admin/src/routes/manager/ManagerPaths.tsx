@@ -207,7 +207,7 @@ export function ManagerPaths() {
                 </td>
               </tr>
             ) : enrollments.isError ? (
-              message(`Erreur : ${enrollments.error.message}`, 'text-danger')
+              message(`Erreur : ${enrollments.error.message}`, 'text-danger-ink')
             ) : users.length === 0 ? (
               message('Aucun membre inscrit à ce parcours')
             ) : (

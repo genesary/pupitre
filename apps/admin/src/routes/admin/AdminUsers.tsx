@@ -199,7 +199,7 @@ export function AdminUsers() {
                 </td>
               </tr>
             ) : users.isError ? (
-              message(`Erreur : ${users.error.message}`, 'text-danger')
+              message(`Erreur : ${users.error.message}`, 'text-danger-ink')
             ) : shown.length === 0 ? (
               message('Aucun utilisateur trouvé')
             ) : (

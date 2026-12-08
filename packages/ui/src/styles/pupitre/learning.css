@@ -45,7 +45,7 @@
     @apply flex-1 min-w-0 flex flex-col gap-5.25 justify-center;
   }
   .continue-badge {
-    @apply inline-flex items-center rounded-full font-semibold text-xs h-12.75 px-5.25 bg-tone-amber-100 text-tone-yellow-700 border-thin border-tone-amber-300 w-max;
+    @apply inline-flex items-center rounded-full font-semibold text-xs h-12.75 px-5.25 bg-tone-amber-100 text-tone-yellow-800 border-thin border-tone-amber-300 w-max;
   }
   .continue-title {
     @apply font-bold text-base whitespace-nowrap overflow-hidden text-ellipsis;
@@ -95,7 +95,7 @@
     @apply rounded-full shrink-0 w-3.75 h-3.75;
   }
   .cat-chip .chip-count {
-    @apply font-bold text-caption opacity-[0.55];
+    @apply font-bold text-caption;
   }
   .cat-chip.active {
     @apply text-on-primary border-transparent;
@@ -900,7 +900,7 @@
     @apply flex items-center gap-3.25 text-body text-ink-muted mb-10.5 flex-wrap;
   }
   .lesson-breadcrumb a {
-    @apply text-info no-underline;
+    @apply text-info-ink no-underline;
   }
   .lesson-breadcrumb a:hover {
     @apply underline;
@@ -927,7 +927,7 @@
     @apply overflow-hidden text-ellipsis whitespace-nowrap text-body;
   }
   .sidebar-done-check {
-    @apply ml-auto text-success shrink-0 text-body;
+    @apply ml-auto text-success-ink shrink-0 text-body;
   }
 
   /* ── Quiz page structures ────────────────────────────────────────────── */
@@ -935,7 +935,7 @@
     @apply text-body text-ink-muted flex items-center gap-3.25 flex-wrap pt-6.5 px-17 pb-0;
   }
   .quiz-breadcrumb a {
-    @apply text-info no-underline;
+    @apply text-info-ink no-underline;
   }
   .quiz-breadcrumb a:hover {
     @apply underline;
@@ -976,10 +976,10 @@
     @apply shrink-0 text-base;
   }
   .review-status-icon.correct {
-    @apply text-success;
+    @apply text-success-ink;
   }
   .review-status-icon.wrong {
-    @apply text-danger;
+    @apply text-danger-ink;
   }
   .review-item-body {
     @apply flex-1;
@@ -1018,10 +1018,10 @@
     @apply text-title font-bold;
   }
   .mini-score-pct.pass {
-    @apply text-success;
+    @apply text-success-ink;
   }
   .mini-score-pct.fail {
-    @apply text-danger;
+    @apply text-danger-ink;
   }
   .mini-score-fraction {
     @apply text-micro text-ink-muted;
@@ -1033,10 +1033,10 @@
     @apply text-lede font-bold mb-2;
   }
   .mini-result-title.pass {
-    @apply text-success;
+    @apply text-success-ink;
   }
   .mini-result-title.fail {
-    @apply text-danger;
+    @apply text-danger-ink;
   }
   .mini-result-sub {
     @apply text-body text-ink-muted;
@@ -1124,7 +1124,7 @@
     @apply flex justify-between text-body text-ink-muted mb-3.25;
   }
   .course-enroll-pct {
-    @apply font-semibold text-info;
+    @apply font-semibold text-info-ink;
   }
   .course-xp-card {
     @apply mb-6.5 rounded-card py-4.75 px-6.5 bg-tone-yellow-50 border border-tone-amber-300/40;

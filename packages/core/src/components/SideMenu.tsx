@@ -108,7 +108,7 @@ export function SideMenu({
                 <button
                   type="button"
                   data-slot="side-menu-link"
-                  className="nav-drawer-link w-full text-left text-danger"
+                  className="nav-drawer-link w-full text-left text-danger-ink"
                   onClick={() => {
                     close();
                     signOut();
