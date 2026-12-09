@@ -56,16 +56,28 @@
   .nav-drawer-overlay.open {
     @apply opacity-100 pointer-events-auto;
   }
+  /* Radix mounts the drawer already open: it slides and its veil fades on the way in and out. */
+  .nav-drawer-overlay[data-state='open'] {
+    @apply animate-in fade-in duration-slower ease-standard motion-reduce:animate-none;
+  }
+  .nav-drawer-overlay[data-state='closed'] {
+    @apply animate-out fade-out duration-slow ease-standard motion-reduce:animate-none;
+  }
 
   .nav-drawer {
     @apply fixed top-0 left-0 w-136 h-dvh flex flex-col overflow-y-auto z-modal will-change-transform;
     background: linear-gradient(160deg, var(--color-tint-blue) 0%, var(--color-tint-purple) 55%, var(--color-tint-green) 100%);
     box-shadow: var(--shadow-drawer);
     transform: translateX(-100%);
-    transition: transform 0.38s cubic-bezier(0, 0, 0.2, 1);
   }
   .nav-drawer.open {
     transform: translateX(0);
+  }
+  .nav-drawer[data-state='open'] {
+    @apply animate-in slide-in-from-left duration-slower ease-emphasized motion-reduce:animate-none;
+  }
+  .nav-drawer[data-state='closed'] {
+    @apply animate-out slide-out-to-left duration-slow ease-standard motion-reduce:animate-none;
   }
 
   .nav-drawer-header {

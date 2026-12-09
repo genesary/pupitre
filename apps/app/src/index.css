@@ -156,8 +156,8 @@
 }
 
 /* The catalogue's content sits on a white panel over the background drawing, which made the
-   cards and filters hard to read. Light mode only: dark mode has no drawing. */
-:root:not(.dark) .cat-panel {
+   cards and filters hard to read. Same layout in dark mode, on its plain background. */
+:root .cat-panel {
   padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
   border: var(--border-width-thin) solid;
   @apply border-line;
@@ -166,17 +166,17 @@
   box-shadow: var(--shadow-lg);
 }
 @media (max-width: 640px) {
-  :root:not(.dark) .cat-panel {
+  :root .cat-panel {
     padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
     border-radius: var(--radius-lg);
   }
 }
 
-/* The other learner pages get the catalogue's white panel too, in light mode: their content
-   sits on it instead of on the drawing. The course page's left column is solid white
+/* The other learner pages get the catalogue's panel too: their content
+   sits on it instead of on the drawing. The course page's left column is the solid card colour
    instead of pupitre's blurred, translucent white. */
-:root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
-:root:not(.dark) .page-content {
+:root :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
+:root .page-content {
   padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
   border: var(--border-width-thin) solid;
   @apply border-line;
@@ -185,30 +185,29 @@
   box-shadow: var(--shadow-lg);
 }
 @media (max-width: 640px) {
-  :root:not(.dark) :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
-  :root:not(.dark) .page-content {
+  :root :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
+  :root .page-content {
     padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
     border-radius: var(--radius-lg);
   }
 }
 /* The profile has no outer wrapper: the panel needs its own room under the top bar. */
-:root:not(.dark) .page-content {
+:root .page-content {
   margin-block: calc(var(--spacing) * 16);
 }
-:root:not(.dark) .course-sidebar {
+:root .course-sidebar {
   @apply bg-surface-card;
   backdrop-filter: none;
 }
 
 /* Reading pages: the course page's content column, the lesson with its table of contents, and
-   the quiz and its result. As for `.cat-panel`, the text sits on a white panel in light mode and
-   the drawing stays visible around it; on phones the columns are simply white. Dark mode is
-   unchanged. */
-:root:not(.dark) :is(.course-main, .lesson-center, .lesson-right, .quiz-main, .result-screen) {
+   the quiz and its result. As for `.cat-panel`, the text sits on a panel in both themes and
+   the background stays visible around it; on phones the columns are simply the card colour. */
+:root :is(.course-main, .lesson-center, .lesson-right, .quiz-main, .result-screen) {
   @apply bg-surface-card;
 }
 @media (min-width: 641px) {
-  :root:not(.dark) :is(.course-main, .lesson-center, .quiz-main, .result-screen) {
+  :root :is(.course-main, .lesson-center, .quiz-main, .result-screen) {
     width: auto;
     margin: calc(var(--spacing) * 10);
     border: var(--border-width-thin) solid;
@@ -217,16 +216,16 @@
     box-shadow: var(--shadow-lg);
   }
   /* The quiz panel keeps its max width, centred in its column, its margin around it. */
-  :root:not(.dark) :is(.quiz-main, .result-screen) {
+  :root :is(.quiz-main, .result-screen) {
     width: calc(100% - var(--spacing) * 20);
   }
   /* The result keeps pupitre's mx-auto, which the margin above outranks. */
-  :root:not(.dark) .result-screen {
+  :root .result-screen {
     margin-inline: auto;
   }
   /* The quiz navigation sits on its own panel, as the lesson outline, so the drawing does not
      run under its text. It takes the height of its content and scrolls past the viewport. */
-  :root:not(.dark) .quiz-palette {
+  :root .quiz-palette {
     top: calc(var(--spacing-topbar) + var(--spacing) * 10);
     height: auto;
     max-height: calc(var(--height-view) - var(--spacing) * 20);
@@ -237,10 +236,10 @@
     box-shadow: var(--shadow-lg);
   }
   /* « Lecture focus » centres the lesson column (pupitre's mx-auto, which this margin outranks). */
-  :root:not(.dark) body.focus-mode .lesson-center {
+  :root body.focus-mode .lesson-center {
     margin-inline: auto;
   }
-  :root:not(.dark) .lesson-right {
+  :root .lesson-right {
     top: calc(var(--spacing) * 38.25);
     height: calc(100vh - calc(var(--spacing) * 28.25) - calc(var(--spacing) * 20.25));
     margin: calc(var(--spacing) * 10) calc(var(--spacing) * 10) calc(var(--spacing) * 10) 0;
@@ -353,4 +352,14 @@
 }
 :root.dark .continue-prog {
   @apply bg-line;
+}
+
+/* Page entry: the panels fade in from 30 % and drop into place from just above, the side
+   columns slide in from the left; short, so the page never waits on them. */
+:root :is(.cat-panel, .page-inner, .page-content, .course-main, .lesson-center, .quiz-main, .result-screen) {
+  @apply animate-in fade-in-30 duration-slow ease-emphasized motion-reduce:animate-none;
+  --tw-enter-translate-y: calc(var(--spacing) * -1.25);
+}
+:root :is(.course-sidebar, .lesson-left, .quiz-palette) {
+  @apply animate-in fade-in-30 slide-in-from-left-4 duration-slow ease-emphasized motion-reduce:animate-none;
 }

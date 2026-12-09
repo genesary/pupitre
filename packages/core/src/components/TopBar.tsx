@@ -49,12 +49,6 @@ export function TopBar({
         <SiteLink to="/courses" data-slot="topbar-brand" className="brand">
           <Brand />
         </SiteLink>
-        <SiteNavLink to="/courses" end data-slot="topbar-link" data-tour="nav-catalogue" className={linkClass}>
-          Catalogue
-        </SiteNavLink>
-        <SiteNavLink to="/my-courses" data-slot="topbar-link" data-tour="nav-my-courses" className={linkClass}>
-          Mes cours
-        </SiteNavLink>
         {user?.role === 'manager' && (
           <SiteNavLink
             to="/manager/users"

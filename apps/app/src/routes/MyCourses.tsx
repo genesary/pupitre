@@ -100,7 +100,7 @@ export function MyCourses() {
     <div className="page-outer">
       <div className="page-inner">
         <div className="flex items-baseline justify-between gap-default mb-15 flex-wrap">
-          <h1 className="page-title">Mes cours</h1>
+          <h1 data-tour="page-title" className="page-title">Mes cours</h1>
           <Link to="/courses" className="btn btn-secondary btn-sm">
             Parcourir le catalogue
           </Link>

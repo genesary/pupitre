@@ -118,7 +118,7 @@ export function Catalogue() {
   return (
     <div className="cat-outer">
       <div className="page-inner cat-panel">
-        <h1 className="cat-page-title">Catalogue</h1>
+        <h1 className="cat-page-title" data-tour="page-title">Catalogue</h1>
 
         <div className="flex items-center gap-5.25 mb-7.5 flex-wrap" data-tour="catalogue-search">
           <div className="relative flex-1 min-w-80.25 max-w-209.75">
