@@ -205,6 +205,13 @@
   --min-height-view: var(--height-view);
   --max-height-sheet: 90vh;
   --container-sidebar: 230px;
+  /* The left column of the course page and of the lesson, the same on both so the page does
+     not jump from one to the other; narrower on a small laptop and on a tablet. */
+  --container-course-column: 330px;
+  --container-course-column-md: 260px;
+  --container-course-column-sm: 220px;
+  /* The lesson outline, on the right of the lesson. */
+  --container-lesson-outline: 210px;
   --container-modal: 95vw;
   --container-modal-wide: 540px;
   --container-auth: 430px;

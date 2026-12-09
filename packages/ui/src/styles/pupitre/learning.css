@@ -202,8 +202,7 @@
   }
   .course-page {
     @apply grid items-start gap-0;
-    /* The course outline column, narrower at each breakpoint: used once. */
-    grid-template-columns: 330px 1fr;
+    grid-template-columns: var(--container-course-column) 1fr;
   }
   .course-sidebar {
     @apply sticky top-34 h-view overflow-y-auto flex flex-col gap-default p-12.75 border-r-thin border-line;
@@ -272,14 +271,12 @@
   }
   @media (max-width: 900px) {
     .course-page {
-      /* The course outline column on a small laptop: used once. */
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: var(--container-course-column-md) 1fr;
     }
   }
   @media (max-width: 768px) {
     .course-page {
-      /* The course outline column on a tablet: used once. */
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: var(--container-course-column-sm) 1fr;
     }
     .course-sidebar {
       @apply py-9 px-7.5;
@@ -306,8 +303,7 @@
   /* ── Lesson 3-column layout ──────────────────────────────────────────── */
   .lesson-layout {
     @apply grid min-h-view gap-0;
-    /* 210px: the lesson outline on the right, used once. */
-    grid-template-columns: var(--container-sidebar) 1fr 210px;
+    grid-template-columns: var(--container-course-column) 1fr var(--container-lesson-outline);
   }
   .lesson-left {
     @apply bg-surface-card sticky top-topbar h-view overflow-y-auto py-10.5 border-r-thin border-line;
@@ -393,7 +389,7 @@
   }
   @media (max-width: 900px) {
     .lesson-layout {
-      grid-template-columns: var(--container-sidebar) 1fr;
+      grid-template-columns: var(--container-course-column-md) 1fr;
     }
     .lesson-right {
       @apply hidden;
@@ -404,8 +400,7 @@
   }
   @media (max-width: 768px) {
     .lesson-layout {
-      /* The lesson menu on a tablet: used once. */
-      grid-template-columns: 200px 1fr;
+      grid-template-columns: var(--container-course-column-sm) 1fr;
     }
     .lesson-center {
       @apply p-12.75;

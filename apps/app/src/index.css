@@ -363,3 +363,13 @@
 :root :is(.course-sidebar, .lesson-left, .quiz-palette) {
   @apply animate-in fade-in-30 slide-in-from-left-4 duration-slow ease-emphasized motion-reduce:animate-none;
 }
+
+/* The scrollbar's room is always kept: a page that scrolls is as wide as one that does not, so
+   the layout and the background drawing stay put from one page to the next. The scroll lock of
+   the dialogs then needs no margin to make up for it. */
+html {
+  scrollbar-gutter: stable;
+}
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+}

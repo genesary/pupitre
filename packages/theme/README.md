@@ -202,6 +202,8 @@ roles.
 | `--shadow-sm`, `-md`, `-lg` | The shadow scale; `none` flattens the interface |
 | `--shadow-card`, `-focus`, `-hover`, `-drawer`, `-float`… | Shadows by use |
 | `--container-sidebar`, `-modal`, `-modal-wide`, `-auth` | Widths of the side menu, modals, sign-in |
+| `--container-course-column`, `-md`, `-sm` | Left column of the course page and the lesson |
+| `--container-lesson-outline` | Outline on the right of the lesson |
 | `--max-height-sheet`, `--height-view` | Tallest modal, the page under the top bar |
 | `--z-index-dropdown` … `--z-index-toast` | Stacking order, low to high |
 | `--ease-standard`, `--ease-emphasized` | Easing curves |
