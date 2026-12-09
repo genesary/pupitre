@@ -55,6 +55,10 @@ async function contrast(locator: Locator): Promise<number> {
 
 async function expectReadable(page: Page, locator: Locator, name: string) {
   await expect(locator, name).toBeVisible();
+  // The panels fade in on arrival: measure the colours once they have settled.
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity),
+  );
   expect(await contrast(locator), `${name} on ${page.url()}`).toBeGreaterThanOrEqual(4.5);
 }
 
