@@ -513,11 +513,12 @@
     @apply grid min-h-view items-start gap-0;
     grid-template-columns: 1fr var(--container-sidebar);
   }
+  /* Centred in its column, as the other reading pages; the palette carries the separator. */
   .quiz-main {
-    @apply max-w-379.75 py-15 px-17 border-r-thin border-line;
+    @apply w-full max-w-379.75 justify-self-center py-15 px-17;
   }
   .quiz-palette {
-    @apply sticky top-topbar h-view overflow-y-auto flex flex-col gap-7.5 py-12.75 px-11.25;
+    @apply sticky top-topbar h-view overflow-y-auto flex flex-col gap-7.5 py-12.75 px-11.25 border-l-thin border-line;
   }
   .palette-label {
     @apply text-caption font-bold uppercase tracking-[0.08em] text-ink-muted;
@@ -533,7 +534,7 @@
     @apply border-info text-info-ink;
   }
   .palette-chip.answered {
-    @apply bg-success-soft border-success text-good-deep;
+    @apply bg-success-soft border-success text-success-ink;
   }
   .palette-chip.current {
     @apply bg-info-soft border-info text-info-ink;
@@ -931,20 +932,17 @@
   }
 
   /* ── Quiz page structures ────────────────────────────────────────────── */
-  .quiz-breadcrumb {
-    @apply text-body text-ink-muted flex items-center gap-3.25 flex-wrap pt-6.5 px-17 pb-0;
-  }
-  .quiz-breadcrumb a {
-    @apply text-info-ink no-underline;
-  }
-  .quiz-breadcrumb a:hover {
-    @apply underline;
-  }
   .result-actions {
     @apply flex gap-5.25 flex-wrap mb-12.75;
   }
   .result-badges {
     @apply flex gap-compact flex-wrap;
+  }
+  /* The hero is itself a status tint: the blue score badge keeps the card under its own tint, so it
+     renders as everywhere else instead of a blue tint on a red or green one. */
+  .result-badges .badge-blue {
+    background-color: var(--color-surface-card);
+    background-image: linear-gradient(var(--color-info-soft), var(--color-info-soft));
   }
   .result-subtitle {
     @apply mb-6.5;

@@ -125,15 +125,15 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
 
   return (
     <div {...antiCopy}>
-      <div className="quiz-breadcrumb">
-        <Link to="/courses">Catalogue</Link>
-        <span>›</span>
-        <Link to={`/courses/${slug}`}>{courseTitle}</Link>
-        <span>›</span>
-        <span>{quiz.name}</span>
-      </div>
       <div className="quiz-page-layout select-none">
         <div className="quiz-main">
+          <div className="lesson-breadcrumb">
+            <Link to="/courses">Catalogue</Link>
+            <span>›</span>
+            <Link to={`/courses/${slug}`}>{courseTitle}</Link>
+            <span>›</span>
+            <span>{quiz.name}</span>
+          </div>
           <h1 className="quiz-title-head">{quiz.name}</h1>
           <p className="text-soft text-sm quiz-subtitle-text">
             {questions.length} question{questions.length !== 1 ? 's' : ''}

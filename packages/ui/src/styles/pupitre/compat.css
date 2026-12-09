@@ -1,26 +1,5 @@
 /* Ported unchanged from genesary/pupitre frontend/src/styles/compat.css (commit 3cdf7b2):
    the pupitre design is kept as is. */
-/* ── CSS compat aliases (old var(--blue) → var(--color-blue)), now on the colour roles ── */
-:root {
-  --blue: var(--color-info);
-  --blue-deep: var(--color-info-ink);
-  --blue-soft: var(--color-info-soft);
-  --orange: var(--color-warning);
-  --orange-soft: var(--color-warning-soft);
-  --good: var(--color-success);
-  --good-soft: var(--color-success-soft);
-  --bad: var(--color-danger);
-  --bad-soft: var(--color-danger-soft);
-  --purple: var(--color-purple);
-  --purple-soft: var(--color-purple-soft);
-  --ink: var(--color-ink);
-  --ink-soft: var(--color-ink-muted);
-  --line: var(--color-line);
-  --fill: var(--color-surface-inset);
-  --paper: var(--color-surface-card);
-  --page: var(--color-surface-page);
-}
-
 /* ── Animations ─────────────────────────────────────────────────────── */
 @keyframes slideInToast {
   from {

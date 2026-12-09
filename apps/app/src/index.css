@@ -201,17 +201,38 @@
 }
 
 /* Reading pages: the course page's content column, the lesson with its table of contents, and
-   the quiz. As for `.cat-panel`, the text sits on a white panel in light mode and the drawing
-   stays visible around it; on phones the columns are simply white. Dark mode is unchanged. */
-:root:not(.dark) :is(.course-main, .lesson-center, .lesson-right, .quiz-main) {
+   the quiz and its result. As for `.cat-panel`, the text sits on a white panel in light mode and
+   the drawing stays visible around it; on phones the columns are simply white. Dark mode is
+   unchanged. */
+:root:not(.dark) :is(.course-main, .lesson-center, .lesson-right, .quiz-main, .result-screen) {
   @apply bg-surface-card;
 }
 @media (min-width: 641px) {
-  :root:not(.dark) :is(.course-main, .lesson-center, .quiz-main) {
+  :root:not(.dark) :is(.course-main, .lesson-center, .quiz-main, .result-screen) {
     width: auto;
     margin: calc(var(--spacing) * 10);
     border: var(--border-width-thin) solid;
     @apply border-line;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  /* The quiz panel keeps its max width, centred in its column, its margin around it. */
+  :root:not(.dark) :is(.quiz-main, .result-screen) {
+    width: calc(100% - var(--spacing) * 20);
+  }
+  /* The result keeps pupitre's mx-auto, which the margin above outranks. */
+  :root:not(.dark) .result-screen {
+    margin-inline: auto;
+  }
+  /* The quiz navigation sits on its own panel, as the lesson outline, so the drawing does not
+     run under its text. It takes the height of its content and scrolls past the viewport. */
+  :root:not(.dark) .quiz-palette {
+    top: calc(var(--spacing-topbar) + var(--spacing) * 10);
+    height: auto;
+    max-height: calc(var(--height-view) - var(--spacing) * 20);
+    margin: calc(var(--spacing) * 10);
+    border: var(--border-width-thin) solid;
+    @apply bg-surface-card border-line;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
   }
