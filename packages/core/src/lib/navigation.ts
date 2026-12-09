@@ -65,7 +65,7 @@ export const ADMIN_MENU: AdminNavItem[] = [
 
 /** layouts/Manager.astro */
 export const MANAGER_MENU = [
-  { to: '/manager/users', label: `${brandIcon('nav.manager-users')} Mes membres` },
-  { to: '/manager/groups', label: `${brandIcon('nav.manager-groups')} Mes groupes` },
-  { to: '/manager/paths', label: `${brandIcon('nav.manager-paths')} Parcours` },
+  { to: '/manager/users', label: 'Mes membres', icon: brandIcon('nav.manager-users') },
+  { to: '/manager/groups', label: 'Mes groupes', icon: brandIcon('nav.manager-groups') },
+  { to: '/manager/paths', label: 'Parcours', icon: brandIcon('nav.manager-paths') },
 ];

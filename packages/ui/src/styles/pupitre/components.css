@@ -51,7 +51,7 @@
 
   /* ── Drawer ── */
   .nav-drawer-overlay {
-    @apply fixed inset-0 bg-surface-backdrop/30 backdrop-blur-sm z-modal opacity-0 pointer-events-none transition-opacity duration-[380ms];
+    @apply fixed inset-0 bg-surface-backdrop/30 backdrop-blur-sm z-modal opacity-0 pointer-events-none transition-opacity duration-slower;
   }
   .nav-drawer-overlay.open {
     @apply opacity-100 pointer-events-auto;
@@ -265,7 +265,7 @@
     @apply w-full h-3.25 bg-surface-inset rounded-full overflow-hidden;
   }
   .progress-bar-fill {
-    @apply h-full bg-info rounded-full transition-[width] duration-[400ms];
+    @apply h-full bg-info rounded-full transition-[width] duration-slower;
   }
   .progress-bar-fill.good {
     @apply bg-success;

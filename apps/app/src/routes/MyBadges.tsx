@@ -45,7 +45,7 @@ export function MyBadges() {
         {pending ? (
           <LoadingState />
         ) : error ? (
-          <LoadError icon={brandIcon('page.error')}
+          <LoadError icon={<BrandIcon name="page.error" />}
             error={error}
             onRetry={() => {
               void mine.refetch();

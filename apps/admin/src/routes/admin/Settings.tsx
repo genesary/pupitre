@@ -164,7 +164,7 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
     return (
       <details className="card mb-10.5">
         <summary className="cursor-pointer">
-          <h2 className="inline">{section.title}</h2>
+          <h2 className="inline">{section.icon && <><BrandIcon glyph={section.icon} /> </>}{section.title}</h2>
           <span className="text-soft text-sm ml-4.25">— {section.folded}</span>
         </summary>
         <div className="mt-default">{body}</div>
@@ -174,7 +174,7 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
 
   return (
     <div className="card mb-10.5">
-      <h2 className={section.intro ? 'mb-1' : 'mb-default'}>{section.title}</h2>
+      <h2 className={section.intro ? 'mb-1' : 'mb-default'}>{section.icon && <><BrandIcon glyph={section.icon} /> </>}{section.title}</h2>
       {section.intro && <p className="text-soft text-sm mb-default">{section.intro}</p>}
       {body}
     </div>

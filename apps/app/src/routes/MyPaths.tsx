@@ -116,7 +116,7 @@ export function MyPaths() {
         {paths.isPending ? (
           <LoadingState />
         ) : paths.isError ? (
-          <LoadError icon={brandIcon('page.error')} error={paths.error} onRetry={() => paths.refetch()} />
+          <LoadError icon={<BrandIcon name="page.error" />} error={paths.error} onRetry={() => paths.refetch()} />
         ) : selected ? (
           <div>
             <button className="detail-back" onClick={() => setParams({})}>

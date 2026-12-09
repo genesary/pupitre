@@ -87,7 +87,7 @@ export function processAdmonitions(md: string): string {
     // Blank lines around the body let marked parse it as markdown inside the block.
     out.push(
       `<div class="admonition admonition-${type}">\n` +
-        `<div class="admonition-heading"><span class="admonition-icon">${ADMONITION_ICONS[type!]}</span><strong>${escapeHtml(title)}</strong></div>\n` +
+        `<div class="admonition-heading"><span class="admonition-icon" aria-hidden="true">${ADMONITION_ICONS[type!]}</span><strong>${escapeHtml(title)}</strong></div>\n` +
         `<div class="admonition-content">\n\n${body}\n\n</div>\n</div>`,
     );
     i = end;

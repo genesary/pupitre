@@ -18,7 +18,7 @@ export function MessagePage({ icon, title, text, action, className }: MessagePag
   return (
     <div data-slot="message-page" className={cn('forbidden-page', className)}>
       <div data-slot="message-page-content" className="forbidden-content">
-        <div data-slot="message-page-icon" className="forbidden-icon">
+        <div data-slot="message-page-icon" aria-hidden="true" className="forbidden-icon">
           {icon}
         </div>
         <h2 data-slot="message-page-title" className="forbidden-title">

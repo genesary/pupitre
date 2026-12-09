@@ -215,7 +215,7 @@ export function Profile() {
   if (me.isError) {
     return (
       <div className="page-content">
-        <LoadError icon={brandIcon('page.error')} error={me.error} onRetry={() => me.refetch()} />
+        <LoadError icon={<BrandIcon name="page.error" />} error={me.error} onRetry={() => me.refetch()} />
       </div>
     );
   }

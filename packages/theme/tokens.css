@@ -229,6 +229,7 @@
   --transition-duration-fast: 120ms;
   --transition-duration-base: 150ms;
   --transition-duration-slow: 200ms;
+  --transition-duration-slower: 400ms;
 }
 
 :root {

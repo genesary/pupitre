@@ -72,7 +72,7 @@ export function MyGroups() {
             <div className="spinner" />
           </div>
         ) : groups.isError ? (
-          <LoadError icon={brandIcon('page.error')} error={groups.error} onRetry={() => groups.refetch()} />
+          <LoadError icon={<BrandIcon name="page.error" />} error={groups.error} onRetry={() => groups.refetch()} />
         ) : list.length === 0 ? (
           <div className="mg-empty-card">
             <div className="text-jumbo mb-6.5"><BrandIcon name="people" /></div>

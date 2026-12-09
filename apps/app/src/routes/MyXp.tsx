@@ -41,7 +41,7 @@ export function MyXp() {
         {xp.isPending ? (
           <LoadingState />
         ) : xp.isError ? (
-          <LoadError icon={brandIcon('page.error')} error={xp.error} onRetry={() => xp.refetch()} />
+          <LoadError icon={<BrandIcon name="page.error" />} error={xp.error} onRetry={() => xp.refetch()} />
         ) : (
           <div>
             <div className="xp-hero">
@@ -72,7 +72,7 @@ export function MyXp() {
             <div className="xp-levels">
               {XP_LEVELS.map((entry) => (
                 <div key={entry.level} className={`xp-level-card${entry.level === level ? ' current' : ''}`}>
-                  <div className="xp-level-icon">{entry.icon}</div>
+                  <div className="xp-level-icon"><BrandIcon glyph={entry.icon} /></div>
                   <div className="xp-level-name">{entry.name}</div>
                   <div className="xp-level-thresh">
                     {entry.threshold === 0 ? 'Départ' : `${entry.threshold.toLocaleString('fr-FR')} XP`}

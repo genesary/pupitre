@@ -94,7 +94,7 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
         )}
       </Link>
       <Link to={ctaHref} className="btn btn-primary w-full inline-flex">
-        {pct === 0 ? `Commencer le cours ${brandIcon('next')}` : pct === 100 ? `Revoir le cours ${brandIcon('next')}` : `Continuer le cours ${brandIcon('next')}`}
+        {pct === 0 ? 'Commencer le cours' : pct === 100 ? 'Revoir le cours' : 'Continuer le cours'} <BrandIcon name="next" />
       </Link>
     </>
   );

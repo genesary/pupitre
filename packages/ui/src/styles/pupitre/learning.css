@@ -831,8 +831,10 @@
   .form-input {
     @apply w-full rounded-lg text-sm bg-surface-card text-ink box-border py-4.25 px-4.75 border border-line-strong;
   }
+  /* As `.input`: the border and the focus shadow, and the browser outline stays. */
   .form-input:focus {
-    @apply outline-none border-info;
+    @apply border-info;
+    box-shadow: var(--shadow-focus);
   }
   .modal-actions {
     @apply flex gap-5.25 mt-10.5 justify-end;

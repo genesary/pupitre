@@ -5,7 +5,6 @@ import { Link } from 'react-router';
 import { listCourses, myCourses, mySkills } from '@pupitre/core/lib/api';
 import { skillHref } from '@/lib/module-links';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
-import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /my-skills, markup of pupitre's my-skills.astro.
@@ -104,7 +103,7 @@ export function MySkills() {
         {pending ? (
           <LoadingState />
         ) : error ? (
-          <LoadError icon={brandIcon('page.error')}
+          <LoadError icon={<BrandIcon name="page.error" />}
             error={error}
             onRetry={() => {
               void skills.refetch();

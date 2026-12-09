@@ -15,7 +15,7 @@ export function ManagerLayout() {
         <nav className="shell-sidebar-nav">
           {MANAGER_MENU.map((item) => (
             <NavLink key={item.to} to={item.to} className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
-              {item.label}
+              <BrandIcon glyph={item.icon} /> {item.label}
             </NavLink>
           ))}
         </nav>

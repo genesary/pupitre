@@ -19,7 +19,7 @@ export const THEME_TOKENS = {
   maxHeight: ['sheet'],
   zIndex: ['sticky', 'dropdown', 'overlay', 'modal', 'confirm', 'toast'],
   ease: ['standard', 'emphasized'],
-  duration: ['fast', 'base', 'slow'],
+  duration: ['fast', 'base', 'slow', 'slower'],
   font: ['brand'],
 };
 

@@ -23,7 +23,7 @@ type LoadErrorProps = {
 export function LoadError({ error, onRetry, icon, className }: LoadErrorProps) {
   return (
     <div data-slot="load-error" className={cn('text-center py-34 px-12.75', className)}>
-      <div data-slot="load-error-icon" className="text-hero mb-6.5">
+      <div data-slot="load-error-icon" aria-hidden="true" className="text-hero mb-6.5">
         {icon}
       </div>
       <h2 data-slot="load-error-title" className="text-title mb-compact">

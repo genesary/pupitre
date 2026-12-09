@@ -94,7 +94,7 @@ export function Leaderboard() {
         {board.isPending ? (
           <LoadingState />
         ) : board.isError ? (
-          <LoadError icon={brandIcon('page.error')} error={board.error} onRetry={() => board.refetch()} />
+          <LoadError icon={<BrandIcon name="page.error" />} error={board.error} onRetry={() => board.refetch()} />
         ) : entries.length === 0 ? (
           <div className="text-center py-42.5 px-12.75 text-ink-muted">
             <div className="text-jumbo mb-6.5"><BrandIcon name="badge" /></div>

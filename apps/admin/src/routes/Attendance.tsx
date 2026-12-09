@@ -7,7 +7,6 @@ import type { SessionParticipant } from '@pupitre/core/lib/api-types';
 import { useCurrentUser } from '@pupitre/core/lib/session';
 import { LoadError } from '@pupitre/ui/components/page-states';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
-import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/courses/sessions/:slug/:sessionId,
@@ -68,7 +67,7 @@ export function Attendance() {
         </div>
 
         {participants.isError ? (
-          <LoadError icon={brandIcon('page.error')} error={participants.error} onRetry={() => participants.refetch()} />
+          <LoadError icon={<BrandIcon name="page.error" />} error={participants.error} onRetry={() => participants.refetch()} />
         ) : participants.isSuccess ? (
           <>
             <div className="presence-stats">

@@ -18,6 +18,8 @@ export type SettingField = {
 export type SettingSection = {
   id: string;
   title: string;
+  /** Shown before the title, hidden from screen readers. */
+  icon?: string;
   intro?: string;
   /** Shown folded, with this note: settings without effect with Keycloak only. */
   folded?: string;
@@ -27,7 +29,8 @@ export type SettingSection = {
 export const SETTING_SECTIONS: SettingSection[] = [
   {
     id: 'sso',
-    title: `${brandIcon('settings.sso')} SSO & Authentification`,
+    title: 'SSO & Authentification',
+    icon: brandIcon('settings.sso'),
     fields: [
       {
         key: 'sso_local_login_enabled',
@@ -40,7 +43,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'registration',
-    title: `${brandIcon('settings.registration')} Inscription`,
+    title: 'Inscription',
+    icon: brandIcon('settings.registration'),
     fields: [
       {
         key: 'registration_enabled',
@@ -60,7 +64,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'password',
-    title: `${brandIcon('settings.password')} Politique de mot de passe`,
+    title: 'Politique de mot de passe',
+    icon: brandIcon('settings.password'),
     folded: 'Sans effet avec Keycloak : les mots de passe sont gérés par Keycloak.',
     fields: [
       { key: 'password_min_length', kind: 'number', label: 'Longueur minimale', fallback: '8' },
@@ -70,7 +75,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'profiles',
-    title: `${brandIcon('settings.profiles')} Profils utilisateurs`,
+    title: 'Profils utilisateurs',
+    icon: brandIcon('settings.profiles'),
     fields: [
       {
         key: 'profile_allow_username_change',
@@ -83,7 +89,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'oidc',
-    title: `${brandIcon('settings.oidc')} OIDC (OpenID Connect)`,
+    title: 'OIDC (OpenID Connect)',
+    icon: brandIcon('settings.oidc'),
     intro: 'Connexion par Keycloak.',
     fields: [
       {
@@ -112,7 +119,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'ldap',
-    title: `${brandIcon('settings.ldap')} LDAP / Active Directory`,
+    title: 'LDAP / Active Directory',
+    icon: brandIcon('settings.ldap'),
     folded: 'Non utilisé avec Keycloak.',
     fields: [
       { key: 'ldap_enabled', kind: 'toggle', label: "Activer l'authentification LDAP", fallback: 'false' },

@@ -17,9 +17,9 @@ import { MyXp } from '@/routes/MyXp';
 import { MyGroups } from '@/routes/MyGroups';
 import { Profile } from '@/routes/Profile';
 import { Agenda } from '@/routes/Agenda';
-import { brandIcon } from '@pupitre/core/lib/branding';
 import { NotFound } from '@pupitre/ui/components/not-found';
 import { BackToCatalogue } from '@pupitre/core/components/BackToCatalogue';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // Route table of the learner app. The
 // administration and the manager space are the admin app (apps/admin).
@@ -68,7 +68,7 @@ const routes: RouteObject[] = [
       // /admin/* and /manager/* belong to the admin app (apps/admin), which the
       // dev proxy and the production reverse proxy serve on the same origin.
 
-      { path: '*', element: <NotFound icon={brandIcon('page.not-found')} action={<BackToCatalogue />} /> },
+      { path: '*', element: <NotFound icon={<BrandIcon name="page.not-found" />} action={<BackToCatalogue />} /> },
     ],
   },
 ];

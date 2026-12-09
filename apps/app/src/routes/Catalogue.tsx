@@ -146,7 +146,17 @@ export function Catalogue() {
             />
             {/* No aria-live: the focused thumb already announces its level (aria-valuetext). */}
             <span className="cat-diff-range-value">
-              {rangeLabel(difficulty)}
+              {(() => {
+                const [from, to] = rangeLabel(difficulty);
+                return to ? (
+                  <>
+                    {from} <BrandIcon name="arrow-right" />
+                    <span className="sr-only"> à </span> {to}
+                  </>
+                ) : (
+                  from
+                );
+              })()}
             </span>
           </div>
           <span className="cat-count-label">{visible.length > 0 ? `${visible.length} cours` : ''}</span>

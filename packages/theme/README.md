@@ -205,7 +205,7 @@ roles.
 | `--max-height-sheet`, `--height-view` | Tallest modal, the page under the top bar |
 | `--z-index-dropdown` … `--z-index-toast` | Stacking order, low to high |
 | `--ease-standard`, `--ease-emphasized` | Easing curves |
-| `--transition-duration-fast`, `-base`, `-slow` | Durations |
+| `--transition-duration-fast`, `-base`, `-slow`, `-slower` | Durations (`-slower`: progress bars, the drawer veil) |
 | `--icon-check`, `--icon-skill` | Icons drawn by the CSS; the others are in `@pupitre/core/lib/icons` |
 | `--adm-*` | Admonition colours in lessons |
 

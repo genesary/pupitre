@@ -4,12 +4,12 @@ import { Outlet, useLocation } from 'react-router';
 import type { Role } from '../lib/api-types';
 import { AccessDenied } from '@pupitre/ui/components/access-denied';
 
-import { brandIcon } from '../lib/branding';
 import { BackToCatalogue } from './BackToCatalogue';
 import { SiteNavigate } from './SiteLink';
 
 import { loginPath } from '../lib/auth-paths';
 import { useSession } from '../lib/session';
+import { BrandIcon } from './BrandIcon';
 
 // Route guards. They guide the user; the
 // backend remains the only authority over data. The sign-in page belongs to the
@@ -26,6 +26,6 @@ export function RequireRole({ roles, children }: { roles: Role[]; children?: Rea
   const session = useSession();
   const location = useLocation();
   if (!session) return <SiteNavigate to={loginPath(location)} />;
-  if (!roles.includes(session.user.role)) return <AccessDenied icon={brandIcon('page.access-denied')} action={<BackToCatalogue />} />;
+  if (!roles.includes(session.user.role)) return <AccessDenied icon={<BrandIcon name="page.access-denied" />} action={<BackToCatalogue />} />;
   return children ?? <Outlet />;
 }
