@@ -23,6 +23,35 @@ const (
 	pathKindSkill = "skill"
 )
 
+// enrollInDefaultPath enrolls userID in the learning path named by the
+// default_path_slug setting, and in its courses, so every learner lands in
+// it without an admin enrolling them one by one. It runs on every login: an
+// empty setting does nothing, and enrollments already there are kept.
+func (s *State) enrollInDefaultPath(ctx context.Context, userID string) {
+	slug := repository.ReadSetting(ctx, s.Repos.Settings, settingKeyDefaultPathSlug, "")
+	if slug == "" {
+		return
+	}
+
+	if !slugRE.MatchString(slug) {
+		zap.L().Warn("invalid default path slug", zap.String("slug", slug))
+
+		return
+	}
+
+	detail, found := s.catalog().Path(ctx, slug)
+	if !found {
+		zap.L().Warn("default path not found", zap.String("slug", slug))
+
+		return
+	}
+
+	err := s.Repos.Paths.EnrollWithCourses(ctx, userID, slug, detail.Courses)
+	if err != nil {
+		zap.L().Warn("enroll in default path", zap.String("slug", slug), zap.Error(err))
+	}
+}
+
 // parsePagination reads optional limit/offset query params. A zero,
 // negative, or omitted limit maps to a nil *int, passed through to SQL
 // as LIMIT NULL (unbounded); pass limit=-1 to request everything.

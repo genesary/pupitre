@@ -6,7 +6,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { adminSettings, updateSettings } from '@pupitre/core/lib/api';
 import { Settings } from '@/routes/admin/Settings';
 
-vi.mock('@pupitre/core/lib/api', () => ({ adminSettings: vi.fn(), updateSettings: vi.fn() }));
+vi.mock('@pupitre/core/lib/api', () => ({
+  adminSettings: vi.fn(),
+  updateSettings: vi.fn(),
+  listPaths: vi.fn().mockResolvedValue({ paths: [{ slug: 'onboarding', title: 'Parcours d’accueil', kind: 'course' }] }),
+}));
 
 const rows = (values: Record<string, string>) =>
   Object.entries(values).map(([key, value]) => ({ key, value, description: null }));
@@ -40,6 +44,20 @@ describe('settings', () => {
     await waitFor(() => expect(updateSettings).toHaveBeenCalledWith({ gitlab_url: 'https://gitlab.test' }, expect.anything()));
     await waitFor(() => expect(screen.getByLabelText('URL instance GitLab')).toHaveValue('https://gitlab.test'));
     expect(screen.getByLabelText('Domaines autorisés (whitelist)')).toHaveValue('company.com');
+  });
+
+  it('saves the default path picked from the catalogue', async () => {
+    const user = userEvent.setup();
+    renderPage({ default_path_slug: '' });
+    vi.mocked(updateSettings).mockResolvedValue({ settings: rows({ default_path_slug: 'onboarding' }) });
+
+    const select = await screen.findByLabelText('Parcours par défaut');
+    await waitFor(() => expect(select).toBeEnabled());
+    await user.selectOptions(select, 'onboarding');
+    const card = screen.getByRole('heading', { name: 'Parcours' }).parentElement!;
+    await user.click(card.querySelector<HTMLButtonElement>('button.btn-primary')!);
+
+    await waitFor(() => expect(updateSettings).toHaveBeenCalledWith({ default_path_slug: 'onboarding' }, expect.anything()));
   });
 
   it('shows a saved secret masked again', async () => {

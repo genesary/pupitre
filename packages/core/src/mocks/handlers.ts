@@ -3,7 +3,7 @@ import { http, HttpResponse } from 'msw';
 import { readItem, writeItem } from '../lib/storage';
 
 import { findAccount } from './data';
-import { adminHandlers, publicSettings } from './admin-handlers';
+import { adminHandlers, enrollInDefaultPath, publicSettings } from './admin-handlers';
 import { apiError, currentAccount } from './http';
 import { mockToken } from './jwt';
 import { learnerHandlers } from './learner-handlers';
@@ -59,6 +59,7 @@ export const handlers = [
     }
     const account = findAccount(body.code);
     if (!account) return apiError(401, 'Token exchange failed');
+    enrollInDefaultPath(account.user.id);
     return HttpResponse.json({
       token: mockToken(account.user.id, account.user.role),
       user: account.user,

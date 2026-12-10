@@ -7,7 +7,8 @@ export const SECRET_MASK = '********';
 
 export type SettingField = {
   key: string;
-  kind: 'toggle' | 'text' | 'number' | 'secret';
+  /** `path` picks one of the catalogue's learning paths, by slug. */
+  kind: 'toggle' | 'text' | 'number' | 'secret' | 'path';
   label: string;
   help?: string;
   placeholder?: string;
@@ -131,6 +132,18 @@ export const SETTING_SECTIONS: SettingSection[] = [
       { key: 'ldap_user_filter', kind: 'text', label: 'Filtre de recherche utilisateur', placeholder: '(mail=%s)' },
       { key: 'ldap_group_base_dn', kind: 'text', label: 'Group base DN (optionnel)' },
       { key: 'ldap_group_filter', kind: 'text', label: 'Filtre de recherche groupe' },
+    ],
+  },
+  {
+    id: 'paths',
+    title: 'Parcours',
+    fields: [
+      {
+        key: 'default_path_slug',
+        kind: 'path',
+        label: 'Parcours par défaut',
+        help: 'Chaque utilisateur y est inscrit, avec ses cours, à sa prochaine connexion.',
+      },
     ],
   },
   {

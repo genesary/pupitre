@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { adminSettings, updateSettings, type PlatformSetting } from '@pupitre/core/lib/api';
+import { adminSettings, listPaths, updateSettings, type PlatformSetting } from '@pupitre/core/lib/api';
 import {
   changedValues,
   SECRET_MASK,
@@ -67,6 +67,23 @@ function SecretInput({ field, value, onChange }: { field: SettingField; value: s
   );
 }
 
+function PathSelect({ field, value, onChange }: { field: SettingField; value: string; onChange: (value: string) => void }) {
+  const paths = useQuery({ queryKey: ['paths'], queryFn: listPaths });
+  const list = paths.data?.paths ?? [];
+  return (
+    <select className="input" id={`f-${field.key}`} value={value} disabled={paths.isPending} onChange={(event) => onChange(event.target.value)}>
+      <option value="">Aucun</option>
+      {/* A saved slug no longer in the catalogue stays visible, so it can be cleared. */}
+      {value && !paths.isPending && !list.some((path) => path.slug === value) && <option value={value}>{value}</option>}
+      {list.map((path) => (
+        <option key={path.slug} value={path.slug}>
+          {path.title}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 function FieldControl({ field, value, onChange }: { field: SettingField; value: string; onChange: (value: string) => void }) {
   if (field.kind === 'toggle') {
     const on = value === 'true';
@@ -97,6 +114,8 @@ function FieldControl({ field, value, onChange }: { field: SettingField; value: 
       {field.help && <small className="text-soft settings-help">{field.help}</small>}
       {field.kind === 'secret' ? (
         <SecretInput field={field} value={value} onChange={onChange} />
+      ) : field.kind === 'path' ? (
+        <PathSelect field={field} value={value} onChange={onChange} />
       ) : (
         <input
           className={`input${field.kind === 'number' ? ' w-42.5 text-center' : ''}`}
