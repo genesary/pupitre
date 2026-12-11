@@ -88,7 +88,7 @@ function FieldControl({ field, value, onChange }: { field: SettingField; value: 
   if (field.kind === 'toggle') {
     const on = value === 'true';
     return (
-      <div className="setting-row">
+      <div className="setting-row col-span-full">
         <div className="setting-label">
           <p id={`l-${field.key}`}>{field.label}</p>
           {field.help && <small>{field.help}</small>}
@@ -132,7 +132,27 @@ function FieldControl({ field, value, onChange }: { field: SettingField; value: 
   );
 }
 
-function SectionCard({ section, initial }: { section: SettingSection; initial: SettingValues }) {
+/** A section with more fields than this shows them in two columns. */
+const WIDE_SECTION_FIELDS = 4;
+const isWide = (section: SettingSection) => section.fields.length > WIDE_SECTION_FIELDS;
+
+/**
+ * Splits the sections into two columns of about the same height, in their order: each goes to the
+ * column with fewer fields so far (a folded section counts as one line). `order` keeps the original
+ * order when the columns collapse into one.
+ */
+function splitInColumns(sections: SettingSection[]) {
+  const columns: { section: SettingSection; order: number }[][] = [[], []];
+  const weights = [0, 0];
+  sections.forEach((section, order) => {
+    const target = weights[0]! <= weights[1]! ? 0 : 1;
+    columns[target]!.push({ section, order });
+    weights[target]! += 1 + (section.folded ? 0 : isWide(section) ? Math.ceil(section.fields.length / 2) : section.fields.length);
+  });
+  return columns;
+}
+
+function SectionCard({ section, initial, className = '' }: { section: SettingSection; initial: SettingValues; className?: string }) {
   const [values, setValues] = useState(initial);
   // Bumped by a save that changes no server value (a secret stays masked),
   // to bring the fields back to their state on opening.
@@ -143,14 +163,17 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
 
   const body = (
     <div className="flex flex-col gap-default">
-      {section.fields.map((field) => (
-        <FieldControl
-          key={`${field.key}-${revision}`}
-          field={field}
-          value={values[field.key] ?? ''}
-          onChange={(value) => setValues((current) => ({ ...current, [field.key]: value }))}
-        />
-      ))}
+      {/* A long section lays its fields out in two columns, so it is not much taller than the others. */}
+      <div className={isWide(section) ? 'grid xl:grid-cols-2 gap-default items-end' : 'contents'}>
+        {section.fields.map((field) => (
+          <FieldControl
+            key={`${field.key}-${revision}`}
+            field={field}
+            value={values[field.key] ?? ''}
+            onChange={(value) => setValues((current) => ({ ...current, [field.key]: value }))}
+          />
+        ))}
+      </div>
       {section.id === 'sso' && values.sso_local_login_enabled === 'false' && initial.oidc_enabled !== 'true' && (
         <div className="warn-box"><BrandIcon name="warning" /> La connexion locale est désactivée : vérifiez que la connexion OIDC est activée.</div>
       )}
@@ -181,10 +204,10 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
 
   if (section.folded) {
     return (
-      <details className="card mb-10.5">
+      <details className={`card mb-10.5 ${className}`}>
         <summary className="cursor-pointer">
           <h2 className="inline">{section.icon && <><BrandIcon glyph={section.icon} /> </>}{section.title}</h2>
-          <span className="text-soft text-sm ml-4.25">— {section.folded}</span>
+          <span className="text-soft text-sm ml-4.25">- {section.folded}</span>
         </summary>
         <div className="mt-default">{body}</div>
       </details>
@@ -192,7 +215,7 @@ function SectionCard({ section, initial }: { section: SettingSection; initial: S
   }
 
   return (
-    <div className="card mb-10.5">
+    <div className={`card mb-10.5 ${className}`}>
       <h2 className={section.intro ? 'mb-1' : 'mb-default'}>{section.icon && <><BrandIcon glyph={section.icon} /> </>}{section.title}</h2>
       {section.intro && <p className="text-soft text-sm mb-default">{section.intro}</p>}
       {body}
@@ -211,7 +234,7 @@ export function Settings() {
       <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Paramètres</h1>
-          <p className="text-soft text-sm mt-2">Configuration runtime — les changements prennent effet immédiatement.</p>
+          <p className="text-soft text-sm mt-2">Configuration runtime - les changements prennent effet immédiatement.</p>
         </div>
       </div>
 
@@ -223,7 +246,7 @@ export function Settings() {
       ) : settings.isError ? (
         <p className="text-danger-ink p-12.75">{settings.error.message}</p>
       ) : (
-        <div className="max-w-340">
+        <div>
           {warnings.length > 0 && (
             <div className="warn-box mb-10.5" role="alert">
               <p className="font-semibold mb-compact"><BrandIcon name="warning" /> Réglages à corriger pour une connexion par Keycloak uniquement :</p>
@@ -244,13 +267,23 @@ export function Settings() {
             </div>
           )}
           {/* Remounted when its own server values change: saving one section keeps what is being typed in the others. */}
-          {SETTING_SECTIONS.map((section) => (
-            <SectionCard
-              key={`${section.id}-${JSON.stringify(section.fields.map((field) => values[field.key]))}`}
-              section={section}
-              initial={values}
-            />
-          ))}
+          {/* Two columns of about the same height on a wide screen; one column, in order, below. */}
+          {/* The last card of each column takes the few pixels left, so both columns end on one line. */}
+          <div className="grid xl:grid-cols-2 gap-x-10.5">
+            {splitInColumns(SETTING_SECTIONS).map((column, index) => (
+              <div key={index} className="contents xl:flex xl:flex-col">
+                {column.map(({ section, order }, i) => (
+                  <div
+                    key={`${section.id}-${JSON.stringify(section.fields.map((field) => values[field.key]))}`}
+                    style={{ order }}
+                    className={i === column.length - 1 ? 'xl:flex xl:flex-col xl:flex-1' : undefined}
+                  >
+                    <SectionCard section={section} initial={values} className={i === column.length - 1 ? 'xl:flex-1' : ''} />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </>
