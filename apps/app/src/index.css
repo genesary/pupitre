@@ -105,6 +105,22 @@
   }
 }
 
+/* Correction of a submitted quiz: the questions come in one after another (--i, their
+   position), each a little after the last, so the learner reads the result question by
+   question. Capped, so a long quiz does not keep its last questions waiting. */
+@keyframes review-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * 4));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .review-item {
+    animation: review-item-in var(--transition-duration-slower) var(--ease-emphasized) backwards;
+    animation-delay: calc(min(var(--i, 0), 12) * var(--transition-duration-slow) + var(--transition-duration-slower));
+  }
+}
+
 /* Difficulty filter of the catalogue: a range slider in a field shaped like `.input`
    (Débutant to Avancé; the full range shows every course). */
 .cat-diff-range {
