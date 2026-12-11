@@ -122,7 +122,6 @@ export function Catalogue() {
 
         <div className="flex items-center gap-5.25 mb-7.5 flex-wrap" data-tour="catalogue-search">
           <div className="relative flex-1 min-w-80.25 max-w-209.75">
-            <SearchIcon />
             <input
               className="input pl-19 w-full h-19 text-body backdrop-blur-[8px]"
               type="search"
@@ -131,6 +130,8 @@ export function Catalogue() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
+            {/* After the field: its backdrop blur makes it a layer that hid the icon placed before it. */}
+            <SearchIcon />
           </div>
           <div className="cat-diff-range" role="group" aria-label="Difficulté">
             <span className="cat-diff-range-name">Difficulté</span>

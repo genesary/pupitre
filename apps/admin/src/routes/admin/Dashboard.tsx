@@ -55,7 +55,7 @@ export function Dashboard() {
               <div className="lb-info">
                 <div className="lb-name">{entry.username}</div>
                 <div className="lb-sub">
-                  {entry.passedModules} modules · {entry.enrolledCourses} cours
+                  {entry.passedModules} module{(entry.passedModules ?? 0) > 1 ? 's' : ''} · {entry.enrolledCourses} cours
                 </div>
               </div>
               <span className="lb-score">{entry.totalScore} pts</span>

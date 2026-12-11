@@ -23,7 +23,7 @@ export function ScoreLeaderboardRows({ entries, showEmail = false }: { entries: 
         <div className="lb-name">{entry.username}</div>
         {showEmail && <div className="lb-sub">{entry.email}</div>}
         <div className="lb-stats">
-          {entry.enrolledCourses ?? 0} cours · {entry.passedModules ?? 0} modules validés
+          {entry.enrolledCourses ?? 0} cours · {entry.passedModules ?? 0} {(entry.passedModules ?? 0) > 1 ? 'modules validés' : 'module validé'}
         </div>
       </div>
       <div className="lb-score-col">

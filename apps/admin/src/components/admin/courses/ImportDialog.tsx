@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 
 import { importCourse, importPreview, type ImportPreview, type ImportRequest } from '@pupitre/core/lib/api';
 import type { Course } from '@pupitre/core/lib/api-types';
-import { DIFFICULTY_BADGES } from '@pupitre/core/lib/course-meta';
+import { DIFFICULTY_BADGES, DIFFICULTY_LABELS } from '@pupitre/core/lib/course-meta';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal, ModalClose } from '@pupitre/ui/components/modal';
 import { MODULE_TYPE_BADGES } from '@/lib/course-definition';
@@ -28,7 +28,7 @@ function PreviewResult({ preview }: { preview: ImportPreview }) {
           <>
             {course.title && <strong>{course.title}</strong>}
             {course.category && <span className="badge badge-blue text-caption">{course.category}</span>}
-            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-caption`}>{course.difficulty}</span>}
+            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-caption`}>{DIFFICULTY_LABELS[course.difficulty] ?? course.difficulty}</span>}
             <span className={`badge ${course.public ? 'badge-green' : 'badge-gray'} text-caption`}>{course.public ? 'Public' : 'Privé'}</span>
           </>
         ) : (

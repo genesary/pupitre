@@ -34,7 +34,8 @@ export function TopBar({
   darkIcon = <MoonIcon />,
   adminIcon = <BrandIcon name="nav.admin" />,
 }: TopBarProps) {
-  const linkClass = ({ isActive }: { isActive: boolean }) => `navlink${isActive ? ' active' : ''}`;
+  // whitespace-nowrap: « Mon espace » stays on one line on a phone.
+  const linkClass = ({ isActive }: { isActive: boolean }) => `navlink whitespace-nowrap${isActive ? ' active' : ''}`;
   const session = useSession();
   const theme = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);

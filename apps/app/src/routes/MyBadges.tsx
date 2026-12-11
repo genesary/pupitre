@@ -38,7 +38,7 @@ export function MyBadges() {
           <p className="text-lede text-ink-muted">
             {pending || error
               ? 'Chargement…'
-              : `${earned.length} ${plural(earned.length, 'badge')} obtenus sur ${available.length} disponibles`}
+              : `${earned.length} ${plural(earned.length, 'badge')} ${plural(earned.length, 'obtenu')} sur ${available.length} disponibles`}
           </p>
         </div>
 

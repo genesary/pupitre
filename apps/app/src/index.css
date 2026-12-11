@@ -26,7 +26,7 @@
    `.courses-grid-lg`, which stays untouched in the pupitre CSS. Unlayered, so these rules
    win over the `@layer components` ones. */
 .cat-grid {
-  gap: calc(var(--spacing) * 9);
+  gap: calc(var(--spacing) * 10);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (min-width: 768px) {
@@ -47,7 +47,7 @@
 }
 @media (max-width: 640px) {
   .cat-grid {
-    gap: calc(var(--spacing) * 5.75);
+    gap: calc(var(--spacing) * 6);
   }
 }
 
@@ -61,14 +61,14 @@
   font-size: var(--text-jumbo);
 }
 .cat-grid .rail-card-cat {
-  top: calc(var(--spacing) * 4.25);
-  right: calc(var(--spacing) * 4.25);
-  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4.25) calc(var(--spacing) * 1.5) calc(var(--spacing) * 3.75);
+  top: calc(var(--spacing) * 4);
+  right: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 4) calc(var(--spacing) * 1.5) calc(var(--spacing) * 4);
   font-size: var(--text-caption);
 }
 .cat-grid .rail-card-body {
-  padding: calc(var(--spacing) * 7);
-  gap: calc(var(--spacing) * 4.25);
+  padding: calc(var(--spacing) * 8);
+  gap: calc(var(--spacing) * 4);
 }
 .cat-grid .rail-card-title {
   font-size: var(--text-lede);
@@ -81,27 +81,27 @@
     font-size: var(--text-hero);
   }
   .cat-grid .rail-card-body {
-    padding: calc(var(--spacing) * 4.75);
+    padding: calc(var(--spacing) * 6);
   }
   .cat-grid .rail-card-title {
     font-size: var(--text-body);
   }
 }
 
-/* A filter change remounts the grid: its cards rise and fade in, one after another
-   (--i, capped so a long list does not keep the last cards waiting). */
+/* A filter change remounts the grid: its cards fade in and rise a few pixels, one after
+   another (--i, capped so a long list does not keep the last cards waiting). */
 @keyframes cat-card-in {
   from {
     opacity: 0;
     /* opacity and transform only: they stay on the compositor, while the cards already blur
        their backdrop. */
-    transform: translateY(14px) scale(0.96);
+    transform: translateY(calc(var(--spacing) * 2));
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .cat-grid .rail-card {
-    animation: cat-card-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    animation-delay: calc(min(var(--i, 0), 14) * 35ms);
+    animation: cat-card-in var(--transition-duration-slow) var(--ease-emphasized) backwards;
+    animation-delay: calc(min(var(--i, 0), 8) * 20ms);
   }
 }
 
@@ -110,7 +110,7 @@
 .cat-diff-range {
   display: flex;
   align-items: center;
-  gap: calc(var(--spacing) * 5.75);
+  gap: calc(var(--spacing) * 6);
   height: calc(var(--spacing) * 19);
   padding: 0 calc(var(--spacing) * 7);
   border: var(--border-width) solid;
@@ -132,7 +132,7 @@
   white-space: nowrap;
 }
 .cat-diff-range-slider {
-  width: calc(var(--spacing) * 64.75);
+  width: calc(var(--spacing) * 64);
   flex-shrink: 0;
 }
 .cat-diff-range-value {
@@ -158,7 +158,7 @@
 /* The catalogue's content sits on a white panel over the background drawing, which made the
    cards and filters hard to read. Same layout in dark mode, on its plain background. */
 :root .cat-panel {
-  padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
+  padding: calc(var(--spacing) * 14) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
   border: var(--border-width-thin) solid;
   @apply border-line;
   border-radius: var(--radius-lg);
@@ -167,7 +167,7 @@
 }
 @media (max-width: 640px) {
   :root .cat-panel {
-    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 12);
     border-radius: var(--radius-lg);
   }
 }
@@ -177,7 +177,7 @@
    instead of pupitre's blurred, translucent white. */
 :root :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
 :root .page-content {
-  padding: calc(var(--spacing) * 13.75) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
+  padding: calc(var(--spacing) * 14) calc(var(--spacing) * 16) calc(var(--spacing) * 18);
   border: var(--border-width-thin) solid;
   @apply border-line;
   border-radius: var(--radius-lg);
@@ -187,7 +187,7 @@
 @media (max-width: 640px) {
   :root :is(.page-outer, .skill-outer, .up-outer) > .page-inner,
   :root .page-content {
-    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7) calc(var(--spacing) * 12.25);
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 12);
     border-radius: var(--radius-lg);
   }
 }
@@ -251,25 +251,25 @@
 }
 
 /* Badges (routes/MyBadges.tsx and the badge card of the course page). An earned badge stands
-   out (solid card, green border and ring, « ✓ Obtenu »); a badge to unlock stays readable: an
-   opaque card with a dashed border, only its icon in grey, and its colours back on hover.
-   `:is(:root, :root.dark)` outranks the dark-mode rules of the pupitre CSS. */
+   out (solid card, green border and ring, « ✓ Obtenu »), without a coloured glow; a badge to
+   unlock stays readable: an opaque card with a dashed border, only its icon in grey, and its
+   colours back on hover. `:is(:root, :root.dark)` outranks the dark-mode rules of the pupitre CSS. */
 :is(:root, :root.dark) .badge-card {
   position: relative;
   @apply bg-surface-card;
   border: var(--border-width) solid;
   @apply border-success/60;
-  box-shadow: var(--shadow-success);
+  box-shadow: var(--shadow-card);
 }
 :is(:root, :root.dark) .badge-card:hover {
   @apply border-success;
-  box-shadow: var(--shadow-success);
+  box-shadow: var(--shadow-md);
 }
 .badge-card-ribbon {
   position: absolute;
-  top: calc(var(--spacing) * 4.75);
-  right: calc(var(--spacing) * 4.75);
-  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 4.25);
+  top: calc(var(--spacing) * 5);
+  right: calc(var(--spacing) * 5);
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 4);
   border-radius: var(--radius-full);
   @apply bg-success-soft text-success-ink;
   font-size: var(--text-caption);
@@ -277,7 +277,7 @@
 }
 :is(:root, :root.dark) .badge-card-icon {
   @apply border-success;
-  box-shadow: var(--shadow-success);
+  box-shadow: none;
 }
 
 :is(:root, :root.dark) .badge-card-locked {
@@ -287,14 +287,14 @@
   border: var(--border-width) dashed;
   @apply border-ink-muted/45;
   transition:
-    border-color 0.15s,
-    box-shadow 0.15s,
-    transform 0.15s;
+    border-color var(--transition-duration-base),
+    box-shadow var(--transition-duration-base);
 }
+/* The border and the colours change under the pointer; the card does not move. */
 :is(:root, :root.dark) .badge-card-locked:hover {
   @apply border-info;
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  transform: none;
 }
 .badge-card-locked-icon {
   filter: grayscale(1);
@@ -358,7 +358,7 @@
    columns slide in from the left; short, so the page never waits on them. */
 :root :is(.cat-panel, .page-inner, .page-content, .course-main, .lesson-center, .quiz-main, .result-screen) {
   @apply animate-in fade-in-30 duration-slow ease-emphasized motion-reduce:animate-none;
-  --tw-enter-translate-y: calc(var(--spacing) * -1.25);
+  --tw-enter-translate-y: calc(var(--spacing) * -2);
 }
 :root :is(.course-sidebar, .lesson-left, .quiz-palette) {
   @apply animate-in fade-in-30 slide-in-from-left-4 duration-slow ease-emphasized motion-reduce:animate-none;

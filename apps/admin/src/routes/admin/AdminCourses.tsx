@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 
 import { adminCourses, clearAllCache, courseDefinition, createCourse, deleteCourse, exportCourseMarkdown } from '@pupitre/core/lib/api';
 import type { Course } from '@pupitre/core/lib/api-types';
-import { DIFFICULTY_BADGES } from '@pupitre/core/lib/course-meta';
+import { DIFFICULTY_BADGES, DIFFICULTY_LABELS } from '@pupitre/core/lib/course-meta';
 import { metaOf, saveDefinition, toYaml, withMeta, type CourseMeta } from '@/lib/course-definition';
 import { saveBlob } from '@/lib/save-blob';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
@@ -109,7 +109,7 @@ function CourseItem({
           <div className="course-title">{course.title}</div>
           <div className="course-meta">
             <span className="course-slug">{course.slug}</span>
-            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-caption`}>{course.difficulty}</span>}
+            {course.difficulty && <span className={`badge ${DIFFICULTY_BADGES[course.difficulty] ?? 'badge-gray'} text-caption`}>{DIFFICULTY_LABELS[course.difficulty] ?? course.difficulty}</span>}
             {course.category && <span className="badge badge-blue text-caption">{course.category}</span>}
             <span className={`badge ${course.isPublic ? 'badge-green' : 'badge-gray'} text-caption`}>{course.isPublic ? 'Public' : 'Privé'}</span>
             <span className="text-soft text-caption">

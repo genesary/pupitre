@@ -294,7 +294,8 @@ function GroupRow({
   const target = { id: node.id, name: node.name };
   return (
     <>
-      <div className="flex items-center gap-6.5 py-8.5 pr-10.5 border-b-thin border-line" style={{ paddingLeft: indent * 20 + 20 }}>
+      {/* The actions wrap under the name when the column is too narrow, instead of squeezing it. */}
+      <div className="flex flex-wrap items-center gap-x-6.5 gap-y-4 py-8.5 pr-10.5 border-b-thin border-line" style={{ paddingLeft: indent * 20 + 20 }}>
         {hasChildren ? (
           <button
             className="bg-transparent border-0 cursor-pointer text-label text-ink-muted px-2 py-1 shrink-0"
@@ -307,7 +308,7 @@ function GroupRow({
         ) : (
           <span className="inline-block w-11.25 shrink-0" />
         )}
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-80">
           <div className="font-medium text-body whitespace-nowrap overflow-hidden text-ellipsis">{node.name}</div>
           <div className="text-label text-ink-muted">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
@@ -325,36 +326,38 @@ function GroupRow({
             )}
           </div>
         </div>
-        {node.mappedRole ? (
-          <span className={`badge ${roleBadge(node.mappedRole)}`}>{node.mappedRole}</span>
-        ) : (
-          !local && <span className="badge badge-gray">Non mappé</span>
-        )}
-        <button className="btn btn-secondary btn-sm shrink-0" onClick={() => onOpen({ kind: 'members', group: target })}>
-          Membres
-        </button>
-        {editable && (
-          <>
-            <button className="btn btn-secondary btn-sm shrink-0" title="Nouveau sous-groupe" aria-label={`Nouveau sous-groupe de ${node.name}`} onClick={() => onOpen({ kind: 'subgroup', group: target })}>
-              +
-            </button>
-            <button className="btn btn-secondary btn-sm shrink-0" title="Renommer" aria-label={`Renommer ${node.name}`} onClick={() => onOpen({ kind: 'rename', group: target })}>
-              <BrandIcon name="edit" />
-            </button>
-            <button className="btn btn-secondary btn-sm shrink-0" title="Déplacer" aria-label={`Déplacer ${node.name}`} onClick={() => onOpen({ kind: 'move', group: target })}>
-              <BrandIcon name="move" />
-            </button>
-          </>
-        )}
-        <button
-          className="btn btn-sm bg-danger-soft text-danger-ink shrink-0"
-          title={editable ? 'Supprimer' : 'Seuls les groupes locaux peuvent être supprimés'}
-          aria-label={`Supprimer ${node.name}`}
-          disabled={!editable}
-          onClick={() => onOpen({ kind: 'delete', group: target })}
-        >
-          <BrandIcon name="close" />
-        </button>
+        <div className="flex items-center gap-6.5 ml-auto">
+          {node.mappedRole ? (
+            <span className={`badge ${roleBadge(node.mappedRole)}`}>{node.mappedRole}</span>
+          ) : (
+            !local && <span className="badge badge-gray">Non mappé</span>
+          )}
+          <button className="btn btn-secondary btn-sm shrink-0" onClick={() => onOpen({ kind: 'members', group: target })}>
+            Membres
+          </button>
+          {editable && (
+            <>
+              <button className="btn btn-secondary btn-sm shrink-0" title="Nouveau sous-groupe" aria-label={`Nouveau sous-groupe de ${node.name}`} onClick={() => onOpen({ kind: 'subgroup', group: target })}>
+                +
+              </button>
+              <button className="btn btn-secondary btn-sm shrink-0" title="Renommer" aria-label={`Renommer ${node.name}`} onClick={() => onOpen({ kind: 'rename', group: target })}>
+                <BrandIcon name="edit" />
+              </button>
+              <button className="btn btn-secondary btn-sm shrink-0" title="Déplacer" aria-label={`Déplacer ${node.name}`} onClick={() => onOpen({ kind: 'move', group: target })}>
+                <BrandIcon name="move" />
+              </button>
+            </>
+          )}
+          <button
+            className="btn btn-sm bg-danger-soft text-danger-ink shrink-0"
+            title={editable ? 'Supprimer' : 'Seuls les groupes locaux peuvent être supprimés'}
+            aria-label={`Supprimer ${node.name}`}
+            disabled={!editable}
+            onClick={() => onOpen({ kind: 'delete', group: target })}
+          >
+            <BrandIcon name="close" />
+          </button>
+        </div>
       </div>
       {open &&
         node.children.map((child) => (

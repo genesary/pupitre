@@ -268,7 +268,7 @@ export function ManagerUsers() {
         </div>
         {members.length > 0 && (
           <input
-            className="input w-auto min-w-110"
+            className="input w-full sm:w-auto sm:min-w-110"
             type="search"
             placeholder="Rechercher un membre…"
             aria-label="Rechercher un membre"
