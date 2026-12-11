@@ -223,6 +223,12 @@
   :root .result-screen {
     margin-inline: auto;
   }
+  /* The quiz and its navigation sit side by side, centred together: the quiz column is as wide
+     as the quiz panel (its max width and margins), so no empty band opens between them. */
+  :root .quiz-page-layout {
+    grid-template-columns: minmax(0, var(--container-quiz)) var(--container-sidebar);
+    justify-content: center;
+  }
   /* The quiz navigation sits on its own panel, as the lesson outline, so the drawing does not
      run under its text. It takes the height of its content and scrolls past the viewport. */
   :root .quiz-palette {
@@ -230,6 +236,7 @@
     height: auto;
     max-height: calc(var(--height-view) - var(--spacing) * 20);
     margin: calc(var(--spacing) * 10);
+    margin-inline-start: 0;
     border: var(--border-width-thin) solid;
     @apply bg-surface-card border-line;
     border-radius: var(--radius-lg);

@@ -218,6 +218,8 @@
   --min-height-view: var(--height-view);
   --max-height-sheet: 90vh;
   --container-sidebar: 230px;
+  /* The quiz column: the quiz panel's max width (max-w-379.75) and its margins. */
+  --container-quiz: calc(var(--spacing) * 399.75);
   /* The left column of the course page and of the lesson, the same on both so the page does
      not jump from one to the other; narrower on a small laptop and on a tablet. */
   --container-course-column: 330px;

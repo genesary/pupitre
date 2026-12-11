@@ -147,7 +147,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
                 ref={(el) => {
                   cards.current[i] = el;
                 }}
-                className={`quiz-q-card${isAnswered(question, state.answers[question.id] ?? null) ? ' has-answer' : ''}`}
+                className="quiz-q-card"
               >
                 <div className="quiz-q-header">
                   <span className="qnum-chip">Q{i + 1}</span>
@@ -173,13 +173,13 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
 
         <div className="quiz-palette">
           <div className="palette-label">Navigation</div>
-          <div className="palette-chips">
+          <div className="palette-chips sm:grid sm:grid-cols-4">
             {questions.map((question, i) => (
               <button
                 key={question.id}
                 type="button"
                 aria-label={`Question ${i + 1}`}
-                className={`palette-chip${i === focused ? ' current' : isAnswered(question, state.answers[question.id] ?? null) ? ' answered' : ''}`}
+                className={`palette-chip sm:w-full${i === focused ? ' current' : isAnswered(question, state.answers[question.id] ?? null) ? ' answered' : ''}`}
                 onClick={() => {
                   setFocused(i);
                   cards.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' });

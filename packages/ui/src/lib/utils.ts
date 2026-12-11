@@ -10,7 +10,7 @@ export const THEME_TOKENS = {
   spacing: ['compact', 'default', 'card', 'page', 'icon-button', 'topbar'],
   radius: ['sm', 'md', 'lg', 'full', 'card'],
   shadow: ['sm', 'md', 'lg', 'focus', 'card', 'hover', 'success', 'reward', 'accent', 'drawer', 'float'],
-  container: ['sidebar', 'course-column', 'course-column-md', 'course-column-sm', 'lesson-outline', 'modal', 'modal-wide', 'auth'],
+  container: ['sidebar', 'quiz', 'course-column', 'course-column-md', 'course-column-sm', 'lesson-outline', 'modal', 'modal-wide', 'auth'],
   borderWidth: ['thin', 'thick'],
   height: ['view'],
   minHeight: ['view'],
