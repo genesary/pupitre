@@ -7,6 +7,7 @@ import type { MyCourse } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { ProgressRing } from '@/components/ProgressRing';
 
 // /my-courses, markup of pupitre's my-courses.astro.
 
@@ -95,6 +96,10 @@ export function MyCourses() {
   const doneModules = courses.reduce((sum, c) => sum + Math.min(c.completedLabs || 0, c.labCount || 0), 0);
   const completedCourses = courses.filter((c) => c.completed).length;
   const overall = totalModules > 0 ? Math.min(100, Math.round((doneModules / totalModules) * 100)) : 0;
+  // The course to resume: the first in progress, else the first not started.
+  const resume = courses.find((c) => statusOf(c) === 'in-progress') ?? courses.find((c) => statusOf(c) === 'not-started');
+  const resumeDone = resume ? Math.min(resume.completedLabs || 0, resume.labCount || 0) : 0;
+  const resumePct = resume && resume.labCount ? Math.round((resumeDone / resume.labCount) * 100) : 0;
 
   return (
     <div className="page-outer">
@@ -123,24 +128,66 @@ export function MyCourses() {
           </div>
         ) : (
           <div>
-            <div className="flex gap-default flex-wrap mb-15">
-              <div className="stat-card">
-                <span className="stat-val">{courses.length}</span>
-                <span className="stat-label">cours inscrits</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-val">{completedCourses}</span>
-                <span className="stat-label">cours terminés</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-val">{doneModules}</span>
-                <span className="stat-label">modules terminés</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-val">{overall}%</span>
-                <span className="stat-label">progression globale</span>
-              </div>
-            </div>
+            <section aria-label="Ma progression" className="card flex flex-wrap items-center gap-17 mb-15">
+              <ProgressRing className="mx-auto sm:mx-0" value={overall} label="progression" />
+              <dl className="flex flex-col gap-8.5 flex-1 sm:flex-none min-w-85">
+                <div className="flex items-center gap-compact">
+                  <span className="size-5 rounded-full bg-info shrink-0" aria-hidden="true" />
+                  <dt className="text-body text-ink-muted flex-1 mr-12.75">Cours inscrits</dt>
+                  <dd className="text-title font-semibold text-ink tabular-nums">{courses.length}</dd>
+                </div>
+                <div className="flex items-center gap-compact">
+                  <span className="size-5 rounded-full bg-success shrink-0" aria-hidden="true" />
+                  <dt className="text-body text-ink-muted flex-1 mr-12.75">Cours terminés</dt>
+                  <dd className="text-title font-semibold text-ink tabular-nums">{completedCourses}</dd>
+                </div>
+                <div className="flex items-center gap-compact">
+                  <span className="size-5 rounded-full bg-line-strong shrink-0" aria-hidden="true" />
+                  <dt className="text-body text-ink-muted flex-1 mr-12.75">Modules terminés</dt>
+                  <dd className="text-title font-semibold text-ink tabular-nums">{doneModules} / {totalModules}</dd>
+                </div>
+              </dl>
+              {resume ? (
+                <Link
+                  to={`/courses/${resume.slug}`}
+                  className="flex flex-wrap items-center gap-default flex-1 min-w-85 self-stretch rounded-card bg-info-soft text-ink no-underline p-card"
+                >
+                  <span className="text-display leading-none text-info-ink" aria-hidden="true">
+                    <BrandIcon name="course" />
+                  </span>
+                  <span className="flex flex-col gap-3.25 flex-1 min-w-0">
+                    <span className="text-body font-semibold">
+                      {statusOf(resume) === 'in-progress' ? 'Reprendre' : 'Commencer'} : {resume.title}
+                    </span>
+                    <span className="progress-bar" aria-hidden="true">
+                      <span className="progress-bar-fill block" style={{ width: `${resumePct}%` }} />
+                    </span>
+                    <span className="text-sm text-ink-muted">
+                      {resumeDone} / {resume.labCount || 0} modules terminés · {resumePct}%
+                    </span>
+                  </span>
+                  <span className="btn btn-primary btn-sm shrink-0 w-full sm:w-auto justify-center">
+                    {statusOf(resume) === 'in-progress' ? 'Continuer' : 'Commencer'} <BrandIcon name="next" />
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  to="/courses"
+                  className="flex flex-wrap items-center gap-default flex-1 min-w-85 self-stretch rounded-card bg-success-soft text-ink no-underline p-card"
+                >
+                  <span className="text-display leading-none text-success-ink" aria-hidden="true">
+                    <BrandIcon name="trophy" />
+                  </span>
+                  <span className="flex flex-col gap-3.25 flex-1 min-w-0">
+                    <span className="text-body font-semibold">Tous vos cours sont terminés</span>
+                    <span className="text-sm text-ink-muted">Trouvez votre prochain cours dans le catalogue.</span>
+                  </span>
+                  <span className="btn btn-primary btn-sm shrink-0 w-full sm:w-auto justify-center">
+                    Parcourir le catalogue <BrandIcon name="next" />
+                  </span>
+                </Link>
+              )}
+            </section>
 
             <div className="flex items-center gap-6.5 mb-10.5 flex-wrap">
               <div className="relative flex-1 min-w-89.75 sm:min-w-0">
@@ -158,7 +205,7 @@ export function MyCourses() {
                 />
               </div>
               <select
-                className="input w-auto shrink-0"
+                className="input w-auto flex-1 sm:flex-none shrink-0 self-stretch py-5.25"
                 aria-label="Progression"
                 value={progress}
                 onChange={(event) => setProgress(event.target.value as 'all' | Status)}
