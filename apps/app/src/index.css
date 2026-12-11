@@ -349,19 +349,27 @@
   display: block;
 }
 
-/* Catalogue cards: the thumbnail colour of the category, light in light mode. */
+/* Catalogue cards: the thumbnail colour of the category, light in light mode, as a diagonal
+   gradient like the cards of « Mes cours »: from the soft colour to a slightly stronger one. */
 .rail-card-thumb {
-  background: var(--thumb-bg);
+  background: linear-gradient(
+    to bottom right,
+    var(--thumb-bg),
+    color-mix(in srgb, var(--cat-color) 30%, var(--thumb-bg))
+  );
 }
 
 /* Catalogue in dark mode. pupitre kept the light pastel thumbnails and dimmed them with a filter,
    which made them muddy and dulled the icons; the light card borders, the pale yellow
    « Reprendre » and « +200 XP » pills and the near-white progress track glared. */
 :root.dark .rail-card-thumb {
-  /* The category colour at 20 % over the card. */
-  --thumb-tint: color-mix(in srgb, var(--cat-color) 20%, transparent);
+  /* The category colour over the card, from 10 % to 30 % along the diagonal. */
   @apply bg-surface-card;
-  background-image: linear-gradient(var(--thumb-tint), var(--thumb-tint));
+  background-image: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--cat-color) 10%, transparent),
+    color-mix(in srgb, var(--cat-color) 30%, transparent)
+  );
   filter: none;
 }
 :root.dark .rail-card {
