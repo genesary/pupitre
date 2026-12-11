@@ -277,7 +277,7 @@ export function Patterns() {
     <>
       <div className="admin-page-header">
         <div>
-          <h1 className="text-2xl">Markdown Patterns</h1>
+          <h1 className="text-2xl">Modèles Markdown</h1>
           <p className="text-soft text-sm mt-2">Stockés en base et gérés depuis cette page.</p>
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setForm({ initial: EMPTY, editing: false })}>

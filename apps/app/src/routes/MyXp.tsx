@@ -107,7 +107,7 @@ export function MyXp() {
               <div className="xp-empty">
                 Aucun XP gagné pour l'instant.
                 <br />
-                Complète des leçons, modules et cours pour en gagner !
+                Terminez des leçons, des modules et des cours pour en gagner.
               </div>
             ) : (
               history.map((event, index) => {

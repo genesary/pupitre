@@ -20,7 +20,7 @@ import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 function CheckOutcome({ result, error }: { result?: CheckResult; error?: string }) {
   if (error) return <div className="check-err">{error}</div>;
   if (!result) return null;
-  if (result.allow) return <div className="check-ok"><BrandIcon name="check" /> Étape validée !</div>;
+  if (result.allow) return <div className="check-ok"><BrandIcon name="check" /> Étape validée</div>;
   const violations = result.violations ?? [];
   return (
     <div className="check-fail">
@@ -162,7 +162,7 @@ export function LabContent({ slug, module, patterns, onTocChange, onCompleted }:
       ))}
       {unplaced.map(stepBlock)}
 
-      {steps.length > 0 && allDone && <div className="lab-success-banner"><BrandIcon name="check" /> Lab terminé ! Félicitations.</div>}
+      {steps.length > 0 && allDone && <div className="lab-success-banner"><BrandIcon name="check" /> Lab terminé.</div>}
 
       {steps.length === 0 && module.hasCheck && (
         <>

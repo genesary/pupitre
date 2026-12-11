@@ -69,7 +69,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
     const subtitle = result.passed
       ? `Félicitations — ${result.totalScore} pts sur ${result.maxScore}.`
       : passingScore
-        ? `Score insuffisant (${pct}% < ${passingScore}%). Réessayez !`
+        ? `Score insuffisant (${pct}% < ${passingScore}%). Réessayez.`
         : `Score : ${result.totalScore}/${result.maxScore}`;
     return (
       <div className="result-screen">
@@ -81,7 +81,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
             </div>
           </div>
           <div className="flex-1">
-            <h2 className="mb-3.25">{result.passed ? 'Quiz réussi !' : 'Quiz échoué'}</h2>
+            <h2 className="mb-3.25">{result.passed ? 'Quiz réussi' : 'Quiz échoué'}</h2>
             <p className="text-soft text-sm result-subtitle">{subtitle}</p>
             <div className="result-badges">
               <span className={`badge ${result.passed ? 'badge-green' : 'badge-red'}`}>{result.passed ? 'Réussi' : 'Échoué'}</span>

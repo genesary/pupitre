@@ -14,6 +14,9 @@ import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 const MEDALS: Record<number, string> = { 1: brandIcon('medal.1'), 2: brandIcon('medal.2'), 3: brandIcon('medal.3') };
 
+/** The medal in the metal's colour: the icon is the same for the three places. */
+const MEDAL_COLORS: Record<number, string> = { 1: 'text-gold-text', 2: 'text-silver-text', 3: 'text-bronze-text' };
+
 const AVATAR_SIZES: Record<number, string> = {
   1: 'w-44 h-44 text-display border-gold-line bg-gradient-to-br from-gold-from to-gold-to text-gold-text',
   2: 'w-36 h-36 text-headline border-silver-line bg-gradient-to-br from-silver-from to-silver-to text-silver-text',
@@ -47,7 +50,7 @@ function PodiumCard({ entry }: { entry: LeaderboardEntry }) {
       <div className={`lb-podium-avatar ${AVATAR_SIZES[entry.rank] ?? 'w-34 h-34 text-lg border-line bg-surface-inset'}`}>
         <Avatar entry={entry} />
       </div>
-      <div className={`lb-podium-medal ${first ? 'text-display' : 'text-display'}`}>
+      <div className={`lb-podium-medal text-headline ${MEDAL_COLORS[entry.rank] ?? ''}`}>
         {MEDALS[entry.rank] ? <BrandIcon glyph={MEDALS[entry.rank]} /> : `#${entry.rank}`}
       </div>
       <div className={`lb-podium-name ${first ? 'text-base' : 'text-lede'}`}>{entry.username}</div>

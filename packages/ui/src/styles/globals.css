@@ -31,5 +31,7 @@
 /* Dark mode, then themes selected by data-theme on <html>. */
 @import '@pupitre/theme/theme.dark.css';
 @import '@pupitre/theme/theme.demo.css';
+/* Refinements of the pupitre design, unlayered so they win over its CSS (docs/specs/005). */
+@import './refinements.css';
 
 @custom-variant dark (&:is(.dark *));

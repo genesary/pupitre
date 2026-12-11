@@ -78,7 +78,7 @@ export function SideMenu({
                     data-slot="side-menu-link"
                     className={({ isActive }) => `nav-drawer-link${isActive ? ' active' : ''}`}
                   >
-                    <span data-slot="side-menu-icon" aria-hidden="true" className="nav-drawer-icon">{item.icon}</span>
+                    <span data-slot="side-menu-icon" aria-hidden="true" className="nav-drawer-icon"><BrandIcon glyph={item.icon} /></span>
                     {item.label}
                   </SiteNavLink>
                 ))}

@@ -92,7 +92,7 @@ function PathDetail({ path }: { path: MyPath }) {
       <div className="snake-wrap">
         <PathMap path={path} />
       </div>
-      {allDone && <div className="text-center py-5.25 text-base font-bold text-success-ink"><BrandIcon name="trophy" /> Parcours terminé !</div>}
+      {allDone && <div className="text-center py-5.25 text-base font-bold text-success-ink"><BrandIcon name="trophy" /> Parcours terminé</div>}
     </>
   );
 }

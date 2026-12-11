@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import type { CourseMeta } from '@/lib/course-definition';
 import { slugError } from '@/lib/slug';
-import { brandIcon } from '@pupitre/core/lib/branding';
 
 // Course metadata form, used by « Nouveau cours »
 // (with the slug) and « Modifier ». Markup of pupitre's draft panel.
@@ -138,7 +137,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
             <label className={labelClass} htmlFor="c-badge-icon">
               Emoji
             </label>
-            <input className="input text-center" id="c-badge-icon" type="text" placeholder={brandIcon('category.linux')} value={meta.badgeIcon} onChange={(event) => set({ badgeIcon: event.target.value })} />
+            <input className="input text-center" id="c-badge-icon" type="text" placeholder="Emoji" value={meta.badgeIcon} onChange={(event) => set({ badgeIcon: event.target.value })} />
           </div>
         </div>
       </div>

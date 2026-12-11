@@ -505,7 +505,7 @@ export function AdminGroups() {
     <>
       <div className="admin-page-header">
         <div>
-          <h1 className="text-headline">Groupes</h1>
+          <h1 className="text-2xl">Groupes</h1>
           <p className="text-soft text-sm mt-3.25">Groupes synchronisés depuis Keycloak et groupes locaux</p>
         </div>
         <button className="btn btn-primary" onClick={() => setDialog({ kind: 'create' })}>

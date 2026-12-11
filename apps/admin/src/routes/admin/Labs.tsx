@@ -33,7 +33,7 @@ export function Labs() {
     <>
       <div className="admin-page-header">
         <div>
-          <h1 className="text-2xl">Suivi des Labs</h1>
+          <h1 className="text-2xl">Suivi des labs</h1>
           <p className="text-soft text-sm mt-2">
             {checks.isSuccess
               ? `${plural(rows.length, 'vérification')} — ${plural(learners, 'apprenant')}`

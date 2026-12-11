@@ -9,6 +9,7 @@ import { updateUser } from '@pupitre/core/lib/session';
 import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { isLineIcon } from '@pupitre/core/lib/line-icons';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /profile, markup of pupitre's profile.astro.
@@ -31,7 +32,8 @@ function AvatarPicker({ user, onSaved }: { user: UserPublic; onSaved: (user: Use
   const [hover, setHover] = useState(false);
   const area = useRef<HTMLDivElement>(null);
   const badges = useQuery({ queryKey: ['my', 'badges'], queryFn: myBadges });
-  const icons = [...new Set((badges.data?.badges ?? []).map((b) => b.icon || brandIcon('badge')))];
+  // An avatar is text: a line icon of the theme (line-icons.ts) cannot be one.
+  const icons = [...new Set((badges.data?.badges ?? []).map((b) => b.icon || brandIcon('badge')))].filter((icon) => !isLineIcon(icon));
 
   const save = useMutation({
     mutationFn: (icon: string) => updateProfile({ avatarUrl: icon }),

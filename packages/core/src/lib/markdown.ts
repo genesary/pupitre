@@ -26,6 +26,15 @@ const ADMONITION_ICONS: Record<string, string> = {
   caution: brandIcon('admonition.caution'),
 };
 
+/** A line icon ("line:<name>") is drawn by the CSS (a line-icon-<name> class: the sanitizer drops
+ *  data attributes); other icons are text. */
+function admonitionIcon(icon: string): string {
+  const line = /^line:([a-z-]+)$/.exec(icon)?.[1];
+  return line
+    ? `<span class="admonition-icon line-icon-${line}" aria-hidden="true"></span>`
+    : `<span class="admonition-icon" aria-hidden="true">${escapeHtml(icon)}</span>`;
+}
+
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -87,7 +96,7 @@ export function processAdmonitions(md: string): string {
     // Blank lines around the body let marked parse it as markdown inside the block.
     out.push(
       `<div class="admonition admonition-${type}">\n` +
-        `<div class="admonition-heading"><span class="admonition-icon" aria-hidden="true">${ADMONITION_ICONS[type!]}</span><strong>${escapeHtml(title)}</strong></div>\n` +
+        `<div class="admonition-heading">${admonitionIcon(ADMONITION_ICONS[type!]!)}<strong>${escapeHtml(title)}</strong></div>\n` +
         `<div class="admonition-content">\n\n${body}\n\n</div>\n</div>`,
     );
     i = end;

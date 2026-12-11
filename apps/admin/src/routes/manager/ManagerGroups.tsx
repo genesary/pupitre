@@ -290,7 +290,7 @@ export function ManagerGroups() {
     <>
       <div className="admin-page-header">
         <div>
-          <h1 className="text-headline">Mes groupes</h1>
+          <h1 className="text-2xl">Mes groupes</h1>
           <p className="text-soft text-sm mt-2">Gérez les groupes dont vous êtes responsable et leurs membres</p>
         </div>
         <button className="btn btn-primary" onClick={() => setCreating(true)}>

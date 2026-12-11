@@ -8,10 +8,13 @@ import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 const MEDALS = [brandIcon('medal.1'), brandIcon('medal.2'), brandIcon('medal.3')];
 
+/** The medal in the metal's colour: the icon is the same for the three places. */
+const MEDAL_COLORS = ['text-gold-text', 'text-silver-text', 'text-bronze-text'];
+
 export function ScoreLeaderboardRows({ entries, showEmail = false }: { entries: AdminLeaderboardEntry[]; showEmail?: boolean }) {
   return entries.map((entry, index) => (
     <div key={entry.id} className="lb-row-padded">
-      <span className={`lb-rank-lg${index < 3 ? ' top' : ''}`}>{index < 3 ? <BrandIcon glyph={MEDALS[index]} /> : index + 1}</span>
+      <span className={`lb-rank-lg${index < 3 ? ` top ${MEDAL_COLORS[index]}` : ''}`}>{index < 3 ? <BrandIcon glyph={MEDALS[index]} /> : index + 1}</span>
       <div className="lb-avatar-lg lb-avatar-user">
         <UserAvatar
           username={entry.username}

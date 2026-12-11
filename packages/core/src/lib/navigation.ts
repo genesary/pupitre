@@ -58,7 +58,7 @@ export const ADMIN_MENU: AdminNavItem[] = [
   { to: '/admin/leaderboard', label: 'Classement', color: 'var(--color-admin-leaderboard)', icon: 'leaderboard' },
   { to: '/admin/labs', label: 'Labs', color: 'var(--color-admin-labs)', icon: 'labs' },
   { to: '/admin/exports', label: 'Exports CSV', color: 'var(--color-admin-exports)', icon: 'exports', managerToo: true },
-  { to: '/admin/patterns', label: 'Patterns', color: 'var(--color-admin-patterns)', icon: Puzzle },
+  { to: '/admin/patterns', label: 'Modèles Markdown', color: 'var(--color-admin-patterns)', icon: Puzzle },
   { to: '/admin/settings', label: 'Paramètres', color: 'var(--color-admin-settings)', icon: Settings },
   { to: '/admin/monitoring', label: 'Monitoring', color: 'var(--color-admin-monitoring)', icon: Activity },
 ];
@@ -67,5 +67,5 @@ export const ADMIN_MENU: AdminNavItem[] = [
 export const MANAGER_MENU = [
   { to: '/manager/users', label: 'Mes membres', icon: brandIcon('nav.manager-users') },
   { to: '/manager/groups', label: 'Mes groupes', icon: brandIcon('nav.manager-groups') },
-  { to: '/manager/paths', label: 'Parcours', icon: brandIcon('nav.manager-paths') },
+  { to: '/manager/paths', label: 'Mes parcours', icon: brandIcon('nav.manager-paths') },
 ];

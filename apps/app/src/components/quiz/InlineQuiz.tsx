@@ -74,12 +74,12 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
                 </div>
                 <div className="mini-result-body">
                   <h3 className={`mini-result-title ${result.passed ? 'pass' : 'fail'}`}>
-                    {result.passed ? <><BrandIcon name="check" /> Quiz réussi !</> : <><BrandIcon name="wrong" /> Quiz échoué</>}
+                    {result.passed ? <><BrandIcon name="check" /> Quiz réussi</> : <><BrandIcon name="wrong" /> Quiz échoué</>}
                   </h3>
                   <p className="mini-result-sub">
                     {result.passed
                       ? `Félicitations — ${result.totalScore} pts sur ${result.maxScore}.`
-                      : `Score insuffisant (${pct}%). Réessayez !`}
+                      : `Score insuffisant (${pct}%). Réessayez.`}
                   </p>
                 </div>
               </div>

@@ -115,7 +115,7 @@ export function ManagerPaths() {
     <>
       <div className="admin-page-header">
         <div>
-          <h1 className="text-2xl">Parcours</h1>
+          <h1 className="text-2xl">Mes parcours</h1>
           <p className="text-soft text-sm mt-2">Inscrire vos membres à des parcours d'apprentissage</p>
         </div>
       </div>

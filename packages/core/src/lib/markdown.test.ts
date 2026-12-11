@@ -14,7 +14,8 @@ describe('admonitions', () => {
     const { html } = renderMarkdown(':::warning Attention\nDu **gras**.\n:::');
     expect(html).toContain('admonition admonition-warning');
     expect(html).toContain('<strong>Attention</strong>');
-    expect(html).toContain('⚠️');
+    // A line icon, drawn by the CSS from its class: the sanitizer keeps classes, not data attributes.
+    expect(html).toContain('<span class="admonition-icon line-icon-triangle-alert" aria-hidden="true"></span>');
     expect(html).toContain('<strong>gras</strong>');
   });
 

@@ -70,27 +70,40 @@
   /* A cool shadow tint. */
   --color-shadow-cool: #1e293b;
 
-  /* Leaderboard podium: gold, silver and bronze (avatar ring, avatar, step). */
+  /* Leaderboard podium: gold, silver and bronze (avatar ring, avatar, step). Each -to is its
+     -from, so the avatar and the step are flat; dark mode tones them down (theme.dark.css). */
   --color-gold-line: #fcd34d;
   --color-gold-from: #fefce8;
-  --color-gold-to: #fef08a;
+  --color-gold-to: var(--color-gold-from);
   --color-gold-text: #a16207;
   --color-gold-bar-from: #fde68a;
-  --color-gold-bar-to: #fcd34d;
-  --color-silver-line: #c7d2fe;
-  --color-silver-from: #f0f4ff;
-  --color-silver-to: #e0e7ff;
-  --color-silver-text: #4361ee;
-  --color-silver-bar-from: #c7d2fe;
-  --color-silver-bar-to: #a5b4fc;
-  --color-silver-bar-text: #3730a3;
+  --color-gold-bar-to: var(--color-gold-bar-from);
+  --color-silver-line: var(--color-tone-slate-300);
+  --color-silver-from: var(--color-tone-slate-50);
+  --color-silver-to: var(--color-silver-from);
+  --color-silver-text: var(--color-ink-muted);
+  --color-silver-bar-from: var(--color-tone-slate-100);
+  --color-silver-bar-to: var(--color-silver-bar-from);
+  --color-silver-bar-text: var(--color-ink-muted);
   --color-bronze-line: #fdba74;
   --color-bronze-from: #fff7ed;
-  --color-bronze-to: #ffedd5;
+  --color-bronze-to: var(--color-bronze-from);
   --color-bronze-text: #c2410c;
   --color-bronze-bar-from: #fdba74;
-  --color-bronze-bar-to: #fb923c;
+  --color-bronze-bar-to: var(--color-bronze-bar-from);
   --color-bronze-bar-text: #7c2d12;
+
+  /* Headings, accent fills and icons of refinements.css: page titles in the text colour rather
+     than a gradient, buttons and progress bars in one colour. */
+  --color-heading: var(--color-ink);
+  --font-weight-heading: var(--font-weight-bold);
+  --color-accent-fill: var(--color-primary);
+  --color-accent-fill-hover: color-mix(in srgb, var(--color-primary) 88%, var(--color-shadow));
+  --color-reward-fill: var(--color-tone-amber-400);
+  --color-reward-ink: var(--color-warning-ink);
+  --color-reward-soft: var(--color-tone-amber-50);
+  /* Small labels above a section, in sentence case. */
+  --color-section-label: var(--color-ink-muted);
 
   /* Code blocks. */
   --color-code-fg: #e2e8f0;
@@ -160,11 +173,11 @@
   --spacing: 2px;
   /* Spacing by use: p-card, gap-compact, size-icon-button… Multiples of the unit, so that a theme
      changes the density of the whole interface with --spacing alone. */
-  --spacing-compact: calc(var(--spacing) * 4.25);
-  --spacing-default: calc(var(--spacing) * 8.5);
-  --spacing-card: calc(var(--spacing) * 12.75);
-  --spacing-page: calc(var(--spacing) * 12.75);
-  --spacing-icon-button: calc(var(--spacing) * 19);
+  --spacing-compact: calc(var(--spacing) * 4);
+  --spacing-default: calc(var(--spacing) * 8);
+  --spacing-card: calc(var(--spacing) * 12);
+  --spacing-page: calc(var(--spacing) * 12);
+  --spacing-icon-button: calc(var(--spacing) * 20);
 
   /* Border radius: four sizes (rounded-none, rounded-sm, rounded-md, rounded-lg), full, and by use.
      rounded alone is the card radius, the one most of the interface shows. */
@@ -189,18 +202,18 @@
   --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.06);
   --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-info) 12%, transparent);
   --shadow-card: var(--shadow-sm);
-  /* Tinted by the theme colours: a card under the pointer, a success, a reward, an accent
-     button, a side drawer, a card floating on the page (sign-in). */
-  --shadow-hover: 0 6px 24px color-mix(in srgb, var(--color-indigo) 12%, transparent);
-  --shadow-success: 0 6px 24px color-mix(in srgb, var(--color-success) 15%, transparent);
-  --shadow-reward: 0 6px 24px color-mix(in srgb, var(--color-tone-amber-400) 20%, transparent);
-  --shadow-accent: 0 2px 10px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  /* By use: a card under the pointer, a success, a reward, an accent button, a side drawer, a
+     card floating on the page (sign-in). Neutral, on the three sizes: no coloured glow. */
+  --shadow-hover: var(--shadow-md);
+  --shadow-success: var(--shadow-sm);
+  --shadow-reward: var(--shadow-sm);
+  --shadow-accent: var(--shadow-sm);
   --shadow-drawer: 10px 0 48px color-mix(in srgb, var(--color-shadow) 30%, transparent);
   --shadow-float: 0 20px 50px -28px color-mix(in srgb, var(--color-shadow-blue) 45%, transparent);
 
   /* Layout sizes that recur. Widths (w-sidebar, max-w-modal…) are --container-*; heights are
      --height-*, --min-height-*, --max-height-*. The top bar height is a spacing (h-topbar, top-topbar). */
-  --spacing-topbar: calc(var(--spacing) * 29.75);
+  --spacing-topbar: calc(var(--spacing) * 30);
   --height-view: calc(100vh - var(--spacing-topbar));
   --min-height-view: var(--height-view);
   --max-height-sheet: 90vh;
@@ -242,7 +255,17 @@
 :root {
   /* Icons drawn by the CSS (content:). The others are in packages/core/src/lib/icons.ts. */
   --icon-check: "✓";
-  --icon-skill: "🎯";
+  --icon-skill: none;
+  /* Line icons (BrandIcon): stroke width in the 24 px grid of the icon set. */
+  --icon-stroke-width: 1.75;
+  /* The line icons of markdown admonitions, drawn by the CSS in the text colour (a mask): lucide
+     icons (ISC licence), named as in packages/core/src/lib/line-icons.ts. */
+  --line-icon-notebook-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4'/%3E%3Cpath d='M2 6h4'/%3E%3Cpath d='M2 10h4'/%3E%3Cpath d='M2 14h4'/%3E%3Cpath d='M2 18h4'/%3E%3Cpath d='M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z'/%3E%3C/svg%3E");
+  --line-icon-lightbulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+  --line-icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+  --line-icon-triangle-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+  --line-icon-octagon-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16h.01'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z'/%3E%3C/svg%3E");
+  --line-icon-circle-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
 }
 
 /* Read from TypeScript (course-meta.ts), where Tailwind cannot see them: "static" keeps them in
@@ -266,18 +289,19 @@
   --color-cat-8: #4f46e5;
   --color-cat-8-soft: #dde2ff;
 
-  /* Admin menu: one colour per section (navigation.ts). */
-  --color-admin-dashboard: #3b82f6;
-  --color-admin-users: #8b5cf6;
-  --color-admin-courses: #10b981;
-  --color-admin-paths: #06b6d4;
-  --color-admin-groups: #f97316;
-  --color-admin-leaderboard: #f59e0b;
-  --color-admin-labs: #6366f1;
-  --color-admin-exports: #64748b;
-  --color-admin-patterns: #d946ef;
-  --color-admin-settings: #475569;
-  --color-admin-monitoring: #14b8a6;
+  /* Admin menu icons, one variable per section (navigation.ts): all the muted text colour, so the
+     menu reads as one list. A theme may still colour a section. */
+  --color-admin-dashboard: var(--color-ink-muted);
+  --color-admin-users: var(--color-ink-muted);
+  --color-admin-courses: var(--color-ink-muted);
+  --color-admin-paths: var(--color-ink-muted);
+  --color-admin-groups: var(--color-ink-muted);
+  --color-admin-leaderboard: var(--color-ink-muted);
+  --color-admin-labs: var(--color-ink-muted);
+  --color-admin-exports: var(--color-ink-muted);
+  --color-admin-patterns: var(--color-ink-muted);
+  --color-admin-settings: var(--color-ink-muted);
+  --color-admin-monitoring: var(--color-ink-muted);
 
   /* Learning path map (PathMap.tsx): steps by status, circle, road, names, progress. On the
      colour roles, so dark mode and a theme repaint the map too. */

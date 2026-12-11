@@ -5,7 +5,7 @@ import { brandIcon, branding, configureBranding, iconOf, isBranded } from './bra
 describe('branding', () => {
   it('keeps pupitre by default and merges a fork’s overrides', () => {
     expect(branding().name).toBe('pupitre');
-    expect(brandIcon('badge')).toBe('🏅');
+    expect(brandIcon('badge')).toBe('line:award');
     expect(isBranded('badge')).toBe(false);
 
     configureBranding({ name: 'acme', icons: { badge: '🎖️' } });
@@ -15,7 +15,7 @@ describe('branding', () => {
     expect(brandIcon('badge')).toBe('🎖️');
     expect(isBranded('badge')).toBe(true);
     expect(iconOf('category.my-topic')).toBe('🚀');
-    expect(iconOf('category.linux')).toBe('🐧');
+    expect(iconOf('category.linux')).toBe('line:terminal');
     expect(iconOf('category.unknown')).toBeUndefined();
   });
 });

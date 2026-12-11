@@ -240,7 +240,7 @@ export function ManagerUsers() {
     <>
       <div className="admin-page-header">
         <div>
-          <h1 className="mu-title">Mes membres</h1>
+          <h1 className="text-2xl">Mes membres</h1>
           <p className="mu-subtitle">
             {users.isSuccess ? `${inGroup.length} membre${inGroup.length !== 1 ? 's' : ''}${where}` : 'Chargement…'}
           </p>

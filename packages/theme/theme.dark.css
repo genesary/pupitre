@@ -34,6 +34,21 @@
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.3);
   --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+  /* Podium: the metal colour as a ring and as text, on a fill barely tinted with it. */
+  --color-gold-from: color-mix(in srgb, var(--color-gold-line) 14%, var(--color-surface-card));
+  --color-gold-bar-from: color-mix(in srgb, var(--color-gold-line) 22%, var(--color-surface-card));
+  --color-gold-text: var(--color-gold-line);
+  --color-silver-from: color-mix(in srgb, var(--color-silver-line) 14%, var(--color-surface-card));
+  --color-silver-bar-from: color-mix(in srgb, var(--color-silver-line) 22%, var(--color-surface-card));
+  --color-silver-text: var(--color-silver-line);
+  --color-silver-bar-text: var(--color-silver-line);
+  --color-bronze-from: color-mix(in srgb, var(--color-bronze-line) 14%, var(--color-surface-card));
+  --color-bronze-bar-from: color-mix(in srgb, var(--color-bronze-line) 22%, var(--color-surface-card));
+  --color-bronze-text: var(--color-bronze-line);
+  --color-bronze-bar-text: var(--color-bronze-line);
+  --color-reward-fill: var(--color-tone-amber-500);
+  --color-reward-soft: var(--color-amber-night-deep);
+  --color-accent-fill-hover: color-mix(in srgb, var(--color-primary) 85%, var(--color-ink));
 }
 
 /* Dark theme — the app toggles `.dark` on <html> (see tokens.css) */
