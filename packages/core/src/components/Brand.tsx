@@ -8,8 +8,8 @@ export function Brand() {
   const { name, mascotSrc } = branding();
   return (
     <>
-      <img data-slot="brand-mascot" src={mascotSrc} alt={name} className="w-17 h-17 object-contain" />
-      <span data-slot="brand-name" className="brand-font text-title font-bold text-ink">
+      <img data-slot="brand-mascot" src={mascotSrc} alt={name} className="w-22 h-22 object-contain" />
+      <span data-slot="brand-name" className="brand-font text-headline font-bold text-ink">
         {name}
       </span>
     </>
