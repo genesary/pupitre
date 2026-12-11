@@ -6,17 +6,19 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { completeLesson, getCourse, getModule, listModules, listPatterns } from '@pupitre/core/lib/api';
 import type { ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
-import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
+import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
 import { hostOf, isModuleDone, moduleHref, moduleIcon } from '@/lib/module-links';
 import { InlineQuiz } from '@/components/quiz/InlineQuiz';
 import { patternCss, renderMarkdown, toPatternMap, type TocEntry } from '@pupitre/core/lib/markdown';
-import { safeUrl } from '@pupitre/ui/lib/security';
-import { readItem, writeItem } from '@pupitre/ui/lib/storage';
+import { safeUrl } from '@pupitre/core/lib/security';
+import { readItem, writeItem } from '@pupitre/core/lib/storage';
 import { takeCourseReturn } from '@/lib/course-return';
 import { usePatternStyles } from '@pupitre/core/lib/use-pattern-styles';
 
 import { LabContent } from '@/components/lab/LabContent';
 import { LessonTip } from '@/components/tour/LessonTip';
+import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug/lessons/:index, markup of
 // pupitre's pages/courses/[slug]/lessons/[index].astro.
@@ -24,7 +26,7 @@ import { LessonTip } from '@/components/tour/LessonTip';
 const MODE_KEY = 'pupitre.readingMode';
 
 const ICON_FOCUS = (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg className="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="5" y="3" width="14" height="18" rx="2" />
     <line x1="9" y1="8" x2="15" y2="8" />
     <line x1="9" y1="12" x2="15" y2="12" />
@@ -32,14 +34,14 @@ const ICON_FOCUS = (
   </svg>
 );
 const ICON_DOCS = (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg className="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="3" width="6" height="18" rx="1" />
     <rect x="11" y="3" width="10" height="18" rx="1" />
   </svg>
 );
 
 function treeIcon(module: ModuleSummary): string {
-  return moduleIcon(module) ?? '📝';
+  return moduleIcon(module) ?? brandIcon('note');
 }
 
 function useReadingMode() {
@@ -127,8 +129,9 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
       });
   }, [finish, module.slug, refreshProgress, slug]);
 
-  const nextLabel = next?.type === 'lab' ? 'Passer au Lab ▸' : 'Suivant ▸';
-  const buttonLabel = next?.type === 'lab' ? 'Passer au Lab ▸' : next ? 'Suivant ▸' : quizPending ? 'Terminer la leçon ▸' : 'Terminer le cours ▸';
+  const nextIcon = <BrandIcon name="next" />;
+  const nextLabel = next?.type === 'lab' ? <>Passer au Lab {nextIcon}</> : <>Suivant {nextIcon}</>;
+  const buttonLabel = next?.type === 'lab' ? nextLabel : next ? nextLabel : quizPending ? <>Terminer la leçon {nextIcon}</> : <>Terminer le cours {nextIcon}</>;
   const mediaUrl = safeUrl(module.content);
 
   return (
@@ -136,7 +139,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
       <div className="lesson-layout">
         <aside className={`lesson-left${drawerOpen ? ' nav-open' : ''}`} data-tour="lesson-modules">
           <Link to={`/courses/${slug}`} className="lesson-back-link">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="size-5.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
             Retour
@@ -144,25 +147,25 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           <div className="left-inner">
             <div className="lesson-sidebar-inner">
               <div className="lesson-sidebar-label">Modules</div>
-              <div className="progress-bar mb-1">
+              <div className="progress-bar mb-2">
                 <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
               </div>
               <div className="lesson-progress-text">
                 {completed}/{total} complétés
               </div>
             </div>
-            <nav className="sidebar-nav px-2" onClick={() => setDrawerOpen(false)}>
+            <nav className="sidebar-nav px-4.25" onClick={() => setDrawerOpen(false)}>
               {navModules.map((m) =>
                 m.locked ? (
                   <span key={m.index} className="sidebar-link locked">
-                    <span className="sidebar-link-icon">{treeIcon(m)}</span>
+                    <span className="sidebar-link-icon"><BrandIcon glyph={treeIcon(m)} /></span>
                     <span className="sidebar-link-text">{m.name}</span>
                   </span>
                 ) : (
                   <Link key={m.index} to={moduleHref(slug, m)} className={`sidebar-link${m.index === module.index ? ' active' : ''}`}>
-                    <span className="sidebar-link-icon">{treeIcon(m)}</span>
+                    <span className="sidebar-link-icon"><BrandIcon glyph={treeIcon(m)} /></span>
                     <span className="sidebar-link-text">{m.name}</span>
-                    {(m.viewed || m.passed) && <span className="sidebar-done-check">✓</span>}
+                    {(m.viewed || m.passed) && <span className="sidebar-done-check"><BrandIcon name="check" /></span>}
                   </Link>
                 ),
               )}
@@ -172,7 +175,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
 
         <main className="lesson-center">
           <button className="lesson-mobile-open" data-tour="lesson-modules-mobile" onClick={() => setDrawerOpen(true)}>
-            ☰ Modules
+            <BrandIcon name="menu" /> Modules
           </button>
           <div className="lesson-breadcrumb">
             <Link to="/courses">Catalogue</Link>
@@ -190,7 +193,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           ) : module.type === 'video' && mediaUrl ? (
             <div className="prose">
               <div className="media-wrap">
-                <video controls className="max-w-full rounded-[10px]">
+                <video controls className="max-w-full rounded">
                   <source src={mediaUrl} type="video/mp4" />
                 </video>
               </div>
@@ -198,14 +201,14 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           ) : module.type === 'image' && mediaUrl ? (
             <div className="prose">
               <div className="media-wrap">
-                <img src={mediaUrl} alt={module.name} className="max-w-full rounded-[10px]" />
+                <img src={mediaUrl} alt={module.name} className="max-w-full rounded" />
               </div>
             </div>
           ) : rendered ? (
-            <MarkdownContent html={rendered.html} />
+            <MarkdownContent copiedIcon={brandIcon('check')} html={rendered.html} />
           ) : (
             <div className="prose">
-              <p className="text-ink-soft">Aucun contenu disponible.</p>
+              <p className="text-ink-muted">Aucun contenu disponible.</p>
             </div>
           )}
 
@@ -223,11 +226,11 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           <div className="lesson-nav" data-tour="lesson-nav">
             {previous ? (
               <Link to={moduleHref(slug, previous)} className="btn btn-secondary">
-                ◂ Précédent
+                <BrandIcon name="previous" /> Précédent
               </Link>
             ) : (
               <Link to={`/courses/${slug}`} className="btn btn-secondary">
-                ◂ Cours
+                <BrandIcon name="previous" /> Cours
               </Link>
             )}
             {isLast && quizPending && <span className="lesson-nav-hint">Validez le quiz ci-dessous pour terminer le cours.</span>}
@@ -235,7 +238,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
               // A button, not a link: the last module must always call complete,
               // which records the end of the course on the server.
               <button className="btn btn-primary" disabled={complete.isPending} onClick={() => complete.mutate()}>
-                {complete.isSuccess ? '✓ Terminé' : buttonLabel}
+                {complete.isSuccess ? <><BrandIcon name="check" /> Terminé</> : buttonLabel}
               </button>
             ) : (
               <Link to={moduleHref(slug, next!)} className="btn btn-primary">
@@ -256,7 +259,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
               ))}
             </nav>
           </div>
-          <div className="divider my-4" />
+          <div className="divider my-default" />
         </aside>
       </div>
 
@@ -267,7 +270,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
         <div className="floating-prog-bar">
           <div className="floating-prog-fill" style={{ width: `${pct}%` }} />
         </div>
-        <span className="text-[.75rem] text-ink-soft">
+        <span className="text-label text-ink-muted">
           {completed}/{total}
         </span>
       </div>
@@ -309,9 +312,9 @@ export function LessonPage() {
 
   if (module.isError || modules.isError) {
     return (
-      <div className="text-center py-16">
+      <div className="text-center py-34">
         <h2>Module introuvable</h2>
-        <Link to="/courses" className="btn btn-primary mt-4 inline-flex">
+        <Link to="/courses" className="btn btn-primary mt-default inline-flex">
           Catalogue
         </Link>
       </div>

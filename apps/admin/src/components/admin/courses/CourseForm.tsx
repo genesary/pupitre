@@ -23,7 +23,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
   const [errors, setErrors] = useState<{ slug?: string; title?: string; xp?: string }>({});
   const set = (patch: Partial<CourseMeta>) => setMeta((current) => ({ ...current, ...patch }));
   const small = lockedSlug !== null;
-  const labelClass = `label${small ? ' text-[.78rem]' : ''}`;
+  const labelClass = `label${small ? ' text-label' : ''}`;
 
   const submit = () => {
     const next: typeof errors = {};
@@ -39,11 +39,11 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
 
   return (
     <div className={small ? 'course-inline-form' : 'draft-panel'}>
-      <h3 className={small ? 'text-[.78rem] font-bold text-blue mb-3.5' : 'mb-4'}>{title}</h3>
+      <h3 className={small ? 'text-label font-bold text-info-ink mb-7.5' : 'mb-default'}>{title}</h3>
       <div className="draft-grid">
         <div>
           <label className={labelClass} htmlFor="c-slug">
-            Slug {lockedSlug === null && <span className="text-bad">*</span>}
+            Slug {lockedSlug === null && <span className="text-danger-ink">*</span>}
           </label>
           <input
             className="input font-mono"
@@ -64,7 +64,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
         </div>
         <div>
           <label className={labelClass} htmlFor="c-title">
-            Titre <span className="text-bad">*</span>
+            Titre <span className="text-danger-ink">*</span>
           </label>
           <input
             className="input"
@@ -78,7 +78,7 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
           {errors.title && <p className="slug-warn">{errors.title}</p>}
         </div>
       </div>
-      <div className="mb-3.5">
+      <div className="mb-7.5">
         <label className={labelClass} htmlFor="c-desc">
           Description
         </label>
@@ -126,40 +126,40 @@ export function CourseForm({ title, initial, slug: lockedSlug, submitLabel, pend
           />
           {errors.xp && <p className="slug-warn">{errors.xp}</p>}
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-compact">
           <div className="flex-1">
             <label className={labelClass} htmlFor="c-badge-name">
               Badge
             </label>
             <input className="input" id="c-badge-name" type="text" placeholder="Explorateur Linux" value={meta.badgeName} onChange={(event) => set({ badgeName: event.target.value })} />
           </div>
-          <div className="w-20">
+          <div className="w-42.5">
             <label className={labelClass} htmlFor="c-badge-icon">
               Emoji
             </label>
-            <input className="input text-center" id="c-badge-icon" type="text" placeholder="🐧" value={meta.badgeIcon} onChange={(event) => set({ badgeIcon: event.target.value })} />
+            <input className="input text-center" id="c-badge-icon" type="text" placeholder="Emoji" value={meta.badgeIcon} onChange={(event) => set({ badgeIcon: event.target.value })} />
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 text-[.875rem]">
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" className="w-4 h-4" checked={meta.public} onChange={(event) => set({ public: event.target.checked })} />
+      <div className="flex flex-wrap gap-x-10.5 gap-y-compact mb-default text-body">
+        <label className="flex items-center gap-compact cursor-pointer">
+          <input type="checkbox" className="w-8.5 h-8.5" checked={meta.public} onChange={(event) => set({ public: event.target.checked })} />
           <span>
-            Public <span className="text-soft text-[.8rem]">(visible sans inscription)</span>
+            Public <span className="text-soft text-body">(visible sans inscription)</span>
           </span>
         </label>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" className="w-4 h-4" checked={meta.hidden} onChange={(event) => set({ hidden: event.target.checked })} />
+        <label className="flex items-center gap-compact cursor-pointer">
+          <input type="checkbox" className="w-8.5 h-8.5" checked={meta.hidden} onChange={(event) => set({ hidden: event.target.checked })} />
           <span>
-            Masqué <span className="text-soft text-[.8rem]">(admins uniquement)</span>
+            Masqué <span className="text-soft text-body">(admins uniquement)</span>
           </span>
         </label>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" className="w-4 h-4" checked={meta.inPerson} onChange={(event) => set({ inPerson: event.target.checked })} />
+        <label className="flex items-center gap-compact cursor-pointer">
+          <input type="checkbox" className="w-8.5 h-8.5" checked={meta.inPerson} onChange={(event) => set({ inPerson: event.target.checked })} />
           <span>Présentiel</span>
         </label>
       </div>
-      <div className="flex gap-2">
+      <div className="flex gap-compact">
         <button className="btn btn-primary btn-sm" disabled={pending} onClick={submit}>
           {pending ? 'Enregistrement…' : submitLabel}
         </button>

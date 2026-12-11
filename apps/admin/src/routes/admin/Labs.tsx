@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { labChecks } from '@pupitre/core/lib/api';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/labs, markup of pupitre's
 // admin/labs/index.astro, plus the verification column of the spec.
@@ -22,8 +23,8 @@ export function Labs() {
   const learners = new Set(rows.map((r) => r.username)).size;
 
   const stats = [
-    { label: 'Total vérifications', value: rows.length, className: 'text-blue' },
-    { label: 'Labs validés', value: passed, className: 'text-good' },
+    { label: 'Total vérifications', value: rows.length, className: 'text-info' },
+    { label: 'Labs validés', value: passed, className: 'text-success' },
     { label: 'Taux de réussite', value: rows.length ? `${Math.round((passed / rows.length) * 100)}%` : '—', className: 'text-ink' },
     { label: 'Apprenants actifs', value: learners, className: 'text-ink' },
   ];
@@ -32,16 +33,16 @@ export function Labs() {
     <>
       <div className="admin-page-header">
         <div>
-          <h1 className="text-2xl">Suivi des Labs</h1>
-          <p className="text-soft text-sm mt-1">
+          <h1 className="text-2xl">Suivi des labs</h1>
+          <p className="text-soft text-sm mt-2">
             {checks.isSuccess
               ? `${plural(rows.length, 'vérification')} — ${plural(learners, 'apprenant')}`
               : 'Chargement…'}
           </p>
         </div>
-        <div className="flex gap-2 items-center flex-wrap">
+        <div className="flex gap-compact items-center flex-wrap">
           <select
-            className="input select-sm min-w-[200px]"
+            className="input select-sm w-auto min-w-100"
             aria-label="Cours"
             value={course}
             onChange={(event) => setCourse(event.target.value)}
@@ -86,7 +87,7 @@ export function Labs() {
           <tbody>
             {checks.isPending ? (
               <tr>
-                <td colSpan={7} className="p-8 text-center">
+                <td colSpan={7} className="p-17 text-center">
                   <div className="loading-state !p-0">
                     <div className="spinner" />
                   </div>
@@ -94,13 +95,13 @@ export function Labs() {
               </tr>
             ) : checks.isError ? (
               <tr>
-                <td colSpan={7} className="p-8 text-center text-bad">
+                <td colSpan={7} className="p-17 text-center text-danger-ink">
                   Erreur : {checks.error.message}
                 </td>
               </tr>
             ) : rows.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-10 text-center text-soft">
+                <td colSpan={7} className="p-21.25 text-center text-soft">
                   Aucune vérification enregistrée.
                 </td>
               </tr>
@@ -118,9 +119,9 @@ export function Labs() {
                     <td className="admin-td text-soft text-sm">{row.courseSlug}</td>
                     <td className="admin-td text-sm">{row.moduleName}</td>
                     <td className="admin-td">
-                      {row.allow ? <span className="labs-status-ok">✓ Validé</span> : <span className="labs-status-fail">✗ Échec</span>}
+                      {row.allow ? <span className="labs-status-ok"><BrandIcon name="check" /> Validé</span> : <span className="labs-status-fail"><BrandIcon name="wrong" /> Échec</span>}
                     </td>
-                    <td className="admin-td max-w-[340px]">
+                    <td className="admin-td max-w-170">
                       {violations.length === 0 ? (
                         <span className="text-soft text-sm">—</span>
                       ) : violations.length === 1 ? (

@@ -20,7 +20,7 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      // No raw HTML outside <SafeHtml>.
+      // No raw HTML outside <SafeHtml>, no icon outside <BrandIcon>.
       'no-restricted-syntax': [
         'error',
         {
@@ -31,10 +31,21 @@ export default tseslint.config(
           selector: "MemberExpression[property.name=/^(innerHTML|outerHTML)$/]",
           message: 'Build DOM with React; never assign innerHTML.',
         },
+        {
+          selector: "TSAsExpression > TSTypeReference[typeName.name='SanitizedHtml']",
+          message: 'Only the sanitizer makes SanitizedHtml: use sanitizeHtml or renderMarkdown (@pupitre/core/lib/security, markdown).',
+        },
+        {
+          selector: [
+            ":matches(JSXElement, JSXFragment) > JSXExpressionContainer > CallExpression[callee.name=/^(brandIcon|iconOf|courseIcon|categoryIcon)$/]",
+            ":matches(JSXElement, JSXFragment) > JSXExpressionContainer > :matches(ConditionalExpression, LogicalExpression, TemplateLiteral) > CallExpression[callee.name=/^(brandIcon|iconOf|courseIcon|categoryIcon)$/]",
+          ].join(', '),
+          message: 'Show an icon with <BrandIcon>: it hides the icon from screen readers.',
+        },
       ],
       'no-restricted-globals': [
         'error',
-        { name: 'localStorage', message: 'Use @pupitre/ui/lib/storage, which never throws.' },
+        { name: 'localStorage', message: 'Use @pupitre/core/lib/storage, which never throws.' },
       ],
     },
   },
@@ -42,8 +53,9 @@ export default tseslint.config(
     // The only places allowed to touch raw HTML or the storage API directly.
     files: [
       'packages/ui/src/components/safe-html.tsx',
-      'packages/ui/src/lib/storage.ts',
       'packages/ui/src/components/ui/**',
+      'packages/core/src/lib/storage.ts',
+      'packages/core/src/lib/security.ts',
       'packages/core/src/lib/markdown.ts',
     ],
     rules: { 'no-restricted-syntax': 'off', 'no-restricted-globals': 'off' },

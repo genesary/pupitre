@@ -6,6 +6,7 @@ import { exportCategories, exportDownload, exportPreview, type ExportSource } fr
 import type { ExportCategory, ExportRequest } from '@pupitre/core/lib/api-types';
 import { saveBlob } from '@/lib/save-blob';
 import { useDebounced } from '@/lib/use-debounced';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/exports, markup of pupitre's
 // admin/exports/index.astro. Two sources: user-service and the lab checks of
@@ -26,7 +27,7 @@ function FilterControl({
 }) {
   const id = `filter-${filter.id}`;
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-2">
       <label className="text-sm font-medium" htmlFor={id}>
         {filter.label}
       </label>
@@ -104,28 +105,28 @@ export function Exports() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-7 flex-wrap gap-3">
+      <div className="admin-page-header">
         <div>
           <h1 className="text-2xl">Exports CSV</h1>
-          <p className="text-soft text-sm mt-1">Exportez les données de la plateforme au format CSV.</p>
+          <p className="text-soft text-sm mt-2">Exportez les données de la plateforme au format CSV.</p>
         </div>
         <button className="btn btn-primary" disabled={!body || download.isPending} onClick={() => download.mutate()}>
-          {download.isPending ? 'Téléchargement…' : '⬇ Télécharger'}
+          {download.isPending ? 'Téléchargement…' : <><BrandIcon name="download" /> Télécharger</>}
         </button>
       </div>
 
       {loading ? (
-        <div className="loading-state !py-12 !px-0">
+        <div className="loading-state !py-25.5 !px-0">
           <div className="spinner" />
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : failed ? (
-        <p className="text-bad p-6">{sources[0]?.error?.message}</p>
+        <p className="text-danger-ink p-12.75">{sources[0]?.error?.message}</p>
       ) : (
         <div className="export-grid">
           <div className="card export-config-panel">
-            <h2 className="mb-4">Catégorie</h2>
-            <div className="flex flex-col gap-2 mb-6">
+            <h2 className="mb-default">Catégorie</h2>
+            <div className="flex flex-col gap-compact mb-12.75">
               {categories.map((c) => (
                 <button
                   key={`${c.source}|${c.id}`}
@@ -140,8 +141,8 @@ export function Exports() {
 
             {category && (
               <div>
-                <h2 className="mb-3">Champs</h2>
-                <div className="flex gap-2 mb-3">
+                <h2 className="mb-6.5">Champs</h2>
+                <div className="flex gap-compact mb-6.5">
                   <button className="btn btn-secondary btn-sm" onClick={() => setFields(category.fields.map((f) => f.id))}>
                     Tout sélectionner
                   </button>
@@ -149,12 +150,12 @@ export function Exports() {
                     Réinitialiser
                   </button>
                 </div>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-3.25">
                   {category.fields.map((field) => (
                     <label key={field.id} className="export-field-row">
                       <input
                         type="checkbox"
-                        className="w-4 h-4 accent-blue-500"
+                        className="w-8.5 h-8.5 accent-info"
                         checked={fields.includes(field.id)}
                         onChange={(event) =>
                           setFields((current) =>
@@ -173,8 +174,8 @@ export function Exports() {
 
             {category && category.filters.length > 0 && (
               <div>
-                <h2 className="mt-6 mb-3">Filtres</h2>
-                <div className="flex flex-col gap-3">
+                <h2 className="mt-12.75 mb-6.5">Filtres</h2>
+                <div className="flex flex-col gap-6.5">
                   {category.filters.map((filter) => (
                     <FilterControl
                       key={filter.id}
@@ -196,7 +197,7 @@ export function Exports() {
           </div>
 
           <div className="card export-preview-panel">
-            <div className="flex items-baseline justify-between mb-4 gap-3 flex-wrap">
+            <div className="flex items-baseline justify-between mb-default gap-6.5 flex-wrap">
               <h2>Aperçu</h2>
               <span className="text-soft text-sm">
                 {preview.isError
@@ -209,11 +210,11 @@ export function Exports() {
               </span>
             </div>
             {!body ? (
-              <div className="text-soft text-sm py-8 text-center">Sélectionnez une catégorie et au moins un champ.</div>
+              <div className="text-soft text-sm py-17 text-center">Sélectionnez une catégorie et au moins un champ.</div>
             ) : preview.isError ? (
-              <div className="text-soft text-sm py-8 text-center">Impossible de charger l'aperçu.</div>
+              <div className="text-soft text-sm py-17 text-center">Impossible de charger l'aperçu.</div>
             ) : !preview.isSuccess ? (
-              <div className="loading-state !py-8 !px-0">
+              <div className="loading-state !py-17 !px-0">
                 <div className="spinner" />
               </div>
             ) : (
@@ -231,7 +232,7 @@ export function Exports() {
                   <tbody>
                     {rows.length === 0 ? (
                       <tr>
-                        <td colSpan={headers.length} className="admin-td text-soft text-center py-6">
+                        <td colSpan={headers.length} className="admin-td text-soft text-center py-12.75">
                           Aucune donnée.
                         </td>
                       </tr>

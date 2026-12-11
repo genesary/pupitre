@@ -4,8 +4,9 @@ import { Link } from 'react-router';
 import { adminLeaderboard } from '@pupitre/core/lib/api';
 import { ADMIN_MENU } from '@pupitre/core/lib/navigation';
 import { AdminIcon } from '@pupitre/ui/components/icons';
-import { UserAvatar } from '@pupitre/ui/components/user-avatar';
+import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { AdminStatCards } from '@/components/admin/AdminStatCards';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin, markup of pupitre's admin/index.astro.
 
@@ -16,18 +17,20 @@ export function Dashboard() {
 
   return (
     <div>
-      <div className="mb-7">
-        <h1 className="text-2xl">Tableau de bord</h1>
-        <p className="text-soft text-sm mt-1">Vue d'ensemble de la plateforme pupitre</p>
+      <div className="admin-page-header">
+        <div>
+          <h1 className="text-2xl">Tableau de bord</h1>
+          <p className="text-soft text-sm mt-2">Vue d'ensemble de la plateforme pupitre</p>
+        </div>
       </div>
 
       <AdminStatCards />
 
-      <div className="card mb-7">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-[1.1rem]">Classement</h2>
+      <div className="card mb-15">
+        <div className="flex items-center justify-between mb-12.75">
+          <h2 className="text-title">Classement</h2>
           <Link to="/admin/leaderboard" className="btn btn-secondary btn-sm">
-            Voir tout →
+            Voir tout <BrandIcon name="arrow-right" />
           </Link>
         </div>
         {board.isPending ? (
@@ -46,15 +49,13 @@ export function Dashboard() {
                 <UserAvatar
                   username={entry.username}
                   avatarUrl={entry.avatarUrl}
-                  imageClassName="w-full h-full object-cover rounded-full"
-                  fallbackClassName=""
-                  emojiClassName=""
+                  className="data-[kind=image]:size-full data-[kind=image]:object-cover data-[kind=image]:rounded-full"
                 />
               </div>
               <div className="lb-info">
                 <div className="lb-name">{entry.username}</div>
                 <div className="lb-sub">
-                  {entry.passedModules} modules · {entry.enrolledCourses} cours
+                  {entry.passedModules} module{(entry.passedModules ?? 0) > 1 ? 's' : ''} · {entry.enrolledCourses} cours
                 </div>
               </div>
               <span className="lb-score">{entry.totalScore} pts</span>
@@ -63,14 +64,14 @@ export function Dashboard() {
         )}
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6.5">
         {shortcuts.map((item) => {
           const Icon = item.icon;
           return (
             <Link
               key={item.to}
               to={item.to}
-              className="card-sm flex flex-col items-center gap-2 p-4 text-center no-underline text-inherit hover:border-blue"
+              className="card-sm flex flex-col items-center gap-compact p-8.5 text-center no-underline text-inherit hover:border-info"
             >
               <span className="sidebar-icon" style={{ color: item.color }}>
                 {typeof Icon === 'string' ? <AdminIcon name={Icon} /> : <Icon strokeWidth={1.5} />}

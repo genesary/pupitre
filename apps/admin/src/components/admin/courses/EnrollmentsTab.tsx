@@ -12,7 +12,7 @@ import {
   searchUsers,
   unenrollGroup,
 } from '@pupitre/core/lib/api';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { useDebounced } from '@/lib/use-debounced';
 
 // Enrollments tab of a course: groups, then
@@ -72,12 +72,12 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
 
   if (users.isPending || groups.isPending) {
     return (
-      <div className="loading-state !py-5 !px-0">
+      <div className="loading-state !py-10.5 !px-0">
         <div className="spinner" />
       </div>
     );
   }
-  if (users.isError) return <p className="text-bad text-sm">{users.error.message}</p>;
+  if (users.isError) return <p className="text-danger-ink text-sm">{users.error.message}</p>;
 
   const enrolledGroups = groups.data?.groups ?? [];
   const enrolledUsers = users.data?.enrollments ?? [];
@@ -89,12 +89,12 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
       <div>
         <p className="section-label">Groupes</p>
         {enrolledGroups.length > 0 && (
-          <div className="stack-sm mb-2.5">
+          <div className="stack-sm mb-5.25">
             {enrolledGroups.map((g) => (
               <div key={g.id} className="enroll-row">
-                <span className="text-[.875rem]">
+                <span className="text-body">
                   <strong>{g.name}</strong>
-                  <span className="text-soft text-sm ml-1.5">
+                  <span className="text-soft text-sm ml-3.25">
                     {g.memberCount} membre{g.memberCount !== 1 ? 's' : ''}
                   </span>
                 </span>
@@ -107,7 +107,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
         )}
         {available.length > 0 ? (
           <div className="flex-row">
-            <select className="input text-[.85rem] flex-1" aria-label="Groupe à inscrire" value={groupId} onChange={(event) => setGroupId(event.target.value)}>
+            <select className="input text-body flex-1" aria-label="Groupe à inscrire" value={groupId} onChange={(event) => setGroupId(event.target.value)}>
               <option value="">— Ajouter un groupe —</option>
               {available.map((g) => (
                 <option key={g.id} value={g.id}>
@@ -123,10 +123,10 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
           <p className="text-soft text-sm">{allGroups.data?.groups?.length ? 'Tous les groupes déjà inscrits.' : 'Aucun groupe disponible.'}</p>
         )}
       </div>
-      <hr className="border-0 border-t border-line" />
+      <hr className="border-0 border-t-thin border-line" />
       <div>
         <p className="section-label">Utilisateurs individuels</p>
-        <div className="flex-row mb-3 relative">
+        <div className="flex-row mb-6.5 relative">
           <div className="flex-1 relative">
             <input
               className="input"
@@ -148,7 +148,7 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
                     type="button"
                     role="option"
                     aria-selected={false}
-                    className="block w-full text-left px-3 py-2 hover:bg-fill text-[.85rem]"
+                    className="block w-full text-left px-6.5 py-4.25 hover:bg-surface-inset text-body"
                     onClick={() => {
                       setPicked({ id: u.id, username: u.username });
                       setSearch(u.username);
@@ -175,10 +175,10 @@ export function EnrollmentsTab({ slug }: { slug: string }) {
             {enrolledUsers.map((e) => (
               <div key={e.userId} className="enroll-row">
                 <div>
-                  <span className="font-medium text-[.875rem]">{e.username}</span>
-                  <span className="text-soft text-sm ml-1.5">{e.email}</span>
+                  <span className="font-medium text-body">{e.username}</span>
+                  <span className="text-soft text-sm ml-3.25">{e.email}</span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-6.5">
                   <span className="text-soft text-sm">{new Date(e.enrolledAt).toLocaleDateString('fr-FR')}</span>
                   <button className="link-btn red" onClick={() => setToRemove({ kind: 'user', id: e.userId, name: e.username })}>
                     Retirer

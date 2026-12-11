@@ -1,11 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { myCourses } from '@pupitre/core/lib/api';
 import type { MyCourse } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { ProgressRing } from '@/components/ProgressRing';
 
 // /my-courses, markup of pupitre's my-courses.astro.
 
@@ -22,16 +24,16 @@ function statusOf(course: MyCourse): Status {
   return percent(course) > 0 ? 'in-progress' : 'not-started';
 }
 
-const STATUS_BADGES: Record<Status, { className: string; label: string }> = {
-  completed: { className: 'badge-green', label: '✓ Terminé' },
+const STATUS_BADGES: Record<Status, { className: string; label: ReactNode }> = {
+  completed: { className: 'badge-green', label: <><BrandIcon name="check" /> Terminé</> },
   'in-progress': { className: 'badge-blue', label: 'En cours' },
   'not-started': { className: 'badge-gray', label: 'Non commencé' },
 };
 
-const CTA: Record<Status, string> = {
-  'not-started': 'Commencer ▸',
-  'in-progress': 'Continuer ▸',
-  completed: 'Revoir ▸',
+const CTA: Record<Status, ReactNode> = {
+  'not-started': <>Commencer <BrandIcon name="next" /></>,
+  'in-progress': <>Continuer <BrandIcon name="next" /></>,
+  completed: <>Revoir <BrandIcon name="next" /></>,
 };
 
 function MyCourseCard({ course }: { course: MyCourse }) {
@@ -39,25 +41,25 @@ function MyCourseCard({ course }: { course: MyCourse }) {
   const status = statusOf(course);
   const badge = STATUS_BADGES[status];
   return (
-    <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-[3px]">
-      <div className="course-card-thumb w-full overflow-hidden border-b-[1.5px] border-line shrink-0">
-        {courseIcon(course)}
+    <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-1.5">
+      <div className="course-card-thumb w-full overflow-hidden border-b border-line shrink-0">
+        <BrandIcon glyph={courseIcon(course)} />
       </div>
-      <div className="p-4 flex flex-col gap-2.5 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <div className="font-semibold text-[.95rem] leading-snug line-clamp-2">{course.title}</div>
-          <span className={`badge ${badge.className} text-[.7rem]`}>{badge.label}</span>
+      <div className="p-8.5 flex flex-col gap-5.25 flex-1">
+        <div className="flex items-start justify-between gap-compact">
+          <div className="font-semibold text-lede leading-snug line-clamp-2">{course.title}</div>
+          <span className={`badge ${badge.className} text-caption`}>{badge.label}</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-compact">
           <div className="progress-bar flex-1">
             <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-[.75rem] font-semibold text-blue shrink-0 min-w-[32px] text-right">{pct}%</span>
+          <span className="text-label font-semibold text-info-ink shrink-0 min-w-16 text-right">{pct}%</span>
         </div>
-        <div className="text-[.78rem] text-ink-soft">
+        <div className="text-label text-ink-muted">
           {Math.min(course.completedLabs ?? 0, course.labCount ?? 0)}/{course.labCount ?? 0} modules terminés
         </div>
-        <div className="mt-auto flex gap-2">
+        <div className="mt-auto flex gap-compact">
           <Link to={`/courses/${course.slug}`} className="btn btn-primary btn-sm flex-1 justify-center">
             {CTA[status]}
           </Link>
@@ -94,12 +96,16 @@ export function MyCourses() {
   const doneModules = courses.reduce((sum, c) => sum + Math.min(c.completedLabs || 0, c.labCount || 0), 0);
   const completedCourses = courses.filter((c) => c.completed).length;
   const overall = totalModules > 0 ? Math.min(100, Math.round((doneModules / totalModules) * 100)) : 0;
+  // The course to resume: the first in progress, else the first not started.
+  const resume = courses.find((c) => statusOf(c) === 'in-progress') ?? courses.find((c) => statusOf(c) === 'not-started');
+  const resumeDone = resume ? Math.min(resume.completedLabs || 0, resume.labCount || 0) : 0;
+  const resumePct = resume && resume.labCount ? Math.round((resumeDone / resume.labCount) * 100) : 0;
 
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="flex items-baseline justify-between gap-4 mb-7 flex-wrap">
-          <h1 className="page-title">Mes cours</h1>
+        <div className="flex items-baseline justify-between gap-default mb-15 flex-wrap">
+          <h1 data-tour="page-title" className="page-title">Mes cours</h1>
           <Link to="/courses" className="btn btn-secondary btn-sm">
             Parcourir le catalogue
           </Link>
@@ -108,12 +114,12 @@ export function MyCourses() {
         {mine.isPending ? (
           <LoadingState />
         ) : mine.isError ? (
-          <LoadError error={mine.error} onRetry={() => mine.refetch()} />
+          <LoadError icon={<BrandIcon name="page.error" />} error={mine.error} onRetry={() => mine.refetch()} />
         ) : courses.length === 0 ? (
-          <div className="text-center py-20 px-6">
-            <div className="text-[3.5rem] mb-4">📚</div>
-            <h2 className="text-[1.2rem] mb-2">Vous n'êtes inscrit à aucun cours</h2>
-            <p className="text-ink-soft text-[.9rem] mb-5">
+          <div className="text-center py-42.5 px-12.75">
+            <div className="text-jumbo mb-default"><BrandIcon name="books" /></div>
+            <h2 className="text-title mb-compact">Vous n'êtes inscrit à aucun cours</h2>
+            <p className="text-ink-muted text-lede mb-10.5">
               Commencez par parcourir le catalogue et inscrivez-vous à vos premiers cours.
             </p>
             <Link to="/courses" className="btn btn-primary">
@@ -122,33 +128,75 @@ export function MyCourses() {
           </div>
         ) : (
           <div>
-            <div className="flex gap-4 flex-wrap mb-7">
-              <div className="stat-card">
-                <span className="stat-val">{courses.length}</span>
-                <span className="stat-label">cours inscrits</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-val">{completedCourses}</span>
-                <span className="stat-label">cours terminés</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-val">{doneModules}</span>
-                <span className="stat-label">modules terminés</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-val">{overall}%</span>
-                <span className="stat-label">progression globale</span>
-              </div>
-            </div>
+            <section aria-label="Ma progression" className="card flex flex-wrap items-center gap-17 mb-15">
+              <ProgressRing className="mx-auto sm:mx-0" value={overall} label="progression" />
+              <dl className="flex flex-col gap-8.5 flex-1 sm:flex-none min-w-85">
+                <div className="flex items-center gap-compact">
+                  <span className="size-5 rounded-full bg-info shrink-0" aria-hidden="true" />
+                  <dt className="text-body text-ink-muted flex-1 mr-12.75">Cours inscrits</dt>
+                  <dd className="text-title font-semibold text-ink tabular-nums">{courses.length}</dd>
+                </div>
+                <div className="flex items-center gap-compact">
+                  <span className="size-5 rounded-full bg-success shrink-0" aria-hidden="true" />
+                  <dt className="text-body text-ink-muted flex-1 mr-12.75">Cours terminés</dt>
+                  <dd className="text-title font-semibold text-ink tabular-nums">{completedCourses}</dd>
+                </div>
+                <div className="flex items-center gap-compact">
+                  <span className="size-5 rounded-full bg-line-strong shrink-0" aria-hidden="true" />
+                  <dt className="text-body text-ink-muted flex-1 mr-12.75">Modules terminés</dt>
+                  <dd className="text-title font-semibold text-ink tabular-nums">{doneModules} / {totalModules}</dd>
+                </div>
+              </dl>
+              {resume ? (
+                <Link
+                  to={`/courses/${resume.slug}`}
+                  className="flex flex-wrap items-center gap-default flex-1 min-w-85 self-stretch rounded-card bg-info-soft text-ink no-underline p-card"
+                >
+                  <span className="text-display leading-none text-info-ink" aria-hidden="true">
+                    <BrandIcon name="course" />
+                  </span>
+                  <span className="flex flex-col gap-3.25 flex-1 min-w-0">
+                    <span className="text-body font-semibold">
+                      {statusOf(resume) === 'in-progress' ? 'Reprendre' : 'Commencer'} : {resume.title}
+                    </span>
+                    <span className="progress-bar" aria-hidden="true">
+                      <span className="progress-bar-fill block" style={{ width: `${resumePct}%` }} />
+                    </span>
+                    <span className="text-sm text-ink-muted">
+                      {resumeDone} / {resume.labCount || 0} modules terminés · {resumePct}%
+                    </span>
+                  </span>
+                  <span className="btn btn-primary btn-sm shrink-0 w-full sm:w-auto justify-center">
+                    {statusOf(resume) === 'in-progress' ? 'Continuer' : 'Commencer'} <BrandIcon name="next" />
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  to="/courses"
+                  className="flex flex-wrap items-center gap-default flex-1 min-w-85 self-stretch rounded-card bg-success-soft text-ink no-underline p-card"
+                >
+                  <span className="text-display leading-none text-success-ink" aria-hidden="true">
+                    <BrandIcon name="trophy" />
+                  </span>
+                  <span className="flex flex-col gap-3.25 flex-1 min-w-0">
+                    <span className="text-body font-semibold">Tous vos cours sont terminés</span>
+                    <span className="text-sm text-ink-muted">Trouvez votre prochain cours dans le catalogue.</span>
+                  </span>
+                  <span className="btn btn-primary btn-sm shrink-0 w-full sm:w-auto justify-center">
+                    Parcourir le catalogue <BrandIcon name="next" />
+                  </span>
+                </Link>
+              )}
+            </section>
 
-            <div className="flex items-center gap-3 mb-5 flex-wrap">
-              <div className="relative flex-1 min-w-[180px] sm:min-w-0">
-                <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <div className="flex items-center gap-6.5 mb-10.5 flex-wrap">
+              <div className="relative flex-1 min-w-89.75 sm:min-w-0">
+                <svg className="size-7.5 absolute left-6.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
                 </svg>
                 <input
-                  className="input pl-9"
+                  className="input pl-19"
                   type="search"
                   placeholder="Filtrer mes cours…"
                   aria-label="Filtrer mes cours"
@@ -157,7 +205,7 @@ export function MyCourses() {
                 />
               </div>
               <select
-                className="input w-auto shrink-0"
+                className="input w-auto flex-1 sm:flex-none shrink-0 self-stretch py-5.25"
                 aria-label="Progression"
                 value={progress}
                 onChange={(event) => setProgress(event.target.value as 'all' | Status)}
@@ -167,16 +215,16 @@ export function MyCourses() {
                 <option value="completed">Terminés</option>
                 <option value="not-started">Non commencés</option>
               </select>
-              <span className="text-[.875rem] text-ink-soft whitespace-nowrap">{visible.length} cours</span>
+              <span className="text-body text-ink-muted whitespace-nowrap">{visible.length} cours</span>
             </div>
 
             {visible.length === 0 ? (
-              <div className="text-center py-10 text-ink-soft">
-                <div className="text-[2rem] mb-2.5">🔍</div>
+              <div className="text-center py-21.25 text-ink-muted">
+                <div className="text-display mb-5.25"><BrandIcon name="search" /></div>
                 <p>Aucun cours ne correspond à votre recherche.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-9">
                 {visible.map((course) => (
                   <MyCourseCard key={course.slug} course={course} />
                 ))}

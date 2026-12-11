@@ -4,7 +4,9 @@ import { Link } from 'react-router';
 import { listCourses, myGroups } from '@pupitre/core/lib/api';
 import type { Course, MyGroup } from '@pupitre/core/lib/api-types';
 import { courseIcon } from '@pupitre/core/lib/course-meta';
-import { LoadError } from '@pupitre/core/components/PageStates';
+import { LoadError } from '@pupitre/ui/components/page-states';
+import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /my-groups, markup of pupitre's my-groups.astro.
 
@@ -21,24 +23,24 @@ function GroupCard({ group, courses }: { group: MyGroup; courses: Map<string, Co
   return (
     <div className="mg-card">
       <div className="mg-card-top">
-        <div className={`mg-icon ${isLocal ? 'local' : 'remote'}`}>{isLocal ? '🏠' : '🔗'}</div>
+        <div className={`mg-icon ${isLocal ? 'local' : 'remote'}`}><BrandIcon name={isLocal ? 'group-local' : 'group-remote'} /></div>
         <div>
           <div className="mg-name">{group.name}</div>
           <div className="mg-source">{isLocal ? 'Groupe local' : `Synchronisé depuis ${group.source}`}</div>
         </div>
         {role && <span className={`mg-role-badge ${role.className}`}>{role.label}</span>}
       </div>
-      <div className="h-px bg-line mb-3.5" />
+      <div className="h-px bg-line mb-7.5" />
       <div className="mg-courses-label">Cours du groupe</div>
       {linked.length > 0 ? (
         linked.map((course) => (
           <Link key={course.slug} to={`/courses/${course.slug}`} className="mg-course-link">
-            <span className="mg-course-icon">{courseIcon(course, '📘')}</span>
+            <span className="mg-course-icon"><BrandIcon glyph={courseIcon(course, brandIcon('course'))} /></span>
             <span className="mg-course-title">{course.title || course.slug}</span>
           </Link>
         ))
       ) : (
-        <p className="text-[.8rem] text-ink-soft italic">Aucun cours associé à ce groupe.</p>
+        <p className="text-body text-ink-muted italic">Aucun cours associé à ce groupe.</p>
       )}
     </div>
   );
@@ -54,9 +56,9 @@ export function MyGroups() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="mb-9">
-          <h1 data-tour="page-title" className="page-title mb-1">Mes groupes</h1>
-          <p className="text-[.9rem] text-ink-soft">
+        <div className="mb-19">
+          <h1 data-tour="page-title" className="page-title mb-2">Mes groupes</h1>
+          <p className="text-lede text-ink-muted">
             {!groups.isSuccess
               ? 'Chargement…'
               : list.length
@@ -66,16 +68,16 @@ export function MyGroups() {
         </div>
 
         {groups.isPending ? (
-          <div className="loading-state py-10">
+          <div className="loading-state py-21.25">
             <div className="spinner" />
           </div>
         ) : groups.isError ? (
-          <LoadError error={groups.error} onRetry={() => groups.refetch()} />
+          <LoadError icon={<BrandIcon name="page.error" />} error={groups.error} onRetry={() => groups.refetch()} />
         ) : list.length === 0 ? (
           <div className="mg-empty-card">
-            <div className="text-[3rem] mb-3">👥</div>
+            <div className="text-jumbo mb-6.5"><BrandIcon name="people" /></div>
             <p>Vous n'appartenez à aucun groupe pour le moment.</p>
-            <p className="text-[.8rem] text-ink-soft mt-1.5">Un administrateur peut vous ajouter à un groupe.</p>
+            <p className="text-body text-ink-muted mt-3.25">Un administrateur peut vous ajouter à un groupe.</p>
           </div>
         ) : (
           <div className="auto-grid-lg">

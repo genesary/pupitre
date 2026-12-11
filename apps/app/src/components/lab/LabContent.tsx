@@ -3,13 +3,15 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 
 import { checkModule, checkStep, recordLocalCheck } from '@pupitre/core/lib/api';
 import type { CheckResult, CheckStep, ModuleDetail } from '@pupitre/core/lib/api-types';
-import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
+import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
 import { checkErrorMessage } from '@/lib/check-error';
 import { isTauri, resolveCheck } from '@/lib/local-check';
 import type { PatternMap, TocEntry } from '@pupitre/core/lib/markdown';
-import { safeExternalUrl } from '@pupitre/ui/lib/security';
+import { safeExternalUrl } from '@pupitre/core/lib/security';
 
 import { renderLab } from '@/lib/render-lab';
+import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // Lab modules, markup of the lab part of pupitre's
 // lesson page. `<!-- check:N -->` markers place the step blocks, which are
@@ -18,15 +20,15 @@ import { renderLab } from '@/lib/render-lab';
 function CheckOutcome({ result, error }: { result?: CheckResult; error?: string }) {
   if (error) return <div className="check-err">{error}</div>;
   if (!result) return null;
-  if (result.allow) return <div className="check-ok">✓ Étape validée !</div>;
+  if (result.allow) return <div className="check-ok"><BrandIcon name="check" /> Étape validée</div>;
   const violations = result.violations ?? [];
   return (
     <div className="check-fail">
-      <div className="check-fail-title">✗ Pas encore</div>
+      <div className="check-fail-title"><BrandIcon name="wrong" /> Pas encore</div>
       {violations.length > 0 && (
         <ul className="check-fail-items">
           {violations.map((violation, i) => (
-            <li key={i} className="mb-1">
+            <li key={i} className="mb-2">
               {violation}
             </li>
           ))}
@@ -41,7 +43,7 @@ function LocalOnly({ slug, index }: { slug: string; index: number }) {
     <div className="check-local">
       <span>Ce lab se vérifie dans Pupitre.</span>
       <a href={`pupitre://courses/${slug}/modules/${index}`} className="check-local-link">
-        Ouvrir dans Pupitre →
+        Ouvrir dans Pupitre <BrandIcon name="arrow-right" />
       </a>
     </div>
   );
@@ -67,9 +69,9 @@ function StepBlock({ step, index, run, localOnly, slug, moduleIndex, onResult }:
   return (
     <div className="step-block">
       <div className="step-block-header">
-        <span className="step-block-title">✔ {step.title}</span>
+        <span className="step-block-title"><BrandIcon name="check-bold" /> {step.title}</span>
         <button
-          className="btn btn-primary text-[.88rem] whitespace-nowrap flex-shrink-0"
+          className="btn btn-primary text-body whitespace-nowrap flex-shrink-0"
           disabled={check.isPending}
           onClick={() => {
             if (localOnly) {
@@ -146,21 +148,21 @@ export function LabContent({ slug, module, patterns, onTocChange, onCompleted }:
   return (
     <>
       {labUrl && (
-        <p className="mb-4">
+        <p className="mb-default">
           <a href={labUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-            Ouvrir le lab ↗
+            Ouvrir le lab <BrandIcon name="external" />
           </a>
         </p>
       )}
       {lab.segments.map((segment, i) => (
         <Fragment key={i}>
-          <MarkdownContent html={segment.html} />
+          <MarkdownContent copiedIcon={brandIcon('check')} html={segment.html} />
           {segment.step !== null && stepBlock(segment.step)}
         </Fragment>
       ))}
       {unplaced.map(stepBlock)}
 
-      {steps.length > 0 && allDone && <div className="lab-success-banner">✓ Lab terminé ! Félicitations.</div>}
+      {steps.length > 0 && allDone && <div className="lab-success-banner"><BrandIcon name="check" /> Lab terminé.</div>}
 
       {steps.length === 0 && module.hasCheck && (
         <>

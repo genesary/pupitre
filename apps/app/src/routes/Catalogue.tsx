@@ -23,12 +23,13 @@ import {
   DIFFICULTY_LABELS,
   LEVEL_ORDER,
 } from '@pupitre/core/lib/course-meta';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses, markup of pupitre's pages/courses/index.astro.
 
 function SearchIcon() {
   return (
-    <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+    <svg className="size-7.5 absolute left-6.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.35-4.35" />
     </svg>
@@ -117,19 +118,20 @@ export function Catalogue() {
   return (
     <div className="cat-outer">
       <div className="page-inner cat-panel">
-        <h1 className="cat-page-title">Catalogue</h1>
+        <h1 className="cat-page-title" data-tour="page-title">Catalogue</h1>
 
-        <div className="flex items-center gap-2.5 mb-3.5 flex-wrap" data-tour="catalogue-search">
-          <div className="relative flex-1 min-w-[160px] max-w-[420px]">
-            <SearchIcon />
+        <div className="flex items-center gap-5.25 mb-7.5 flex-wrap" data-tour="catalogue-search">
+          <div className="relative flex-1 min-w-80.25 max-w-209.75">
             <input
-              className="input pl-9 w-full h-[38px] text-[.875rem] backdrop-blur-[8px]"
+              className="input pl-19 w-full h-19 text-body backdrop-blur-[8px]"
               type="search"
               placeholder="Rechercher un cours…"
               aria-label="Rechercher un cours"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
+            {/* After the field: its backdrop blur makes it a layer that hid the icon placed before it. */}
+            <SearchIcon />
           </div>
           <div className="cat-diff-range" role="group" aria-label="Difficulté">
             <span className="cat-diff-range-name">Difficulté</span>
@@ -145,7 +147,17 @@ export function Catalogue() {
             />
             {/* No aria-live: the focused thumb already announces its level (aria-valuetext). */}
             <span className="cat-diff-range-value">
-              {rangeLabel(difficulty)}
+              {(() => {
+                const [from, to] = rangeLabel(difficulty);
+                return to ? (
+                  <>
+                    {from} <BrandIcon name="arrow-right" />
+                    <span className="sr-only"> à </span> {to}
+                  </>
+                ) : (
+                  from
+                );
+              })()}
             </span>
           </div>
           <span className="cat-count-label">{visible.length > 0 ? `${visible.length} cours` : ''}</span>
@@ -154,7 +166,7 @@ export function Catalogue() {
         {skill && (
           <div className="skill-filter-banner">
             <span>
-              🎯 Cours adaptés à ton niveau — {skill}
+              <BrandIcon name="skill" /> Cours adaptés à ton niveau — {skill}
               {skillEntry ? ` (${DIFFICULTY_LABELS[skillEntry.level] ?? skillEntry.level} et +)` : ''}
             </span>
             <button
@@ -164,7 +176,7 @@ export function Catalogue() {
                 setParams(next, { replace: true });
               }}
             >
-              ✕ Retirer le filtre
+              <BrandIcon name="close" /> Retirer le filtre
             </button>
           </div>
         )}
@@ -185,7 +197,7 @@ export function Catalogue() {
                   aria-pressed={active}
                   onClick={() => toggleCategory(slug)}
                 >
-                  <span className="chip-dot" style={{ background: active ? '#fff8' : color.dot }} />
+                  <span className={`chip-dot${active ? ' bg-on-primary/53' : ''}`} style={active ? undefined : { background: color.dot }} />
                   {categoryLabel(slug)}
                   <span className="chip-count">{all.filter((c) => c.category === slug).length}</span>
                 </button>
@@ -201,9 +213,9 @@ export function Catalogue() {
           </div>
         ) : courses.isError ? (
           <div className="cat-empty">
-            <div className="cat-empty-icon">⚠️</div>
+            <div className="cat-empty-icon"><BrandIcon name="warning" /></div>
             <h3 className="cat-empty-title">Impossible de charger le catalogue</h3>
-            <p className="text-soft text-sm mb-4">{courses.error.message}</p>
+            <p className="text-soft text-sm mb-default">{courses.error.message}</p>
             <button className="btn btn-primary" onClick={() => courses.refetch()}>
               Réessayer
             </button>
@@ -214,7 +226,7 @@ export function Catalogue() {
             {heroCourse && <ContinueHero course={heroCourse} />}
             {visible.length === 0 ? (
               <div className="cat-empty">
-                <div className="cat-empty-icon">📭</div>
+                <div className="cat-empty-icon"><BrandIcon name="empty" /></div>
                 <h3 className="cat-empty-title">Aucun cours trouvé</h3>
                 <p className="text-soft text-sm">Essayez d'ajuster votre recherche ou vos filtres</p>
               </div>

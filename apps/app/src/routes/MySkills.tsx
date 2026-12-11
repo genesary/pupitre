@@ -1,17 +1,19 @@
+import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 
 import { listCourses, myCourses, mySkills } from '@pupitre/core/lib/api';
 import { skillHref } from '@/lib/module-links';
-import { LoadError, LoadingState } from '@pupitre/core/components/PageStates';
+import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /my-skills, markup of pupitre's my-skills.astro.
 
-const LEVELS: Record<string, { label: string; className: string }> = {
+const LEVELS: Record<string, { label: ReactNode; className: string }> = {
   beginner: { label: 'Débutant', className: 'level-beginner' },
   intermediate: { label: 'Intermédiaire', className: 'level-intermediate' },
   advanced: { label: 'Avancé', className: 'level-advanced' },
-  'maître': { label: '★ Maître', className: 'level-maitre' },
+  'maître': { label: <><BrandIcon name="star" /> Maître</>, className: 'level-maitre' },
 };
 
 /**
@@ -59,7 +61,7 @@ function SkillCard({ skill, level, completed, total }: SkillCardProps) {
         total={total}
         fillClass={maitre ? 'fill-maitre' : meta ? undefined : 'fill-inprogress'}
       />
-      <span className="ms-cta">Voir les modules →</span>
+      <span className="ms-cta">Voir les modules <BrandIcon name="arrow-right" /></span>
     </Link>
   );
 }
@@ -94,14 +96,14 @@ export function MySkills() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="flex items-baseline justify-between gap-4 mb-7 flex-wrap">
+        <div className="flex items-baseline justify-between gap-default mb-15 flex-wrap">
           <h1 data-tour="page-title" className="page-title">Mes compétences</h1>
         </div>
 
         {pending ? (
           <LoadingState />
         ) : error ? (
-          <LoadError
+          <LoadError icon={<BrandIcon name="page.error" />}
             error={error}
             onRetry={() => {
               void skills.refetch();
@@ -110,10 +112,10 @@ export function MySkills() {
             }}
           />
         ) : acquired.length === 0 && learning.length === 0 ? (
-          <div className="text-center py-[60px] px-6 text-ink-soft">
-            <div className="text-[3rem] mb-3">🎯</div>
-            <h2 className="mb-2">Aucune compétence pour l'instant</h2>
-            <p className="mb-5">Commence un cours pour voir tes compétences évoluer.</p>
+          <div className="text-center py-29.75 px-12.75 text-ink-muted">
+            <div className="text-jumbo mb-6.5"><BrandIcon name="skill" /></div>
+            <h2 className="mb-compact">Aucune compétence pour l'instant</h2>
+            <p className="mb-10.5">Commence un cours pour voir tes compétences évoluer.</p>
             <Link to="/courses" className="btn btn-primary">
               Découvrir le catalogue
             </Link>

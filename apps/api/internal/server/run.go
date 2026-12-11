@@ -144,6 +144,11 @@ func prepareDatabase(ctx context.Context, gdb *gorm.DB, usersRepos *usersrepo.Re
 		return fmt.Errorf("seed OIDC settings: %w", err)
 	}
 
+	err = usersdb.SeedDefaultPath(ctx, usersRepos.Settings, cfg.Users.DefaultPathSlug)
+	if err != nil {
+		return fmt.Errorf("seed default path setting: %w", err)
+	}
+
 	if os.Getenv("SEED_MOCK_DATA") == seedMockDataValue {
 		err := usersdb.SeedMockData(ctx, usersRepos.Users, usersRepos.Enrollments)
 		if err != nil {

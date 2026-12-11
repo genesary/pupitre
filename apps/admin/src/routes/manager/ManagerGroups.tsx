@@ -13,8 +13,9 @@ import {
   managerUsers,
 } from '@pupitre/core/lib/api';
 import { buildTree, type GroupNode as Node } from '@/lib/group-tree';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { Modal, ModalClose } from '@pupitre/core/components/Modal';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { Modal, ModalClose } from '@pupitre/ui/components/modal';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /manager/groups, markup of pupitre's
 // manager/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -37,13 +38,13 @@ function GroupRow({
   return (
     <>
       <div
-        className="flex items-center gap-2.5 py-3 pr-[18px] border-b border-line"
+        className="flex items-center gap-5.25 py-6.5 pr-9 border-b-thin border-line"
         style={{ paddingLeft: indent * 20 + 18 }}
       >
-        {indent > 0 && <span className="text-ink-soft text-[.8rem] shrink-0">└</span>}
+        {indent > 0 && <span className="text-ink-muted text-body shrink-0"><BrandIcon name="child" /></span>}
         <div className="flex-1 min-w-0">
           <div className="font-medium">{node.name}</div>
-          <div className="text-[.78rem] text-ink-soft mt-0.5">
+          <div className="text-label text-ink-muted mt-1">
             {node.memberCount} membre{node.memberCount !== 1 ? 's' : ''}
             {node.depth > 0 ? ' · sous-groupe' : ''}
           </div>
@@ -59,7 +60,7 @@ function GroupRow({
         >
           +
         </button>
-        <button className="btn btn-sm bg-bad-soft text-bad shrink-0" onClick={() => onDelete(node)}>
+        <button className="btn btn-sm bg-danger-soft text-danger-ink shrink-0" onClick={() => onDelete(node)}>
           Supprimer
         </button>
       </div>
@@ -108,12 +109,12 @@ function NameModal({
       open
       onOpenChange={(open) => !open && onClose()}
       title={title}
-      contentClassName="card w-[380px] max-w-[95vw] p-7"
-      titleClassName={subtitle ? 'mb-1.5' : 'mb-5'}
+      contentClassName="w-190.25 max-w-modal"
+      titleClassName={subtitle ? 'mb-compact' : 'mb-card'}
     >
-      {subtitle && <p className="text-soft text-sm mb-5">{subtitle}</p>}
+      {subtitle && <p className="text-soft text-sm mb-10.5">{subtitle}</p>}
       <form onSubmit={submit}>
-        <div className="form-group mb-5">
+        <div className="form-group mb-10.5">
           <label className="label" htmlFor="group-name">
             {label}
           </label>
@@ -125,7 +126,7 @@ function NameModal({
             onChange={(event) => setName(event.target.value)}
           />
         </div>
-        <div className="flex gap-2 justify-end">
+        <div className="flex gap-compact justify-end">
           <button type="button" className="btn btn-secondary" onClick={onClose}>
             Annuler
           </button>
@@ -171,44 +172,44 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
 
   const list = members.data?.members ?? [];
   const candidates = (scope.data?.users ?? []).filter((u) => !list.some((m) => m.id === u.id));
-  const sectionTitle = 'text-[.82rem] font-semibold uppercase tracking-[.05em] text-ink-soft mb-2.5';
+  const sectionTitle = 'text-body font-semibold uppercase tracking-[.05em] text-ink-muted mb-5.25';
 
   return (
     <Modal
       open
       onOpenChange={(open) => !open && onClose()}
       title={`Membres — ${group.name}`}
-      contentClassName="card w-[540px] max-w-[95vw] p-7 max-h-[90vh] overflow-y-auto"
+      contentClassName="w-modal-wide max-w-modal max-h-sheet overflow-y-auto"
       header={(title) => (
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between mb-card">
           <h3>{title}</h3>
-          <ModalClose className="bg-transparent border-0 cursor-pointer text-[1.25rem] text-ink-soft" />
+          <ModalClose className="bg-transparent border-0 cursor-pointer text-title text-ink-muted"><BrandIcon name="close" /></ModalClose>
         </div>
       )}
     >
-      <div className="mb-5">
+      <div className="mb-10.5">
         <h4 className={sectionTitle}>Membres actuels</h4>
         {members.isPending ? (
-          <div className="loading-state py-3 px-0">
-            <div className="spinner w-5 h-5" />
+          <div className="loading-state py-6.5 px-0">
+            <div className="spinner w-10.5 h-10.5" />
           </div>
         ) : members.isError ? (
-          <p className="text-bad text-[.875rem]">{members.error.message}</p>
+          <p className="text-danger-ink text-body">{members.error.message}</p>
         ) : list.length === 0 ? (
           <p className="text-soft text-sm">Aucun membre.</p>
         ) : (
           list.map((u) => (
-            <div key={u.id} className="flex items-center gap-2.5 py-2 border-b border-line">
-              <div className="w-[30px] h-[30px] rounded-full bg-blue-soft flex items-center justify-center font-bold text-[.78rem] text-blue shrink-0">
+            <div key={u.id} className="flex items-center gap-5.25 py-4.25 border-b-thin border-line">
+              <div className="w-15 h-15 rounded-full bg-info-soft flex items-center justify-center font-bold text-label text-info-ink shrink-0">
                 {(u.username.trim()[0] ?? '?').toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-[.875rem] font-medium">{u.username}</div>
-                <div className="text-[.75rem] text-ink-soft">{u.email}</div>
+                <div className="text-body font-medium">{u.username}</div>
+                <div className="text-label text-ink-muted">{u.email}</div>
               </div>
               <span className={`badge ${ROLE_BADGES[u.role] ?? 'badge-blue'} shrink-0`}>{u.role}</span>
               <button
-                className="btn btn-sm bg-bad-soft text-bad shrink-0"
+                className="btn btn-sm bg-danger-soft text-danger-ink shrink-0"
                 disabled={remove.isPending}
                 onClick={() => remove.mutate(u.id)}
               >
@@ -218,11 +219,11 @@ function MembersModal({ group, onClose }: { group: Target; onClose: () => void }
           ))
         )}
       </div>
-      <div className="border-t border-line pt-5">
+      <div className="border-t-thin border-line pt-10.5">
         <h4 className={sectionTitle}>Ajouter un membre</h4>
-        <div className="flex gap-2">
+        <div className="flex gap-compact">
           <select
-            className="input flex-1 h-auto py-[9px] px-3.5"
+            className="input flex-1 h-auto py-4.25 px-7.5"
             aria-label="Utilisateur"
             value={userId}
             onChange={(event) => setUserId(event.target.value)}
@@ -287,10 +288,10 @@ export function ManagerGroups() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-7 flex-wrap gap-3">
+      <div className="admin-page-header">
         <div>
-          <h1 className="text-[1.5rem]">Mes groupes</h1>
-          <p className="text-soft text-sm mt-1">Gérez les groupes dont vous êtes responsable et leurs membres</p>
+          <h1 className="text-2xl">Mes groupes</h1>
+          <p className="text-soft text-sm mt-2">Gérez les groupes dont vous êtes responsable et leurs membres</p>
         </div>
         <button className="btn btn-primary" onClick={() => setCreating(true)}>
           + Nouveau groupe
@@ -299,13 +300,13 @@ export function ManagerGroups() {
 
       <div className="card p-0 overflow-hidden">
         {groups.isPending ? (
-          <div className="loading-state p-8">
+          <div className="loading-state p-17">
             <div className="spinner" />
           </div>
         ) : groups.isError ? (
-          <p className="text-bad p-5">{groups.error.message}</p>
+          <p className="text-danger-ink p-10.5">{groups.error.message}</p>
         ) : roots.length === 0 ? (
-          <p className="text-soft text-sm p-5">Aucun groupe. Créez-en un pour commencer.</p>
+          <p className="text-soft text-sm p-10.5">Aucun groupe. Créez-en un pour commencer.</p>
         ) : (
           roots.map((node) => (
             <GroupRow

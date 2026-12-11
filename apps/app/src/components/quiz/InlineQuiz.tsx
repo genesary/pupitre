@@ -5,11 +5,13 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, InlineQuiz as InlineQuizData } from '@pupitre/core/lib/api-types';
+import { branding } from '@pupitre/core/lib/branding';
 
 import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';
 import { QuizReview } from '@/components/quiz/QuizResultPanel';
 import { useQuiz } from '@/lib/use-quiz';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // The mini-quiz shown at the bottom of a lesson,
 // markup of the Astro lesson page's renderMiniQuiz().
@@ -49,10 +51,10 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
   const pct = result && result.maxScore > 0 ? Math.round((result.totalScore / result.maxScore) * 100) : 0;
 
   return (
-    <div className="mt-2" {...antiCopy}>
+    <div className="mt-compact" {...antiCopy}>
       <div className="mini-quiz-block select-none">
         <div className="mini-quiz-header">
-          <img src="/pioupitre.png" alt="pioupitre" />
+          <img src={branding().mascotSrc} alt={branding().name} />
           <div>
             <div className="mini-quiz-title">Mini-quiz · fin de module</div>
             <div className="mini-quiz-subtitle">
@@ -72,32 +74,32 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
                 </div>
                 <div className="mini-result-body">
                   <h3 className={`mini-result-title ${result.passed ? 'pass' : 'fail'}`}>
-                    {result.passed ? '✓ Quiz réussi !' : '✗ Quiz échoué'}
+                    {result.passed ? <><BrandIcon name="check" /> Quiz réussi</> : <><BrandIcon name="wrong" /> Quiz échoué</>}
                   </h3>
                   <p className="mini-result-sub">
                     {result.passed
                       ? `Félicitations — ${result.totalScore} pts sur ${result.maxScore}.`
-                      : `Score insuffisant (${pct}%). Réessayez !`}
+                      : `Score insuffisant (${pct}%). Réessayez.`}
                   </p>
                 </div>
               </div>
               {!result.passed && state.canRetry && (
-                <div className="mb-3">
+                <div className="mb-6.5">
                   <button className="btn btn-primary" onClick={state.reset}>
                     Recommencer
                   </button>
                 </div>
               )}
               {result.questionResults.length > 0 && (
-                <div className="mt-4">
-                  <p className="font-bold text-[.875rem] mb-2.5">Correction</p>
+                <div className="mt-default">
+                  <p className="font-bold text-body mb-5.25">Correction</p>
                   <QuizReview questions={questions} results={result.questionResults} />
                 </div>
               )}
             </>
           ) : (
             <>
-              <div className="stack gap-4 mb-4">
+              <div className="stack gap-default mb-default">
                 {questions.map((question, i) => (
                   <div key={question.id}>
                     <p className="mini-q-text">
@@ -115,7 +117,7 @@ export function InlineQuiz({ slug, quiz, onPassed }: InlineQuizProps) {
               </div>
               <div className="mini-submit-row">
                 <button className="btn btn-primary" disabled={submit.isPending} onClick={() => submit.mutate()}>
-                  {submit.isPending ? 'Envoi…' : 'Valider le quiz ▸'}
+                  {submit.isPending ? 'Envoi…' : <>Valider le quiz <BrandIcon name="next" /></>}
                 </button>
                 <span className="mini-answered">
                   {state.answeredCount}/{questions.length} répondues

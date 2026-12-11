@@ -25,9 +25,9 @@ describe('catalogue difficulty range', () => {
   });
 
   it('names the range', () => {
-    expect(rangeLabel([1, 3])).toBe('Toutes');
-    expect(rangeLabel([2, 2])).toBe('Intermédiaire');
-    expect(rangeLabel([2, 3])).toBe('Intermédiaire → Avancé');
-    expect(rangeLabel([1, 2])).toBe('Débutant → Intermédiaire');
+    expect(rangeLabel([1, 3])).toEqual(['Toutes']);
+    expect(rangeLabel([2, 2])).toEqual(['Intermédiaire']);
+    expect(rangeLabel([2, 3])).toEqual(['Intermédiaire', 'Avancé']);
+    expect(rangeLabel([1, 2])).toEqual(['Débutant', 'Intermédiaire']);
   });
 });

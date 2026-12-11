@@ -10,7 +10,7 @@ import { getMe } from '@pupitre/core/lib/api';
 import { ApiError, configureClient } from '@pupitre/core/lib/api-client';
 import { loginPath } from '@pupitre/core/lib/auth-paths';
 import { endSession, getSession, getToken, setSessionEndHandler, updateUser } from '@pupitre/core/lib/session';
-import { Toaster } from '@pupitre/ui/components/ui/sonner';
+import { Toaster } from '@pupitre/core/components/Toaster';
 import { TooltipProvider } from '@pupitre/ui/components/ui/tooltip';
 import { createRouter } from '@/router';
 

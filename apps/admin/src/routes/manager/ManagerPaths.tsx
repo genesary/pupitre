@@ -4,7 +4,9 @@ import { toast } from 'sonner';
 
 import { listPaths, managerEnrollPath, managerPathEnrollments, managerUnenrollPath, managerUsers } from '@pupitre/core/lib/api';
 import type { PathEnrolledUser } from '@pupitre/core/lib/api-types';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /manager/paths, markup of pupitre's manager/paths/index.astro.
 
@@ -13,7 +15,11 @@ const STATUS_CLASSES: Record<string, string> = {
   available: 'course-tag-available',
   locked: 'course-tag-locked',
 };
-const STATUS_ICONS: Record<string, string> = { completed: '✓', available: '▶', locked: '🔒' };
+const STATUS_ICONS: Record<string, string> = {
+  completed: brandIcon('step.completed'),
+  available: brandIcon('step.available'),
+  locked: brandIcon('step.locked'),
+};
 
 function EnrollmentRow({ user, onUnenroll }: { user: PathEnrolledUser; onUnenroll: () => void }) {
   const pct = user.totalCourses > 0 ? Math.round((user.completedCourses / user.totalCourses) * 100) : 0;
@@ -29,10 +35,10 @@ function EnrollmentRow({ user, onUnenroll }: { user: PathEnrolledUser; onUnenrol
         </div>
       </td>
       <td className="admin-td">
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-2">
           {(user.courses ?? []).map((course) => (
             <span key={course.slug} className={`course-tag ${STATUS_CLASSES[course.status] ?? ''}`}>
-              {STATUS_ICONS[course.status]} {course.slug}
+              <BrandIcon glyph={STATUS_ICONS[course.status]} /> {course.slug}
             </span>
           ))}
         </div>
@@ -99,7 +105,7 @@ export function ManagerPaths() {
 
   const message = (text: string, className = 'text-soft') => (
     <tr>
-      <td colSpan={4} className={`p-8 text-center ${className}`}>
+      <td colSpan={4} className={`p-17 text-center ${className}`}>
         {text}
       </td>
     </tr>
@@ -109,18 +115,18 @@ export function ManagerPaths() {
     <>
       <div className="admin-page-header">
         <div>
-          <h1 className="text-2xl">Parcours</h1>
-          <p className="text-soft text-sm mt-1">Inscrire vos membres à des parcours d'apprentissage</p>
+          <h1 className="text-2xl">Mes parcours</h1>
+          <p className="text-soft text-sm mt-2">Inscrire vos membres à des parcours d'apprentissage</p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 mb-5 flex-wrap">
+      <div className="flex items-center gap-6.5 mb-10.5 flex-wrap">
         <label className="label m-0 whitespace-nowrap" htmlFor="path-select">
           Parcours :
         </label>
         <select
           id="path-select"
-          className="input w-auto min-w-[220px]"
+          className="input w-auto min-w-110"
           value={slug}
           disabled={!paths.isSuccess}
           onChange={(event) => {
@@ -153,10 +159,10 @@ export function ManagerPaths() {
       </div>
 
       {slug && (
-        <div className="card mb-5 !px-5 !py-4">
+        <div className="card mb-10.5 !px-10.5 !py-8.5">
           <div className="flex-row-gap3-wrap">
             <select
-              className="input flex-1 min-w-[200px]"
+              className="input flex-1 min-w-100"
               aria-label="Membre"
               value={userId}
               onChange={(event) => setUserId(event.target.value)}
@@ -194,14 +200,14 @@ export function ManagerPaths() {
               message('Sélectionnez un parcours')
             ) : enrollments.isPending ? (
               <tr>
-                <td colSpan={4} className="p-8 text-center">
+                <td colSpan={4} className="p-17 text-center">
                   <div className="loading-state !p-0">
                     <div className="spinner" />
                   </div>
                 </td>
               </tr>
             ) : enrollments.isError ? (
-              message(`Erreur : ${enrollments.error.message}`, 'text-bad')
+              message(`Erreur : ${enrollments.error.message}`, 'text-danger-ink')
             ) : users.length === 0 ? (
               message('Aucun membre inscrit à ce parcours')
             ) : (

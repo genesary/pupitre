@@ -2,7 +2,9 @@ import { marked } from 'marked';
 
 import type { MarkdownPattern } from './api-types';
 
-import { sanitizeHtml } from '@pupitre/ui/lib/security';
+import { sanitizeHtml } from '../lib/security';
+import type { SanitizedHtml } from '@pupitre/ui/components/safe-html';
+import { brandIcon } from '../lib/branding';
 
 // Markdown pipeline:
 //   normalise → admonitions → patterns → marked → DOMPurify → DOM pass.
@@ -11,18 +13,27 @@ import { sanitizeHtml } from '@pupitre/ui/lib/security';
 // HTML, after the patterns are inserted.
 
 export type TocEntry = { id: string; text: string; level: 2 | 3 };
-export type RenderedMarkdown = { html: string; toc: TocEntry[] };
+export type RenderedMarkdown = { html: SanitizedHtml; toc: TocEntry[] };
 
 export type PatternMap = Record<string, Pick<MarkdownPattern, 'html' | 'css'>>;
 
 const ADMONITION_ICONS: Record<string, string> = {
-  note: '📝',
-  tip: '💡',
-  info: 'ℹ️',
-  warning: '⚠️',
-  danger: '🚨',
-  caution: '⚡',
+  note: brandIcon('admonition.note'),
+  tip: brandIcon('admonition.tip'),
+  info: brandIcon('admonition.info'),
+  warning: brandIcon('admonition.warning'),
+  danger: brandIcon('admonition.danger'),
+  caution: brandIcon('admonition.caution'),
 };
+
+/** A line icon ("line:<name>") is drawn by the CSS (a line-icon-<name> class: the sanitizer drops
+ *  data attributes); other icons are text. */
+function admonitionIcon(icon: string): string {
+  const line = /^line:([a-z-]+)$/.exec(icon)?.[1];
+  return line
+    ? `<span class="admonition-icon line-icon-${line}" aria-hidden="true"></span>`
+    : `<span class="admonition-icon" aria-hidden="true">${escapeHtml(icon)}</span>`;
+}
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -85,7 +96,7 @@ export function processAdmonitions(md: string): string {
     // Blank lines around the body let marked parse it as markdown inside the block.
     out.push(
       `<div class="admonition admonition-${type}">\n` +
-        `<div class="admonition-heading"><span class="admonition-icon">${ADMONITION_ICONS[type!]}</span><strong>${escapeHtml(title)}</strong></div>\n` +
+        `<div class="admonition-heading">${admonitionIcon(ADMONITION_ICONS[type!]!)}<strong>${escapeHtml(title)}</strong></div>\n` +
         `<div class="admonition-content">\n\n${body}\n\n</div>\n</div>`,
     );
     i = end;
@@ -172,11 +183,12 @@ export function renderMarkdown(md: string, options: RenderOptions = {}): Rendere
     code.parentElement?.replaceWith(div);
   });
 
-  return { html: doc.body.innerHTML, toc };
+  // The DOM pass only removed nodes and set ids, classes and text: still sanitised.
+  return { html: doc.body.innerHTML as SanitizedHtml, toc };
 }
 
 /** Inline markdown (quiz questions, answers, feedback), sanitised. */
-export function renderInline(text: string): string {
+export function renderInline(text: string): SanitizedHtml {
   return sanitizeHtml(marked.parseInline(text, { async: false }));
 }
 

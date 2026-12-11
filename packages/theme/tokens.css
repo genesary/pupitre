@@ -1,0 +1,464 @@
+/* pupitre's theme: every style value of the interface. A fork redefines these variables in its own
+   file (theme.demo.css is an example) and never edits a component. Dark mode: theme.dark.css.
+   Sizes are in px: the root font size is 100 % (base.css). */
+/* ── Design tokens ──────────────────────────────────────────────────── */
+@theme static {
+  /* Colour roles: what a colour is for. A theme or .dark redefines these; components use them
+     (bg-surface-card, text-ink-muted, border-line-strong). The table is in README.md. "static" keeps
+     every role in the output, used or not, so that a theme can always redefine it. */
+  /* Text */
+  --color-ink: #2b2f36;
+  --color-ink-muted: #69707e;
+  --color-ink-subtle: #7c8492;
+  --color-on-primary: #ffffff;
+  /* Primary action: on-primary is readable on it. primary-ink is text in the primary colour. */
+  --color-primary: #1466c4;
+  --color-primary-ink: var(--color-primary);
+  /* Surfaces */
+  --color-surface-page: #fefefe;
+  --color-surface-card: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-inset: #f3f5f9;
+  --color-surface-glass: color-mix(in srgb, var(--color-surface-card) 80%, transparent);
+  --color-surface-backdrop: rgb(0 0 0 / 0.4);
+  /* Borders */
+  --color-line: #e2e6ef;
+  --color-line-strong: #878f9e;
+  --color-line-subtle: #e8edf5;
+  /* Status: soft is the same hue at 10 % alpha, ink the dark text readable on it. */
+  --color-success: #3bb273;
+  --color-success-soft: color-mix(in oklab, var(--color-success) 10%, transparent);
+  --color-success-ink: #186b41;
+  --color-warning: #ff9d18;
+  --color-warning-soft: color-mix(in oklab, var(--color-warning) 10%, transparent);
+  --color-warning-ink: #875000;
+  --color-danger: #c4332c;
+  --color-danger-soft: color-mix(in oklab, var(--color-danger) 10%, transparent);
+  --color-danger-ink: #a83434;
+  --color-info: #1b86f2;
+  --color-info-soft: color-mix(in oklab, var(--color-info) 10%, transparent);
+  --color-info-ink: #1466c4;
+}
+
+@theme {
+  /* Palette: colours with no role yet. */
+  --color-purple: #7c3aed;
+  --color-purple-soft: #f3e8ff;
+
+  /* Extra shades of pupitre's components. */
+  --color-indigo: #4361ee;
+  --color-indigo-light: #a5b4fc;
+  --color-blue-light: #c8e4fd;
+  --color-blue-bright: #64b5f9;
+  --color-bad-deep: #c94040;
+  --color-shadow: #000000;
+
+  /* Text on a soft background (badges, toasts): lighter in dark mode. */
+  --color-good-bright: #4ade80;
+  --color-purple-text: var(--color-purple);
+
+  /* Soft tints behind gradient pages and the side drawer, and their dark counterparts. */
+  --color-tint-blue: #f0f4ff;
+  --color-tint-purple: #faf5ff;
+  --color-tint-green: #f0fdf4;
+  --color-night-blue: #0f1520;
+  --color-night-purple: #130f20;
+  --color-night-green: #0f1a15;
+  --color-thumb-night-from: #1a1f3a;
+  --color-thumb-night-to: #1e1535;
+
+  /* A cool shadow tint. */
+  --color-shadow-cool: #1e293b;
+
+  /* Leaderboard podium: gold, silver and bronze (avatar ring, avatar, step). Each -to is its
+     -from, so the avatar and the step are flat; dark mode tones them down (theme.dark.css). */
+  --color-gold-line: #fcd34d;
+  --color-gold-from: #fefce8;
+  --color-gold-to: var(--color-gold-from);
+  --color-gold-text: #a16207;
+  --color-gold-bar-from: #fde68a;
+  --color-gold-bar-to: var(--color-gold-bar-from);
+  --color-silver-line: var(--color-tone-slate-300);
+  --color-silver-from: var(--color-tone-slate-50);
+  --color-silver-to: var(--color-silver-from);
+  --color-silver-text: var(--color-ink-muted);
+  --color-silver-bar-from: var(--color-tone-slate-100);
+  --color-silver-bar-to: var(--color-silver-bar-from);
+  --color-silver-bar-text: var(--color-ink-muted);
+  --color-bronze-line: #fdba74;
+  --color-bronze-from: #fff7ed;
+  --color-bronze-to: var(--color-bronze-from);
+  --color-bronze-text: #c2410c;
+  --color-bronze-bar-from: #fdba74;
+  --color-bronze-bar-to: var(--color-bronze-bar-from);
+  --color-bronze-bar-text: #7c2d12;
+
+  /* Headings, accent fills and icons of refinements.css: page titles in the text colour rather
+     than a gradient, buttons and progress bars in one colour. */
+  --color-heading: var(--color-ink);
+  --font-weight-heading: var(--font-weight-bold);
+  --color-accent-fill: var(--color-primary);
+  --color-accent-fill-hover: color-mix(in srgb, var(--color-primary) 88%, var(--color-shadow));
+  --color-reward-fill: var(--color-tone-amber-400);
+  --color-reward-ink: var(--color-warning-ink);
+  --color-reward-soft: var(--color-tone-amber-50);
+  /* Small labels above a section, in sentence case. */
+  --color-section-label: var(--color-ink-muted);
+
+  /* Code blocks. */
+  --color-code-fg: #e2e8f0;
+  --color-code-bg: #1e2330;
+
+  /* Text on a coloured background, half visible. */
+
+  /* Typography */
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-brand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Font sizes, named by role: a theme may change the scale without making a name lie. Each step
+     has its line height: text-body sets both.
+       micro     counters, column headers
+       caption   metadata, timestamps
+       label     field labels and hints
+       body      running text
+       lede      lesson intro
+       title     section titles
+       headline, display, hero, jumbo: display sizes */
+  --text-micro: 11px;
+  --text-micro--line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-lede: 16px;
+  --text-lede--line-height: 24px;
+  --text-title: 19px;
+  --text-title--line-height: 26px;
+  --text-headline: 26px;
+  --text-headline--line-height: 32px;
+  --text-display: 34px;
+  --text-display--line-height: 40px;
+  --text-hero: 42px;
+  --text-hero--line-height: 48px;
+  --text-jumbo: 51px;
+  --text-jumbo--line-height: 1;
+
+  /* Inline code, relative to the text around it: in lessons, and in admonitions. */
+  --text-code: 0.85em;
+  --text-code-admonition: 0.9em;
+
+  /* Tailwind's names still used in the code, on the steps above. */
+  --text-xs: var(--text-caption);
+  --text-xs--line-height: var(--text-caption--line-height);
+  --text-sm: var(--text-body);
+  --text-sm--line-height: var(--text-body--line-height);
+  --text-base: var(--text-lede);
+  --text-base--line-height: var(--text-lede--line-height);
+  --text-lg: var(--text-title);
+  --text-lg--line-height: var(--text-title--line-height);
+  --text-2xl: var(--text-headline);
+  --text-2xl--line-height: var(--text-headline--line-height);
+
+  /* Font weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Spacing: every padding, margin, gap and size is a multiple of this unit (p-4 = 4 units). */
+  --spacing: 2px;
+  /* Spacing by use: p-card, gap-compact, size-icon-button… Multiples of the unit, so that a theme
+     changes the density of the whole interface with --spacing alone. */
+  --spacing-compact: calc(var(--spacing) * 4);
+  --spacing-default: calc(var(--spacing) * 8);
+  --spacing-card: calc(var(--spacing) * 12);
+  --spacing-page: calc(var(--spacing) * 12);
+  --spacing-icon-button: calc(var(--spacing) * 20);
+
+  /* Border radius: four sizes (rounded-none, rounded-sm, rounded-md, rounded-lg), full, and by use.
+     rounded alone is the card radius, the one most of the interface shows. */
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --radius-card: 10px;
+  --radius: var(--radius-card);
+
+  /* Border widths: border-thin, border (the default), border-thick. */
+  --border-width-thin: 1px;
+  --border-width: 1.5px;
+  --border-width-thick: 3px;
+
+  /* Shadows: three sizes, the focus ring and shadows by use. A theme that sets them to none
+     flattens the interface. Classes read them at run time (shadow-(--shadow-md)): shadow-md alone
+     copies the value at build time, where a theme cannot change it. */
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.06);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-info) 12%, transparent);
+  --shadow-card: var(--shadow-sm);
+  /* By use: a card under the pointer, a success, a reward, an accent button, a side drawer, a
+     card floating on the page (sign-in). Neutral, on the three sizes: no coloured glow. */
+  --shadow-hover: var(--shadow-md);
+  --shadow-success: var(--shadow-sm);
+  --shadow-reward: var(--shadow-sm);
+  --shadow-accent: var(--shadow-sm);
+  --shadow-drawer: 10px 0 48px color-mix(in srgb, var(--color-shadow) 30%, transparent);
+  --shadow-float: 0 20px 50px -28px color-mix(in srgb, var(--color-shadow-blue) 45%, transparent);
+
+  /* Layout sizes that recur. Widths (w-sidebar, max-w-modal…) are --container-*; heights are
+     --height-*, --min-height-*, --max-height-*. The top bar height is a spacing (h-topbar, top-topbar). */
+  --spacing-topbar: calc(var(--spacing) * 30);
+  --height-view: calc(100vh - var(--spacing-topbar));
+  --min-height-view: var(--height-view);
+  --max-height-sheet: 90vh;
+  --container-sidebar: 230px;
+  /* The quiz column: the quiz panel's max width (max-w-379.75) and its margins. */
+  --container-quiz: calc(var(--spacing) * 399.75);
+  /* The left column of the course page and of the lesson, the same on both so the page does
+     not jump from one to the other; narrower on a small laptop and on a tablet. */
+  --container-course-column: 330px;
+  --container-course-column-md: 260px;
+  --container-course-column-sm: 220px;
+  /* The lesson outline, on the right of the lesson. */
+  --container-lesson-outline: 210px;
+  --container-modal: 95vw;
+  --container-modal-wide: 540px;
+  --container-auth: 430px;
+  --container-xs: 340px;
+  --container-sm: 408px;
+  --container-lg: 544px;
+
+  /* Stacking order, low to high (z-dropdown, z-modal…). */
+  --z-index-dropdown: 100;
+  --z-index-sticky: 150;
+  --z-index-overlay: 200;
+  --z-index-modal: 250;
+  --z-index-confirm: 300;
+  --z-index-toast: 400;
+
+  /* Motion: easing curves (ease-standard) and durations (duration-fast). A bare `transition`
+     uses the defaults. */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: var(--ease-standard);
+  --transition-duration-fast: 120ms;
+  --transition-duration-base: 150ms;
+  --transition-duration-slow: 200ms;
+  --transition-duration-slower: 400ms;
+}
+
+:root {
+  /* Icons drawn by the CSS (content:). The others are in packages/core/src/lib/icons.ts. */
+  --icon-check: "✓";
+  --icon-skill: none;
+  /* Line icons (BrandIcon): stroke width in the 24 px grid of the icon set. */
+  --icon-stroke-width: 1.75;
+  /* The line icons of markdown admonitions, drawn by the CSS in the text colour (a mask): lucide
+     icons (ISC licence), named as in packages/core/src/lib/line-icons.ts. */
+  --line-icon-notebook-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4'/%3E%3Cpath d='M2 6h4'/%3E%3Cpath d='M2 10h4'/%3E%3Cpath d='M2 14h4'/%3E%3Cpath d='M2 18h4'/%3E%3Cpath d='M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z'/%3E%3C/svg%3E");
+  --line-icon-lightbulb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+  --line-icon-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+  --line-icon-triangle-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+  --line-icon-octagon-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16h.01'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z'/%3E%3C/svg%3E");
+  --line-icon-circle-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+}
+
+/* Read from TypeScript (course-meta.ts), where Tailwind cannot see them: "static" keeps them in
+   the output even though no class uses them. */
+@theme static {
+  /* Course categories, assigned in order of appearance: a dot colour and a thumbnail background. */
+  --color-cat-1: #1b86f2;
+  --color-cat-1-soft: #dbeeff;
+  --color-cat-2: #ff9d18;
+  --color-cat-2-soft: #fff0d0;
+  --color-cat-3: #3bb273;
+  --color-cat-3-soft: #d2f0e1;
+  --color-cat-4: #7c3aed;
+  --color-cat-4-soft: #e5dcff;
+  --color-cat-5: #db2777;
+  --color-cat-5-soft: #fad4e8;
+  --color-cat-6: #0891b2;
+  --color-cat-6-soft: #cff0f7;
+  --color-cat-7: #e5534b;
+  --color-cat-7-soft: #fcd5d3;
+  --color-cat-8: #4f46e5;
+  --color-cat-8-soft: #dde2ff;
+
+  /* Admin menu icons, one variable per section (navigation.ts): all the muted text colour, so the
+     menu reads as one list. A theme may still colour a section. */
+  --color-admin-dashboard: var(--color-ink-muted);
+  --color-admin-users: var(--color-ink-muted);
+  --color-admin-courses: var(--color-ink-muted);
+  --color-admin-paths: var(--color-ink-muted);
+  --color-admin-groups: var(--color-ink-muted);
+  --color-admin-leaderboard: var(--color-ink-muted);
+  --color-admin-labs: var(--color-ink-muted);
+  --color-admin-exports: var(--color-ink-muted);
+  --color-admin-patterns: var(--color-ink-muted);
+  --color-admin-settings: var(--color-ink-muted);
+  --color-admin-monitoring: var(--color-ink-muted);
+
+  /* Learning path map (PathMap.tsx): steps by status, circle, road, names, progress. On the
+     colour roles, so dark mode and a theme repaint the map too. */
+  --color-map-completed: color-mix(in srgb, var(--color-success) 25%, var(--color-surface-card));
+  --color-map-completed-text: var(--color-success-ink);
+  --color-map-completed-badge: var(--color-success-soft);
+  --color-map-available: color-mix(in srgb, var(--color-info) 25%, var(--color-surface-card));
+  --color-map-available-text: var(--color-info-ink);
+  --color-map-available-badge: var(--color-info-soft);
+  --color-map-locked: var(--color-surface-inset);
+  --color-map-locked-text: var(--color-ink-subtle);
+  --color-map-locked-badge: var(--color-surface-inset);
+  --color-map-circle: var(--color-surface-card);
+  --color-map-road: var(--color-line);
+  --color-map-name: var(--color-ink);
+  --color-map-progress: color-mix(in srgb, var(--color-info) 50%, var(--color-surface-card));
+  --color-map-progress-done: var(--color-success);
+
+  /* Named shades of pupitre's own CSS (admin, learning, gamification). */
+  --color-amber-night: #3a2800;
+  --color-amber-night-deep: #2a1d00;
+  --color-bad-pale: #f0c2c1;
+  --color-blue-mist: #d6ecfd;
+  --color-blue-pale: #e8f0fe;
+  --color-blue-wash: #f0f7ff;
+  --color-code-green: #7ee787;
+  --color-code-night: #1a1a2e;
+  --color-cat-none: #888888;
+  --color-cyan-pale: #e0f7fa;
+  --color-good-deep: #1f6e47;
+  --color-good-night: #0d2218;
+  --color-orange-night: #271a08;
+  --color-pink-night: #270f1e;
+  --color-shadow-blue: #1e3c78;
+  --color-tint-blue-pale: #f8faff;
+
+  /* A palette of tones, named like Tailwind's, for the shades with no role of their own. */
+  --color-tone-amber-50: #fffbeb;
+  --color-tone-amber-100: #fef3c7;
+  --color-tone-amber-200: #fde68a;
+  --color-tone-amber-300: #fcd34d;
+  --color-tone-amber-400: #fbbf24;
+  --color-tone-amber-500: #f59e0b;
+  --color-tone-amber-600: #d97706;
+  --color-tone-amber-800: #92400e;
+  --color-tone-blue-50: #eff6ff;
+  --color-tone-blue-100: #dbeafe;
+  --color-tone-blue-300: #93c5fd;
+  --color-tone-blue-400: #60a5fa;
+  --color-tone-blue-600: #2563eb;
+  --color-tone-blue-700: #1d4ed8;
+  --color-tone-cyan-600: #0891b2;
+  --color-tone-cyan-700: #0e7490;
+  --color-tone-emerald-100: #d1fae5;
+  --color-tone-emerald-200: #a7f3d0;
+  --color-tone-emerald-600: #059669;
+  --color-tone-emerald-800: #065f46;
+  --color-tone-gray-300: #d1d5db;
+  --color-tone-green-100: #dcfce7;
+  --color-tone-green-300: #86efac;
+  --color-tone-green-400: #4ade80;
+  --color-tone-green-500: #22c55e;
+  --color-tone-green-600: #16a34a;
+  --color-tone-green-700: #15803d;
+  --color-tone-green-800: #166534;
+  --color-tone-indigo-100: #e0e7ff;
+  --color-tone-indigo-200: #c7d2fe;
+  --color-tone-indigo-500: #6366f1;
+  --color-tone-orange-100: #ffedd5;
+  --color-tone-orange-400: #fb923c;
+  --color-tone-orange-700: #c2410c;
+  --color-tone-pink-100: #fce7f3;
+  --color-tone-pink-600: #db2777;
+  --color-tone-purple-100: #f3e8ff;
+  --color-tone-red-50: #fef2f2;
+  --color-tone-red-100: #fee2e2;
+  --color-tone-red-300: #fca5a5;
+  --color-tone-red-400: #f87171;
+  --color-tone-red-600: #dc2626;
+  --color-tone-red-700: #b91c1c;
+  --color-tone-red-800: #991b1b;
+  --color-tone-red-900: #7f1d1d;
+  --color-tone-slate-50: #f8fafc;
+  --color-tone-slate-100: #f1f5f9;
+  --color-tone-slate-300: #cbd5e1;
+  --color-tone-slate-400: #94a3b8;
+  --color-tone-slate-500: #64748b;
+  --color-tone-violet-100: #ede9fe;
+  --color-tone-violet-200: #ddd6fe;
+  --color-tone-violet-400: #a78bfa;
+  --color-tone-violet-800: #5b21b6;
+  --color-tone-yellow-50: #fefce8;
+  --color-tone-yellow-100: #fef9c3;
+  --color-tone-yellow-200: #fef08a;
+  --color-tone-yellow-300: #fde047;
+  --color-tone-yellow-700: #a16207;
+  --color-tone-yellow-800: #854d0e;
+}
+
+/* ── Admonitions (admonitions.css) ─────────────────────────────────── */
+:root {
+  --adm-note-bg: #f0f7ff;
+  --adm-note-border: #0e7fe8;
+  --adm-note-text: #0e5a8a;
+  --adm-note-text-content: #1a3c5c;
+
+  --adm-warning-bg: #fff8f0;
+  --adm-warning-border: #ff9900;
+  --adm-warning-text: #cc6600;
+  --adm-warning-text-content: #7a4400;
+
+  --adm-info-bg: #f0f7ff;
+  --adm-info-border: #0e7fe8;
+  --adm-info-text: #0e5a8a;
+  --adm-info-text-content: #1a3c5c;
+
+  --adm-danger-bg: #ffe0e0;
+  --adm-danger-border: #d32f2f;
+  --adm-danger-text: #c62828;
+  --adm-danger-text-content: #6d0000;
+
+  --adm-tip-bg: #f0ffe0;
+  --adm-tip-border: #43a047;
+  --adm-tip-text: #2d7a3a;
+  --adm-tip-text-content: #1b4d24;
+
+  --adm-caution-bg: #fff3e0;
+  --adm-caution-border: #ff9800;
+  --adm-caution-text: #e65100;
+  --adm-caution-text-content: #993300;
+
+  --adm-code-bg: rgb(0 0 0 / 0.08);
+  --adm-code-color: #d73a49;
+  --adm-link-color: #0969da;
+}
+
+/* The colours shadcn components read (bg-background, text-muted-foreground…): pupitre's colours. Not
+   `@theme inline`, which would copy the values at build time, out of reach of .dark and themes. */
+@theme {
+  --color-background: var(--color-surface-page);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface-card);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-surface-raised);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--color-surface-inset);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-surface-inset);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-accent: var(--color-info-soft);
+  --color-accent-foreground: var(--color-info-ink);
+  --color-destructive: var(--color-danger);
+  --color-destructive-foreground: var(--color-on-primary);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line-strong);
+  --color-ring: var(--color-info);
+}

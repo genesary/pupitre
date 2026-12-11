@@ -6,9 +6,11 @@ import { createPattern, deletePattern, listPatterns, updatePattern, type Pattern
 import type { MarkdownPattern } from '@pupitre/core/lib/api-types';
 import { renderMarkdown } from '@pupitre/core/lib/markdown';
 import { usePatternStyles } from '@pupitre/core/lib/use-pattern-styles';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
+import { brandIcon } from '@pupitre/core/lib/branding';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/patterns, markup of pupitre's
 // admin/patterns/index.astro. The preview uses the lesson pipeline (sanitized
@@ -46,10 +48,10 @@ function Preview({ draft }: { draft: PatternInput }) {
   usePatternStyles(name ? deferred.css : '');
 
   return (
-    <div className="form-card sticky top-4">
-      <h3 className="mb-3">Aperçu</h3>
+    <div className="form-card sticky top-8.5">
+      <h3 className="mb-6.5">Aperçu</h3>
       {name && (
-        <div className="mb-3 flex gap-2 flex-wrap">
+        <div className="mb-6.5 flex gap-compact flex-wrap">
           <code className="code-snippet">|||{name}\n…\n|||</code>
           <code className="code-snippet">|||{name} texte|||</code>
         </div>
@@ -59,7 +61,7 @@ function Preview({ draft }: { draft: PatternInput }) {
           Markdown personnalisé
         </label>
         <textarea
-          className="input font-mono text-[.82rem]"
+          className="input font-mono text-body"
           id="f-preview-md"
           rows={4}
           placeholder="Tapez du markdown pour tester…"
@@ -69,7 +71,7 @@ function Preview({ draft }: { draft: PatternInput }) {
       </div>
       <div className="preview-area">
         {html ? (
-          <MarkdownContent html={html} />
+          <MarkdownContent copiedIcon={brandIcon('check')} html={html} />
         ) : (
           <p className="text-soft text-sm italic">Remplissez le nom et le HTML pour prévisualiser.</p>
         )}
@@ -132,15 +134,15 @@ function PatternForm({
   };
 
   return (
-    <div className="mb-6">
+    <div className="mb-12.75">
       <div className="pat-grid">
         <div className="form-card">
-          <h3 className="mb-4">{editing ? `Modifier — ${initial.name}` : 'Nouveau pattern'}</h3>
+          <h3 className="mb-default">{editing ? `Modifier — ${initial.name}` : 'Nouveau pattern'}</h3>
           <div className="form-stack">
             <div className="form-grid2">
               <div>
                 <label className="label" htmlFor="f-name">
-                  Nom <span className="text-bad">*</span>
+                  Nom <span className="text-danger-ink">*</span>
                 </label>
                 <input
                   className="input font-mono"
@@ -184,13 +186,13 @@ function PatternForm({
             </div>
             <div>
               <label className="label" htmlFor="f-html">
-                HTML <span className="text-bad">*</span>
+                HTML <span className="text-danger-ink">*</span>
               </label>
               <p className="label-hint">
-                <code>{'{{content}}'}</code> → markdown rendu.
+                <code>{'{{content}}'}</code> <BrandIcon name="arrow-right" /> markdown rendu.
               </p>
               <textarea
-                className="input font-mono text-[.82rem]"
+                className="input font-mono text-body"
                 id="f-html"
                 rows={3}
                 value={draft.html}
@@ -202,7 +204,7 @@ function PatternForm({
                 CSS
               </label>
               <textarea
-                className="input font-mono text-[.82rem]"
+                className="input font-mono text-body"
                 id="f-css"
                 rows={4}
                 value={draft.css}
@@ -211,10 +213,10 @@ function PatternForm({
             </div>
             <div>
               <label className="label" htmlFor="f-js">
-                JS <span className="font-normal text-ink-soft">(non exécuté par la plateforme)</span>
+                JS <span className="font-normal text-ink-muted">(non exécuté par la plateforme)</span>
               </label>
               <textarea
-                className="input font-mono text-[.82rem]"
+                className="input font-mono text-body"
                 id="f-js"
                 rows={3}
                 value={draft.js}
@@ -230,7 +232,7 @@ function PatternForm({
                 disabled={!draft.name.trim() || !draft.html.trim()}
                 onClick={() => onDefinition({ ...draft, name: draft.name.trim() })}
               >
-                ⎈ YAML
+                <BrandIcon name="definition" /> YAML
               </button>
               <button className="btn btn-secondary btn-sm" onClick={onClose}>
                 Annuler
@@ -273,10 +275,10 @@ export function Patterns() {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-6">
+      <div className="admin-page-header">
         <div>
-          <h1 className="text-2xl">Markdown Patterns</h1>
-          <p className="text-soft text-sm mt-1">Stockés en base et gérés depuis cette page.</p>
+          <h1 className="text-2xl">Modèles Markdown</h1>
+          <p className="text-soft text-sm mt-2">Stockés en base et gérés depuis cette page.</p>
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setForm({ initial: EMPTY, editing: false })}>
           + Nouveau pattern
@@ -299,34 +301,34 @@ export function Patterns() {
           <span className="text-soft text-sm">Chargement…</span>
         </div>
       ) : patterns.isError ? (
-        <p className="text-bad p-6">{patterns.error.message}</p>
+        <p className="text-danger-ink p-12.75">{patterns.error.message}</p>
       ) : list.length === 0 ? (
-        <div className="card text-center p-10">
+        <div className="card text-center p-21.25">
           <p className="text-soft">
             Aucun pattern. Cliquez <strong>+ Nouveau pattern</strong>.
           </p>
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-compact">
           {list.map((p) => (
             <div key={p.name} className={`pat-item${form?.editing && form.initial.name === p.name ? ' open' : ''}`}>
               <div className="pat-row">
                 <div className="pat-info">
-                  <div className="flex items-center gap-2 flex-wrap">
+                  <div className="flex items-center gap-compact flex-wrap">
                     <span className="pat-name">|||{p.name}</span>
                     {p.label && <span className="text-soft text-sm">{p.label}</span>}
                     {p.scope && p.scope !== 'global' ? (
-                      <span className="badge badge-amber text-[.7rem]">{p.scope}</span>
+                      <span className="badge badge-amber text-caption">{p.scope}</span>
                     ) : (
-                      <span className="badge badge-gray text-[.7rem]">global</span>
+                      <span className="badge badge-gray text-caption">global</span>
                     )}
-                    {p.fromConfig && <span className="badge badge-blue text-[.7rem]">config</span>}
+                    {p.fromConfig && <span className="badge badge-blue text-caption">config</span>}
                   </div>
                   <div className="pat-html">{p.html}</div>
                 </div>
                 <div className="pat-actions">
                   <button className="link-btn violet" onClick={() => setDefinition(toInput(p))}>
-                    ⎈ YAML
+                    <BrandIcon name="definition" /> YAML
                   </button>
                   <button
                     className="link-btn gray"

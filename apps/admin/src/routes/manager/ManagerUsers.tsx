@@ -14,8 +14,9 @@ import {
   managerUsers,
 } from '@pupitre/core/lib/api';
 import type { ScopeUser } from '@pupitre/core/lib/api-types';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
-import { Modal, ModalClose } from '@pupitre/core/components/Modal';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
+import { Modal, ModalClose } from '@pupitre/ui/components/modal';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /manager/users, markup of pupitre's
 // manager/users/index.astro. The group filter of the Astro page never worked;
@@ -80,8 +81,8 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
   });
 
   const spinner = (
-    <div className="loading-state !py-3 !px-0">
-      <div className="spinner w-5 h-5" />
+    <div className="loading-state !py-6.5 !px-0">
+      <div className="spinner w-10.5 h-10.5" />
     </div>
   );
 
@@ -90,12 +91,12 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
       open
       onOpenChange={(open) => !open && onClose()}
       title={`${member.username} — Inscriptions`}
-      overlayClassName="mu-modal-overlay"
-      contentClassName="card mu-modal-box"
+      overlayClassName="bg-shadow/40"
+      contentClassName="overflow-y-auto w-259.75 max-w-modal p-15 max-h-sheet"
       header={(title) => (
         <div className="mu-modal-header">
           <h3>{title}</h3>
-          <ModalClose className="mu-modal-close" />
+          <ModalClose className="mu-modal-close"><BrandIcon name="close" /></ModalClose>
         </div>
       )}
     >
@@ -104,7 +105,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         {enrollments.isPending ? (
           spinner
         ) : enrollments.isError ? (
-          <p className="text-bad text-[.875rem]">{enrollments.error.message}</p>
+          <p className="text-danger-ink text-body">{enrollments.error.message}</p>
         ) : enrolledCourses.length === 0 ? (
           <p className="text-soft text-sm">Aucun cours inscrit.</p>
         ) : (
@@ -129,7 +130,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         {pathEnrollments.isPending ? (
           spinner
         ) : pathEnrollments.isError ? (
-          <p className="text-bad text-[.875rem]">{pathEnrollments.error.message}</p>
+          <p className="text-danger-ink text-body">{pathEnrollments.error.message}</p>
         ) : enrolledPaths.length === 0 ? (
           <p className="text-soft text-sm">Aucun parcours inscrit.</p>
         ) : (
@@ -149,7 +150,7 @@ function EnrollmentsModal({ member, onClose }: { member: ScopeUser; onClose: () 
         )}
       </div>
 
-      <div className="mu-section-divider mb-4">
+      <div className="mu-section-divider mb-default">
         <h4 className="mu-section-title">Inscrire à un cours</h4>
         <div className="mu-select-row">
           <select
@@ -237,19 +238,19 @@ export function ManagerUsers() {
 
   return (
     <>
-      <div className="flex items-baseline justify-between gap-4 mb-7 flex-wrap">
+      <div className="admin-page-header">
         <div>
-          <h1 className="mu-title">Mes membres</h1>
+          <h1 className="text-2xl">Mes membres</h1>
           <p className="mu-subtitle">
             {users.isSuccess ? `${inGroup.length} membre${inGroup.length !== 1 ? 's' : ''}${where}` : 'Chargement…'}
           </p>
           {users.isSuccess && (
-            <div className="flex flex-wrap gap-1.5 mt-2 items-center">
+            <div className="flex flex-wrap gap-3.25 mt-compact items-center">
               {groups.length === 0 ? (
                 <span className="text-soft text-sm italic">Aucun groupe assigné</span>
               ) : (
                 <>
-                  <span className="text-soft text-[.75rem] mr-0.5">Filtrer :</span>
+                  <span className="text-soft text-label mr-1">Filtrer :</span>
                   {groups.map((g) => (
                     <button
                       key={g.id}
@@ -267,7 +268,7 @@ export function ManagerUsers() {
         </div>
         {members.length > 0 && (
           <input
-            className="input w-auto min-w-[220px]"
+            className="input w-full sm:w-auto sm:min-w-110"
             type="search"
             placeholder="Rechercher un membre…"
             aria-label="Rechercher un membre"
@@ -304,7 +305,7 @@ export function ManagerUsers() {
               </tr>
             ) : visible.length === 0 ? (
               <tr>
-                <td colSpan={3} className="mu-empty-td text-ink-soft">
+                <td colSpan={3} className="mu-empty-td text-ink-muted">
                   {q ? 'Aucun membre ne correspond à la recherche' : `Aucun membre${where}`}
                 </td>
               </tr>

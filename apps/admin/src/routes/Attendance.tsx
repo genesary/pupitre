@@ -5,8 +5,9 @@ import { toast } from 'sonner';
 import { getCourse, markPresence, sessionParticipants } from '@pupitre/core/lib/api';
 import type { SessionParticipant } from '@pupitre/core/lib/api-types';
 import { useCurrentUser } from '@pupitre/core/lib/session';
-import { LoadError } from '@pupitre/core/components/PageStates';
+import { LoadError } from '@pupitre/ui/components/page-states';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /admin/courses/sessions/:slug/:sessionId,
 // markup of pupitre's admin/courses/sessions/[slug]/[sessionId].astro. An admin
@@ -52,7 +53,7 @@ export function Attendance() {
     <div className="presence-outer">
       <div className="page-inner">
         <SiteLink to="/agenda" className="presence-back">
-          ← Retour à l'agenda
+          <BrandIcon name="arrow-left" /> Retour à l'agenda
         </SiteLink>
         <div className="presence-title">
           {participants.isPending ? 'Chargement…' : session?.title ? `Session — ${session.title}` : `Session ${sessionId}`}
@@ -66,7 +67,7 @@ export function Attendance() {
         </div>
 
         {participants.isError ? (
-          <LoadError error={participants.error} onRetry={() => participants.refetch()} />
+          <LoadError icon={<BrandIcon name="page.error" />} error={participants.error} onRetry={() => participants.refetch()} />
         ) : participants.isSuccess ? (
           <>
             <div className="presence-stats">
@@ -99,8 +100,8 @@ export function Attendance() {
                         <td>
                           <strong>{p.username}</strong>
                         </td>
-                        <td className="text-ink-soft">{p.email}</td>
-                        <td className="text-ink-soft">{longDate(p.bookedAt)}</td>
+                        <td className="text-ink-muted">{p.email}</td>
+                        <td className="text-ink-muted">{longDate(p.bookedAt)}</td>
                         <td className="text-center">
                           <input
                             type="checkbox"
