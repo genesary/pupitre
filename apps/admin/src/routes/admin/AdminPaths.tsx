@@ -22,6 +22,8 @@ import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
 import { SortableList } from '@/components/admin/SortableList';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/paths, markup of pupitre's
 // admin/paths/index.astro. Definitions are read through the admin route only.
@@ -576,10 +578,9 @@ export function AdminPaths() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Parcours</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/paths" />} title="Parcours" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">{paths.isSuccess ? `${all.length} parcours` : 'Chargement…'}</p>
-        </div>
+        </PageHeading>
         <button className="btn btn-primary btn-sm" onClick={() => setCreating(true)}>
           + Nouveau parcours
         </button>

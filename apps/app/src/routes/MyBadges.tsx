@@ -6,6 +6,7 @@ import { LoadError, LoadingState } from "@pupitre/ui/components/page-states";
 import { brandIcon } from "@pupitre/core/lib/branding";
 import { BrandIcon } from "@pupitre/core/components/BrandIcon";
 import { ProgressRing } from "@/components/ProgressRing";
+import { PageHeading } from "@pupitre/core/components/PageHeading";
 
 // /my-badges, markup of pupitre's my-badges.astro.
 // The possible badges are those of the courses.
@@ -42,16 +43,16 @@ export function MyBadges() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="mb-17">
-          <h1 data-tour="page-title" className="page-title mb-2">
-            Mes badges
-          </h1>
-          <p className="text-lede text-ink-muted">
-            {pending || error
+        <PageHeading
+          icon="nav.my-badges"
+          title="Mes badges"
+          className="mb-17"
+          subtitle={
+            pending || error
               ? "Chargement…"
-              : `${earned.length} ${plural(earned.length, "badge")} ${plural(earned.length, "obtenu")} sur ${available.length} disponibles`}
-          </p>
-        </div>
+              : `${earned.length} ${plural(earned.length, "badge")} ${plural(earned.length, "obtenu")} sur ${available.length} disponibles`
+          }
+        />
 
         {pending ? (
           <LoadingState />

@@ -7,6 +7,8 @@ import { AdminIcon } from '@pupitre/ui/components/icons';
 import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { AdminStatCards } from '@/components/admin/AdminStatCards';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin, markup of pupitre's admin/index.astro.
 
@@ -18,10 +20,9 @@ export function Dashboard() {
   return (
     <div>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Tableau de bord</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin" />} title="Tableau de bord" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">Vue d'ensemble de la plateforme pupitre</p>
-        </div>
+        </PageHeading>
       </div>
 
       <AdminStatCards />

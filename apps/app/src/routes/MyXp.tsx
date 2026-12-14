@@ -7,6 +7,7 @@ import { XP_LEVELS, XP_SOURCE_ICONS, XP_SOURCE_LABELS, xpProgress } from '@/lib/
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-xp, markup of pupitre's my-xp.astro.
 
@@ -33,10 +34,12 @@ export function MyXp() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <h1 data-tour="page-title" className="page-title mb-2">Mon XP</h1>
-        <p className="text-lede text-ink-muted mb-15">
-          {xp.isSuccess ? `${total.toLocaleString('fr-FR')} points accumulés` : 'Chargement…'}
-        </p>
+        <PageHeading
+          icon="nav.my-xp"
+          title="Mon XP"
+          className="mb-15"
+          subtitle={xp.isSuccess ? `${total.toLocaleString('fr-FR')} points accumulés` : 'Chargement…'}
+        />
 
         {xp.isPending ? (
           <LoadingState />

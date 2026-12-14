@@ -16,6 +16,8 @@ import { buildTree, type GroupNode as Node } from '@/lib/group-tree';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal, ModalClose } from '@pupitre/ui/components/modal';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /manager/groups, markup of pupitre's
 // manager/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -289,10 +291,9 @@ export function ManagerGroups() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Mes groupes</h1>
+        <PageHeading icon={<AdminPageIcon to="/manager/groups" />} title="Mes groupes" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">Gérez les groupes dont vous êtes responsable et leurs membres</p>
-        </div>
+        </PageHeading>
         <button className="btn btn-primary" onClick={() => setCreating(true)}>
           + Nouveau groupe
         </button>

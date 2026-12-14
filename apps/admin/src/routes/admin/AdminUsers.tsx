@@ -7,6 +7,8 @@ import type { Role, ScopeUser } from '@pupitre/core/lib/api-types';
 import { useCurrentUser } from '@pupitre/core/lib/session';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal } from '@pupitre/ui/components/modal';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/users, markup of pupitre's admin/users/index.astro.
 
@@ -139,12 +141,11 @@ export function AdminUsers() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Utilisateurs</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/users" />} title="Utilisateurs" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">
             {users.isSuccess ? `${users.data.total ?? all.length} utilisateurs` : 'Chargement…'}
           </p>
-        </div>
+        </PageHeading>
       </div>
 
       <div className="flex items-center gap-4.75 mb-10.5 flex-wrap">

@@ -7,6 +7,8 @@ import type { PathEnrolledUser } from '@pupitre/core/lib/api-types';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /manager/paths, markup of pupitre's manager/paths/index.astro.
 
@@ -114,10 +116,9 @@ export function ManagerPaths() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Mes parcours</h1>
+        <PageHeading icon={<AdminPageIcon to="/manager/paths" />} title="Mes parcours" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">Inscrire vos membres à des parcours d'apprentissage</p>
-        </div>
+        </PageHeading>
       </div>
 
       <div className="flex items-center gap-6.5 mb-10.5 flex-wrap">

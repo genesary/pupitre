@@ -5,6 +5,8 @@ import { adminCourses, adminLeaderboard } from '@pupitre/core/lib/api';
 import { AdminStatCards } from '@/components/admin/AdminStatCards';
 import { ScoreLeaderboardRows } from '@/components/admin/ScoreLeaderboard';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/monitoring, markup of pupitre's
 // admin/monitoring/index.astro. Its « Recalculer la progression » button is not
@@ -20,10 +22,9 @@ export function Monitoring() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Monitoring</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/monitoring" />} title="Monitoring" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">Statistiques et activité de la plateforme</p>
-        </div>
+        </PageHeading>
         <Link to="/admin/leaderboard" className="btn btn-secondary btn-sm">
           <BrandIcon name="trophy" /> Classement complet
         </Link>

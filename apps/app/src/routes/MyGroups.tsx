@@ -7,6 +7,7 @@ import { courseIcon } from '@pupitre/core/lib/course-meta';
 import { LoadError } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-groups, markup of pupitre's my-groups.astro.
 
@@ -56,16 +57,18 @@ export function MyGroups() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="mb-19">
-          <h1 data-tour="page-title" className="page-title mb-2">Mes groupes</h1>
-          <p className="text-lede text-ink-muted">
-            {!groups.isSuccess
+        <PageHeading
+          icon="nav.my-groups"
+          title="Mes groupes"
+          className="mb-19"
+          subtitle={
+            !groups.isSuccess
               ? 'Chargement…'
               : list.length
                 ? `${list.length} groupe${list.length > 1 ? 's' : ''}`
-                : "Vous n'appartenez à aucun groupe."}
-          </p>
-        </div>
+                : "Vous n'appartenez à aucun groupe."
+          }
+        />
 
         {groups.isPending ? (
           <div className="loading-state py-21.25">

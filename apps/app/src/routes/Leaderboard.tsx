@@ -7,6 +7,7 @@ import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /leaderboard, markup of pupitre's leaderboard.astro.
 // Usernames and avatars come from other users: rendered as text or through
@@ -89,10 +90,7 @@ export function Leaderboard() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="text-center mb-25.5">
-          <h1 data-tour="page-title" className="page-title mb-3.25">Classement</h1>
-          <p className="text-lede text-ink-muted">badges obtenus</p>
-        </div>
+        <PageHeading icon="nav.leaderboard" title="Classement" subtitle="badges obtenus" className="justify-center mb-25.5" />
 
         {board.isPending ? (
           <LoadingState />

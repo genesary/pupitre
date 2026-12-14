@@ -7,6 +7,8 @@ import type { ExportCategory, ExportRequest } from '@pupitre/core/lib/api-types'
 import { saveBlob } from '@/lib/save-blob';
 import { useDebounced } from '@/lib/use-debounced';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/exports, markup of pupitre's
 // admin/exports/index.astro. Two sources: user-service and the lab checks of
@@ -106,10 +108,9 @@ export function Exports() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Exports CSV</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/exports" />} title="Exports CSV" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">Exportez les données de la plateforme au format CSV.</p>
-        </div>
+        </PageHeading>
         <button className="btn btn-primary" disabled={!body || download.isPending} onClick={() => download.mutate()}>
           {download.isPending ? 'Téléchargement…' : <><BrandIcon name="download" /> Télécharger</>}
         </button>

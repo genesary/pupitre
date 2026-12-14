@@ -6,6 +6,7 @@ import { listCourses, myCourses, mySkills } from '@pupitre/core/lib/api';
 import { skillHref } from '@/lib/module-links';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-skills, markup of pupitre's my-skills.astro.
 
@@ -96,9 +97,12 @@ export function MySkills() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <div className="flex items-baseline justify-between gap-default mb-15 flex-wrap">
-          <h1 data-tour="page-title" className="page-title">Mes compétences</h1>
-        </div>
+        <PageHeading
+          icon="nav.my-skills"
+          title="Mes compétences"
+          subtitle="Les compétences travaillées dans vos cours."
+          className="mb-15"
+        />
 
         {pending ? (
           <LoadingState />

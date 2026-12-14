@@ -22,6 +22,8 @@ import { buildTree, subtreeIds, type TreeNode } from '@/lib/group-tree';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal, ModalClose } from '@pupitre/ui/components/modal';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/groups, markup of pupitre's
 // admin/groups/index.astro; its inline styles are written as Tailwind classes.
@@ -504,10 +506,9 @@ export function AdminGroups() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Groupes</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/groups" />} title="Groupes" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-3.25">Groupes synchronisés depuis Keycloak et groupes locaux</p>
-        </div>
+        </PageHeading>
         <button className="btn btn-primary" onClick={() => setDialog({ kind: 'create' })}>
           + Nouveau groupe
         </button>

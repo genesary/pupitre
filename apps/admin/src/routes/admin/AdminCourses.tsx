@@ -14,6 +14,8 @@ import { EnrollmentsTab } from '@/components/admin/courses/EnrollmentsTab';
 import { ImportDialog } from '@/components/admin/courses/ImportDialog';
 import { ModulesTab } from '@/components/admin/courses/ModulesTab';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/courses, markup of pupitre's
 // admin/courses/index.astro. A course is edited through its whole definition,
@@ -202,10 +204,9 @@ export function AdminCourses() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Cours</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/courses" />} title="Cours" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">{courses.isSuccess ? `${all.length} cours` : 'Chargement…'}</p>
-        </div>
+        </PageHeading>
         <div className="flex gap-compact flex-wrap">
           <button className="btn btn-primary btn-sm" onClick={() => setCreating(true)}>
             + Nouveau cours

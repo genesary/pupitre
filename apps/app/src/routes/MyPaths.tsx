@@ -9,6 +9,7 @@ import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { PathMap } from '@/components/paths/PathMap';
 import { brandIcon, iconOf } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-paths, markup of pupitre's my-paths.astro:
 // the list of paths, then the detail of the one chosen. The chosen path is in
@@ -110,8 +111,12 @@ export function MyPaths() {
   return (
     <div className="page-outer">
       <div className="page-inner">
-        <h1 data-tour="page-title" className="page-title mb-3.25">Mes parcours</h1>
-        <p className="text-lede text-ink-muted mb-15">{paths.isSuccess ? `${list.length} parcours en cours` : ''}</p>
+        <PageHeading
+          icon="nav.my-paths"
+          title="Mes parcours"
+          className="mb-15"
+          subtitle={paths.isSuccess ? `${list.length} parcours en cours` : 'Chargement…'}
+        />
 
         {paths.isPending ? (
           <LoadingState />

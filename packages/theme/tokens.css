@@ -305,6 +305,11 @@
   --color-admin-settings: var(--color-ink-muted);
   --color-admin-monitoring: var(--color-ink-muted);
 
+  /* Page title icon tile (PageHeading.tsx): on the info roles, set apart so a theme can repaint it
+     alone. */
+  --color-heading-icon-bg: var(--color-info-soft);
+  --color-heading-icon: var(--color-info-ink);
+
   /* Learning path map (PathMap.tsx): steps by status, circle, road, names, progress. On the
      colour roles, so dark mode and a theme repaint the map too. */
   --color-map-completed: color-mix(in srgb, var(--color-success) 25%, var(--color-surface-card));

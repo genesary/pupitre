@@ -14,6 +14,8 @@ import {
   type SettingValues,
 } from '@/lib/settings';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/settings, markup of pupitre's
 // admin/settings/index.astro. Each section saves only its changed keys; the
@@ -232,10 +234,9 @@ export function Settings() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Paramètres</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/settings" />} title="Paramètres" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">Configuration runtime - les changements prennent effet immédiatement.</p>
-        </div>
+        </PageHeading>
       </div>
 
       {settings.isPending ? (

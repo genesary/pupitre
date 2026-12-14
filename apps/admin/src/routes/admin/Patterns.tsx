@@ -11,6 +11,8 @@ import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
 import { DefinitionModal } from '@/components/admin/DefinitionModal';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/patterns, markup of pupitre's
 // admin/patterns/index.astro. The preview uses the lesson pipeline (sanitized
@@ -276,10 +278,9 @@ export function Patterns() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Modèles Markdown</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/patterns" />} title="Modèles Markdown" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">Stockés en base et gérés depuis cette page.</p>
-        </div>
+        </PageHeading>
         <button className="btn btn-primary btn-sm" onClick={() => setForm({ initial: EMPTY, editing: false })}>
           + Nouveau pattern
         </button>

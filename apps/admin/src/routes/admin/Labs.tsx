@@ -3,6 +3,8 @@ import { useState } from 'react';
 
 import { labChecks } from '@pupitre/core/lib/api';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /admin/labs, markup of pupitre's
 // admin/labs/index.astro, plus the verification column of the spec.
@@ -32,14 +34,13 @@ export function Labs() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Suivi des labs</h1>
+        <PageHeading icon={<AdminPageIcon to="/admin/labs" />} title="Suivi des labs" titleClassName="text-2xl">
           <p className="text-soft text-sm mt-2">
             {checks.isSuccess
               ? `${plural(rows.length, 'vérification')} — ${plural(learners, 'apprenant')}`
               : 'Chargement…'}
           </p>
-        </div>
+        </PageHeading>
         <div className="flex gap-compact items-center flex-wrap">
           <select
             className="input select-sm w-auto min-w-100"

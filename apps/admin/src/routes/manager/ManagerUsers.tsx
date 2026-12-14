@@ -17,6 +17,8 @@ import type { ScopeUser } from '@pupitre/core/lib/api-types';
 import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { Modal, ModalClose } from '@pupitre/ui/components/modal';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { PageHeading } from '@pupitre/core/components/PageHeading';
+import { AdminPageIcon } from '@/components/admin/AdminPageIcon';
 
 // /manager/users, markup of pupitre's
 // manager/users/index.astro. The group filter of the Astro page never worked;
@@ -239,8 +241,7 @@ export function ManagerUsers() {
   return (
     <>
       <div className="admin-page-header">
-        <div>
-          <h1 className="text-2xl">Mes membres</h1>
+        <PageHeading icon={<AdminPageIcon to="/manager/users" />} title="Mes membres" titleClassName="text-2xl">
           <p className="mu-subtitle">
             {users.isSuccess ? `${inGroup.length} membre${inGroup.length !== 1 ? 's' : ''}${where}` : 'Chargement…'}
           </p>
@@ -265,7 +266,7 @@ export function ManagerUsers() {
               )}
             </div>
           )}
-        </div>
+        </PageHeading>
         {members.length > 0 && (
           <input
             className="input w-full sm:w-auto sm:min-w-110"
