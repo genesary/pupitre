@@ -119,7 +119,7 @@ export function Catalogue() {
   return (
     <div className="cat-outer">
       <div className="page-inner cat-panel">
-        <PageHeading icon="nav.courses" title="Catalogue" subtitle="Trouvez votre prochain cours." className="mb-10.5" />
+        <PageHeading icon="nav.courses" title="Catalogue" subtitle="Trouvez votre prochain cours" className="mb-10.5" />
 
         <div className="flex items-center gap-5.25 mb-7.5 flex-wrap" data-tour="catalogue-search">
           <div className="relative flex-1 min-w-80.25 max-w-209.75">

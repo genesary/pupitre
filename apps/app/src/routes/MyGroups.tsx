@@ -66,7 +66,7 @@ export function MyGroups() {
               ? 'Chargement…'
               : list.length
                 ? `${list.length} groupe${list.length > 1 ? 's' : ''}`
-                : "Vous n'appartenez à aucun groupe."
+                : "Vous n'appartenez à aucun groupe"
           }
         />
 

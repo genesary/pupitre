@@ -109,7 +109,7 @@ export function Exports() {
     <>
       <div className="admin-page-header">
         <PageHeading icon={<AdminPageIcon to="/admin/exports" />} title="Exports CSV" titleClassName="text-2xl">
-          <p className="text-soft text-sm mt-2">Exportez les données de la plateforme au format CSV.</p>
+          <p className="text-soft text-sm mt-2">Exportez les données de la plateforme au format CSV</p>
         </PageHeading>
         <button className="btn btn-primary" disabled={!body || download.isPending} onClick={() => download.mutate()}>
           {download.isPending ? 'Téléchargement…' : <><BrandIcon name="download" /> Télécharger</>}

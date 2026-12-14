@@ -100,7 +100,7 @@ export function MySkills() {
         <PageHeading
           icon="nav.my-skills"
           title="Mes compétences"
-          subtitle="Les compétences travaillées dans vos cours."
+          subtitle="Les compétences travaillées dans vos cours"
           className="mb-15"
         />
 

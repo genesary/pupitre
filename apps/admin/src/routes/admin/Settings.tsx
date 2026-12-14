@@ -235,7 +235,7 @@ export function Settings() {
     <>
       <div className="admin-page-header">
         <PageHeading icon={<AdminPageIcon to="/admin/settings" />} title="Paramètres" titleClassName="text-2xl">
-          <p className="text-soft text-sm mt-2">Configuration runtime - les changements prennent effet immédiatement.</p>
+          <p className="text-soft text-sm mt-2">Configuration runtime - les changements prennent effet immédiatement</p>
         </PageHeading>
       </div>
 

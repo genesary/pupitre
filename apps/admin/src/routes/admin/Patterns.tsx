@@ -279,7 +279,7 @@ export function Patterns() {
     <>
       <div className="admin-page-header">
         <PageHeading icon={<AdminPageIcon to="/admin/patterns" />} title="Modèles Markdown" titleClassName="text-2xl">
-          <p className="text-soft text-sm mt-2">Stockés en base et gérés depuis cette page.</p>
+          <p className="text-soft text-sm mt-2">Stockés en base et gérés depuis cette page</p>
         </PageHeading>
         <button className="btn btn-primary btn-sm" onClick={() => setForm({ initial: EMPTY, editing: false })}>
           + Nouveau pattern

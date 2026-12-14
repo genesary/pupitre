@@ -106,7 +106,7 @@ export function MyCourses() {
     <div className="page-outer">
       <div className="page-inner">
         <div className="flex items-center justify-between gap-default mb-15 flex-wrap">
-          <PageHeading icon="nav.my-courses" title="Mes cours" subtitle="Reprenez vos cours là où vous les avez laissés." />
+          <PageHeading icon="nav.my-courses" title="Mes cours" subtitle="Reprenez vos cours là où vous les avez laissés" />
           <Link to="/courses" className="btn btn-secondary btn-sm">
             Parcourir le catalogue
           </Link>
