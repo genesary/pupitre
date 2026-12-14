@@ -1,4 +1,5 @@
 import DOMPurify from 'dompurify';
+import type { SanitizedHtml } from '@pupitre/ui/components/safe-html';
 
 // Security helpers. Every redirect driven by a
 // parameter, every dynamic href/src and every piece of HTML built from course
@@ -112,14 +113,14 @@ function installHooks() {
  * Sanitizes HTML produced from course markdown, patterns included.
  * The result is the only kind of HTML <SafeHtml> accepts.
  */
-export function sanitizeHtml(html: string): string {
+export function sanitizeHtml(html: string): SanitizedHtml {
   installHooks();
   return DOMPurify.sanitize(html, {
     USE_PROFILES: { html: true },
     ADD_ATTR: ['target'],
     FORBID_TAGS: FORBIDDEN_TAGS,
     ALLOW_DATA_ATTR: false,
-  });
+  }) as SanitizedHtml;
 }
 
 /** True for a single emoji, the only non-URL avatar value we render. */

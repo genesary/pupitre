@@ -6,12 +6,14 @@ import { toast } from 'sonner';
 import { ApiError } from '@pupitre/core/lib/api-client';
 import { getCourse, getModule, listModules, submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
+import { branding } from '@pupitre/core/lib/branding';
 import { hostOf, moduleHref } from '@/lib/module-links';
 
 import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';
 import { QuizReview } from '@/components/quiz/QuizResultPanel';
 import { isAnswered, useQuiz } from '@/lib/use-quiz';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug/quiz/:index, markup of pupitre's
 // pages/courses/[slug]/quiz/[index].astro.
@@ -67,7 +69,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
     const subtitle = result.passed
       ? `Félicitations — ${result.totalScore} pts sur ${result.maxScore}.`
       : passingScore
-        ? `Score insuffisant (${pct}% < ${passingScore}%). Réessayez !`
+        ? `Score insuffisant (${pct}% < ${passingScore}%). Réessayez.`
         : `Score : ${result.totalScore}/${result.maxScore}`;
     return (
       <div className="result-screen">
@@ -79,7 +81,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
             </div>
           </div>
           <div className="flex-1">
-            <h2 className="mb-1.5">{result.passed ? 'Quiz réussi !' : 'Quiz échoué'}</h2>
+            <h2 className="mb-3.25">{result.passed ? 'Quiz réussi' : 'Quiz échoué'}</h2>
             <p className="text-soft text-sm result-subtitle">{subtitle}</p>
             <div className="result-badges">
               <span className={`badge ${result.passed ? 'badge-green' : 'badge-red'}`}>{result.passed ? 'Réussi' : 'Échoué'}</span>
@@ -88,12 +90,12 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
               </span>
             </div>
           </div>
-          <img src="/pioupitre.png" alt="" className="w-20 h-20 object-contain flex-none" />
+          <img src={branding().mascotSrc} alt="" className="w-42.5 h-42.5 object-contain flex-none" />
         </div>
         <div className="result-actions">
           {result.passed && next && (
             <Link to={moduleHref(slug, next)} className="btn btn-primary">
-              Module suivant ▸
+              Module suivant <BrandIcon name="next" />
             </Link>
           )}
           {!result.passed && state.canRetry && (
@@ -123,15 +125,15 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
 
   return (
     <div {...antiCopy}>
-      <div className="quiz-breadcrumb">
-        <Link to="/courses">Catalogue</Link>
-        <span>›</span>
-        <Link to={`/courses/${slug}`}>{courseTitle}</Link>
-        <span>›</span>
-        <span>{quiz.name}</span>
-      </div>
       <div className="quiz-page-layout select-none">
         <div className="quiz-main">
+          <div className="lesson-breadcrumb">
+            <Link to="/courses">Catalogue</Link>
+            <span>›</span>
+            <Link to={`/courses/${slug}`}>{courseTitle}</Link>
+            <span>›</span>
+            <span>{quiz.name}</span>
+          </div>
           <h1 className="quiz-title-head">{quiz.name}</h1>
           <p className="text-soft text-sm quiz-subtitle-text">
             {questions.length} question{questions.length !== 1 ? 's' : ''}
@@ -145,7 +147,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
                 ref={(el) => {
                   cards.current[i] = el;
                 }}
-                className={`quiz-q-card${isAnswered(question, state.answers[question.id] ?? null) ? ' has-answer' : ''}`}
+                className="quiz-q-card"
               >
                 <div className="quiz-q-header">
                   <span className="qnum-chip">Q{i + 1}</span>
@@ -164,20 +166,20 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
               </div>
             ))}
           </div>
-          <button className="btn btn-primary btn-lg w-full mt-2" disabled={submit.isPending} onClick={() => submit.mutate()}>
+          <button className="btn btn-primary btn-lg w-full mt-compact" disabled={submit.isPending} onClick={() => submit.mutate()}>
             {submitLabel}
           </button>
         </div>
 
         <div className="quiz-palette">
           <div className="palette-label">Navigation</div>
-          <div className="palette-chips">
+          <div className="palette-chips sm:grid sm:grid-cols-4">
             {questions.map((question, i) => (
               <button
                 key={question.id}
                 type="button"
                 aria-label={`Question ${i + 1}`}
-                className={`palette-chip${i === focused ? ' current' : isAnswered(question, state.answers[question.id] ?? null) ? ' answered' : ''}`}
+                className={`palette-chip sm:w-full${i === focused ? ' current' : isAnswered(question, state.answers[question.id] ?? null) ? ' answered' : ''}`}
                 onClick={() => {
                   setFocused(i);
                   cards.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -201,7 +203,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
           <button className="btn btn-primary btn-lg w-full" disabled={submit.isPending} onClick={() => submit.mutate()}>
             {submitLabel}
           </button>
-          <p className="text-soft text-[.78rem]">Cliquez sur un numéro pour accéder directement à la question.</p>
+          <p className="text-soft text-label">Cliquez sur un numéro pour accéder directement à la question.</p>
         </div>
       </div>
     </div>
@@ -231,9 +233,9 @@ export function QuizPage() {
 
   if (quiz.isError || modules.isError) {
     return (
-      <div className="text-center py-16">
+      <div className="text-center py-34">
         <h2>Quiz introuvable</h2>
-        <Link to="/courses" className="btn btn-primary mt-4 inline-flex">
+        <Link to="/courses" className="btn btn-primary mt-default inline-flex">
           Catalogue
         </Link>
       </div>

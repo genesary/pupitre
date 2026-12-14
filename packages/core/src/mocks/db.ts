@@ -1,6 +1,6 @@
 import type { CourseSession, MarkdownPattern, Role, SessionBooking, XpEvent } from '../lib/api-types';
 import type { CourseDefinition, PathDefinition } from './model';
-import { readItem, writeItem } from '@pupitre/ui/lib/storage';
+import { readItem, writeItem } from '../lib/storage';
 
 // Learner state of the mock backend: what user-service and course-service keep
 // in PostgreSQL. Stored in sessionStorage, so it survives the page reloads of

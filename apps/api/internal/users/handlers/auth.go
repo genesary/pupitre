@@ -276,6 +276,7 @@ func (s *State) Register(writer http.ResponseWriter, request *http.Request) {
 
 	addToDefaultGroup(ctx, s.Repos.Groups, user.ID)
 	syncGroupEnrollments(ctx, s.Repos.Groups, user.ID)
+	s.enrollInDefaultPath(ctx, user.ID)
 	metrics.ActiveUsers.Inc()
 	s.JSON(writer, http.StatusCreated, authResponse{Token: token, User: user})
 }
@@ -366,6 +367,7 @@ func (s *State) Login(writer http.ResponseWriter, request *http.Request) {
 
 	addToDefaultGroup(ctx, s.Repos.Groups, row.user.ID)
 	syncGroupEnrollments(ctx, s.Repos.Groups, row.user.ID)
+	s.enrollInDefaultPath(ctx, row.user.ID)
 	s.touchLastLogin(ctx, row.user.ID)
 	s.JSON(writer, http.StatusOK, authResponse{Token: token, User: row.user})
 }

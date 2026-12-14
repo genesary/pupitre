@@ -42,9 +42,9 @@ test('an admin signs in through the admin group and reaches every admin page', a
     ['/admin/paths', 'Parcours'],
     ['/admin/groups', 'Groupes'],
     ['/admin/leaderboard', 'Classement'],
-    ['/admin/labs', 'Suivi des Labs'],
+    ['/admin/labs', 'Suivi des labs'],
     ['/admin/exports', 'Exports CSV'],
-    ['/admin/patterns', 'Markdown Patterns'],
+    ['/admin/patterns', 'Modèles Markdown'],
     ['/admin/settings', 'Paramètres'],
     ['/admin/monitoring', 'Monitoring'],
   ] as const) {

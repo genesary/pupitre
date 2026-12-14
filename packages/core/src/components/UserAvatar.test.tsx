@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { UserAvatar } from './user-avatar';
+import { UserAvatar } from './UserAvatar';
 
 // Audit finding C4: avatarUrl is free text on the server.
 describe('UserAvatar', () => {
@@ -48,5 +48,17 @@ describe('UserAvatar', () => {
   it('renders a username payload as text', () => {
     render(<UserAvatar username={'<script>x</script>'} avatarUrl={null} />);
     expect(screen.getByText('<')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['https://cdn.example.com/a.png', 'image'],
+    ['🦊', 'emoji'],
+    [null, 'initial'],
+  ])('names its node user-avatar and says what it shows: %s', (avatarUrl, kind) => {
+    const { container } = render(<UserAvatar username="alice" avatarUrl={avatarUrl} className="size-2" />);
+    const node = container.firstElementChild!;
+    expect(node).toHaveAttribute('data-slot', 'user-avatar');
+    expect(node).toHaveAttribute('data-kind', kind);
+    expect(node).toHaveClass('size-2');
   });
 });

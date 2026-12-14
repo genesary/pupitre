@@ -138,6 +138,11 @@ type Config struct {
 	// LeaderboardMaxEntries caps the number of rows returned by the badge
 	// leaderboard endpoint. Override with LEADERBOARD_MAX_ENTRIES env var.
 	LeaderboardMaxEntries int `yaml:"leaderboardMaxEntries"`
+
+	// DefaultPathSlug, from DEFAULT_PATH_SLUG, names the learning path every
+	// user is enrolled in at login. Seeded into platform_settings on startup
+	// when set, so a chart that creates the path can also make it the default.
+	DefaultPathSlug string `yaml:"-"`
 }
 
 // FindProvider returns the ProviderConfig with the given id, or nil if no
@@ -179,6 +184,7 @@ func Load() (cfg *Config, warnings []string) { //nolint:nonamedreturns // gocrit
 	loadAdminPassword(cfg)
 
 	cfg.OIDC = loadOIDCBootstrap()
+	cfg.DefaultPathSlug = os.Getenv("DEFAULT_PATH_SLUG")
 
 	loadProviderSecrets(cfg)
 

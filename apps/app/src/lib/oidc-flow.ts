@@ -1,4 +1,4 @@
-import { readItem, removeItem, writeItem } from '@pupitre/ui/lib/storage';
+import { readItem, removeItem, writeItem } from '@pupitre/core/lib/storage';
 
 // Values kept across the round trip to Keycloak. The state is
 // compared on return to refuse a callback this browser did not start (login CSRF,

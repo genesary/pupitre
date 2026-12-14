@@ -22,7 +22,7 @@ test('a learner browsing the learner app downloads nothing from the admin app', 
 
 test('an admin goes from one app to the other and keeps the session', async ({ page }) => {
   await signIn(page, ACCOUNTS.admin, '/courses');
-  await page.getByRole('link', { name: '⚙ Admin' }).click();
+  await page.getByRole('link', { name: 'Admin', exact: true }).click();
   await expect(page).toHaveURL('/admin');
   await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible();
   await expect(page.locator('.topnav')).toContainText('admin');

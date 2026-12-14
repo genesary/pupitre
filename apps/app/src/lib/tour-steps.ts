@@ -30,14 +30,14 @@ type StepDef = Omit<TourStep, 'title' | 'text'>;
 const COURSE_PATH = '/courses/:slug';
 
 const TOUR: StepDef[] = [
-  { id: 'catalogue', path: '/courses', targets: ['nav-catalogue'] },
+  { id: 'catalogue', path: '/courses', targets: ['page-title'] },
   { id: 'search', path: '/courses', targets: ['catalogue-search'] },
   { id: 'course-card', path: '/courses', targets: ['course-card'], optional: true, loaded: 'catalogue-loaded' },
   { id: 'continue', path: '/courses', targets: ['continue-hero'], optional: true, loaded: 'catalogue-loaded' },
   { id: 'course-page', path: COURSE_PATH, targets: ['page-title'], needsCourse: true },
   { id: 'course-modules', path: COURSE_PATH, targets: ['course-modules'], needsCourse: true },
   { id: 'course-action', path: COURSE_PATH, targets: ['course-action'], needsCourse: true },
-  { id: 'my-courses', path: '/my-courses', targets: ['nav-my-courses'] },
+  { id: 'my-courses', path: '/my-courses', targets: ['page-title'] },
   { id: 'menu', targets: ['nav-menu'] },
   { id: 'paths', path: '/my-paths', targets: ['page-title'] },
   { id: 'groups', path: '/my-groups', targets: ['page-title'] },

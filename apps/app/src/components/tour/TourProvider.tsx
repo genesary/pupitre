@@ -65,11 +65,16 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const startTour = useCallback(() => {
     if (!userId) return;
     record('started');
-    // Lets the side menu close and hand focus back before the tour takes it.
-    requestAnimationFrame(() => {
+    // Lets the side menu slide out and hand focus back before the tour takes it.
+    const startOnceClosed = () => {
+      if (document.querySelector('[data-slot="side-menu-content"]')) {
+        requestAnimationFrame(startOnceClosed);
+        return;
+      }
       setRun((n) => n + 1);
       setRunningFor(userId);
-    });
+    };
+    requestAnimationFrame(startOnceClosed);
   }, [record, userId]);
 
   const end = useCallback(

@@ -9,6 +9,7 @@ They replace the Astro frontend and the three Go services of this repository at 
 - Authentication: OIDC through Keycloak only.
 - Calling the admin API to add courses (PowerShell and Linux): [`docs/guides/admin-api-courses.md`](docs/guides/admin-api-courses.md).
 - Dev environment: [`CONTRIBUTING.md`](CONTRIBUTING.md). Architecture, courses, labs and SSO: [`docs/`](docs/ARCHITECTURE.md).
+- Theming: [`docs/theming.md`](docs/theming.md); plugging in a theme: [`packages/theme`](packages/theme/README.md).
 
 ## Requirements
 
@@ -68,7 +69,8 @@ The dev proxy target can be changed with `VITE_API_URL`. Keycloak test accounts 
 | `apps/app` | `@pupitre/app` | The learner app: sign-in, catalogue, lessons, learner space, agenda |
 | `apps/admin` | `@pupitre/admin` | The admin app, under `/admin` and `/manager`: administration and manager space |
 | `packages/core` | `@pupitre/core` | Shared by both apps: API client, session, top bar, guards, markdown, mocks |
-| `packages/ui` | `@pupitre/ui` | Design system: shadcn components, pupitre CSS, security helpers |
+| `packages/ui` | `@pupitre/ui` | Design system: shadcn and shared components, pupitre CSS |
+| `packages/theme` | `@pupitre/theme` | The theme: CSS variables only |
 | `apps/api` | Go module | The backend, `pupitre-api`: one application on port 8080 |
 
 ## Contributing

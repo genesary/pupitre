@@ -34,6 +34,7 @@ const (
 	settingKeyLDAPBindDN                 = "ldap_bind_dn"
 	settingKeyLDAPUserBaseDN             = "ldap_user_base_dn"
 	settingKeyLDAPUserFilter             = "ldap_user_filter"
+	settingKeyDefaultPathSlug            = "default_path_slug"
 )
 
 // keySet is a concurrency-safe string set. A RWMutex guards the underlying
@@ -64,6 +65,7 @@ var allowedSettingKeys = &keySet{ //nolint:gochecknoglobals // handler-wide allo
 		settingKeyPasswordRequireNumber:      {},
 		settingKeyProfileAllowUsernameChange: {},
 		settingKeySSOLocalLoginEnabled:       {},
+		settingKeyDefaultPathSlug:            {},
 		// OIDC — oidc_insecure_skip_verify is intentionally absent: it must not be
 		// toggled at runtime via the API (deploy-time env var only).
 		settingKeyOIDCEnabled:        {},

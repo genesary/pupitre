@@ -14,7 +14,7 @@ export const MOCK_PATTERNS: MarkdownPattern[] = [
     description: 'Une note en ligne',
     parameter: '',
     html: '<span class="pattern-note">📌 {{content}}</span>',
-    css: '.pattern-note{background:var(--color-orange-soft);color:#b86800;border-radius:6px;padding:2px 8px;font-weight:600}',
+    css: '.pattern-note{background:var(--color-warning-soft);color:#b86800;border-radius:6px;padding:2px 8px;font-weight:600}',
     js: "alert('xss-pattern-js')",
     scope: 'global',
     fromConfig: true,

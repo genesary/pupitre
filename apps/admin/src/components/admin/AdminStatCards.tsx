@@ -8,9 +8,9 @@ import type { AdminStats } from '@pupitre/core/lib/api-types';
 // success_rate are always 0 on the server: they are not shown.
 
 const CARDS: { key: keyof AdminStats; label: string; className: string }[] = [
-  { key: 'total_users', label: 'Utilisateurs', className: 'text-blue' },
-  { key: 'totalCourses', label: 'Cours', className: 'text-blue' },
-  { key: 'total_enrollments', label: 'Inscriptions', className: 'text-orange' },
+  { key: 'total_users', label: 'Utilisateurs', className: 'text-info' },
+  { key: 'totalCourses', label: 'Cours', className: 'text-info' },
+  { key: 'total_enrollments', label: 'Inscriptions', className: 'text-warning' },
 ];
 
 export function AdminStatCards({ className = '' }: { className?: string }) {
@@ -28,8 +28,8 @@ export function AdminStatCards({ className = '' }: { className?: string }) {
     <div className={`stats-grid ${className}`}>
       {CARDS.map(({ key, label, className: colour }) =>
         stats.isPending ? (
-          <div key={key} className="card-sm text-center p-5">
-            <div className="spinner mx-auto mb-2" />
+          <div key={key} className="card-sm text-center p-10.5">
+            <div className="spinner mx-auto mb-compact" />
             <div className="text-soft text-xs">Chargement…</div>
           </div>
         ) : (

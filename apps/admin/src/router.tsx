@@ -1,7 +1,8 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 
 import { Layout } from '@pupitre/core/components/Layout';
-import { NotFound } from '@pupitre/core/components/NotFound';
+import { NotFound } from '@pupitre/ui/components/not-found';
+import { BackToCatalogue } from '@pupitre/core/components/BackToCatalogue';
 import { RequireRole } from '@pupitre/core/components/RequireAuth';
 import { AdminLayout } from '@/routes/AdminLayout';
 import { Attendance } from '@/routes/Attendance';
@@ -20,6 +21,7 @@ import { ManagerGroups } from '@/routes/manager/ManagerGroups';
 import { ManagerLayout } from '@/routes/manager/ManagerLayout';
 import { ManagerPaths } from '@/routes/manager/ManagerPaths';
 import { ManagerUsers } from '@/routes/manager/ManagerUsers';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // Route table of the admin app: /admin/*
 // and /manager/*. Every other path belongs to the learner app: links to it are
@@ -81,7 +83,7 @@ const routes: RouteObject[] = [
         ],
       },
 
-      { path: '*', element: <NotFound /> },
+      { path: '*', element: <NotFound icon={<BrandIcon name="page.not-found" />} action={<BackToCatalogue />} /> },
     ],
   },
 ];

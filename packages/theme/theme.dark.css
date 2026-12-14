@@ -1,0 +1,89 @@
+/* Dark mode: the `dark` class on <html> switches these variables. */
+/* ── Dark mode token overrides ──────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+  --color-ink: #dde1ea;
+  --color-ink-muted: #8b92a0;
+  --color-ink-subtle: #7a8190;
+  --color-surface-page: #16181f;
+  --color-surface-card: #1e2128;
+  --color-surface-raised: #1e2128;
+  --color-surface-inset: #1a1d24;
+  --color-surface-glass: var(--color-surface-card);
+  /* White stays readable on it (4.5:1), and it shows on the card (3:1). */
+  --color-primary: #1f74d6;
+  --color-primary-ink: #7db8f7;
+  --color-danger: #d63a33;
+  --color-line: #252830;
+  --color-line-strong: #6a7181;
+  --color-line-subtle: #1f2229;
+  --color-success-ink: #4ade80;
+  --color-warning-ink: #fb923c;
+  --color-danger-ink: #f87171;
+  --color-info-ink: #7db8f7;
+
+  --color-purple-soft: #1a0e38;
+  --color-purple-text: #a78bfa;
+
+  /* Palette shades that stay readable on the dark surfaces: hover borders, the in-person badge. */
+  --color-indigo-light: #4f5d9a;
+  --color-cyan-pale: #0b2a33;
+  --color-tone-cyan-600: #67d4ea;
+  --color-tone-cyan-700: #67d4ea;
+
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+  /* Podium: the metal colour as a ring and as text, on a fill barely tinted with it. */
+  --color-gold-from: color-mix(in srgb, var(--color-gold-line) 14%, var(--color-surface-card));
+  --color-gold-bar-from: color-mix(in srgb, var(--color-gold-line) 22%, var(--color-surface-card));
+  --color-gold-text: var(--color-gold-line);
+  --color-silver-from: color-mix(in srgb, var(--color-silver-line) 14%, var(--color-surface-card));
+  --color-silver-bar-from: color-mix(in srgb, var(--color-silver-line) 22%, var(--color-surface-card));
+  --color-silver-text: var(--color-silver-line);
+  --color-silver-bar-text: var(--color-silver-line);
+  --color-bronze-from: color-mix(in srgb, var(--color-bronze-line) 14%, var(--color-surface-card));
+  --color-bronze-bar-from: color-mix(in srgb, var(--color-bronze-line) 22%, var(--color-surface-card));
+  --color-bronze-text: var(--color-bronze-line);
+  --color-bronze-bar-text: var(--color-bronze-line);
+  --color-reward-fill: var(--color-tone-amber-500);
+  --color-reward-soft: var(--color-amber-night-deep);
+  --color-accent-fill-hover: color-mix(in srgb, var(--color-primary) 85%, var(--color-ink));
+}
+
+/* Dark theme — the app toggles `.dark` on <html> (see tokens.css) */
+.dark {
+  --adm-note-bg: #1a2332;
+  --adm-note-border: #4ba3e3;
+  --adm-note-text: #7bb8e6;
+  --adm-note-text-content: #b0cfe6;
+
+  --adm-warning-bg: #332816;
+  --adm-warning-border: #ffa500;
+  --adm-warning-text: #ffb84d;
+  --adm-warning-text-content: #ffe6cc;
+
+  --adm-info-bg: #1a2332;
+  --adm-info-border: #4ba3e3;
+  --adm-info-text: #7bb8e6;
+  --adm-info-text-content: #b0cfe6;
+
+  --adm-danger-bg: #331a1a;
+  --adm-danger-border: #ff6b6b;
+  --adm-danger-text: #ff9999;
+  --adm-danger-text-content: #ffcccc;
+
+  --adm-tip-bg: #1a331a;
+  --adm-tip-border: #66bb6a;
+  --adm-tip-text: #81c784;
+  --adm-tip-text-content: #a5d6a7;
+
+  --adm-caution-bg: #331f1a;
+  --adm-caution-border: #ffb74d;
+  --adm-caution-text: #ffb74d;
+  --adm-caution-text-content: #ffe0b2;
+
+  --adm-code-bg: rgb(255 255 255 / 0.12);
+  --adm-code-color: #f97583;
+  --adm-link-color: #58a6ff;
+}

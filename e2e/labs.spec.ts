@@ -20,7 +20,7 @@ test('a learner validates the steps of a lab; the admin sees the checks', async 
   await step.getByRole('button', { name: 'Vérifier cette étape' }).click();
   await expect(step.getByText('✗ Pas encore')).toBeVisible();
   await step.getByRole('button', { name: 'Vérifier cette étape' }).click();
-  await expect(step.getByText('✓ Étape validée !')).toBeVisible();
+  await expect(step.getByText('✓ Étape validée')).toBeVisible();
   await signOut(page);
 
   await signIn(page, ACCOUNTS.admin, '/admin/labs');

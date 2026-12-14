@@ -1,3 +1,5 @@
+import { brandIcon } from '@pupitre/core/lib/branding';
+
 // Platform settings: sections, fields and
 // the rules that keep a Keycloak-only platform safe.
 
@@ -5,7 +7,8 @@ export const SECRET_MASK = '********';
 
 export type SettingField = {
   key: string;
-  kind: 'toggle' | 'text' | 'number' | 'secret';
+  /** `path` picks one of the catalogue's learning paths, by slug. */
+  kind: 'toggle' | 'text' | 'number' | 'secret' | 'path';
   label: string;
   help?: string;
   placeholder?: string;
@@ -16,6 +19,8 @@ export type SettingField = {
 export type SettingSection = {
   id: string;
   title: string;
+  /** Shown before the title, hidden from screen readers. */
+  icon?: string;
   intro?: string;
   /** Shown folded, with this note: settings without effect with Keycloak only. */
   folded?: string;
@@ -25,7 +30,8 @@ export type SettingSection = {
 export const SETTING_SECTIONS: SettingSection[] = [
   {
     id: 'sso',
-    title: '🔐 SSO & Authentification',
+    title: 'SSO & Authentification',
+    icon: brandIcon('settings.sso'),
     fields: [
       {
         key: 'sso_local_login_enabled',
@@ -38,7 +44,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'registration',
-    title: '📝 Inscription',
+    title: 'Inscription',
+    icon: brandIcon('settings.registration'),
     fields: [
       {
         key: 'registration_enabled',
@@ -58,7 +65,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'password',
-    title: '🔑 Politique de mot de passe',
+    title: 'Politique de mot de passe',
+    icon: brandIcon('settings.password'),
     folded: 'Sans effet avec Keycloak : les mots de passe sont gérés par Keycloak.',
     fields: [
       { key: 'password_min_length', kind: 'number', label: 'Longueur minimale', fallback: '8' },
@@ -68,7 +76,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'profiles',
-    title: '👤 Profils utilisateurs',
+    title: 'Profils utilisateurs',
+    icon: brandIcon('settings.profiles'),
     fields: [
       {
         key: 'profile_allow_username_change',
@@ -81,7 +90,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'oidc',
-    title: '🌐 OIDC (OpenID Connect)',
+    title: 'OIDC (OpenID Connect)',
+    icon: brandIcon('settings.oidc'),
     intro: 'Connexion par Keycloak.',
     fields: [
       {
@@ -110,7 +120,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
   },
   {
     id: 'ldap',
-    title: '🗂️ LDAP / Active Directory',
+    title: 'LDAP / Active Directory',
+    icon: brandIcon('settings.ldap'),
     folded: 'Non utilisé avec Keycloak.',
     fields: [
       { key: 'ldap_enabled', kind: 'toggle', label: "Activer l'authentification LDAP", fallback: 'false' },
@@ -121,6 +132,18 @@ export const SETTING_SECTIONS: SettingSection[] = [
       { key: 'ldap_user_filter', kind: 'text', label: 'Filtre de recherche utilisateur', placeholder: '(mail=%s)' },
       { key: 'ldap_group_base_dn', kind: 'text', label: 'Group base DN (optionnel)' },
       { key: 'ldap_group_filter', kind: 'text', label: 'Filtre de recherche groupe' },
+    ],
+  },
+  {
+    id: 'paths',
+    title: 'Parcours',
+    fields: [
+      {
+        key: 'default_path_slug',
+        kind: 'path',
+        label: 'Parcours par défaut',
+        help: 'Chaque utilisateur y est inscrit, avec ses cours, à sa prochaine connexion.',
+      },
     ],
   },
   {

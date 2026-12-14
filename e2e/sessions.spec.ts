@@ -24,7 +24,7 @@ test('an admin schedules a session; a learner books it; once full it refuses mor
   await signIn(page, ACCOUNTS.alice, '/courses/atelier-kubernetes');
   const card = page.locator('.session-card', { hasText: 'Session de Nantes' });
   await card.getByRole('button', { name: 'Réserver' }).click();
-  await expect(card.getByRole('button', { name: '✓ Réservé — Annuler' })).toBeVisible();
+  await expect(card.getByRole('button', { name: 'Réservé — Annuler' })).toBeVisible();
   await page.goto('/agenda');
   await expect(page.locator('.ev-card', { hasText: 'Session de Nantes' })).toContainText('✓ Inscrit(e)');
   await signOut(page);

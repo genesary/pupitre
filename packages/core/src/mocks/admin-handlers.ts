@@ -47,6 +47,7 @@ const DEFAULT_SETTINGS: Record<string, string> = {
   profile_allow_username_change: 'true',
   sso_local_login_enabled: 'false',
   gitlab_url: 'https://gitlab.com',
+  default_path_slug: '',
   oidc_enabled: 'true',
   oidc_provider_url: 'http://keycloak:8080/realms/pupitre',
   oidc_issuer_url: '',
@@ -78,6 +79,16 @@ function settingRows() {
     value: SECRET_KEYS.includes(key) && value !== '' ? '********' : value,
     description: null,
   }));
+}
+
+/** paths.go enrollInDefaultPath: every sign-in enrolls the user in the default path and its courses. */
+export function enrollInDefaultPath(userId: string) {
+  const path = paths().find((p) => p.slug === settingValues().default_path_slug);
+  if (!path) return;
+  const now = new Date().toISOString();
+  bucket(db().paths, userId)[path.slug] ??= now;
+  for (const course of path.spec.courses ?? []) bucket(db().enrollments, userId)[course] ??= now;
+  save();
 }
 
 /** GET /api/settings/public follows what the admin saved. */

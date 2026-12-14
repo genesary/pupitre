@@ -1,0 +1,85 @@
+/* A demonstration theme: proof that one file of variables restyles pupitre.
+   Try it with document.documentElement.dataset.theme = 'demo'. */
+:root[data-theme='demo'] {
+  --color-ink: #1f2933;
+  --color-ink-muted: #52606d;
+  --color-line: #d9e2ec;
+  --color-surface-inset: #f0f4f8;
+  --color-surface-card: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-page: #f7faf9;
+  --color-primary: #115e59;
+  --color-info: #0f766e;
+  --color-info-ink: #115e59;
+  --color-warning: #c2410c;
+  --color-warning-ink: #9a3412;
+
+  --color-indigo: #0f766e;
+  --color-indigo-light: #5eead4;
+  --color-purple: #0e7490;
+  --color-purple-soft: #cffafe;
+  --color-tint-blue: #f0fdfa;
+  --color-tint-purple: #ecfeff;
+  --color-tint-green: #f0fdf4;
+  --color-blue-light: #99f6e4;
+  --color-blue-bright: #2dd4bf;
+
+  --color-cat-1: #0f766e;
+  --color-cat-1-soft: #ccfbf1;
+  --color-cat-4: #0e7490;
+  --color-cat-4-soft: #cffafe;
+  --color-cat-8: #115e59;
+  --color-cat-8-soft: #ccfbf1;
+
+  --radius-card: 4px;
+  --radius-lg: 8px;
+
+  /* Admonitions, on the colour roles: they follow the palette and dark mode. */
+  --adm-note-bg: color-mix(in srgb, var(--color-info) 8%, var(--color-surface-card));
+  --adm-note-border: var(--color-info);
+  --adm-note-text: var(--color-info-ink);
+  --adm-note-text-content: var(--color-ink);
+  --adm-info-bg: color-mix(in srgb, var(--color-info) 8%, var(--color-surface-card));
+  --adm-info-border: var(--color-info);
+  --adm-info-text: var(--color-info-ink);
+  --adm-info-text-content: var(--color-ink);
+  --adm-tip-bg: color-mix(in srgb, var(--color-success) 8%, var(--color-surface-card));
+  --adm-tip-border: var(--color-success);
+  --adm-tip-text: var(--color-success-ink);
+  --adm-tip-text-content: var(--color-ink);
+  --adm-warning-bg: color-mix(in srgb, var(--color-warning) 8%, var(--color-surface-card));
+  --adm-warning-border: var(--color-warning);
+  --adm-warning-text: var(--color-warning-ink);
+  --adm-warning-text-content: var(--color-ink);
+  --adm-caution-bg: color-mix(in srgb, var(--color-warning) 8%, var(--color-surface-card));
+  --adm-caution-border: var(--color-warning);
+  --adm-caution-text: var(--color-warning-ink);
+  --adm-caution-text-content: var(--color-ink);
+  --adm-danger-bg: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface-card));
+  --adm-danger-border: var(--color-danger);
+  --adm-danger-text: var(--color-danger-ink);
+  --adm-danger-text-content: var(--color-ink);
+  --adm-link-color: var(--color-primary-ink);
+}
+
+:root[data-theme='demo'].dark {
+  --color-ink: #e4e7eb;
+  --color-ink-muted: #9aa5b1;
+  --color-line: #27323a;
+  --color-surface-inset: #17201f;
+  --color-surface-card: #1b2524;
+  --color-surface-raised: #1b2524;
+  --color-surface-page: #111817;
+  --color-primary: #0e7f76;
+  --color-primary-ink: #5eead4;
+  --color-info: #2dd4bf;
+  --color-info-ink: #5eead4;
+  --color-warning-ink: #fb923c;
+
+  --color-indigo: #2dd4bf;
+  --color-purple: #22d3ee;
+  --color-purple-soft: #0b2a33;
+  --color-night-blue: #0b1716;
+  --color-night-purple: #0b1519;
+  --color-night-green: #0c1712;
+}

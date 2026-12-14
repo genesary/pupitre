@@ -5,9 +5,10 @@ import { toast } from 'sonner';
 import { clearCourseCache, clearModuleCache, type CourseDefinition, type ModuleSpec } from '@pupitre/core/lib/api';
 import { MODULE_TYPE_BADGES, removeModule, saveDefinition, setModule, type DefinitionChangedError } from '@/lib/course-definition';
 import { moveItem } from '@/lib/reorder';
-import { ConfirmDialog } from '@pupitre/core/components/ConfirmDialog';
+import { ConfirmDialog } from '@pupitre/ui/components/confirm-dialog';
 import { ModuleForm } from '@/components/admin/courses/ModuleForm';
 import { SortableList } from '@/components/admin/SortableList';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // Modules tab of a course. The list is the
 // definition's modules, hidden ones and git sources included; every change goes
@@ -52,20 +53,20 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
 
   if (definition.isPending) {
     return (
-      <div className="loading-state !py-5 !px-0">
+      <div className="loading-state !py-10.5 !px-0">
         <div className="spinner" />
       </div>
     );
   }
-  if (definition.isError) return <p className="text-bad text-sm">{definition.error.message}</p>;
+  if (definition.isError) return <p className="text-danger-ink text-sm">{definition.error.message}</p>;
 
   const list = order ?? modules;
 
   return (
     <>
-      <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
+      <div className="flex items-center justify-between mb-6.5 gap-compact flex-wrap">
         {reordering ? (
-          <div className="flex gap-1.5">
+          <div className="flex gap-3.25">
             <button
               className="btn btn-primary btn-sm"
               disabled={save.isPending}
@@ -84,24 +85,24 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
             disabled={modules.length < 2 || editing !== null}
             onClick={() => setOrder(modules)}
           >
-            ↕ Réordonner
+            <BrandIcon name="reorder" /> Réordonner
           </button>
         )}
-        <div className="flex gap-1.5">
+        <div className="flex gap-3.25">
           {!reordering && editing === null && (
             <button className="btn btn-primary btn-sm" onClick={() => setEditing('new')}>
               + Ajouter
             </button>
           )}
           <button className="btn btn-secondary btn-sm" disabled={cache.isPending} onClick={() => cache.mutate(null)}>
-            🗑 Cache
+            <BrandIcon name="delete" /> Cache
           </button>
         </div>
       </div>
 
       {editing === 'new' && (
         <div className="mod-form">
-          <p className="text-[.78rem] font-bold text-blue mb-2.5">Nouveau module</p>
+          <p className="text-label font-bold text-info-ink mb-5.25">Nouveau module</p>
           <ModuleForm
             initial={EMPTY}
             isNew
@@ -126,15 +127,15 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
           render={(module, index) => (
             <>
               <div className="mod-info">
-                <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="flex items-center gap-3.25 flex-wrap">
                   <span className="mod-name">{module.name}</span>
-                  <span className={`badge ${MODULE_TYPE_BADGES[module.type] ?? 'badge-gray'} text-[.7rem]`}>{module.type}</span>
-                  {module.hidden && <span className="badge badge-red text-[.7rem]">masqué</span>}
-                  {module.inline && <span className="badge badge-blue text-[.7rem]">inline</span>}
-                  {module.src && <span className="badge badge-gray text-[.7rem]">git</span>}
+                  <span className={`badge ${MODULE_TYPE_BADGES[module.type] ?? 'badge-gray'} text-caption`}>{module.type}</span>
+                  {module.hidden && <span className="badge badge-red text-caption">masqué</span>}
+                  {module.inline && <span className="badge badge-blue text-caption">inline</span>}
+                  {module.src && <span className="badge badge-gray text-caption">git</span>}
                 </div>
                 {module.src && (
-                  <div className="text-[.72rem] text-ink-soft mt-0.5 font-mono">
+                  <div className="text-caption text-ink-muted mt-1 font-mono">
                     {module.path ? `${module.path} · ` : ''}
                     {module.src} @ {module.ref || 'main'}
                   </div>
@@ -155,7 +156,7 @@ export function ModulesTab({ slug, definition }: { slug: string; definition: Use
                 <div className="mod-actions">
                   {module.src && (
                     <button className="link-btn gray" title="Vider le cache de ce module" aria-label={`Vider le cache de ${module.name}`} onClick={() => cache.mutate(index)}>
-                      🗑
+                      <BrandIcon name="delete" />
                     </button>
                   )}
                   <button className="link-btn gray" disabled={editing !== null} onClick={() => setEditing(index)}>

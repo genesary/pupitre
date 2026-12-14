@@ -127,7 +127,7 @@ test('a learner validates the GitLab steps of a lab', async () => {
 
   await fakeProject({ branches: { 'feature/login': { commits: ['feat: login'] } } });
   await first.getByRole('button', { name: 'Vérifier cette étape' }).click();
-  await expect(first.getByText('✓ Étape validée !')).toBeVisible();
+  await expect(first.getByText('✓ Étape validée')).toBeVisible();
 
   // Only the learner's own merge requests count.
   await fakeProject({
@@ -142,7 +142,7 @@ test('a learner validates the GitLab steps of a lab', async () => {
     mergeRequests: [{ title: 'Login', source_branch: 'feature/login', author: ACCOUNTS.learner.username }],
   });
   await second.getByRole('button', { name: 'Vérifier cette étape' }).click();
-  await expect(second.getByText('✓ Étape validée !')).toBeVisible();
+  await expect(second.getByText('✓ Étape validée')).toBeVisible();
 
   // Every step validated: the lab is done. The learner moves on to the next
   // module, or back to the course while it was still locked when the lab

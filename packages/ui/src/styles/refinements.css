@@ -1,0 +1,165 @@
+/*
+ * Refinements of the pupitre design, decided with the design owner (docs/specs/005, "Visual
+ * design"): one-colour headings, buttons and bars, sentence-case section labels, flat icon tiles.
+ * The pupitre CSS copies (./pupitre/*.css) stay unchanged: these rules are unlayered, so they win
+ * over their @layer components without !important. Every value is a token of @pupitre/theme.
+ */
+
+/* ── Headings: the text colour, not an indigo-to-violet gradient ───────── */
+:is(.page-title, .cat-page-title, .mu-title, .up-username, .cal-topbar-title) {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-heading);
+  font-weight: var(--font-weight-heading);
+}
+
+/* The product name next to the mascot: one colour, its brand font kept. */
+.brand-logo-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-primary-ink);
+}
+
+/* XP totals: the reward colour, as text. */
+:is(.xp-total, .xp-hist-amount) {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-reward-ink);
+}
+
+/* ── Buttons and progress bars: one fill ────────────────────────────────── */
+:is(.btn-admin-nav, .continue-btn) {
+  background: var(--color-accent-fill);
+}
+
+:is(.btn-admin-nav, .continue-btn):hover {
+  background: var(--color-accent-fill-hover);
+}
+
+.continue-prog-fill {
+  background: var(--color-accent-fill);
+}
+
+:is(.xp-progress-fill, .course-xp-bar-fill) {
+  background: var(--color-reward-fill);
+}
+
+/* The active link of the side drawer: a soft fill of the primary colour. */
+.nav-drawer-link.active {
+  background: var(--color-info-soft);
+}
+
+/* ── Icon tiles and avatars: flat ──────────────────────────────────────── */
+:is(.mu-avatar, .lb-avatar, .up-avatar, .continue-thumb, .course-thumb, .mg-icon.local, .mg-icon.remote, .xp-hist-icon-inprogress) {
+  background: var(--color-surface-inset);
+}
+
+:is(.badge-card-icon, .up-card-icon) {
+  background: var(--color-success-soft);
+}
+
+/* The XP orb and the XP history icons: the reward tint, no glow. */
+:is(.xp-orb, .xp-hist-icon) {
+  background: var(--color-reward-soft);
+  box-shadow: none;
+}
+
+/* The XP orb's icon in the reward colour. */
+.xp-orb {
+  color: var(--color-reward-ink);
+}
+
+/* ── Section labels: sentence case, no tracking ────────────────────────── */
+:is(
+    .section-label,
+    .section-title,
+    .shell-sidebar-label,
+    .admin-sidebar-label,
+    .nav-drawer-label,
+    .mu-section-title,
+    .monitor-section-title,
+    .modal-section-title,
+    .toc-title,
+    .mg-courses-label,
+    .level-section-title,
+    .up-section-title,
+    .palette-label,
+    .side-header,
+    .form-label,
+    .lesson-sidebar-label
+  ) {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* ── Pills: colour only where it means something ───────────────────────────
+   Difficulty (green, orange, red) and the category keep theirs; skills, the XP reward and the
+   in-person mark are plain. */
+:is(:root, :root.dark) .badge:is(.badge-purple, .badge-xp-reward, .badge-inperson) {
+  background: var(--color-surface-inset);
+  color: var(--color-ink-muted);
+  border-color: var(--color-line);
+}
+
+/* ── Line icons (BrandIcon) ────────────────────────────────────────────── */
+/* Inline with the text: on its x-height rather than on the baseline. */
+[data-slot='brand-icon']:has(> svg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  vertical-align: -0.125em;
+}
+
+[data-slot='brand-icon'] > svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: var(--icon-stroke-width);
+  flex-shrink: 0;
+}
+
+/* Markdown admonitions draw their icon from a mask (markdown.ts). */
+.admonition-icon[class*='line-icon-'] {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  mask: var(--admonition-icon) center / contain no-repeat;
+}
+
+.admonition-icon.line-icon-notebook-pen {
+  --admonition-icon: var(--line-icon-notebook-pen);
+}
+
+.admonition-icon.line-icon-lightbulb {
+  --admonition-icon: var(--line-icon-lightbulb);
+}
+
+.admonition-icon.line-icon-info {
+  --admonition-icon: var(--line-icon-info);
+}
+
+.admonition-icon.line-icon-triangle-alert {
+  --admonition-icon: var(--line-icon-triangle-alert);
+}
+
+.admonition-icon.line-icon-octagon-alert {
+  --admonition-icon: var(--line-icon-octagon-alert);
+}
+
+.admonition-icon.line-icon-circle-alert {
+  --admonition-icon: var(--line-icon-circle-alert);
+}
+
+/* ── Agenda on a phone: a day is too narrow for a session's name ───────────
+   The pill becomes a bar under the day number; the whole day opens its sessions, and the list
+   under the calendar names them. The name stays in the page for screen readers. */
+@media (max-width: 640px) {
+  .cal-event-pill {
+    height: calc(var(--spacing) * 3);
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    border-radius: var(--radius-full);
+  }
+}

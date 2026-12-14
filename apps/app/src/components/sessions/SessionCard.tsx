@@ -5,6 +5,7 @@ import { ApiError } from '@pupitre/core/lib/api-client';
 import { bookSession, cancelBooking } from '@pupitre/core/lib/api';
 import type { CourseSession } from '@pupitre/core/lib/api-types';
 import { useSession } from '@pupitre/core/lib/session';
+import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // An in-person session of a course, with its booking button.
 
@@ -29,11 +30,11 @@ export function SessionCard({ slug, session, booked }: { slug: string; session: 
         <div>
           <div className="session-title">{session.title}</div>
           <div className="session-meta-text">
-            📅 {date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} à{' '}
+            <BrandIcon name="calendar" /> {date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} à{' '}
             {date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
           </div>
-          {session.location && <div className="session-meta-text mt-0.5">📍 {session.location}</div>}
-          {(session.capacity ?? 0) > 0 && <div className="session-capacity">🪑 {session.capacity} places</div>}
+          {session.location && <div className="session-meta-text mt-1"><BrandIcon name="location" /> {session.location}</div>}
+          {(session.capacity ?? 0) > 0 && <div className="session-capacity"><BrandIcon name="seats" /> {session.capacity} places</div>}
         </div>
         {!past && signedIn && (
           <button
@@ -41,7 +42,7 @@ export function SessionCard({ slug, session, booked }: { slug: string; session: 
             disabled={booking.isPending}
             onClick={() => booking.mutate()}
           >
-            {booked ? '✓ Réservé — Annuler' : 'Réserver'}
+            {booked ? <><BrandIcon name="check" /> Réservé — Annuler</> : 'Réserver'}
           </button>
         )}
       </div>

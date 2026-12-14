@@ -45,7 +45,7 @@ export const TOUR_STEP_TEXTS: Record<string, StepText> = {
   'my-courses': { title: 'Mes cours', text: 'Les cours auxquels vous êtes inscrit, avec votre progression.' },
   menu: {
     title: 'Le menu',
-    text: 'Tout le reste est rangé ici : parcours, groupes, badges, XP, compétences, agenda.',
+    text: 'Toute la navigation est rangée ici : catalogue, mes cours, parcours, groupes, badges, XP, compétences, agenda.',
   },
   paths: { title: 'Mes parcours', text: 'Des cours enchaînés dans un ordre pensé pour vous.' },
   groups: {

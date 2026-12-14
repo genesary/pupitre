@@ -3,7 +3,8 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import type { ModuleSpec } from '@pupitre/core/lib/api';
 import { cleanModule, takesMarkdown } from '@/lib/course-definition';
 import { renderMarkdown } from '@pupitre/core/lib/markdown';
-import { MarkdownContent } from '@pupitre/core/components/MarkdownContent';
+import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
+import { brandIcon } from '@pupitre/core/lib/branding';
 
 // « Ajouter » / « Modifier » module form,
 // markup of pupitre's admin/courses page. The fields without a control
@@ -32,7 +33,7 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
   const [errors, setErrors] = useState<{ name?: string; advanced?: string }>({});
   const [preview, setPreview] = useState(false);
   const deferredContent = useDeferredValue(module.content ?? '');
-  const previewHtml = useMemo(() => (preview ? renderMarkdown(deferredContent).html : ''), [preview, deferredContent]);
+  const previewHtml = useMemo(() => (preview ? renderMarkdown(deferredContent).html : null), [preview, deferredContent]);
 
   const markdown = takesMarkdown(module.type);
   const hasGit = Boolean(module.src?.trim());
@@ -61,11 +62,11 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
     <div>
       <div className="mod-form-grid">
         <div>
-          <label className="label text-[.78rem]" htmlFor="mf-name">
+          <label className="label text-label" htmlFor="mf-name">
             Nom *
           </label>
           <input
-            className="input text-[.82rem]"
+            className="input text-body"
             id="mf-name"
             type="text"
             placeholder="Introduction"
@@ -73,13 +74,13 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
             aria-invalid={Boolean(errors.name)}
             onChange={(event) => set({ name: event.target.value })}
           />
-          {errors.name && <p className="text-bad text-[.78rem] mt-1">{errors.name}</p>}
+          {errors.name && <p className="text-danger-ink text-label mt-2">{errors.name}</p>}
         </div>
         <div>
-          <label className="label text-[.78rem]" htmlFor="mf-type">
+          <label className="label text-label" htmlFor="mf-type">
             Type
           </label>
-          <select className="input text-[.82rem]" id="mf-type" value={module.type} onChange={(event) => set({ type: event.target.value })}>
+          <select className="input text-body" id="mf-type" value={module.type} onChange={(event) => set({ type: event.target.value })}>
             {TYPES.map((type) => (
               <option key={type} value={type}>
                 {type}
@@ -90,9 +91,9 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
       </div>
 
       {markdown && (
-        <div className="mb-2.5">
+        <div className="mb-5.25">
           <div className="flex items-center justify-between">
-            <label className="label text-[.78rem]" htmlFor="mf-content">
+            <label className="label text-label" htmlFor="mf-content">
               Contenu (markdown)
             </label>
             <button type="button" className="link-btn gray" onClick={() => setPreview((value) => !value)}>
@@ -100,10 +101,10 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
             </button>
           </div>
           <p className="label-hint">Le contenu du module. Laissez vide pour le lire depuis un dépôt git à la place.</p>
-          {hasGit && <p className="label-hint text-orange">Une source git est renseignée : elle remplacera ce contenu à l'enregistrement.</p>}
-          {preview ? (
+          {hasGit && <p className="label-hint text-warning-ink">Une source git est renseignée : elle remplacera ce contenu à l'enregistrement.</p>}
+          {previewHtml !== null ? (
             <div className="preview-area">
-              <MarkdownContent html={previewHtml} />
+              <MarkdownContent copiedIcon={brandIcon('check')} html={previewHtml} />
             </div>
           ) : (
             <textarea
@@ -123,11 +124,11 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
         <summary>{markdown ? 'Source git — alternative au contenu markdown ci-dessus' : 'Source git / URL de la ressource'}</summary>
         <div className="mod-form-grid">
           <div>
-            <label className="label text-[.78rem]" htmlFor="mf-src">
+            <label className="label text-label" htmlFor="mf-src">
               URL repo Git
             </label>
             <input
-              className="input text-[.78rem] font-mono"
+              className="input text-label font-mono"
               id="mf-src"
               type="text"
               placeholder="https://github.com/org/repo"
@@ -136,11 +137,11 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
             />
           </div>
           <div>
-            <label className="label text-[.78rem]" htmlFor="mf-ref">
+            <label className="label text-label" htmlFor="mf-ref">
               Branche / tag
             </label>
             <input
-              className="input text-[.82rem] font-mono"
+              className="input text-body font-mono"
               id="mf-ref"
               type="text"
               placeholder="main"
@@ -150,11 +151,11 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           </div>
         </div>
         <div>
-          <label className="label text-[.78rem]" htmlFor="mf-path">
+          <label className="label text-label" htmlFor="mf-path">
             Chemin dans le repo
           </label>
           <input
-            className="input text-[.78rem] font-mono"
+            className="input text-label font-mono"
             id="mf-path"
             type="text"
             placeholder="modules/01-intro/index.md"
@@ -163,24 +164,24 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           />
         </div>
         {markdown && hasGit && (module.content ?? '').trim() && (
-          <p className="label-hint text-orange">Le contenu markdown sera retiré : le serveur lit la source git en priorité.</p>
+          <p className="label-hint text-warning-ink">Le contenu markdown sera retiré : le serveur lit la source git en priorité.</p>
         )}
       </details>
 
-      <label className="flex items-center gap-1.5 cursor-pointer mb-2 text-[.82rem]">
-        <input type="checkbox" className="w-3.5 h-3.5" checked={Boolean(module.hidden)} onChange={(event) => set({ hidden: event.target.checked })} />
-        Masqué <span className="text-soft text-[.75rem]">(non visible par les étudiants)</span>
+      <label className="flex items-center gap-3.25 cursor-pointer mb-compact text-body">
+        <input type="checkbox" className="w-7.5 h-7.5" checked={Boolean(module.hidden)} onChange={(event) => set({ hidden: event.target.checked })} />
+        Masqué <span className="text-soft text-label">(non visible par les étudiants)</span>
       </label>
       {module.type === 'quiz' && (
-        <label className="flex items-center gap-1.5 cursor-pointer mb-3 text-[.82rem]">
-          <input type="checkbox" className="w-3.5 h-3.5" checked={Boolean(module.inline)} onChange={(event) => set({ inline: event.target.checked })} />
-          Inline <span className="text-soft text-[.75rem]">(mini-quiz affiché en bas du module précédent)</span>
+        <label className="flex items-center gap-3.25 cursor-pointer mb-6.5 text-body">
+          <input type="checkbox" className="w-7.5 h-7.5" checked={Boolean(module.inline)} onChange={(event) => set({ inline: event.target.checked })} />
+          Inline <span className="text-soft text-label">(mini-quiz affiché en bas du module précédent)</span>
         </label>
       )}
 
-      <details className="mb-3">
-        <summary className="cursor-pointer text-[.82rem] font-medium">Champs avancés (JSON)</summary>
-        <p className="label-hint mt-1.5">Questions, étapes de lab, prérequis, compétences, seuil de réussite… au format de la définition.</p>
+      <details className="mb-6.5">
+        <summary className="cursor-pointer text-body font-medium">Champs avancés (JSON)</summary>
+        <p className="label-hint mt-3.25">Questions, étapes de lab, prérequis, compétences, seuil de réussite… au format de la définition.</p>
         <textarea
           className="input import-editor"
           rows={8}
@@ -191,10 +192,10 @@ export function ModuleForm({ initial, isNew, pending, onCancel, onSubmit }: Modu
           value={advanced}
           onChange={(event) => setAdvanced(event.target.value)}
         />
-        {errors.advanced && <p className="text-bad text-[.78rem] mt-1">{errors.advanced}</p>}
+        {errors.advanced && <p className="text-danger-ink text-label mt-2">{errors.advanced}</p>}
       </details>
 
-      <div className="flex gap-1.5">
+      <div className="flex gap-3.25">
         <button type="button" className="btn btn-primary btn-sm" disabled={pending} onClick={submit}>
           {pending ? 'Enregistrement…' : isNew ? 'Ajouter' : 'Enregistrer'}
         </button>

@@ -31,15 +31,15 @@ test('a learner completes a course: lessons, quiz, XP and badge', async ({ page,
   // lesson already seen by a previous run offers a link instead of a button.
   await page.goto(`/courses/${COURSE}/lessons/0`);
   for (let lesson = 1; lesson <= 2; lesson++) {
-    const next = page.getByRole('button', { name: 'Suivant ▸' }).or(page.getByRole('link', { name: 'Suivant ▸' }));
+    const next = page.getByRole('button', { name: 'Suivant' }).or(page.getByRole('link', { name: 'Suivant' }));
     await next.click();
     await expect(page).toHaveURL(new RegExp(`/lessons/${lesson}$`));
   }
 
   // The quiz shown inside the last lesson, answered right (unless a previous
   // run passed it already).
-  const submit = page.getByRole('button', { name: 'Valider le quiz ▸' });
-  const finish = page.getByRole('button', { name: 'Terminer le cours ▸' });
+  const submit = page.getByRole('button', { name: 'Valider le quiz' });
+  const finish = page.getByRole('button', { name: 'Terminer le cours' });
   await expect(submit.or(finish).first()).toBeVisible();
   if (await submit.isVisible()) {
     for (const text of rightAnswers) {

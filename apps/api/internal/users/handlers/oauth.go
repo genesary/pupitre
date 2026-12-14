@@ -359,6 +359,7 @@ func (s *State) oauthFinishLogin(writer http.ResponseWriter, request *http.Reque
 
 	addToDefaultGroup(ctx, s.Repos.Groups, user.ID)
 	syncGroupEnrollments(ctx, s.Repos.Groups, user.ID)
+	s.enrollInDefaultPath(ctx, user.ID)
 	s.touchLastLogin(ctx, user.ID)
 
 	token, err := middleware.CreateToken(user.ID, user.Email, user.Role, user.Username, s.Config.JWTSecret, s.Config.JWTExpiryH)
@@ -798,6 +799,7 @@ func (s *State) completeSSOLogin(
 
 	addToDefaultGroup(ctx, s.Repos.Groups, user.ID)
 	syncGroupEnrollments(ctx, s.Repos.Groups, user.ID)
+	s.enrollInDefaultPath(ctx, user.ID)
 
 	token, err := middleware.CreateToken(user.ID, user.Email, role, user.Username, s.Config.JWTSecret, s.Config.JWTExpiryH)
 	if err != nil {

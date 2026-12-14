@@ -1,5 +1,5 @@
-import { safeRedirect } from '@pupitre/ui/lib/security';
-import { readItem, removeItem, writeItem } from '@pupitre/ui/lib/storage';
+import { safeRedirect } from '@pupitre/core/lib/security';
+import { readItem, removeItem, writeItem } from '@pupitre/core/lib/storage';
 
 // Where the end of a course leads back to, set by a learning path page.
 // Kept in
