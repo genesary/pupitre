@@ -122,6 +122,8 @@ export const DEFAULT_ICONS = {
   graduation: 'line:graduation-cap',
   'group-local': 'line:house',
   'group-remote': 'line:link',
+  // The first step of a breadcrumb, which leads to the catalogue.
+  home: 'line:house',
   'in-person': 'line:building',
   lesson: 'line:book-open',
   location: 'line:map-pin',

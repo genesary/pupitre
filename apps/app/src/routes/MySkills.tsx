@@ -6,6 +6,7 @@ import { listCourses, myCourses, mySkills } from '@pupitre/core/lib/api';
 import { skillHref } from '@/lib/module-links';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-skills, markup of pupitre's my-skills.astro.
@@ -97,6 +98,7 @@ export function MySkills() {
   return (
     <div className="page-outer">
       <div className="page-inner">
+        <Breadcrumb items={[{ label: 'Mes compétences' }]} />
         <PageHeading
           icon="nav.my-skills"
           title="Mes compétences"

@@ -8,6 +8,7 @@ import { courseIcon } from '@pupitre/core/lib/course-meta';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 import { ProgressRing } from '@/components/ProgressRing';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-courses, markup of pupitre's my-courses.astro.
@@ -105,6 +106,7 @@ export function MyCourses() {
   return (
     <div className="page-outer">
       <div className="page-inner">
+        <Breadcrumb items={[{ label: 'Mes cours' }]} />
         <div className="flex items-center justify-between gap-default mb-15 flex-wrap">
           <PageHeading icon="nav.my-courses" title="Mes cours" subtitle="Reprenez vos cours là où vous les avez laissés" />
           <Link to="/courses" className="btn btn-secondary btn-sm">

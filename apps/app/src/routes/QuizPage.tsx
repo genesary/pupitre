@@ -13,6 +13,7 @@ import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';
 import { QuizReview } from '@/components/quiz/QuizResultPanel';
 import { isAnswered, useQuiz } from '@/lib/use-quiz';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug/quiz/:index, markup of pupitre's
@@ -127,13 +128,9 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
     <div {...antiCopy}>
       <div className="quiz-page-layout select-none">
         <div className="quiz-main">
-          <div className="lesson-breadcrumb">
-            <Link to="/courses">Catalogue</Link>
-            <span>›</span>
-            <Link to={`/courses/${slug}`}>{courseTitle}</Link>
-            <span>›</span>
-            <span>{quiz.name}</span>
-          </div>
+          <Breadcrumb
+            items={[{ label: 'Catalogue', to: '/courses' }, { label: courseTitle, to: `/courses/${slug}` }, { label: quiz.name }]}
+          />
           <h1 className="quiz-title-head">{quiz.name}</h1>
           <p className="text-soft text-sm quiz-subtitle-text">
             {questions.length} question{questions.length !== 1 ? 's' : ''}
