@@ -7,6 +7,7 @@ import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /leaderboard, markup of pupitre's leaderboard.astro.
@@ -90,6 +91,7 @@ export function Leaderboard() {
   return (
     <div className="page-outer">
       <div className="page-inner">
+        <Breadcrumb items={[{ label: 'Classement' }]} />
         <PageHeading icon="nav.leaderboard" title="Classement" subtitle="badges obtenus" className="justify-center mb-25.5" />
 
         {board.isPending ? (

@@ -20,6 +20,7 @@ import {
 } from '@pupitre/ui/components/ui/alert-dialog';
 import { SessionDialog, type SessionEdit } from '@/components/agenda/SessionDialog';
 import { SiteLink } from '@pupitre/core/components/SiteLink';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /agenda, markup of pupitre's agenda.astro:
@@ -234,6 +235,8 @@ export function Agenda() {
   return (
     <div className="agenda-wrap">
       <div className="cal-area">
+        {/* Inside the calendar card, above its top bar and with its padding. */}
+        <Breadcrumb items={[{ label: 'Agenda' }]} className="mb-0 pt-7.5 px-10.5 bg-surface-card" />
         <div className="cal-topbar">
           <span className="text-title"><BrandIcon name="calendar" /></span>
           <span className="cal-topbar-title" data-tour="page-title">Agenda</span>

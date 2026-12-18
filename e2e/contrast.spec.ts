@@ -94,7 +94,11 @@ for (const theme of THEMES) {
 
     test('the learner pages stay readable', async ({ page }) => {
       await signIn(page, ACCOUNTS.alice, '/courses');
-      await expectReadable(page, page.locator('.chip-reset'), '« Tout » chip');
+      await expectReadable(page, page.getByRole('button', { name: 'Tout', exact: true }), '« Tout » chip');
+      const completed = page.getByRole('button', { name: /Terminés/ });
+      await expectReadable(page, completed, '« Terminés » chip');
+      await completed.click();
+      await expectReadable(page, completed, '« Terminés » chip, on');
 
       await page.goto('/courses/kubernetes-basics');
       await expectReadable(page, page.locator('.mod-name').first(), 'module name');

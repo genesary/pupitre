@@ -18,6 +18,7 @@ import { usePatternStyles } from '@pupitre/core/lib/use-pattern-styles';
 import { LabContent } from '@/components/lab/LabContent';
 import { LessonTip } from '@/components/tour/LessonTip';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug/lessons/:index, markup of
@@ -177,13 +178,9 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           <button className="lesson-mobile-open" data-tour="lesson-modules-mobile" onClick={() => setDrawerOpen(true)}>
             <BrandIcon name="menu" /> Modules
           </button>
-          <div className="lesson-breadcrumb">
-            <Link to="/courses">Catalogue</Link>
-            <span>›</span>
-            <Link to={`/courses/${slug}`}>{courseTitle}</Link>
-            <span>›</span>
-            <span>{module.name}</span>
-          </div>
+          <Breadcrumb
+            items={[{ label: 'Catalogue', to: '/courses' }, { label: courseTitle, to: `/courses/${slug}` }, { label: module.name }]}
+          />
           <h1 className="lesson-title" data-tour="page-title">{module.name}</h1>
 
           {module.type === 'lab' ? (

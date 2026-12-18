@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 
 import { listCourses, myCourses, mySkillModules } from '@pupitre/core/lib/api';
 import type { Course } from '@pupitre/core/lib/api-types';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /skills/:slug, markup of pupitre's skills/[slug].astro.
@@ -79,7 +80,6 @@ function SkillCourseCard({ course, modules, done, completed, enrolled }: CourseC
 
 export function SkillPage() {
   const { slug = '' } = useParams();
-  const navigate = useNavigate();
   const skill = useQuery({ queryKey: ['my', 'skills', slug], queryFn: () => mySkillModules(slug) });
   const courses = useQuery({ queryKey: ['courses'], queryFn: listCourses });
   const mine = useQuery({ queryKey: ['my', 'courses'], queryFn: myCourses });
@@ -116,9 +116,7 @@ export function SkillPage() {
   return (
     <div className="skill-outer">
       <div className="page-inner">
-        <button onClick={() => navigate(-1)} className="skill-back">
-          <BrandIcon name="previous" /> Retour
-        </button>
+        <Breadcrumb items={[{ label: 'Mes compétences', to: '/my-skills' }, { label }]} />
         <h1 className="skill-page-title">{label}</h1>
 
         {pending ? (

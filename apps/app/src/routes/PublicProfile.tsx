@@ -6,6 +6,7 @@ import { getPublicUser, userBadges } from '@pupitre/core/lib/api';
 import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /users/:id, markup of pupitre's users/[id].astro.
@@ -30,9 +31,7 @@ export function PublicProfile() {
   return (
     <div className="up-outer">
       <div className="page-inner">
-        <Link to="/leaderboard" className="up-back">
-          <BrandIcon name="arrow-left" /> Retour au classement
-        </Link>
+        <Breadcrumb items={[{ label: 'Classement', to: '/leaderboard' }, { label: user.data?.username ?? 'Profil' }]} />
 
         {user.isPending || badges.isPending ? (
           <LoadingState />

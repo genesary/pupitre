@@ -10,6 +10,7 @@ import { UserAvatar } from '@pupitre/core/components/UserAvatar';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { isLineIcon } from '@pupitre/core/lib/line-icons';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /profile, markup of pupitre's profile.astro.
@@ -240,6 +241,7 @@ export function Profile() {
 
   return (
     <div className="page-content">
+      <Breadcrumb items={[{ label: 'Mon compte' }]} />
       <div className="profile-layout">
         <aside className="sidebar">
           <div className="card-sm mb-default text-center p-10.5">

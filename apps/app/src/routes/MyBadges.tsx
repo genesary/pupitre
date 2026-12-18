@@ -6,6 +6,7 @@ import { LoadError, LoadingState } from "@pupitre/ui/components/page-states";
 import { brandIcon } from "@pupitre/core/lib/branding";
 import { BrandIcon } from "@pupitre/core/components/BrandIcon";
 import { ProgressRing } from "@/components/ProgressRing";
+import { Breadcrumb } from "@pupitre/core/components/Breadcrumb";
 import { PageHeading } from "@pupitre/core/components/PageHeading";
 
 // /my-badges, markup of pupitre's my-badges.astro.
@@ -43,6 +44,7 @@ export function MyBadges() {
   return (
     <div className="page-outer">
       <div className="page-inner">
+        <Breadcrumb items={[{ label: 'Mes badges' }]} />
         <PageHeading
           icon="nav.my-badges"
           title="Mes badges"

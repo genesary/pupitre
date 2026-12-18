@@ -24,6 +24,7 @@ import {
   LEVEL_ORDER,
 } from '@pupitre/core/lib/course-meta';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /courses, markup of pupitre's pages/courses/index.astro.
@@ -61,6 +62,7 @@ export function Catalogue() {
   const [query, setQuery] = useState('');
   const [difficulty, setDifficulty] = useState<DifficultyRange>(ALL_LEVELS);
   const [categories, setCategories] = useState<Set<string>>(new Set());
+  const [showCompleted, setShowCompleted] = useState(false);
 
   // The search applies after 280 ms, like the Astro page.
   useEffect(() => {
@@ -77,6 +79,16 @@ export function Catalogue() {
   const enrolledIds = useMemo(() => new Set(enrolled.map((course) => course.slug)), [enrolled]);
   const levels = useMemo(() => skills.data?.skills ?? [], [skills.data]);
 
+  // Completed courses are left out unless the learner asks to see them.
+  const completedIds = useMemo(
+    () => new Set(enrolled.filter((course) => course.completed).map((course) => course.slug)),
+    [enrolled],
+  );
+  const offered = useMemo(
+    () => (showCompleted ? all : all.filter((course) => !completedIds.has(course.slug))),
+    [all, completedIds, showCompleted],
+  );
+
   const categorySlugs = useMemo(() => [...new Set(all.map((c) => c.category).filter(Boolean))], [all]);
   const colorOf = useMemo(() => categoryColors(categorySlugs), [categorySlugs]);
 
@@ -91,7 +103,7 @@ export function Catalogue() {
 
   const visible = useMemo(() => {
     const q = query.toLowerCase().trim();
-    return all
+    return offered
       .filter(
         (c) =>
           !q ||
@@ -103,9 +115,15 @@ export function Catalogue() {
       .filter((c) => matchesSkill(c, skill, levels))
       .filter((c) => matchesDifficulty(c, difficulty))
       .sort((a, b) => a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' }));
-  }, [all, query, categories, skill, levels, difficulty]);
+  }, [offered, query, categories, skill, levels, difficulty]);
 
-  const filterKey = [query.trim(), difficulty.join('-'), skill ?? '', [...categories].sort().join(',')].join('|');
+  const filterKey = [
+    query.trim(),
+    difficulty.join('-'),
+    skill ?? '',
+    [...categories].sort().join(','),
+    showCompleted,
+  ].join('|');
 
   const skillEntry = levels.find((level) => level.skill === skill);
   const toggleCategory = (slug: string) =>
@@ -119,6 +137,7 @@ export function Catalogue() {
   return (
     <div className="cat-outer">
       <div className="page-inner cat-panel">
+        <Breadcrumb items={[{ label: 'Catalogue' }]} />
         <PageHeading icon="nav.courses" title="Catalogue" subtitle="Trouvez votre prochain cours" className="mb-10.5" />
 
         <div className="flex items-center gap-5.25 mb-7.5 flex-wrap" data-tour="catalogue-search">
@@ -182,12 +201,14 @@ export function Catalogue() {
           </div>
         )}
 
-        {categorySlugs.length >= 2 && (
+        {(categorySlugs.length >= 2 || completedIds.size > 0) && (
           <div className="cat-chips">
-            <button className={`chip-reset${categories.size > 0 ? ' has-filter' : ''}`} onClick={() => setCategories(new Set())}>
-              Tout
-            </button>
-            {categorySlugs.map((slug) => {
+            {categorySlugs.length >= 2 && (
+              <button className={`chip-reset${categories.size > 0 ? ' has-filter' : ''}`} onClick={() => setCategories(new Set())}>
+                Tout
+              </button>
+            )}
+            {categorySlugs.length >= 2 && categorySlugs.map((slug) => {
               const color = colorOf(slug);
               const active = categories.has(slug);
               return (
@@ -200,10 +221,23 @@ export function Catalogue() {
                 >
                   <span className={`chip-dot${active ? ' bg-on-primary/53' : ''}`} style={active ? undefined : { background: color.dot }} />
                   {categoryLabel(slug)}
-                  <span className="chip-count">{all.filter((c) => c.category === slug).length}</span>
+                  <span className="chip-count">{offered.filter((c) => c.category === slug).length}</span>
                 </button>
               );
             })}
+            {completedIds.size > 0 && (
+              <button
+                // A display option, not a category: tinted like « Tout » when a filter is on.
+                className={`chip-reset gap-2.75 whitespace-nowrap${showCompleted ? ' has-filter' : ''}`}
+                aria-pressed={showCompleted}
+                title="Afficher les cours terminés"
+                onClick={() => setShowCompleted((shown) => !shown)}
+              >
+                <BrandIcon name="check-bold" />
+                Terminés
+                <span className="font-bold text-caption">{completedIds.size}</span>
+              </button>
+            )}
           </div>
         )}
 

@@ -7,16 +7,14 @@ import type { MyPath } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { PathMap } from '@/components/paths/PathMap';
-import { brandIcon, iconOf } from '@pupitre/core/lib/branding';
+import { pathIcon } from '@/lib/course-paths';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-paths, markup of pupitre's my-paths.astro:
 // the list of paths, then the detail of the one chosen. The chosen path is in
 // the URL (?path=), so the end of a course and the back button return to it.
-
-/** path.<slug>, the « -path » suffix dropped: devops-path and devops share path.devops. */
-const pathIcon = (slug: string) => iconOf(`path.${slug.replace(/-path$/, '')}`) ?? brandIcon('path.default');
 
 function progressOf(path: MyPath) {
   const steps = path.courses ?? [];
@@ -111,6 +109,9 @@ export function MyPaths() {
   return (
     <div className="page-outer">
       <div className="page-inner">
+        <Breadcrumb
+          items={selected ? [{ label: 'Mes parcours', to: '/my-paths' }, { label: selected.title }] : [{ label: 'Mes parcours' }]}
+        />
         <PageHeading
           icon="nav.my-paths"
           title="Mes parcours"
@@ -123,12 +124,7 @@ export function MyPaths() {
         ) : paths.isError ? (
           <LoadError icon={<BrandIcon name="page.error" />} error={paths.error} onRetry={() => paths.refetch()} />
         ) : selected ? (
-          <div>
-            <button className="detail-back" onClick={() => setParams({})}>
-              <BrandIcon name="previous" /> Mes parcours
-            </button>
-            <PathDetail path={selected} />
-          </div>
+          <PathDetail path={selected} />
         ) : list.length === 0 ? (
           <div className="text-center py-42.5 px-12.75">
             <div className="text-jumbo mb-7.5"><BrandIcon name="path" /></div>

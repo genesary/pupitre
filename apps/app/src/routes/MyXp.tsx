@@ -7,6 +7,7 @@ import { XP_LEVELS, XP_SOURCE_ICONS, XP_SOURCE_LABELS, xpProgress } from '@/lib/
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-xp, markup of pupitre's my-xp.astro.
@@ -34,6 +35,7 @@ export function MyXp() {
   return (
     <div className="page-outer">
       <div className="page-inner">
+        <Breadcrumb items={[{ label: 'Mon XP' }]} />
         <PageHeading
           icon="nav.my-xp"
           title="Mon XP"

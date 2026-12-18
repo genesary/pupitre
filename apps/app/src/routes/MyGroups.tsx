@@ -7,6 +7,7 @@ import { courseIcon } from '@pupitre/core/lib/course-meta';
 import { LoadError } from '@pupitre/ui/components/page-states';
 import { brandIcon } from '@pupitre/core/lib/branding';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-groups, markup of pupitre's my-groups.astro.
@@ -57,6 +58,7 @@ export function MyGroups() {
   return (
     <div className="page-outer">
       <div className="page-inner">
+        <Breadcrumb items={[{ label: 'Mes groupes' }]} />
         <PageHeading
           icon="nav.my-groups"
           title="Mes groupes"

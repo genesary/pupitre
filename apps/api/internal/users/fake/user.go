@@ -294,6 +294,23 @@ func (f *UserRepository) FindByEmail(_ context.Context, email string) (*models.U
 	return nil, repository.ErrUserNotFound
 }
 
+// RenameUser changes the username of the user from oldName to newName.
+// The fake keeps no quiz attempts or lab checks to move.
+func (f *UserRepository) RenameUser(_ context.Context, userID uuid.UUID, oldName, newName string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	for i, u := range f.users {
+		if u.ID == userID && u.Username == oldName {
+			f.users[i].Username = newName
+
+			return nil
+		}
+	}
+
+	return repository.ErrUsernameChanged
+}
+
 // RefreshSSOProfile updates avatarURL and, if unset, bio for the user.
 func (f *UserRepository) RefreshSSOProfile(_ context.Context, userID uuid.UUID, avatarURL, bio *string) (*models.User, error) {
 	f.mu.Lock()
