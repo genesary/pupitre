@@ -1,0 +1,42 @@
+/* The mascot of the path map (PathMap.tsx): it lands on the step to do, then hops in place.
+   Distances are spacing units and durations the motion tokens of tokens.css. */
+
+.path-bird-land {
+  animation: path-bird-land var(--transition-duration-slower) var(--ease-emphasized) both;
+}
+.path-bird {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: path-bird-hop calc(var(--transition-duration-slower) * 4) var(--ease-standard) infinite;
+}
+.path-bubble {
+  transform-box: fill-box;
+  animation: path-bubble-pop var(--transition-duration-slower) var(--ease-emphasized) both;
+  animation-delay: var(--path-bubble-delay, 0s);
+}
+
+@keyframes path-bird-land {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * -8));
+  }
+}
+@keyframes path-bird-hop {
+  50% {
+    transform: translateY(calc(var(--spacing) * -2));
+  }
+}
+@keyframes path-bubble-pop {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * 2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-bird-land,
+  .path-bird,
+  .path-bubble {
+    animation: none;
+  }
+}

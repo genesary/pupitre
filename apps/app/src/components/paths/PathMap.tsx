@@ -1,12 +1,14 @@
-import { createElement } from 'react';
+import { createElement, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 
 import type { MyPath, ProgressStatus } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
 import { setCourseReturn } from '@/lib/course-return';
-import { MAP, nodePosition, roadPath, viewBox, wrapLabel } from '@/lib/path-map';
-import { brandIcon, type IconName } from '@pupitre/core/lib/branding';
+import { bubbleWidth, MAP, mascotStep, nodePosition, roadPath, viewBox, wrapLabel, type Point } from '@/lib/path-map';
+import { brandIcon, branding, type IconName } from '@pupitre/core/lib/branding';
 import { lineIcon } from '@pupitre/core/lib/line-icons';
+
+import './path-map.css';
 
 // The SVG progress map of a learning path,
 // drawn like pupitre's my-paths.astro.
@@ -85,6 +87,71 @@ function MapIcon({ name, x, y, size, className }: { name: IconName; x: number; y
   );
 }
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * The mascot, on the step to do. It walks the road there from the first step, then hops in
+ * place; at the start and at the end of the path it says so in a bubble.
+ */
+function PathBird({
+  points,
+  step,
+  cheer,
+  done,
+  width,
+}: {
+  points: Point[];
+  step: number;
+  cheer: string | null;
+  /** The whole path is completed: the bubble takes the colours of the completed steps. */
+  done: boolean;
+  width: number;
+}) {
+  const target = points[step];
+  if (!target) return null;
+  const size = MAP.mascot;
+  const top = -MAP.nodeRadius - size + MAP.mascotPerch;
+  const walk = prefersReducedMotion() ? '' : roadPath(points.slice(0, step + 1));
+  const walkSeconds = walk ? step * MAP.mascotWalk : 0;
+  const bubble = cheer ? bubbleWidth(cheer) : 0;
+  // The bubble goes right of the head, or left of it when the right side has no room.
+  const bubbleX = target.x + size / 2 + bubble > width ? -size / 2 - bubble : size / 2;
+  return (
+    <g aria-hidden="true" pointerEvents="none" transform={walk ? undefined : `translate(${target.x} ${target.y})`}>
+      {walk && <animateMotion path={walk} dur={`${walkSeconds}s`} fill="freeze" calcMode="paced" />}
+      <g className="path-bird-land">
+        <image href={branding().mascotSrc} x={-size / 2} y={top} width={size} height={size} className="path-bird" />
+      </g>
+      {cheer && (
+        <g className="path-bubble" style={{ '--path-bubble-delay': `${walkSeconds}s` } as CSSProperties}>
+          <rect
+            x={bubbleX}
+            y={top}
+            width={bubble}
+            height={MAP.bubbleHeight}
+            rx={MAP.bubbleHeight / 2}
+            className={`fill-map-circle ${done ? 'stroke-map-progress-done' : 'stroke-map-available'}`}
+            strokeWidth="1.5"
+          />
+          <text
+            x={bubbleX + bubble / 2}
+            y={top + MAP.bubbleHeight / 2}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={MAP.bubbleFont}
+            fontWeight="700"
+            className={done ? 'fill-map-completed-text' : 'fill-map-available-text'}
+            fontFamily={FONT}
+          >
+            {cheer}
+          </text>
+        </g>
+      )}
+    </g>
+  );
+}
+
 export function PathMap({ path }: { path: MyPath }) {
   const theme = STEPS;
 
@@ -100,9 +167,12 @@ export function PathMap({ path }: { path: MyPath }) {
   const showProgress = done > 0 || steps[0]?.status === 'available';
   const progress = showProgress ? roadPath(points.slice(0, progressEnd + 1)) : '';
   const progressColour = allDone ? 'stroke-map-progress-done' : 'stroke-map-progress';
+  const cheer = allDone ? 'Bravo !' : done === 0 ? "C'est parti !" : null;
+  // Room above the first row for the mascot.
+  const lift = total > 0 ? MAP.mascot : 0;
 
   return (
-    <svg width="100%" viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Progression : ${done}/${total}`}>
+    <svg width="100%" viewBox={`0 ${-lift} ${width} ${height + lift}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Progression : ${done}/${total}`}>
       <path d={roadPath(points)} fill="none" className="stroke-map-road" strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
       {progress && (
         <path d={progress} fill="none" className={progressColour} strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
@@ -206,6 +276,7 @@ export function PathMap({ path }: { path: MyPath }) {
           </Link>
         );
       })}
+      {total > 0 && <PathBird points={points} step={mascotStep(steps.map((s) => s.status))} cheer={cheer} done={allDone} width={width} />}
     </svg>
   );
 }

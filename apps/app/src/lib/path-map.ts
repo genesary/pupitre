@@ -13,10 +13,34 @@ export const MAP = {
   labelHeight: 38,
   paddingX: 40,
   paddingY: 45,
+  /** The mascot standing on the step to do: its size, how far it sinks into the circle. */
+  mascot: 54,
+  mascotPerch: 8,
+  /** Seconds the mascot takes to walk from one step to the next. */
+  mascotWalk: 0.45,
   /** The check of a completed step and the padlock of a locked one. */
   checkIcon: 14,
   lockIcon: 10,
+  /** Its speech bubble: height, font size, width of a character, side padding. */
+  bubbleHeight: 18,
+  bubbleFont: 9,
+  bubbleChar: 5.4,
+  bubblePadding: 8,
 } as const;
+
+/**
+ * The step the mascot stands on: the first one not completed, or the last one once every step
+ * is completed.
+ */
+export function mascotStep(statuses: string[]): number {
+  const todo = statuses.findIndex((status) => status !== 'completed');
+  return todo >= 0 ? todo : Math.max(statuses.length - 1, 0);
+}
+
+/** Width of a speech bubble holding the text. */
+export function bubbleWidth(text: string): number {
+  return Math.ceil(text.length * MAP.bubbleChar + 2 * MAP.bubblePadding);
+}
 
 /** Position of step i: left to right on even rows, right to left on odd rows. */
 export function nodePosition(index: number): Point {
