@@ -172,7 +172,12 @@ export function PathMap({ path }: { path: MyPath }) {
   const lift = total > 0 ? MAP.mascot : 0;
 
   return (
-    <svg width="100%" viewBox={`0 ${-lift} ${width} ${height + lift}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Progression : ${done}/${total}`}>
+    // Drawn at its own size and never stretched: a path of few steps would otherwise be zoomed in.
+    // It still shrinks to fit a narrow screen.
+    <svg
+      width={width}
+      className="mx-auto block h-auto max-w-full"
+      viewBox={`0 ${-lift} ${width} ${height + lift}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Progression : ${done}/${total}`}>
       <path d={roadPath(points)} fill="none" className="stroke-map-road" strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
       {progress && (
         <path d={progress} fill="none" className={progressColour} strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
