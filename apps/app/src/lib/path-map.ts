@@ -13,6 +13,9 @@ export const MAP = {
   labelHeight: 38,
   paddingX: 40,
   paddingY: 45,
+  /** The check of a completed step and the padlock of a locked one. */
+  checkIcon: 14,
+  lockIcon: 10,
 } as const;
 
 /** Position of step i: left to right on even rows, right to left on odd rows. */

@@ -1,15 +1,17 @@
+import { createElement } from 'react';
 import { Link } from 'react-router';
 
 import type { MyPath, ProgressStatus } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
 import { setCourseReturn } from '@/lib/course-return';
 import { MAP, nodePosition, roadPath, viewBox, wrapLabel } from '@/lib/path-map';
-import { BrandIcon } from '@pupitre/core/components/BrandIcon';
+import { brandIcon, type IconName } from '@pupitre/core/lib/branding';
+import { lineIcon } from '@pupitre/core/lib/line-icons';
 
 // The SVG progress map of a learning path,
 // drawn like pupitre's my-paths.astro.
 
-type StepTheme = { fill: string; ring: string; text: string; badge: string; label: string };
+type StepTheme = { fill: string; ring: string; text: string; icon: string; badge: string; label: string };
 
 // Colours are theme utilities (the map-* colours of tokens.css), which follow the colour roles.
 // Whole class names, so that Tailwind finds them.
@@ -18,6 +20,7 @@ const STEPS: Record<ProgressStatus, StepTheme> = {
     fill: 'fill-map-completed',
     ring: 'stroke-map-completed',
     text: 'fill-map-completed-text',
+    icon: 'text-map-completed-text',
     badge: 'fill-map-completed-badge',
     label: 'Terminé',
   },
@@ -25,6 +28,7 @@ const STEPS: Record<ProgressStatus, StepTheme> = {
     fill: 'fill-map-available',
     ring: 'stroke-map-available',
     text: 'fill-map-available-text',
+    icon: 'text-map-available-text',
     badge: 'fill-map-available-badge',
     label: 'Disponible',
   },
@@ -32,6 +36,7 @@ const STEPS: Record<ProgressStatus, StepTheme> = {
     fill: 'fill-map-locked',
     ring: 'stroke-map-locked',
     text: 'fill-map-locked-text',
+    icon: 'text-map-locked-text',
     badge: 'fill-map-locked-badge',
     label: 'Verrouillé',
   },
@@ -61,6 +66,24 @@ const BADGE_HEIGHT = 14;
 const LINE_HEIGHT = 11;
 // The width of a step's click area: the 16-character label lines are the widest part.
 const HIT_WIDTH = 100;
+
+/**
+ * An icon of the icon table, drawn in SVG and centred on x, y. BrandIcon's HTML span is not drawn
+ * inside an SVG text, which left the steps without their check and padlock. className is a text
+ * colour: a character fills with it, a line icon strokes with it.
+ */
+function MapIcon({ name, x, y, size, className }: { name: IconName; x: number; y: number; size: number; className: string }) {
+  const value = brandIcon(name);
+  const line = lineIcon(value);
+  if (line) {
+    return createElement(line, { x: x - size / 2, y: y - size / 2, width: size, height: size, className, 'aria-hidden': true });
+  }
+  return (
+    <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={size} fontWeight="800" className={`fill-current ${className}`} fontFamily={FONT}>
+      {value}
+    </text>
+  );
+}
 
 export function PathMap({ path }: { path: MyPath }) {
   const theme = STEPS;
@@ -110,24 +133,32 @@ export function PathMap({ path }: { path: MyPath }) {
             )}
             <circle cx={x} cy={y} r={r + 3} className="fill-map-circle" />
             <circle cx={x} cy={y} r={r} className={th.fill} />
-            <text
-              x={x}
-              y={y}
-              textAnchor="middle"
-              dominantBaseline="middle"
-              fontSize={step.status === 'completed' ? 14 : 12}
-              fontWeight="800"
-              className={th.text}
-              fontFamily={FONT}
-            >
-              {step.status === 'completed' ? <BrandIcon name="check" /> : i + 1}
-            </text>
+            {step.status === 'completed' ? (
+              <MapIcon name="check" x={x} y={y} size={MAP.checkIcon} className={th.icon} />
+            ) : (
+              <text
+                x={x}
+                y={y}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fontSize={12}
+                fontWeight="800"
+                className={th.text}
+                fontFamily={FONT}
+              >
+                {i + 1}
+              </text>
+            )}
             {locked && (
               <>
                 <circle cx={x + r - 5} cy={y - r + 5} r="9" className="fill-map-circle stroke-map-road" strokeWidth="1" />
-                <text x={x + r - 5} y={y - r + 5} textAnchor="middle" dominantBaseline="middle" fontSize="9">
-                  <BrandIcon name="lock" />
-                </text>
+                <MapIcon
+                  name="lock"
+                  x={x + r - 5}
+                  y={y - r + 5}
+                  size={MAP.lockIcon}
+                  className={th.icon}
+                />
               </>
             )}
             {wrapLabel(stepName(step.slug), 16).map((line, li) => (
