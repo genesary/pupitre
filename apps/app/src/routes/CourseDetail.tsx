@@ -73,13 +73,19 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
     <>
       <div className="course-enroll-progress">
         <div className="course-enroll-progress-header">
-          <span>
-            {completed}/{modules.length} complétés
-          </span>
+          {pct === 100 ? (
+            <span className="inline-flex items-center gap-2 font-semibold text-success-ink">
+              <BrandIcon name="check" /> Cours terminé
+            </span>
+          ) : (
+            <span>
+              {completed}/{modules.length} complétés
+            </span>
+          )}
           <span className="course-enroll-pct">{pct}%</span>
         </div>
         <div className="progress-bar">
-          <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
+          <div className={`progress-bar-fill${pct === 100 ? ' good' : ''}`} style={{ width: `${pct}%` }} />
         </div>
       </div>
       <Link to="/my-xp" className="course-xp-card no-underline cursor-pointer">
@@ -151,6 +157,7 @@ export function CourseDetail() {
   const inlineByHost = inlineQuizzesByHost(allModules);
   const prereqBlocked = modules.error instanceof ApiError && modules.error.status === 403;
   const earned = badges.data?.badges.some((b) => b.courseSlug === slug) ?? false;
+  const finished = enrolled && allModules.length > 0 && allModules.every(isModuleDone);
   const bookedIds = new Set(
     (bookings.data?.bookings ?? []).filter((b) => b.courseSlug === slug).map((b) => b.sessionId),
   );
@@ -160,7 +167,15 @@ export function CourseDetail() {
       <div className="course-page">
         <aside className="course-sidebar">
           <div className="course-thumb"><BrandIcon glyph={courseIcon(data, brandIcon('lesson'))} /></div>
-          <h1 className="course-title-head" data-tour="page-title">{data.title}</h1>
+          {/* The course's state, above the title: apart from the tags, which describe the course. */}
+          <div className="flex flex-col items-start gap-compact">
+            {finished && (
+              <span className="badge badge-done">
+                <BrandIcon name="check" /> Terminé
+              </span>
+            )}
+            <h1 className="course-title-head" data-tour="page-title">{data.title}</h1>
+          </div>
           <div className="course-tags">
             {data.difficulty && (
               <span className={`badge ${DIFFICULTY_BADGES[data.difficulty] ?? 'badge-blue'}`}>

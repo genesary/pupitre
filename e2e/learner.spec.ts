@@ -25,6 +25,19 @@ test('a click on a catalogue card thumbnail opens the course', async ({ page }) 
   await expect(page).toHaveURL(/\/courses\/[^/]+$/);
 });
 
+test('a completed course says so above « Revoir le cours »', async ({ page }) => {
+  await signIn(page, ACCOUNTS.alice, '/courses/linux-intro');
+  const progress = page.locator('.course-enroll-progress-header');
+  await expect(progress).toContainText('Cours terminé');
+  await expect(page.locator('.course-sidebar .badge-done')).toHaveText(/Terminé/);
+  await expect(page.getByRole('link', { name: /Revoir le cours/ })).toBeVisible();
+
+  await page.goto('/courses/kubernetes-basics');
+  await expect(progress).toContainText('1/4 complétés');
+  await expect(progress).not.toContainText('Cours terminé');
+  await expect(page.locator('.course-sidebar .badge-done')).toHaveCount(0);
+});
+
 test('a learner follows the lessons of a course and submits its quiz', async ({ page }) => {
   await signIn(page, ACCOUNTS.alice, '/my-courses');
 
