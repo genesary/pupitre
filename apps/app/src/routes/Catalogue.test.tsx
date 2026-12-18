@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -91,7 +92,28 @@ describe('catalogue « Reprendre » hero', () => {
 
   it('is hidden when every enrolled course is completed', async () => {
     renderCatalogue([enrolled('done', 'Cours terminé', 4)]);
-    expect(await screen.findAllByText('Cours terminé')).toHaveLength(1);
+    expect(await screen.findByRole('button', { name: /Terminés/ })).toBeInTheDocument();
     expect(screen.queryByText('Reprendre')).toBeNull();
+  });
+});
+
+describe('catalogue completed courses', () => {
+  it('are hidden until the learner asks to see them', async () => {
+    renderCatalogue([enrolled('done', 'Cours terminé', 4), enrolled('todo', 'Cours à commencer', 0)]);
+    const toggle = await screen.findByRole('button', { name: /Terminés/ });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByText('Cours terminé')).toBeNull();
+    expect(screen.getByText('3 cours')).toBeInTheDocument();
+
+    await userEvent.click(toggle);
+    expect(await screen.findByText('Cours terminé')).toBeInTheDocument();
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('4 cours')).toBeInTheDocument();
+  });
+
+  it('offer no toggle when nothing is completed', async () => {
+    renderCatalogue([enrolled('todo', 'Cours à commencer', 0)]);
+    expect(await screen.findByText('4 cours')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Terminés/ })).toBeNull();
   });
 });
