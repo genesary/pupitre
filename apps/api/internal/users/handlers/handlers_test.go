@@ -2984,8 +2984,8 @@ func TestDecodeOAuthState_Empty(t *testing.T) {
 func TestSanitizeUsername_Normal(t *testing.T) {
 	t.Parallel()
 
-	if got := sanitizeUsername("John Doe"); got != "JohnDoe" {
-		t.Errorf("want JohnDoe, got %q", got)
+	if got := sanitizeUsername("John Doe"); got != "John Doe" {
+		t.Errorf("want John Doe, got %q", got)
 	}
 }
 

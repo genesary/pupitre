@@ -17,6 +17,9 @@ import (
 // ErrUserNotFound is returned by lookups that find no matching user.
 var ErrUserNotFound = errors.New("user not found")
 
+// ErrUsernameChanged reports that a rename found another username.
+var ErrUsernameChanged = errors.New("username changed meanwhile")
+
 // searchUsersLimit caps the number of rows returned by Search.
 const searchUsersLimit = 10
 
@@ -107,6 +110,7 @@ type UserRepository interface {
 	RefreshSSOProfile(ctx context.Context, id uuid.UUID, avatarURL, bio *string) (*models.User, error)
 	LinkProviderIdentity(ctx context.Context, id uuid.UUID, provider, providerUserID string, avatarURL, bio *string) (*models.User, error)
 	UpdateSSORole(ctx context.Context, id uuid.UUID, role string) (*models.User, error)
+	RenameUser(ctx context.Context, id uuid.UUID, oldName, newName string) error
 
 	// Sessions
 	SessionState(ctx context.Context, id uuid.UUID) (*SessionState, error)
@@ -327,6 +331,36 @@ func (r *gormUserRepository) RefreshSSOProfile(ctx context.Context, id uuid.UUID
 	}
 
 	return &user, nil
+}
+
+// RenameUser changes the username of the user from oldName to newName,
+// with the quiz attempts and lab checks stored under it, in one
+// transaction.
+func (r *gormUserRepository) RenameUser(ctx context.Context, id uuid.UUID, oldName, newName string) error {
+	err := r.db.WithContext(ctx).Transaction(func(txn *gorm.DB) error {
+		res := txn.Model(&models.User{}).Where("id = ? AND username = ?", id, oldName).Update("username", newName)
+		if res.Error != nil {
+			return res.Error
+		}
+
+		if res.RowsAffected == 0 {
+			return ErrUsernameChanged
+		}
+
+		for _, table := range []string{"quiz_question_attempts", "lab_checks"} {
+			err := txn.Table(table).Where("username = ?", oldName).Update("username", newName).Error
+			if err != nil {
+				return fmt.Errorf("%s: %w", table, err)
+			}
+		}
+
+		return nil
+	})
+	if err != nil {
+		return fmt.Errorf("rename user: %w", err)
+	}
+
+	return nil
 }
 
 // LinkProviderIdentity attaches an SSO provider identity to the user

@@ -682,7 +682,7 @@ func doGet(client *http.Client, rawURL, bearer string, out any) error {
 func upsertSSOUser(
 	ctx context.Context, users repository.UserRepository, email, displayName string, avatarURL, bio *string, provider, providerUserID string,
 ) (*userPublicRow, error) {
-	user := upsertSSOUserByProvider(ctx, users, provider, providerUserID, avatarURL, bio)
+	user := upsertSSOUserByProvider(ctx, users, displayName, provider, providerUserID, avatarURL, bio)
 	if user != nil {
 		return user, nil
 	}
@@ -817,12 +817,14 @@ func (s *State) completeSSOLogin(
 // when no such user exists yet; lookup/update failures are not fatal to
 // the overall SSO login, so no error is returned here.
 func upsertSSOUserByProvider(
-	ctx context.Context, users repository.UserRepository, provider, providerUserID string, avatarURL, bio *string,
+	ctx context.Context, users repository.UserRepository, displayName, provider, providerUserID string, avatarURL, bio *string,
 ) *userPublicRow {
 	existing, err := users.FindByProviderIdentity(ctx, provider, providerUserID)
 	if err != nil {
 		return nil
 	}
+
+	spaceUsername(ctx, users, existing, displayName)
 
 	updated, err := users.RefreshSSOProfile(ctx, existing.ID, avatarURL, bio)
 	if err != nil {
@@ -836,6 +838,33 @@ func upsertSSOUserByProvider(
 	row := toUserPublicRow(updated)
 
 	return &row
+}
+
+// spaceUsername gives back its spaces to a username made before
+// sanitizeUsername kept them: « JoffreySteinmann » becomes « Joffrey
+// Steinmann » when the provider still gives that name. A username chosen
+// by hand, or that took a suffix, differs from the old form and is kept.
+// The rename also moves the quiz attempts and lab checks, stored under the
+// username. A failure keeps the old username: the sign-in goes on.
+func spaceUsername(ctx context.Context, users repository.UserRepository, user *models.User, displayName string) {
+	wanted := sanitizeUsername(displayName)
+	if wanted == user.Username || strings.ReplaceAll(wanted, " ", "") != user.Username {
+		return
+	}
+
+	taken, err := users.ExistsUsernameExcluding(ctx, wanted, user.ID)
+	if err != nil || taken {
+		return
+	}
+
+	err = users.RenameUser(ctx, user.ID, user.Username, wanted)
+	if err != nil {
+		zap.L().Warn("upsertSSOUser: username rename failed", zap.Error(err), zap.String("userId", user.ID.String()))
+
+		return
+	}
+
+	user.Username = wanted
 }
 
 // upsertSSOUserByEmail looks up a user by email and, unless it is already
@@ -874,10 +903,32 @@ func upsertSSOUserByEmail(
 func sanitizeUsername(name string) string {
 	var builder strings.Builder
 
-	for _, c := range name {
-		if unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_' || c == '-' {
-			builder.WriteRune(c)
+	// A run of spaces between two words becomes one space: « Joffrey
+	// Steinmann » keeps its space.
+	space := false
+
+	for _, char := range name {
+		if unicode.IsSpace(char) {
+			space = builder.Len() > 0
+
+			continue
 		}
+
+		if !usernameRune(char) {
+			continue
+		}
+
+		if space {
+			if builder.Len()+1 >= oauthMaxUsernameLen {
+				break
+			}
+
+			builder.WriteByte(' ')
+
+			space = false
+		}
+
+		builder.WriteRune(char)
 
 		if builder.Len() >= oauthMaxUsernameLen {
 			break
@@ -889,6 +940,11 @@ func sanitizeUsername(name string) string {
 	}
 
 	return builder.String()
+}
+
+// usernameRune reports whether a username made from a name keeps char.
+func usernameRune(char rune) bool {
+	return unicode.IsLetter(char) || unicode.IsDigit(char) || char == '_' || char == '-'
 }
 
 // isMemberOfAny reports whether any element of groups appears in targets.
