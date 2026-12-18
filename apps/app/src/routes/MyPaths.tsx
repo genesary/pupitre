@@ -7,16 +7,13 @@ import type { MyPath } from '@pupitre/core/lib/api-types';
 import { skillHref } from '@/lib/module-links';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { PathMap } from '@/components/paths/PathMap';
-import { brandIcon, iconOf } from '@pupitre/core/lib/branding';
+import { pathIcon } from '@/lib/course-paths';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
 // /my-paths, markup of pupitre's my-paths.astro:
 // the list of paths, then the detail of the one chosen. The chosen path is in
 // the URL (?path=), so the end of a course and the back button return to it.
-
-/** path.<slug>, the « -path » suffix dropped: devops-path and devops share path.devops. */
-const pathIcon = (slug: string) => iconOf(`path.${slug.replace(/-path$/, '')}`) ?? brandIcon('path.default');
 
 function progressOf(path: MyPath) {
   const steps = path.courses ?? [];

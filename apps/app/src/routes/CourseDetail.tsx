@@ -6,9 +6,11 @@ import { ApiError } from '@pupitre/core/lib/api-client';
 import {
   enroll,
   getCourse,
+  listCourses,
   listModules,
   myBadges,
   myCourses,
+  myPaths,
   mySessionBookings,
 } from '@pupitre/core/lib/api';
 import type { Course, ModuleSummary } from '@pupitre/core/lib/api-types';
@@ -16,6 +18,7 @@ import { loginPath } from '@pupitre/core/lib/auth-paths';
 import { useSession } from '@pupitre/core/lib/session';
 
 import { COURSE_XP, courseIcon, DIFFICULTY_BADGES, DIFFICULTY_LABELS } from '@pupitre/core/lib/course-meta';
+import { coursePathSteps, pathIcon } from '@/lib/course-paths';
 import { hostOf, inlineQuizzesByHost, isModuleDone, moduleHref, skillHref } from '@/lib/module-links';
 import { ModuleRow } from '@/components/ModuleList';
 import { SessionCard } from '@/components/sessions/SessionCard';
@@ -25,7 +28,20 @@ import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 // /courses/:slug, markup of
 // pupitre's pages/courses/[slug]/index.astro.
 
-function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: boolean; modules: ModuleSummary[] }) {
+/** Where to go once the course is completed. */
+type NextStep = { href: string; label: string; detail?: string };
+
+function EnrollArea({
+  course,
+  enrolled,
+  modules,
+  nextStep,
+}: {
+  course: Course;
+  enrolled: boolean;
+  modules: ModuleSummary[];
+  nextStep: NextStep;
+}) {
   const session = useSession();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -99,9 +115,25 @@ function EnrollArea({ course, enrolled, modules }: { course: Course; enrolled: b
           </div>
         )}
       </Link>
-      <Link to={ctaHref} className="btn btn-primary w-full inline-flex">
-        {pct === 0 ? 'Commencer le cours' : pct === 100 ? 'Revoir le cours' : 'Continuer le cours'} <BrandIcon name="next" />
-      </Link>
+      {pct === 100 ? (
+        // A completed course leads on: the next course of its path, else the catalogue.
+        <>
+          <Link to={nextStep.href} className="btn btn-primary w-full inline-flex">
+            <span className="flex flex-col items-center min-w-0">
+              {nextStep.label}
+              {nextStep.detail && <span className="text-label font-medium truncate max-w-full">{nextStep.detail}</span>}
+            </span>
+            <BrandIcon name="next" />
+          </Link>
+          <Link to={ctaHref} className="btn btn-secondary w-full inline-flex mt-compact">
+            Revoir le cours
+          </Link>
+        </>
+      ) : (
+        <Link to={ctaHref} className="btn btn-primary w-full inline-flex">
+          {pct === 0 ? 'Commencer le cours' : 'Continuer le cours'} <BrandIcon name="next" />
+        </Link>
+      )}
     </>
   );
 }
@@ -113,6 +145,8 @@ export function CourseDetail() {
   const course = useQuery({ queryKey: ['course', slug], queryFn: () => getCourse(slug) });
   const mine = useQuery({ queryKey: ['my', 'courses'], queryFn: myCourses, enabled: signedIn });
   const badges = useQuery({ queryKey: ['my', 'badges'], queryFn: myBadges, enabled: signedIn });
+  const paths = useQuery({ queryKey: ['my', 'paths'], queryFn: myPaths, enabled: signedIn });
+  const catalogue = useQuery({ queryKey: ['courses'], queryFn: listCourses, enabled: signedIn });
   const enrolled = Boolean(mine.data?.courses.some((c) => c.slug === slug || c.id === slug));
   const modules = useQuery({
     queryKey: ['course', slug, 'modules'],
@@ -158,6 +192,14 @@ export function CourseDetail() {
   const prereqBlocked = modules.error instanceof ApiError && modules.error.status === 403;
   const earned = badges.data?.badges.some((b) => b.courseSlug === slug) ?? false;
   const finished = enrolled && allModules.length > 0 && allModules.every(isModuleDone);
+  const pathSteps = coursePathSteps(paths.data?.paths ?? [], slug);
+  const titleOf = (course: string) => catalogue.data?.courses.find((c) => c.slug === course)?.title ?? course;
+  const nextInPath = pathSteps.find((s) => s.next);
+  const nextStep: NextStep = nextInPath?.next
+    ? { href: `/courses/${nextInPath.next}`, label: 'Cours suivant', detail: titleOf(nextInPath.next) }
+    : pathSteps[0]
+      ? { href: `/my-paths?path=${encodeURIComponent(pathSteps[0].path.slug)}`, label: 'Voir mon parcours' }
+      : { href: '/courses', label: 'Voir le catalogue' };
   const bookedIds = new Set(
     (bookings.data?.bookings ?? []).filter((b) => b.courseSlug === slug).map((b) => b.sessionId),
   );
@@ -190,6 +232,21 @@ export function CourseDetail() {
             ))}
           </div>
           <p className="text-soft text-sm course-desc-text">{data.description}</p>
+          {pathSteps.map(({ path, step, total }) => (
+            <Link
+              key={path.slug}
+              to={`/my-paths?path=${encodeURIComponent(path.slug)}`}
+              className="course-badge-card course-badge-locked"
+            >
+              <span className="text-headline"><BrandIcon glyph={pathIcon(path.slug)} /></span>
+              <div>
+                <div className="course-badge-label course-badge-label-locked">
+                  Parcours · étape {step} sur {total}
+                </div>
+                <div className="course-badge-name">{path.title}</div>
+              </div>
+            </Link>
+          ))}
           {data.badge && (
             <div>
               {earned ? (
@@ -212,7 +269,7 @@ export function CourseDetail() {
             </div>
           )}
           <div data-tour="course-action">
-            <EnrollArea course={data} enrolled={enrolled} modules={allModules} />
+            <EnrollArea course={data} enrolled={enrolled} modules={allModules} nextStep={nextStep} />
           </div>
         </aside>
 

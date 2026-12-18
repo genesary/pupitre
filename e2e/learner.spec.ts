@@ -31,11 +31,21 @@ test('a completed course says so above « Revoir le cours »', async ({ page }) 
   await expect(progress).toContainText('Cours terminé');
   await expect(page.locator('.course-sidebar .badge-done')).toHaveText(/Terminé/);
   await expect(page.getByRole('link', { name: /Revoir le cours/ })).toBeVisible();
+  // In no path: the way on is the catalogue.
+  await expect(page.getByRole('link', { name: /Voir le catalogue/ })).toHaveAttribute('href', '/courses');
 
   await page.goto('/courses/kubernetes-basics');
   await expect(progress).toContainText('1/4 complétés');
   await expect(progress).not.toContainText('Cours terminé');
   await expect(page.locator('.course-sidebar .badge-done')).toHaveCount(0);
+});
+
+test('a course of a path shows its step, which leads to the path', async ({ page }) => {
+  await signIn(page, ACCOUNTS.alice, '/courses/kubernetes-basics');
+  const step = page.getByRole('link', { name: /Parcours DevOps/ });
+  await expect(step).toContainText('étape 2 sur 5');
+  await step.click();
+  await expect(page).toHaveURL(/\/my-paths\?path=parcours-devops$/);
 });
 
 test('a learner follows the lessons of a course and submits its quiz', async ({ page }) => {
