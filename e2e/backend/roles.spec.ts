@@ -8,7 +8,11 @@ import { ACCOUNTS, expectLoaded, signIn } from './helpers';
 test('a learner signs in and reaches the learner space', async ({ page }) => {
   await signIn(page, ACCOUNTS.learner, '/courses');
   await expectLoaded(page, 'Catalogue');
-  // The demo catalogue of SEED_DEV_COURSES.
+  // The demo catalogue of SEED_DEV_COURSES. learner-flow.spec.ts completes the Linux course first,
+  // and the catalogue hides completed courses until « Terminés » is pressed.
+  await expect(page.getByText(/^\d+ cours$/)).toBeVisible();
+  const showCompleted = page.getByRole('button', { name: /Terminés/ });
+  if (await showCompleted.isVisible()) await showCompleted.click();
   await expect(page.getByText('Introduction à Linux').first()).toBeVisible();
 
   for (const [path, heading] of [
