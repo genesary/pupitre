@@ -172,11 +172,11 @@ export function PathMap({ path }: { path: MyPath }) {
   const lift = total > 0 ? MAP.mascot : 0;
 
   return (
-    // Drawn at its own size and never stretched: a path of few steps would otherwise be zoomed in.
-    // It still shrinks to fit a narrow screen.
+    // A full row fills the card. A shorter path keeps the same scale, so its share of the card
+    // is its share of a full row: a path of few steps is not zoomed in.
     <svg
-      width={width}
-      className="mx-auto block h-auto max-w-full"
+      style={{ width: `${(width / viewBox(MAP.perRow).width) * 100}%` }}
+      className="mx-auto block h-auto"
       viewBox={`0 ${-lift} ${width} ${height + lift}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Progression : ${done}/${total}`}>
       <path d={roadPath(points)} fill="none" className="stroke-map-road" strokeWidth={MAP.road} strokeLinecap="round" strokeLinejoin="round" />
       {progress && (
