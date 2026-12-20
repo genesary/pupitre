@@ -241,6 +241,11 @@ func (failingProgress) EnrolledInAnyPath(context.Context, string, []string) (boo
 	return false, errUsersDown
 }
 
+// CompletedCourses fails.
+func (failingProgress) CompletedCourses(context.Context, string, []string) ([]string, error) {
+	return nil, errUsersDown
+}
+
 // IsEnrolled fails.
 func (failingProgress) IsEnrolled(context.Context, string, string) (bool, error) {
 	return false, errUsersDown

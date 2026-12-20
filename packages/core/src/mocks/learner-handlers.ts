@@ -9,6 +9,7 @@ import {
   findCourse,
   isEnrolled,
   listModules,
+  lockedByPath,
   markViewed,
   moduleDetail,
   myCourses,
@@ -26,7 +27,10 @@ import type { CourseDefinition } from './model';
 // Routes of the learner flow, mirroring course-service and
 // user-service. Every write is saved to the mock state.
 
-/** modules.go — ensureModuleAccess: auto-enrolment in public courses, prerequisites. */
+/** path_lock.go — the answer for a course the user's paths keep closed. */
+const pathLocked = () => apiError(403, 'Complete the previous course of your path first');
+
+/** modules.go — ensureModuleAccess: auto-enrolment in public courses, prerequisites, order of the paths. */
 function moduleAccess(course: CourseDefinition, user: UserPublic): Response | null {
   if (user.role === 'admin') return null;
   if (!isEnrolled(user.id, course.slug)) {
@@ -35,7 +39,8 @@ function moduleAccess(course: CourseDefinition, user: UserPublic): Response | nu
     save();
   }
   const unmet = (course.spec.prerequisites ?? []).some((prereq) => !db().badges[user.id]?.[prereq.course]);
-  return unmet ? apiError(403, 'Complete prerequisite courses first') : null;
+  if (unmet) return apiError(403, 'Complete prerequisite courses first');
+  return lockedByPath(user, course.slug) ? pathLocked() : null;
 }
 
 function bookingCount(slug: string, sessionId: string): number {
@@ -155,6 +160,7 @@ export const learnerHandlers = [
   http.post('/api/courses/:slug/modules/:index/check', ({ request, params }) => {
     const resolved = resolve(request, params.slug);
     if ('error' in resolved) return resolved.error;
+    if (lockedByPath(resolved.user, resolved.course.slug)) return pathLocked();
     const result = labCheck(`${resolved.user.id}|${params.slug}|${params.index}`, 'Le travail');
     recordCheck(resolved.user, resolved.course, Number(params.index), result, true);
     return HttpResponse.json(result);
@@ -163,6 +169,7 @@ export const learnerHandlers = [
   http.post('/api/courses/:slug/modules/:index/steps/:step/check', ({ request, params }) => {
     const resolved = resolve(request, params.slug);
     if ('error' in resolved) return resolved.error;
+    if (lockedByPath(resolved.user, resolved.course.slug)) return pathLocked();
     const module = visibleModules(resolved.course, false)[Number(params.index)];
     const step = module?.steps?.[Number(params.step)];
     if (!step) return apiError(404, 'Step not found');
@@ -174,6 +181,7 @@ export const learnerHandlers = [
   http.post('/api/courses/:slug/modules/:index/record', async ({ request, params }) => {
     const resolved = resolve(request, params.slug);
     if ('error' in resolved) return resolved.error;
+    if (lockedByPath(resolved.user, resolved.course.slug)) return pathLocked();
     const result = (await request.json()) as CheckResult;
     recordCheck(resolved.user, resolved.course, Number(params.index), result, false);
     return HttpResponse.json(result);

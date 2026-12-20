@@ -81,6 +81,11 @@ func (a *usersProgress) EnrolledInAnyPath(ctx context.Context, userID string, pa
 	return a.users.EnrolledInAnyPath(ctx, userID, pathSlugs) //nolint:wrapcheck // same-process call, already wrapped
 }
 
+// CompletedCourses implements courseshandlers.UserProgress.
+func (a *usersProgress) CompletedCourses(ctx context.Context, userID string, courseSlugs []string) ([]string, error) {
+	return a.users.CompletedCourses(ctx, userID, courseSlugs) //nolint:wrapcheck // same-process call, already wrapped
+}
+
 // IsEnrolled implements courseshandlers.UserProgress.
 func (a *usersProgress) IsEnrolled(ctx context.Context, userID, courseSlug string) (bool, error) {
 	return a.users.IsEnrolled(ctx, userID, courseSlug) //nolint:wrapcheck // same-process call, already wrapped

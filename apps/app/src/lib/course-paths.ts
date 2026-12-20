@@ -1,4 +1,4 @@
-import type { MyPath } from '@pupitre/core/lib/api-types';
+import type { MyCourse, MyPath } from '@pupitre/core/lib/api-types';
 import { brandIcon, iconOf } from '@pupitre/core/lib/branding';
 
 /** path.<slug>, the « -path » suffix dropped: devops-path and devops share path.devops. */
@@ -13,6 +13,27 @@ export type CoursePathStep = {
   /** The course to do next in the path, or null once every course of it is completed. */
   next: string | null;
 };
+
+/** Why a course is closed: the path that keeps it so, and the course of that path to do now. */
+export type CourseLock = { path: MyPath; todo: string };
+
+/**
+ * The lock the learner's paths put on a course, or null when it is open: the rule of the API
+ * (path_lock.go). It is closed while the course before it in the path is not completed, except
+ * when another of their paths has reached it or when they have already started it.
+ */
+export function courseLock(paths: MyPath[], slug: string, mine?: MyCourse): CourseLock | null {
+  if (mine?.completed || mine?.lastActivity) return null;
+  const holders = paths.flatMap((path) => {
+    const courses = path.kind === 'skill' ? [] : (path.courses ?? []);
+    const position = courses.findIndex((course) => course.slug === slug);
+    return position < 0 ? [] : [{ path, courses, position }];
+  });
+  const first = holders[0];
+  if (!first || holders.some(({ courses, position }) => courses[position]!.status !== 'locked')) return null;
+  const todo = first.courses.slice(0, first.position).findLast((course) => course.status === 'available');
+  return todo ? { path: first.path, todo: todo.slug } : null;
+}
 
 /**
  * The learner's course paths that hold the course, in the order of /my/paths. The next course is
