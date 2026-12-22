@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"strings"
 	"testing"
 	"time"
 )
@@ -132,4 +133,50 @@ func mustStatus(t *testing.T, resp *http.Response, want int) {
 // uniqueEmail generates a unique email address for test isolation.
 func uniqueEmail(prefix string) string {
 	return fmt.Sprintf("%s-%d@e2e.local", prefix, time.Now().UnixNano())
+}
+
+// studentAccount is a student created for a test, signed in.
+type studentAccount struct {
+	ID    string
+	Token string
+}
+
+// newStudent creates a student account as the admin, then signs it in.
+func newStudent(t *testing.T, email string) studentAccount {
+	t.Helper()
+
+	const password = "Password123!"
+
+	resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", map[string]string{
+		"email":    email,
+		"username": strings.Split(email, "@")[0],
+		"password": password,
+	}, globalCfg.adminToken)
+	mustStatus(t, resp, http.StatusCreated)
+
+	var created struct {
+		User struct {
+			ID string `json:"id"`
+		} `json:"user"`
+	}
+
+	decodeBody(t, resp, &created)
+
+	if created.User.ID == "" {
+		t.Fatal("register: no user ID in response")
+	}
+
+	resp = doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/login", map[string]string{
+		"email":    email,
+		"password": password,
+	}, "")
+	mustStatus(t, resp, http.StatusOK)
+
+	var session struct {
+		Token string `json:"token"`
+	}
+
+	decodeBody(t, resp, &session)
+
+	return studentAccount{ID: created.User.ID, Token: session.Token}
 }
