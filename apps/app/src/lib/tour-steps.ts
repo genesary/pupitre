@@ -29,25 +29,15 @@ type StepDef = Omit<TourStep, 'title' | 'text'>;
 
 const COURSE_PATH = '/courses/:slug';
 
+// The key points only: the menu step names the other pages.
 const TOUR: StepDef[] = [
-  { id: 'catalogue', path: '/courses', targets: ['page-title'] },
-  { id: 'search', path: '/courses', targets: ['catalogue-search'] },
+  { id: 'catalogue', path: '/courses', targets: ['catalogue-search'] },
   { id: 'course-card', path: '/courses', targets: ['course-card'], optional: true, loaded: 'catalogue-loaded' },
-  { id: 'continue', path: '/courses', targets: ['continue-hero'], optional: true, loaded: 'catalogue-loaded' },
-  { id: 'course-page', path: COURSE_PATH, targets: ['page-title'], needsCourse: true },
-  { id: 'course-modules', path: COURSE_PATH, targets: ['course-modules'], needsCourse: true },
   { id: 'course-action', path: COURSE_PATH, targets: ['course-action'], needsCourse: true },
+  { id: 'course-modules', path: COURSE_PATH, targets: ['course-modules'], needsCourse: true },
   { id: 'my-courses', path: '/my-courses', targets: ['page-title'] },
-  { id: 'menu', targets: ['nav-menu'] },
   { id: 'paths', path: '/my-paths', targets: ['page-title'] },
-  { id: 'groups', path: '/my-groups', targets: ['page-title'] },
-  { id: 'badges', path: '/my-badges', targets: ['page-title'] },
-  { id: 'xp', path: '/my-xp', targets: ['page-title'] },
-  { id: 'leaderboard', path: '/leaderboard', targets: ['page-title'] },
-  { id: 'skills', path: '/my-skills', targets: ['page-title'] },
-  { id: 'agenda', path: '/agenda', targets: ['page-title'] },
-  { id: 'profile', targets: ['nav-profile'] },
-  { id: 'theme', targets: ['nav-theme'] },
+  { id: 'menu', targets: ['nav-menu'] },
   { id: 'manager', targets: ['nav-manager'], roles: ['manager'] },
   { id: 'admin', targets: ['nav-admin'], roles: ['admin'] },
   { id: 'end' },

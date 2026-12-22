@@ -24,7 +24,7 @@ async function runTour(page: Page) {
   return { titles, pages };
 }
 
-test('a new learner is offered the tour and goes through every page, without changing anything', async ({ page }) => {
+test('a new learner is offered the tour and goes through its key pages, without changing anything', async ({ page }) => {
   const writes: string[] = [];
   page.on('request', (request) => {
     if (request.method() !== 'GET' && request.url().includes('/api/')) writes.push(request.url());
@@ -37,28 +37,19 @@ test('a new learner is offered the tour and goes through every page, without cha
 
   const { titles, pages } = await runTour(page);
   expect(titles[0]).toBe('Le catalogue');
-  expect(titles).toContain('Mes groupes');
+  expect(titles).toHaveLength(8);
   expect(titles).toContain("S'inscrire");
   expect(titles).not.toContain('Mon espace');
   expect(titles).not.toContain('Administration');
   expect(titles.at(-1)).toBe("C'est tout !");
   expect(pages[0]).toBe('/courses');
   expect(pages[1]).toMatch(/^\/courses\/[^/]+$/);
-  expect(pages.slice(2)).toEqual([
-    '/my-courses',
-    '/my-paths',
-    '/my-groups',
-    '/my-badges',
-    '/my-xp',
-    '/leaderboard',
-    '/my-skills',
-    '/agenda',
-  ]);
+  expect(pages.slice(2)).toEqual(['/my-courses', '/my-paths']);
   expect(writes).toEqual([]);
 
   // Done: not offered again.
   await page.reload();
-  await expect(page.locator('.cal-topbar-title')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Mes parcours' })).toBeVisible();
   await expect(coach(page)).toHaveCount(0);
 });
 

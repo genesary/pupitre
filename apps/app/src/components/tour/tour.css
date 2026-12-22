@@ -103,12 +103,15 @@
 }
 .tour-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: calc(var(--spacing) * 4.25);
+  gap: calc(var(--spacing) * 3.25);
   margin-top: calc(var(--spacing) * 7);
 }
 .tour-actions .tour-spacer {
   flex: 1;
+  /* The empty spacer takes no gap of its own. */
+  margin-left: calc(var(--spacing) * -3.25);
 }
 .tour-skip {
   background: none;
@@ -118,6 +121,7 @@
   font-size: var(--text-body);
   @apply text-ink-muted;
   text-decoration: underline;
+  white-space: nowrap;
   cursor: pointer;
 }
 .tour-close {

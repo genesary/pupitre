@@ -40,7 +40,7 @@ export function ContinueHero({
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   const open = () => navigate(`/courses/${course.slug}`);
   return (
-    <div className={className} data-tour="continue-hero" role="link" tabIndex={0} onClick={open} onKeyDown={(e) => e.key === 'Enter' && open()}>
+    <div className={className} role="link" tabIndex={0} onClick={open} onKeyDown={(e) => e.key === 'Enter' && open()}>
       <div className={thumbClassName}>{icon}</div>
       <div className="continue-meta">
         <div className={badgeClassName}>Reprendre</div>
