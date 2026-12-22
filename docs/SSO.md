@@ -9,12 +9,14 @@ The API keeps the other routes of the original services, but **no page calls the
 | Mechanism | Route | Interface |
 |---|---|---|
 | Dedicated OIDC | `/api/auth/oidc/authorize`, `/api/auth/oidc/callback` | ✅ Login page |
-| Email and password | `POST /api/auth/login`, `POST /api/auth/register` | ❌ API only |
+| Email and password | `POST /api/auth/login` | ❌ API only |
+| Create a local account | `POST /api/auth/register`, admins only | ❌ API only |
 | LDAP / Active Directory | `POST /api/auth/ldap/login` | ❌ API only |
 | `sso.providers` (GitHub, GitLab, …) | `/api/auth/oauth/{provider}/authorize`, `/api/auth/oauth/callback` | ❌ API only |
 
 Since those routes stay reachable, close the ones you do not use in `/admin/settings`: the page warns
-about `sso_local_login_enabled` and `registration_enabled` while they are still open.
+about `sso_local_login_enabled` while it is still open. `registration_enabled` set to `false` also
+refuses the accounts created by an admin.
 
 > **Secrets are never hardcoded in the chart.** The OIDC client secret comes from a Kubernetes
 > Secret: rendered into the release Secret from an inline value (dev), or referenced with

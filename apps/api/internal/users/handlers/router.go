@@ -75,7 +75,6 @@ func registerPublicRoutes(router chi.Router, state *State, cfg *config.Config) {
 			group.Use(limitByEmail(cfg.AuthRateLimitRequests, window))
 		}
 
-		group.Post("/api/auth/register", state.Register)
 		group.Post("/api/auth/login", state.Login)
 		group.Post("/api/auth/oauth/callback", state.OAuthCallback)
 		group.Post("/api/auth/oidc/callback", state.OIDCCallback)
@@ -119,6 +118,10 @@ func registerAuthenticatedRoutes(router chi.Router, state *State, authMW func(ht
 func registerAdminRoutes(router chi.Router, state *State, adminMW func(http.Handler) http.Handler) {
 	router.Group(func(group chi.Router) {
 		group.Use(adminMW)
+
+		// Only an admin creates a local account: Keycloak creates the others
+		// at their first sign-in.
+		group.Post("/api/auth/register", state.Register)
 
 		group.Get("/api/admin/settings", state.GetSettings)
 		group.Put("/api/admin/settings", state.UpdateSettings)

@@ -35,7 +35,7 @@ func TestBookSession_Success(t *testing.T) {
 	t.Parallel()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, `{"sessions":[{"id":"sess-1"}]}`)
+		fmt.Fprintln(w, `{"courses":[{"slug":"my-course","isPublic":true}],"sessions":[{"id":"sess-1"}]}`)
 	}))
 	defer srv.Close()
 
@@ -52,7 +52,7 @@ func TestBookSession_SessionFull(t *testing.T) {
 	t.Parallel()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, `{"sessions":[{"id":"sess-1","capacity":1}]}`)
+		fmt.Fprintln(w, `{"courses":[{"slug":"my-course","isPublic":true}],"sessions":[{"id":"sess-1","capacity":1}]}`)
 	}))
 	defer srv.Close()
 
@@ -81,7 +81,7 @@ func TestBookSession_FullSessionKeepsOwnSeat(t *testing.T) {
 	t.Parallel()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, `{"sessions":[{"id":"sess-1","capacity":1}]}`)
+		fmt.Fprintln(w, `{"courses":[{"slug":"my-course","isPublic":true}],"sessions":[{"id":"sess-1","capacity":1}]}`)
 	}))
 	defer srv.Close()
 
@@ -102,7 +102,7 @@ func TestBookSession_CountError(t *testing.T) {
 	t.Parallel()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, `{"sessions":[{"id":"sess-1","capacity":5}]}`)
+		fmt.Fprintln(w, `{"courses":[{"slug":"my-course","isPublic":true}],"sessions":[{"id":"sess-1","capacity":5}]}`)
 	}))
 	defer srv.Close()
 
@@ -124,7 +124,7 @@ func TestBookSession_BookError(t *testing.T) {
 	t.Parallel()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, `{"sessions":[{"id":"sess-1"}]}`)
+		fmt.Fprintln(w, `{"courses":[{"slug":"my-course","isPublic":true}],"sessions":[{"id":"sess-1"}]}`)
 	}))
 	defer srv.Close()
 

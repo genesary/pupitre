@@ -16,13 +16,15 @@ import (
 
 // pathLearner is what the users domain knows of the learner of a test.
 type pathLearner struct {
+	outsider  bool     // not enrolled in the requested course
 	paths     []string // paths they are enrolled in
 	completed []string // courses they completed
 	viewed    []string // lessons viewed in the requested course
 }
 
 // pathLockState is a State with three public courses, ordered in the
-// "devops" path; "kubernetes" also opens the "containers" path.
+// "devops" path; "kubernetes" also opens the "containers" path. A fourth
+// course, "private", is in no path.
 func pathLockState(t *testing.T, learner pathLearner) *State {
 	t.Helper()
 
@@ -44,13 +46,16 @@ func pathLockState(t *testing.T, learner pathLearner) *State {
 				return slices.Contains(learner.paths, slug)
 			})}
 		}),
+		"/internal/enrollments/check": reply(func([]string) any {
+			return map[string]bool{"enrolled": !learner.outsider}
+		}),
 		"/internal/progress/completed-courses": reply(func(slugs []string) any {
 			return map[string][]string{"completed": slices.DeleteFunc(slugs, func(slug string) bool {
 				return !slices.Contains(learner.completed, slug)
 			})}
 		}),
 		"/internal/progress/overview": reply(func([]string) any {
-			return map[string]any{"enrolled": true, "viewed": learner.viewed, "viewedCount": len(learner.viewed)}
+			return map[string]any{"enrolled": !learner.outsider, "viewed": learner.viewed, "viewedCount": len(learner.viewed)}
 		}),
 	})
 	t.Cleanup(userSrv.Close)
@@ -62,10 +67,13 @@ func pathLockState(t *testing.T, learner pathLearner) *State {
 		}}
 	}
 
+	private := course("private")
+	private.IsPublic = false
+
 	cfg := &config.Config{JWTSecret: "test-secret", JWTExpiryH: 24}
 
 	return withPeers(NewState(cfg, &repository.Repositories{
-		Courses: fake.NewCourseRepository(course("docker"), course("kubernetes"), course("gitlab")),
+		Courses: fake.NewCourseRepository(course("docker"), course("kubernetes"), course("gitlab"), private),
 		Paths: fake.NewPathRepository(
 			&content.Path{Slug: "devops", Title: "DevOps", Kind: "course", Courses: []string{"docker", "kubernetes", "gitlab"}},
 			&content.Path{Slug: "containers", Title: "Containers", Kind: "course", Courses: []string{"kubernetes"}},
@@ -155,6 +163,53 @@ func TestPathLock_Routes(t *testing.T) {
 		got := pathLockRequest(t, state, method, "/api/courses/gitlab"+path, authHeader(t, "test-secret"))
 		if got != http.StatusForbidden {
 			t.Errorf("%s: want 403, got %d", route, got)
+		}
+	}
+}
+
+// TestPrivateCourse_LabRoutes closes the labs of a private course to a
+// learner who is not enrolled in it, and to nobody else.
+func TestPrivateCourse_LabRoutes(t *testing.T) {
+	t.Parallel()
+
+	outsider := pathLockState(t, pathLearner{outsider: true})
+	enrolled := pathLockState(t, pathLearner{})
+
+	for _, path := range []string{"/modules/1/check", "/modules/1/steps/0/check", "/modules/1/record"} {
+		url := "/api/courses/private" + path
+
+		if got := pathLockRequest(t, outsider, http.MethodPost, url, authHeader(t, "test-secret")); got != http.StatusForbidden {
+			t.Errorf("%s not enrolled: want 403, got %d", path, got)
+		}
+	}
+
+	record := "/api/courses/private/modules/1/record"
+
+	if got := pathLockRequest(t, enrolled, http.MethodPost, record, authHeader(t, "test-secret")); got != http.StatusOK {
+		t.Errorf("enrolled: want 200, got %d", got)
+	}
+
+	if got := pathLockRequest(t, outsider, http.MethodPost, record, adminAuthHeader(t, "test-secret")); got != http.StatusOK {
+		t.Errorf("admin: want 200, got %d", got)
+	}
+}
+
+// TestPrivateCourse_LabList hides the lab titles of a private course like
+// the course itself.
+func TestPrivateCourse_LabList(t *testing.T) {
+	t.Parallel()
+
+	state := pathLockState(t, pathLearner{outsider: true})
+
+	for _, path := range []string{"/labs", "/labs/lab"} {
+		url := "/api/courses/private" + path
+
+		if got := pathLockRequest(t, state, http.MethodGet, url, authHeader(t, "test-secret")); got != http.StatusNotFound {
+			t.Errorf("%s learner: want 404, got %d", path, got)
+		}
+
+		if got := pathLockRequest(t, state, http.MethodGet, url, adminAuthHeader(t, "test-secret")); got != http.StatusOK {
+			t.Errorf("%s admin: want 200, got %d", path, got)
 		}
 	}
 }

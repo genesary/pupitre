@@ -14,6 +14,9 @@ import (
 // that does not exist.
 var ErrCourseNotFound = errors.New("course not found")
 
+// errSessionNotFound is returned for a session the course does not list.
+var errSessionNotFound = errors.New("session not found")
+
 // CourseSessionInfo is the part of a course session BookSession needs to
 // enforce per-session seat limits.
 type CourseSessionInfo struct {
@@ -27,8 +30,9 @@ type markPresenceBody struct {
 }
 
 // sessionCapacity returns the capacity of sessionID within slug, 0 if the
-// session has no limit or the course does not list it. An error means the
-// limit is unknown, so the caller must not book.
+// session has no limit, or errSessionNotFound if the course does not list
+// it. Any other error means the limit is unknown. The caller must not book
+// on an error.
 func (s *State) sessionCapacity(req *http.Request, slug, sessionID string) (int, error) {
 	sessions, err := s.courseSource().CourseSessions(req.Context(), slug)
 	if err != nil {
@@ -41,7 +45,7 @@ func (s *State) sessionCapacity(req *http.Request, slug, sessionID string) (int,
 		}
 	}
 
-	return 0, nil
+	return 0, errSessionNotFound
 }
 
 // BookSession godoc
@@ -60,9 +64,20 @@ func (s *State) BookSession(writer http.ResponseWriter, req *http.Request) {
 	slug := param(req, "slug")
 	sessionID := param(req, "sessionId")
 
+	_, open := s.openCourse(writer, req, slug)
+	if !open {
+		return
+	}
+
 	capacity, err := s.sessionCapacity(req, slug, sessionID)
 	if errors.Is(err, ErrCourseNotFound) {
 		s.Error(writer, http.StatusNotFound, "Course not found")
+
+		return
+	}
+
+	if errors.Is(err, errSessionNotFound) {
+		s.Error(writer, http.StatusNotFound, "Session not found")
 
 		return
 	}

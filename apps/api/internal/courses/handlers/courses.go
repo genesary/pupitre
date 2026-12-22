@@ -179,6 +179,12 @@ func (s *State) GetLab(writer http.ResponseWriter, req *http.Request) {
 		return
 	}
 
+	if !course.IsPublic && !s.canViewPrivateCourse(req, courseSlug) {
+		s.Error(writer, http.StatusNotFound, courseNotFoundMessage)
+
+		return
+	}
+
 	for _, mod := range s.visibleModules(course, req) {
 		if mod.Slug() == labID {
 			s.JSON(writer, http.StatusOK, map[string]any{
@@ -218,6 +224,12 @@ func (s *State) ListLabs(writer http.ResponseWriter, req *http.Request) {
 
 	course, ok := s.course(writer, req, courseSlug)
 	if !ok {
+		return
+	}
+
+	if !course.IsPublic && !s.canViewPrivateCourse(req, courseSlug) {
+		s.Error(writer, http.StatusNotFound, courseNotFoundMessage)
+
 		return
 	}
 

@@ -26,15 +26,13 @@ describe('platform settings', () => {
     expect(changedValues(oidc, initial, edited)).toEqual({ oidc_enabled: 'true' });
   });
 
-  it('warns about the three local-authentication defaults and a disabled OIDC', () => {
+  it('warns about the two local-authentication defaults and a disabled OIDC', () => {
     expect(settingWarnings(toValues([])).map((w) => w.key)).toEqual([
-      'registration_enabled',
       'sso_local_login_enabled',
       'profile_allow_username_change',
       'oidc_enabled',
     ]);
     const safe = toValues([
-      { key: 'registration_enabled', value: 'false' },
       { key: 'sso_local_login_enabled', value: 'false' },
       { key: 'profile_allow_username_change', value: 'false' },
       { key: 'oidc_enabled', value: 'true' },

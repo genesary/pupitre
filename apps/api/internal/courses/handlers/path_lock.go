@@ -84,17 +84,24 @@ func (s *State) courseCompleted(ctx context.Context, courseSlug, userID string) 
 	return slices.Contains(completed, courseSlug)
 }
 
-// refusePathLocked answers 403 and reports true when the requester's paths
-// keep the course closed. It guards the lab check routes, which do not load
-// a learnerView. Admins are never refused.
-func (s *State) refusePathLocked(writer http.ResponseWriter, req *http.Request, courseSlug string) bool {
+// refuseClosedCourse answers 403 and reports true when the course is private
+// and the requester is not enrolled in it, or when their paths keep it
+// closed. It guards the lab check routes, which do not load a learnerView.
+// Admins are never refused.
+func (s *State) refuseClosedCourse(writer http.ResponseWriter, req *http.Request, course *content.Course) bool {
 	claims := s.claims(req)
 	if claims == nil || claims.Role == roleAdmin {
 		return false
 	}
 
-	progress := s.courseProgress(req.Context(), courseSlug, claims.Subject)
-	if !s.lockedByPath(req.Context(), courseSlug, claims.Subject, progress) {
+	progress := s.courseProgress(req.Context(), course.Slug, claims.Subject)
+	if !course.IsPublic && !progress.Enrolled {
+		s.Error(writer, http.StatusForbidden, "Not enrolled")
+
+		return true
+	}
+
+	if !s.lockedByPath(req.Context(), course.Slug, claims.Subject, progress) {
 		return false
 	}
 

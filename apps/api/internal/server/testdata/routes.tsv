@@ -75,7 +75,7 @@ GET	/api/auth/oidc/authorize	public	1 MB
 POST	/api/auth/oidc/callback	public, rate-limited	1 MB
 PUT	/api/auth/password	signed in	1 MB
 PUT	/api/auth/profile	signed in	1 MB
-POST	/api/auth/register	public, rate-limited	1 MB
+POST	/api/auth/register	admin	1 MB
 GET	/api/badges/{slug}	public	1 MB
 GET	/api/batch/courses	public	1 MB
 GET	/api/batch/paths	public	1 MB

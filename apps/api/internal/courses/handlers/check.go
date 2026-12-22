@@ -137,7 +137,7 @@ func (s *State) resolveLabModule(
 		return content.Module{}, 0, false
 	}
 
-	if s.refusePathLocked(writer, req, course.Slug) {
+	if s.refuseClosedCourse(writer, req, course) {
 		return content.Module{}, 0, false
 	}
 
@@ -406,7 +406,7 @@ func (s *State) RecordLocalCheck(writer http.ResponseWriter, req *http.Request) 
 		return
 	}
 
-	if s.refusePathLocked(writer, req, courseSlug) {
+	if s.refuseClosedCourse(writer, req, course) {
 		return
 	}
 

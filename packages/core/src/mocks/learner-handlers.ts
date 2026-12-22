@@ -263,10 +263,12 @@ export const learnerHandlers = [
     const account = currentAccount(request);
     if (!account) return apiError(401, 'Missing Authorization header');
     const course = findCourse(String(params.slug));
-    const session = course && sessionsOf(course)?.find((s) => s.id === params.sessionId);
+    if (!course) return apiError(404, 'Course not found');
+    const session = sessionsOf(course)?.find((s) => s.id === params.sessionId);
+    if (!session) return apiError(404, 'Session not found');
     const list = (db().bookings[account.user.id] ??= []);
     const already = list.some((b) => b.courseSlug === params.slug && b.sessionId === params.sessionId);
-    if (!already && (session?.capacity ?? 0) > 0 && bookingCount(String(params.slug), String(params.sessionId)) >= session!.capacity!) {
+    if (!already && (session.capacity ?? 0) > 0 && bookingCount(String(params.slug), String(params.sessionId)) >= session.capacity!) {
       return apiError(409, 'Session is full');
     }
     if (!already) {

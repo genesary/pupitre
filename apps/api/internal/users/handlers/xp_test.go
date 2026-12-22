@@ -157,7 +157,7 @@ func newXPGateRouter(t *testing.T, repos *repository.Repositories, xpRequired in
 	t.Helper()
 
 	srv, _ := newCatalogServer(t, catalogFixture{Courses: map[string]CourseInfo{
-		"gated-course": {Slug: "gated-course", ID: "gated-course", XPRequired: xpRequired},
+		"gated-course": {Slug: "gated-course", ID: "gated-course", IsPublic: true, XPRequired: xpRequired},
 	}})
 
 	cfg := &config.Config{
@@ -235,8 +235,8 @@ func TestEnroll_XPGate_NoRequirement(t *testing.T) {
 	}
 }
 
-// TestEnroll_XPGate_CourseServiceDown verifies that a dead
-// course-service still allows enrollment — graceful degradation.
+// TestEnroll_XPGate_CourseServiceDown verifies that nobody enrolls while the
+// course cannot be read: it could be private, or ask for more XP.
 func TestEnroll_XPGate_CourseServiceDown(t *testing.T) {
 	t.Parallel()
 
@@ -244,8 +244,8 @@ func TestEnroll_XPGate_CourseServiceDown(t *testing.T) {
 	r := newDeadCourseRouter(t, repos)
 	rec := htDo(t, r, http.MethodPost, "/api/enrollments/any-course", "", htAuthHeader(t, "student"))
 
-	if rec.Code != http.StatusOK {
-		t.Errorf("want 200 (soft-fail), got %d: %s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusBadGateway {
+		t.Errorf("want 502, got %d: %s", rec.Code, rec.Body.String())
 	}
 }
 
