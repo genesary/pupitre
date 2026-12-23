@@ -7,6 +7,7 @@ import { ApiError } from '@pupitre/core/lib/api-client';
 import { completeLesson, getCourse, getModule, listModules, listPatterns } from '@pupitre/core/lib/api';
 import type { ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
 import { MarkdownContent } from '@pupitre/ui/components/markdown-content';
+import { CourseBreadcrumb } from '@/components/CourseBreadcrumb';
 import { hostOf, isModuleDone, moduleHref, moduleIcon } from '@/lib/module-links';
 import { InlineQuiz } from '@/components/quiz/InlineQuiz';
 import { patternCss, renderMarkdown, toPatternMap, type TocEntry } from '@pupitre/core/lib/markdown';
@@ -18,7 +19,6 @@ import { usePatternStyles } from '@pupitre/core/lib/use-pattern-styles';
 import { LabContent } from '@/components/lab/LabContent';
 import { LessonTip } from '@/components/tour/LessonTip';
 import { brandIcon } from '@pupitre/core/lib/branding';
-import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug/lessons/:index, markup of
@@ -178,9 +178,7 @@ function Lesson({ slug, courseTitle, module, modules }: LessonProps) {
           <button className="lesson-mobile-open" data-tour="lesson-modules-mobile" onClick={() => setDrawerOpen(true)}>
             <BrandIcon name="menu" /> Modules
           </button>
-          <Breadcrumb
-            items={[{ label: 'Catalogue', to: '/courses' }, { label: courseTitle, to: `/courses/${slug}` }, { label: module.name }]}
-          />
+          <CourseBreadcrumb slug={slug} title={courseTitle} page={module.name} />
           <h1 className="lesson-title" data-tour="page-title">{module.name}</h1>
 
           {module.type === 'lab' ? (

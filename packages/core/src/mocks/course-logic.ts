@@ -423,6 +423,17 @@ export function completedCourses(user: UserPublic): Set<string> {
   return new Set(myCourses(user).filter((c) => c.completed).map((c) => c.slug));
 }
 
+/** path_lock.go — the user's paths keep the course closed: the one before it is not completed. */
+export function lockedByPath(user: UserPublic, slug: string): boolean {
+  const done = completedCourses(user);
+  if (user.role === 'admin' || done.has(slug) || db().activity[user.id]?.[slug]) return false;
+  const enrolled = db().paths[user.id] ?? {};
+  const before = paths()
+    .filter((path) => enrolled[path.slug] && path.spec.kind !== 'skill' && path.spec.courses?.includes(slug))
+    .map((path) => path.spec.courses![path.spec.courses!.indexOf(slug) - 1]);
+  return before.length > 0 && before.every((previous) => previous !== undefined && !done.has(previous));
+}
+
 /** catalog.go — SkillModules: the visible modules tagged with the skill, course by course. */
 export function skillModules(skill: string) {
   return courses().filter((course) => !course.spec.hidden && course.spec.public).flatMap((course) =>

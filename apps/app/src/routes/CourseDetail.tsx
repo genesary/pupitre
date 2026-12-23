@@ -18,12 +18,13 @@ import { loginPath } from '@pupitre/core/lib/auth-paths';
 import { useSession } from '@pupitre/core/lib/session';
 
 import { COURSE_XP, courseIcon, DIFFICULTY_BADGES, DIFFICULTY_LABELS } from '@pupitre/core/lib/course-meta';
-import { coursePathSteps, pathIcon } from '@/lib/course-paths';
+import { CourseBreadcrumb } from '@/components/CourseBreadcrumb';
+import { coursePathSteps, pathHref, pathIcon } from '@/lib/course-paths';
+import { useCourseLocks } from '@/lib/use-course-locks';
 import { hostOf, inlineQuizzesByHost, isModuleDone, moduleHref, skillHref } from '@/lib/module-links';
 import { ModuleRow } from '@/components/ModuleList';
 import { SessionCard } from '@/components/sessions/SessionCard';
 import { brandIcon } from '@pupitre/core/lib/branding';
-import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug, markup of
@@ -148,11 +149,12 @@ export function CourseDetail() {
   const badges = useQuery({ queryKey: ['my', 'badges'], queryFn: myBadges, enabled: signedIn });
   const paths = useQuery({ queryKey: ['my', 'paths'], queryFn: myPaths, enabled: signedIn });
   const catalogue = useQuery({ queryKey: ['courses'], queryFn: listCourses, enabled: signedIn });
+  const lock = useCourseLocks()(slug);
   const enrolled = Boolean(mine.data?.courses.some((c) => c.slug === slug || c.id === slug));
   const modules = useQuery({
     queryKey: ['course', slug, 'modules'],
     queryFn: () => listModules(slug),
-    enabled: signedIn && enrolled,
+    enabled: signedIn && enrolled && !paths.isPending && !lock,
   });
   const hasSessions = Boolean(course.data?.inPerson && course.data.sessions?.length);
   const bookings = useQuery({
@@ -161,7 +163,7 @@ export function CourseDetail() {
     enabled: signedIn && hasSessions,
   });
 
-  if (course.isPending || (signedIn && mine.isPending)) {
+  if (course.isPending || (signedIn && (mine.isPending || paths.isPending))) {
     return (
       <div className="course-outer">
         <div className="loading-state">
@@ -199,7 +201,7 @@ export function CourseDetail() {
   const nextStep: NextStep = nextInPath?.next
     ? { href: `/courses/${nextInPath.next}`, label: 'Cours suivant', detail: titleOf(nextInPath.next) }
     : pathSteps[0]
-      ? { href: `/my-paths?path=${encodeURIComponent(pathSteps[0].path.slug)}`, label: 'Voir mon parcours' }
+      ? { href: pathHref(pathSteps[0].path.slug), label: 'Voir mon parcours' }
       : { href: '/courses', label: 'Voir le catalogue' };
   const bookedIds = new Set(
     (bookings.data?.bookings ?? []).filter((b) => b.courseSlug === slug).map((b) => b.sessionId),
@@ -209,7 +211,7 @@ export function CourseDetail() {
     <div className="course-outer">
       <div className="course-page">
         <aside className="course-sidebar">
-          <Breadcrumb items={[{ label: 'Catalogue', to: '/courses' }, { label: data.title }]} className="mb-0 sm:hidden" />
+          <CourseBreadcrumb slug={slug} title={data.title} className="mb-0 sm:hidden" />
           <div className="course-thumb"><BrandIcon glyph={courseIcon(data, brandIcon('lesson'))} /></div>
           {/* The course's state, above the title: apart from the tags, which describe the course. */}
           <div className="flex flex-col items-start gap-compact">
@@ -237,7 +239,7 @@ export function CourseDetail() {
           {pathSteps.map(({ path, step, total }) => (
             <Link
               key={path.slug}
-              to={`/my-paths?path=${encodeURIComponent(path.slug)}`}
+              to={pathHref(path.slug)}
               className="course-badge-card course-badge-locked"
             >
               <span className="text-headline"><BrandIcon glyph={pathIcon(path.slug)} /></span>
@@ -271,14 +273,18 @@ export function CourseDetail() {
             </div>
           )}
           <div data-tour="course-action">
-            <EnrollArea course={data} enrolled={enrolled} modules={allModules} nextStep={nextStep} />
+            {lock ? (
+              <div className="course-restricted"><BrandIcon name="lock" /> Cours verrouillé</div>
+            ) : (
+              <EnrollArea course={data} enrolled={enrolled} modules={allModules} nextStep={nextStep} />
+            )}
           </div>
         </aside>
 
         <div className="course-main" data-tour="course-modules">
           {/* In the white block of the main column; on a phone, at the top of the sidebar instead,
               which then stacks above this column. One of the two is shown. */}
-          <Breadcrumb items={[{ label: 'Catalogue', to: '/courses' }, { label: data.title }]} className="max-sm:hidden" />
+          <CourseBreadcrumb slug={slug} title={data.title} className="max-sm:hidden" />
           <div className="course-main-header">
             <h2 className="text-lede font-bold">Contenu du cours</h2>
             <span className="text-soft text-sm">
@@ -286,7 +292,18 @@ export function CourseDetail() {
             </span>
           </div>
 
-          {prereqBlocked ? (
+          {lock ? (
+            <div className="prereq-blocked">
+              <div className="text-display mb-5.25"><BrandIcon name="lock" /></div>
+              <p className="font-semibold mb-2">Terminez d'abord « {titleOf(lock.todo)} »</p>
+              <p className="text-soft text-sm mb-default">
+                Les cours du parcours « {lock.path.title} » s'ouvrent l'un après l'autre.
+              </p>
+              <Link to={`/courses/${lock.todo}`} className="btn btn-primary inline-flex">
+                Aller au cours <BrandIcon name="next" />
+              </Link>
+            </div>
+          ) : prereqBlocked ? (
             <div className="prereq-blocked">
               <div className="text-display mb-5.25"><BrandIcon name="lock" /></div>
               <p className="font-semibold mb-2">Prérequis non satisfaits</p>

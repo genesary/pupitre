@@ -50,8 +50,8 @@ export const SETTING_SECTIONS: SettingSection[] = [
       {
         key: 'registration_enabled',
         kind: 'toggle',
-        label: 'Inscription ouverte',
-        help: 'À désactiver : les comptes sont créés par Keycloak.',
+        label: 'Création de comptes locaux',
+        help: "Réservée aux admins, par l'API. Les autres comptes sont créés par Keycloak.",
         fallback: 'true',
       },
       {
@@ -185,9 +185,6 @@ export type SettingWarning = { key: string; message: string; fix: string };
 /** Settings that are dangerous for a Keycloak-only platform. */
 export function settingWarnings(values: SettingValues): SettingWarning[] {
   const warnings: SettingWarning[] = [];
-  if (values.registration_enabled !== 'false') {
-    warnings.push({ key: 'registration_enabled', message: "L'inscription locale est ouverte.", fix: 'false' });
-  }
   if (values.sso_local_login_enabled !== 'false') {
     warnings.push({ key: 'sso_local_login_enabled', message: 'La connexion locale (email + mot de passe) est autorisée.', fix: 'false' });
   }

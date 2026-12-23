@@ -8,8 +8,10 @@ import { useSession } from '@pupitre/core/lib/session';
 import { Slider } from '@pupitre/ui/components/ui/slider';
 import { ContinueHero } from '@/components/ContinueHero';
 import { CourseCard } from '@/components/CourseCard';
+import { useCourseLocks } from '@/lib/use-course-locks';
 import {
   ALL_LEVELS,
+  isFullRange,
   LEVELS,
   levelLabel,
   matchesDifficulty,
@@ -84,26 +86,24 @@ export function Catalogue() {
     () => new Set(enrolled.filter((course) => course.completed).map((course) => course.slug)),
     [enrolled],
   );
-  const offered = useMemo(
-    () => (showCompleted ? all : all.filter((course) => !completedIds.has(course.slug))),
-    [all, completedIds, showCompleted],
-  );
+  const isOffered = (course: Course) => showCompleted || !completedIds.has(course.slug);
+  const lockOf = useCourseLocks();
 
   const categorySlugs = useMemo(() => [...new Set(all.map((c) => c.category).filter(Boolean))], [all]);
   const colorOf = useMemo(() => categoryColors(categorySlugs), [categorySlugs]);
 
   // The unfinished course worked on last; without any activity, the last one enrolled in (the
-  // API's order). A completed course is never one to resume. lastActivity always has the same
+  // API's order). A completed or locked course is never one to resume. lastActivity always has the same
   // timestamp format, so comparing the strings compares the dates.
-  const unfinished = enrolled.filter((c) => progressOf(c) < 1);
+  const unfinished = enrolled.filter((c) => !c.completed && progressOf(c) < 1 && !lockOf(c.slug));
   const heroCourse =
     unfinished
       .filter((c) => c.lastActivity)
       .sort((a, b) => (a.lastActivity! < b.lastActivity! ? 1 : -1))[0] ?? unfinished[0];
 
-  const visible = useMemo(() => {
+  const matching = useMemo(() => {
     const q = query.toLowerCase().trim();
-    return offered
+    return all
       .filter(
         (c) =>
           !q ||
@@ -115,7 +115,18 @@ export function Catalogue() {
       .filter((c) => matchesSkill(c, skill, levels))
       .filter((c) => matchesDifficulty(c, difficulty))
       .sort((a, b) => a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' }));
-  }, [offered, query, categories, skill, levels, difficulty]);
+  }, [all, query, categories, skill, levels, difficulty]);
+  const visible = matching.filter(isOffered);
+  const tourCourse = visible.find((course) => !lockOf(course.slug)) ?? visible[0];
+
+  // Nothing left to show but completed courses: say so, instead of « Aucun cours trouvé ».
+  const onlyCompleted = visible.length === 0 && matching.length > 0;
+  const onlyCategories = categories.size > 0 && !query.trim() && !skill && isFullRange(difficulty);
+  const completedTitle = all.every((course) => completedIds.has(course.slug))
+    ? 'Bravo, vous avez terminé tous les cours !'
+    : onlyCategories
+      ? `Vous avez terminé tous les cours de ${categories.size > 1 ? 'ces catégories' : 'cette catégorie'}`
+      : 'Vous avez terminé tous les cours de cette sélection';
 
   const filterKey = [
     query.trim(),
@@ -203,11 +214,6 @@ export function Catalogue() {
 
         {(categorySlugs.length >= 2 || completedIds.size > 0) && (
           <div className="cat-chips">
-            {categorySlugs.length >= 2 && (
-              <button className={`chip-reset${categories.size > 0 ? ' has-filter' : ''}`} onClick={() => setCategories(new Set())}>
-                Tout
-              </button>
-            )}
             {categorySlugs.length >= 2 && categorySlugs.map((slug) => {
               const color = colorOf(slug);
               const active = categories.has(slug);
@@ -221,13 +227,13 @@ export function Catalogue() {
                 >
                   <span className={`chip-dot${active ? ' bg-on-primary/53' : ''}`} style={active ? undefined : { background: color.dot }} />
                   {categoryLabel(slug)}
-                  <span className="chip-count">{offered.filter((c) => c.category === slug).length}</span>
+                  <span className="chip-count">{all.filter((c) => c.category === slug && isOffered(c)).length}</span>
                 </button>
               );
             })}
             {completedIds.size > 0 && (
               <button
-                // A display option, not a category: tinted like « Tout » when a filter is on.
+                // A display option, not a category: tinted, not filled, when it is on.
                 className={`chip-reset gap-2.75 whitespace-nowrap${showCompleted ? ' has-filter' : ''}`}
                 aria-pressed={showCompleted}
                 title="Afficher les cours terminés"
@@ -259,7 +265,16 @@ export function Catalogue() {
           // Marks the end of loading for the guided tour.
           <div data-tour={signedIn && mine.isPending ? undefined : 'catalogue-loaded'}>
             {heroCourse && <ContinueHero course={heroCourse} />}
-            {visible.length === 0 ? (
+            {onlyCompleted ? (
+              <div className="cat-empty">
+                <div className="cat-empty-icon"><BrandIcon name="trophy" /></div>
+                <h3 className="cat-empty-title">{completedTitle}</h3>
+                <p className="text-soft text-sm mb-default">Vous pouvez les revoir quand vous voulez.</p>
+                <button className="btn btn-primary" onClick={() => setShowCompleted(true)}>
+                  Afficher les cours terminés
+                </button>
+              </div>
+            ) : visible.length === 0 ? (
               <div className="cat-empty">
                 <div className="cat-empty-icon"><BrandIcon name="empty" /></div>
                 <h3 className="cat-empty-title">Aucun cours trouvé</h3>
@@ -274,8 +289,10 @@ export function Catalogue() {
                     course={course}
                     color={colorOf(course.category)}
                     enrolled={enrolledIds.has(course.slug)}
+                    completed={completedIds.has(course.slug)}
+                    locked={Boolean(lockOf(course.slug))}
                     index={index}
-                    tour={index === 0}
+                    tour={course === tourCourse}
                   />
                 ))}
               </div>

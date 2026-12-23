@@ -5,7 +5,6 @@ package e2e_test
 import (
 	"fmt"
 	"net/http"
-	"strings"
 	"testing"
 )
 
@@ -13,21 +12,7 @@ import (
 func courseToken(t *testing.T) string {
 	t.Helper()
 
-	email := uniqueEmail("course-tok")
-	resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", map[string]string{
-		"email":    email,
-		"username": strings.Split(email, "@")[0],
-		"password": "Password123!",
-	}, "")
-	mustStatus(t, resp, http.StatusCreated)
-
-	var reg struct {
-		Token string `json:"token"`
-	}
-
-	decodeBody(t, resp, &reg)
-
-	return reg.Token
+	return newStudent(t, uniqueEmail("course")).Token
 }
 
 // TestCourseServiceHealth checks the health endpoint the course routes share.

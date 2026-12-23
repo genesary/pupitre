@@ -133,7 +133,7 @@ func TestRegister_EnrollsInDefaultPath(t *testing.T) {
 	s := defaultPathState(t, "devops-path")
 	body := `{"username":"newcomer","email":"new@test.com","password":"TestPass99"}`
 
-	rec := htDo(t, BuildRouter(s, s.Config, false), http.MethodPost, "/api/auth/register", body, "")
+	rec := htDo(t, BuildRouter(s, s.Config, false), http.MethodPost, "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusCreated {
 		t.Fatalf("want 201, got %d: %s", rec.Code, rec.Body.String())
 	}

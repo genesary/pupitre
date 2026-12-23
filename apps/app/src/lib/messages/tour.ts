@@ -22,46 +22,29 @@ type StepText = { title: string; text: string };
 export const TOUR_STEP_TEXTS: Record<string, StepText> = {
   catalogue: {
     title: 'Le catalogue',
-    text: "Tous les cours de la plateforme sont ici. C'est votre point de départ.",
+    text: 'Tous les cours sont ici. Cherchez par titre, ou filtrez par catégorie et par niveau.',
   },
-  search: { title: 'Trouver un cours', text: 'Cherchez par titre, ou filtrez par catégorie et par niveau.' },
   'course-card': { title: 'Un cours', text: 'Chaque carte est un cours. Ouvrons celui-ci ensemble.' },
-  continue: {
-    title: 'Reprendre',
-    text: 'pupitre garde votre place : reprenez la dernière leçon en un clic.',
-  },
-  'course-page': {
-    title: 'La page du cours',
-    text: 'Sa description, son niveau, ses compétences et le badge à gagner.',
-  },
-  'course-modules': {
-    title: 'Le programme',
-    text: 'Les modules du cours, à suivre dans l’ordre. Certains se débloquent quand le précédent est terminé.',
-  },
   'course-action': {
     title: "S'inscrire",
     text: "Inscrivez-vous ici pour commencer. Ensuite, ce bloc affiche votre progression et l'XP du cours.",
   },
-  'my-courses': { title: 'Mes cours', text: 'Les cours auxquels vous êtes inscrit, avec votre progression.' },
+  'course-modules': {
+    title: 'Le programme',
+    text: 'Une fois inscrit, les modules s’affichent ici, à suivre dans l’ordre.',
+  },
+  'my-courses': {
+    title: 'Mes cours',
+    text: 'Retrouvez vos cours et votre progression, et reprenez là où vous vous êtes arrêté.',
+  },
+  paths: {
+    title: 'Mes parcours',
+    text: 'Des cours à suivre dans l’ordre : le suivant s’ouvre quand le précédent est terminé.',
+  },
   menu: {
     title: 'Le menu',
-    text: 'Toute la navigation est rangée ici : catalogue, mes cours, parcours, groupes, badges, XP, compétences, agenda.',
+    text: 'Tout le reste est ici : vos groupes, badges, XP et compétences, le classement et l’agenda.',
   },
-  paths: { title: 'Mes parcours', text: 'Des cours enchaînés dans un ordre pensé pour vous.' },
-  groups: {
-    title: 'Mes groupes',
-    text: 'Les groupes dont vous faites partie, et les cours et parcours qu’ils vous proposent.',
-  },
-  badges: {
-    title: 'Badges',
-    text: 'Terminez un cours pour gagner son badge. Ils débloquent aussi des avatars.',
-  },
-  xp: { title: 'Mon XP', text: "Chaque leçon et chaque quiz réussi vous rapportent de l'XP." },
-  leaderboard: { title: 'Classement', text: 'Comparez votre XP à celle des autres apprenants.' },
-  skills: { title: 'Compétences', text: 'Les compétences que vos cours vous font acquérir.' },
-  agenda: { title: 'Agenda', text: 'Les sessions en présentiel : inscrivez-vous ici.' },
-  profile: { title: 'Votre profil', text: 'Votre avatar et votre bio.' },
-  theme: { title: 'Mode sombre', text: 'Pour les yeux fatigués.' },
   manager: { title: 'Mon espace', text: 'Suivez vos membres, vos groupes et leurs parcours.' },
   admin: {
     title: 'Administration',

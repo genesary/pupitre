@@ -114,6 +114,20 @@ func (s *State) EnrolledInAnyPath(ctx context.Context, userID string, pathSlugs 
 	return enrolled, nil
 }
 
+// CompletedCourses returns the courses of slugs that userID completed.
+func (s *State) CompletedCourses(ctx context.Context, userID string, slugs []string) ([]string, error) {
+	if userID == "" || len(slugs) == 0 {
+		return nil, nil
+	}
+
+	completed, err := s.Repos.LessonProgress.CompletedCourseSlugs(ctx, userID, slugs)
+	if err != nil {
+		return nil, fmt.Errorf("list completed courses: %w", err)
+	}
+
+	return completed, nil
+}
+
 // AutoEnroll enrolls userID in a public course.
 func (s *State) AutoEnroll(ctx context.Context, userID, courseSlug string) error {
 	err := s.Repos.Enrollments.Create(ctx, userID, courseSlug)

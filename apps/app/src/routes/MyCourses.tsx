@@ -8,6 +8,7 @@ import { courseIcon } from '@pupitre/core/lib/course-meta';
 import { LoadError, LoadingState } from '@pupitre/ui/components/page-states';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 import { ProgressRing } from '@/components/ProgressRing';
+import { useCourseLocks } from '@/lib/use-course-locks';
 import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { PageHeading } from '@pupitre/core/components/PageHeading';
 
@@ -38,10 +39,10 @@ const CTA: Record<Status, ReactNode> = {
   completed: <>Revoir <BrandIcon name="next" /></>,
 };
 
-function MyCourseCard({ course }: { course: MyCourse }) {
+function MyCourseCard({ course, locked }: { course: MyCourse; locked: boolean }) {
   const pct = percent(course);
   const status = statusOf(course);
-  const badge = STATUS_BADGES[status];
+  const badge = locked ? { className: 'badge-gray', label: <><BrandIcon name="lock" /> Verrouillé</> } : STATUS_BADGES[status];
   return (
     <div className="glass-card flex flex-col transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-1.5">
       <div className="course-card-thumb w-full overflow-hidden border-b border-line shrink-0">
@@ -62,9 +63,11 @@ function MyCourseCard({ course }: { course: MyCourse }) {
           {Math.min(course.completedLabs ?? 0, course.labCount ?? 0)}/{course.labCount ?? 0} modules terminés
         </div>
         <div className="mt-auto flex gap-compact">
-          <Link to={`/courses/${course.slug}`} className="btn btn-primary btn-sm flex-1 justify-center">
-            {CTA[status]}
-          </Link>
+          {!locked && (
+            <Link to={`/courses/${course.slug}`} className="btn btn-primary btn-sm flex-1 justify-center">
+              {CTA[status]}
+            </Link>
+          )}
           <Link to={`/courses/${course.slug}`} className="btn btn-secondary btn-sm">
             Détails
           </Link>
@@ -86,6 +89,7 @@ export function MyCourses() {
     return () => clearTimeout(timer);
   }, [search]);
 
+  const lockOf = useCourseLocks();
   const courses = useMemo(() => mine.data?.courses ?? [], [mine.data]);
   const visible = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -98,8 +102,8 @@ export function MyCourses() {
   const doneModules = courses.reduce((sum, c) => sum + Math.min(c.completedLabs || 0, c.labCount || 0), 0);
   const completedCourses = courses.filter((c) => c.completed).length;
   const overall = totalModules > 0 ? Math.min(100, Math.round((doneModules / totalModules) * 100)) : 0;
-  // The course to resume: the first in progress, else the first not started.
-  const resume = courses.find((c) => statusOf(c) === 'in-progress') ?? courses.find((c) => statusOf(c) === 'not-started');
+  // The course to resume: the first in progress, else the first not started and not locked.
+  const resume = courses.find((c) => statusOf(c) === 'in-progress') ?? courses.find((c) => statusOf(c) === 'not-started' && !lockOf(c.slug));
   const resumeDone = resume ? Math.min(resume.completedLabs || 0, resume.labCount || 0) : 0;
   const resumePct = resume && resume.labCount ? Math.round((resumeDone / resume.labCount) * 100) : 0;
 
@@ -229,7 +233,7 @@ export function MyCourses() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-9">
                 {visible.map((course) => (
-                  <MyCourseCard key={course.slug} course={course} />
+                  <MyCourseCard key={course.slug} course={course} locked={Boolean(lockOf(course.slug))} />
                 ))}
               </div>
             )}

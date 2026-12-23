@@ -40,9 +40,24 @@ test('a completed course says so above « Revoir le cours »', async ({ page }) 
   await expect(page.locator('.course-sidebar .badge-done')).toHaveCount(0);
 });
 
+test('the breadcrumb of a course goes through its path, down to the lesson', async ({ page }) => {
+  await signIn(page, ACCOUNTS.alice, '/courses/kubernetes-basics');
+  const breadcrumb = page.getByRole('navigation', { name: "Fil d'Ariane" });
+  await expect(breadcrumb.getByRole('link')).toHaveText(['', 'Mes parcours', 'Parcours DevOps']);
+
+  await page.goto('/courses/kubernetes-basics/lessons/0');
+  await expect(breadcrumb.getByRole('link')).toHaveText(['', 'Mes parcours', 'Parcours DevOps', 'Les bases de Kubernetes']);
+  await breadcrumb.getByRole('link', { name: 'Parcours DevOps' }).click();
+  await expect(page).toHaveURL('/my-paths?path=parcours-devops');
+
+  // In no path: under the catalogue.
+  await page.goto('/courses/pupitre-demo');
+  await expect(breadcrumb.getByRole('link')).toHaveText(['', 'Catalogue']);
+});
+
 test('a course of a path shows its step, which leads to the path', async ({ page }) => {
   await signIn(page, ACCOUNTS.alice, '/courses/kubernetes-basics');
-  const step = page.getByRole('link', { name: /Parcours DevOps/ });
+  const step = page.getByRole('link', { name: /étape \d+ sur \d+ Parcours DevOps/ });
   await expect(step).toContainText('étape 2 sur 5');
   await step.click();
   await expect(page).toHaveURL(/\/my-paths\?path=parcours-devops$/);

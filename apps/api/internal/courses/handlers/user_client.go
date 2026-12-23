@@ -49,6 +49,9 @@ type UserProgress interface {
 	// EnrolledInAnyPath reports whether the learner is enrolled in one of
 	// the paths.
 	EnrolledInAnyPath(ctx context.Context, userID string, pathSlugs []string) (bool, error)
+	// CompletedCourses returns the courses of courseSlugs the learner
+	// completed.
+	CompletedCourses(ctx context.Context, userID string, courseSlugs []string) ([]string, error)
 	// IsEnrolled reports whether the learner is enrolled in the course.
 	IsEnrolled(ctx context.Context, userID, courseSlug string) (bool, error)
 	// AutoEnroll enrolls the learner in a public course.
@@ -119,6 +122,11 @@ func (noUsers) CourseSummaries(context.Context, string, []string) (map[string]Co
 // EnrolledInAnyPath implements UserProgress.
 func (noUsers) EnrolledInAnyPath(context.Context, string, []string) (bool, error) {
 	return false, errNoUsers
+}
+
+// CompletedCourses implements UserProgress.
+func (noUsers) CompletedCourses(context.Context, string, []string) ([]string, error) {
+	return nil, errNoUsers
 }
 
 // IsEnrolled implements UserProgress.

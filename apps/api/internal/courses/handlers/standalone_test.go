@@ -162,6 +162,21 @@ func (c *httpUserProgress) EnrolledInAnyPath(ctx context.Context, userID string,
 	return result.Enrolled, nil
 }
 
+// CompletedCourses implements UserProgress.
+func (c *httpUserProgress) CompletedCourses(ctx context.Context, userID string, courseSlugs []string) ([]string, error) {
+	var body struct {
+		Completed []string `json:"completed"`
+	}
+
+	err := c.getInternalJSON(ctx, "/internal/progress/completed-courses",
+		map[string]string{userIDJSONKey: userID, "courseSlugs": strings.Join(courseSlugs, ",")}, &body)
+	if err != nil {
+		return nil, err
+	}
+
+	return body.Completed, nil
+}
+
 // IsEnrolled implements UserProgress.
 func (c *httpUserProgress) IsEnrolled(ctx context.Context, userID, courseSlug string) (bool, error) {
 	var result struct {

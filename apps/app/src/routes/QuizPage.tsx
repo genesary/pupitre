@@ -7,13 +7,13 @@ import { ApiError } from '@pupitre/core/lib/api-client';
 import { getCourse, getModule, listModules, submitQuiz } from '@pupitre/core/lib/api';
 import type { Cooldown, ModuleDetail, ModuleSummary } from '@pupitre/core/lib/api-types';
 import { branding } from '@pupitre/core/lib/branding';
+import { CourseBreadcrumb } from '@/components/CourseBreadcrumb';
 import { hostOf, moduleHref } from '@/lib/module-links';
 
 import { antiCopy } from '@/lib/anti-copy';
 import { CooldownBanner, InlineText, QuestionOptions } from '@/components/quiz/QuizForm';
 import { QuizReview } from '@/components/quiz/QuizResultPanel';
 import { isAnswered, useQuiz } from '@/lib/use-quiz';
-import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug/quiz/:index, markup of pupitre's
@@ -128,9 +128,7 @@ function QuizScreen({ slug, courseTitle, quiz, modules }: { slug: string; course
     <div {...antiCopy}>
       <div className="quiz-page-layout select-none">
         <div className="quiz-main">
-          <Breadcrumb
-            items={[{ label: 'Catalogue', to: '/courses' }, { label: courseTitle, to: `/courses/${slug}` }, { label: quiz.name }]}
-          />
+          <CourseBreadcrumb slug={slug} title={courseTitle} page={quiz.name} />
           <h1 className="quiz-title-head">{quiz.name}</h1>
           <p className="text-soft text-sm quiz-subtitle-text">
             {questions.length} question{questions.length !== 1 ? 's' : ''}

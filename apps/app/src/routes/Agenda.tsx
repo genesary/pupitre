@@ -239,7 +239,7 @@ export function Agenda() {
         <Breadcrumb items={[{ label: 'Agenda' }]} className="mb-0 pt-7.5 px-10.5 bg-surface-card" />
         <div className="cal-topbar">
           <span className="text-title"><BrandIcon name="calendar" /></span>
-          <span className="cal-topbar-title" data-tour="page-title">Agenda</span>
+          <span className="cal-topbar-title">Agenda</span>
           <button
             className="cal-today-btn"
             onClick={() => {

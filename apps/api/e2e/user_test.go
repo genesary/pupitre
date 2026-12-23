@@ -9,8 +9,8 @@ import (
 	"testing"
 )
 
-// TestRegisterAndLogin covers user registration followed by login and
-// profile retrieval.
+// TestRegisterAndLogin covers an account created by an admin, followed by
+// its login and profile retrieval.
 func TestRegisterAndLogin(t *testing.T) {
 
 	email := uniqueEmail("reg")
@@ -21,7 +21,7 @@ func TestRegisterAndLogin(t *testing.T) {
 			"email":    email,
 			"username": strings.Split(email, "@")[0],
 			"password": pass,
-		}, "")
+		}, globalCfg.adminToken)
 		mustStatus(t, resp, http.StatusCreated)
 
 		var out struct {
@@ -33,8 +33,8 @@ func TestRegisterAndLogin(t *testing.T) {
 		}
 		decodeBody(t, resp, &out)
 
-		if out.Token == "" {
-			t.Fatal("register: expected token in response")
+		if out.Token != "" {
+			t.Fatal("register: the admin got a session of the new user")
 		}
 
 		if out.User.Email != email {
@@ -109,7 +109,7 @@ func TestRegisterValidation(t *testing.T) {
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", tc.body, "")
+			resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", tc.body, globalCfg.adminToken)
 			if resp.StatusCode == http.StatusCreated {
 				t.Fatalf("expected error for %s, got 201", tc.name)
 			}
@@ -126,26 +126,9 @@ func TestAdminUserCRUD(t *testing.T) {
 	email := uniqueEmail("admin-crud")
 
 	// Create user via register, then manage via admin endpoints
-	resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", map[string]string{
-		"email":    email,
-		"username": strings.Split(email, "@")[0],
-		"password": "Password123!",
-	}, "")
-	mustStatus(t, resp, http.StatusCreated)
+	student := newStudent(t, email)
 
-	var reg struct {
-		User struct {
-			ID string `json:"id"`
-		} `json:"user"`
-	}
-
-	decodeBody(t, resp, &reg)
-
-	if reg.User.ID == "" {
-		t.Fatal("register: no user ID in response")
-	}
-
-	userID := reg.User.ID
+	userID := student.ID
 
 	t.Run("get_user", func(t *testing.T) {
 		resp := doJSON(t, http.MethodGet,
@@ -208,24 +191,42 @@ func TestAdminListUsers(t *testing.T) {
 	}
 }
 
+// TestRegisterRequiresAdmin checks that neither a visitor nor a student can
+// create an account.
+func TestRegisterRequiresAdmin(t *testing.T) {
+
+	student := newStudent(t, uniqueEmail("noregister"))
+
+	for _, tc := range []struct {
+		name  string
+		token string
+		want  int
+	}{
+		{name: "visitor", token: "", want: http.StatusUnauthorized},
+		{name: "student", token: student.Token, want: http.StatusForbidden},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			email := uniqueEmail("refused")
+
+			resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", map[string]string{
+				"email":    email,
+				"username": strings.Split(email, "@")[0],
+				"password": "Password123!",
+			}, tc.token)
+			mustStatus(t, resp, tc.want)
+			resp.Body.Close()
+		})
+	}
+}
+
 // TestAdminRequiresAuth verifies that admin endpoints reject non-admin tokens.
 func TestAdminRequiresAuth(t *testing.T) {
 
 	email := uniqueEmail("noadmin")
 
-	resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", map[string]string{
-		"email":    email,
-		"username": strings.Split(email, "@")[0],
-		"password": "Password123!",
-	}, "")
-	mustStatus(t, resp, http.StatusCreated)
+	student := newStudent(t, email)
 
-	var reg struct {
-		Token string `json:"token"`
-	}
-	decodeBody(t, resp, &reg)
-
-	resp2 := doJSON(t, http.MethodGet, globalCfg.APIURL+"/api/admin/users", nil, reg.Token)
+	resp2 := doJSON(t, http.MethodGet, globalCfg.APIURL+"/api/admin/users", nil, student.Token)
 	mustStatus(t, resp2, http.StatusForbidden)
 	resp2.Body.Close()
 }
@@ -235,19 +236,9 @@ func TestEnrollment(t *testing.T) {
 
 	// Register a student
 	email := uniqueEmail("enroll")
-	resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", map[string]string{
-		"email":    email,
-		"username": strings.Split(email, "@")[0],
-		"password": "Password123!",
-	}, "")
-	mustStatus(t, resp, http.StatusCreated)
+	student := newStudent(t, email)
 
-	var reg struct {
-		Token string `json:"token"`
-	}
-	decodeBody(t, resp, &reg)
-
-	tok := reg.Token
+	tok := student.Token
 	slug := "linux-intro"
 
 	t.Run("enroll", func(t *testing.T) {
@@ -298,35 +289,21 @@ func TestPathEnrollment(t *testing.T) {
 
 	// Register a student
 	email := uniqueEmail("path-enroll")
-	resp := doJSON(t, http.MethodPost, globalCfg.APIURL+"/api/auth/register", map[string]string{
-		"email":    email,
-		"username": strings.Split(email, "@")[0],
-		"password": "Password123!",
-	}, "")
-	mustStatus(t, resp, http.StatusCreated)
-
-	var reg struct {
-		User struct {
-			ID string `json:"id"`
-		} `json:"user"`
-		Token string `json:"token"`
-	}
-
-	decodeBody(t, resp, &reg)
+	student := newStudent(t, email)
 
 	pathSlug := "devops-path"
 
 	t.Run("admin_enroll_in_path", func(t *testing.T) {
 		resp := doJSON(t, http.MethodPost,
 			fmt.Sprintf("%s/api/admin/paths/%s/enrollments", globalCfg.APIURL, pathSlug),
-			map[string]string{"userId": reg.User.ID},
+			map[string]string{"userId": student.ID},
 			globalCfg.adminToken)
 		mustStatus(t, resp, http.StatusOK)
 		resp.Body.Close()
 	})
 
 	t.Run("my_paths_includes_enrollment", func(t *testing.T) {
-		resp := doJSON(t, http.MethodGet, globalCfg.APIURL+"/api/my/paths", nil, reg.Token)
+		resp := doJSON(t, http.MethodGet, globalCfg.APIURL+"/api/my/paths", nil, student.Token)
 		mustStatus(t, resp, http.StatusOK)
 
 		var out struct {
@@ -348,7 +325,7 @@ func TestPathEnrollment(t *testing.T) {
 
 	t.Run("admin_unenroll_from_path", func(t *testing.T) {
 		resp := doJSON(t, http.MethodDelete,
-			fmt.Sprintf("%s/api/admin/paths/%s/enrollments/%s", globalCfg.APIURL, pathSlug, reg.User.ID),
+			fmt.Sprintf("%s/api/admin/paths/%s/enrollments/%s", globalCfg.APIURL, pathSlug, student.ID),
 			nil, globalCfg.adminToken)
 		mustStatus(t, resp, http.StatusOK)
 		resp.Body.Close()

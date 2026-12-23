@@ -137,6 +137,10 @@ func (s *State) resolveLabModule(
 		return content.Module{}, 0, false
 	}
 
+	if s.refuseClosedCourse(writer, req, course) {
+		return content.Module{}, 0, false
+	}
+
 	return mod, idx, true
 }
 
@@ -399,6 +403,10 @@ func (s *State) RecordLocalCheck(writer http.ResponseWriter, req *http.Request) 
 	if err != nil || idx < 0 || idx >= len(course.Modules) {
 		s.Error(writer, http.StatusBadRequest, "Invalid module index")
 
+		return
+	}
+
+	if s.refuseClosedCourse(writer, req, course) {
 		return
 	}
 

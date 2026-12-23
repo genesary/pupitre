@@ -20,6 +20,9 @@ type CourseCardProps = {
   course: Course;
   color: CategoryColor;
   enrolled: boolean;
+  completed?: boolean;
+  /** Closed by the learner's path: the card still opens the course, which says what to do first. */
+  locked?: boolean;
   /** Position in the grid: staggers the entrance animation (index.css, .cat-grid). */
   index: number;
   /** The card the guided tour points at. */
@@ -40,6 +43,8 @@ export function CourseCard({
   course,
   color,
   enrolled,
+  completed = false,
+  locked = false,
   index,
   tour = false,
   icon = <BrandIcon glyph={courseIcon(course)} />,
@@ -60,10 +65,10 @@ export function CourseCard({
       style={{ '--cat-color': color.dot, '--i': index } as CSSProperties}
     >
       {/* Stretched link: the whole card opens the course, skill chips stay links of their own. */}
-      <Link to={`/courses/${course.slug}`} className="absolute inset-0 z-1" aria-label={course.title} />
+      <Link to={`/courses/${course.slug}`} className="absolute inset-0 z-1" aria-label={locked ? `${course.title} — verrouillé` : course.title} />
       <div className="rail-card-thumb-wrap">
         {/* --thumb-bg, not an inline background: dark mode tints the thumbnail instead (index.css). */}
-        <div className={thumbClassName} style={{ '--thumb-bg': color.thumbBg } as CSSProperties}>
+        <div className={locked ? `${thumbClassName} grayscale` : thumbClassName} style={{ '--thumb-bg': color.thumbBg } as CSSProperties}>
           <span className="text-display">{icon}</span>
         </div>
         <span className={categoryClassName}>
@@ -73,6 +78,8 @@ export function CourseCard({
       <div className={bodyClassName}>
         <div className={titleClassName}>{course.title}</div>
         <div className={footerClassName}>
+          {completed && <span className="badge badge-done"><BrandIcon name="check" /> Terminé</span>}
+          {locked && <span className="badge badge-gray"><BrandIcon name="lock" /> Verrouillé</span>}
           {difficulty && (
             <span className={`badge ${DIFFICULTY_BADGES[difficulty] ?? 'badge-blue'}`}>
               {DIFFICULTY_LABELS[difficulty] ?? difficulty}

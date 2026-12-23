@@ -24,17 +24,19 @@ const myCoursesRespKeyCourses = "courses"
 // @Success   200   {object}  map[string]string
 // @Failure   403   {object}  map[string]string
 // @Failure   401   {object}  map[string]string
+// @Failure   404   {object}  map[string]string
+// @Failure   502   {object}  map[string]string
 // @Router    /api/courses/{slug}/enroll [post].
 func (s *State) Enroll(writer http.ResponseWriter, req *http.Request) {
 	slug := param(req, "slug")
 	claims := s.claims(req)
 
-	course, found := s.catalog().Course(req.Context(), slug)
-	if !found {
-		zap.L().Warn("could not fetch course details for xp gate", zap.String("courseSlug", slug))
+	course, open := s.openCourse(writer, req, slug)
+	if !open {
+		return
 	}
 
-	if found && course.XPRequired > 0 {
+	if course.XPRequired > 0 {
 		total, xpErr := s.Repos.XP.Total(req.Context(), claims.Subject)
 		if xpErr != nil {
 			zap.L().Error("xp gate check failed", zap.String("userID", claims.Subject), zap.Error(xpErr))

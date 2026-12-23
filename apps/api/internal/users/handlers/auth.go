@@ -118,10 +118,16 @@ type userPublicRow struct {
 }
 
 // authResponse wraps a JWT and the authenticated user's public profile,
-// returned by register/login.
+// returned by the sign-in endpoints.
 type authResponse struct {
 	Token string        `json:"token"`
 	User  userPublicRow `json:"user"`
+}
+
+// registerResponse is the account an admin created. It carries no token:
+// the session belongs to the new user, not to the admin.
+type registerResponse struct {
+	User userPublicRow `json:"user"`
 }
 
 // toUserPublicRow converts a persisted user into its public representation.
@@ -219,13 +225,15 @@ func (s *State) createUser(ctx context.Context, req registerRequest) (userPublic
 }
 
 // Register godoc
-// @Summary  Register a new user
+// @Summary  Create a local account (admin)
 // @Tags     Auth
+// @Security BearerAuth
 // @Accept   json
 // @Produce  json
 // @Param    body  body  registerRequest  true  "Registration details"
-// @Success  200   {object}  authResponse
+// @Success  201   {object}  registerResponse
 // @Failure  400   {object}  map[string]string
+// @Failure  403   {object}  map[string]string
 // @Failure  409   {object}  map[string]string
 // @Router   /api/auth/register [post].
 func (s *State) Register(writer http.ResponseWriter, request *http.Request) {
@@ -267,18 +275,11 @@ func (s *State) Register(writer http.ResponseWriter, request *http.Request) {
 		return
 	}
 
-	token, err := middleware.CreateToken(user.ID, user.Email, user.Role, user.Username, s.Config.JWTSecret, s.Config.JWTExpiryH)
-	if err != nil {
-		s.Error(writer, http.StatusInternalServerError, "Token error")
-
-		return
-	}
-
 	addToDefaultGroup(ctx, s.Repos.Groups, user.ID)
 	syncGroupEnrollments(ctx, s.Repos.Groups, user.ID)
 	s.enrollInDefaultPath(ctx, user.ID)
 	metrics.ActiveUsers.Inc()
-	s.JSON(writer, http.StatusCreated, authResponse{Token: token, User: user})
+	s.JSON(writer, http.StatusCreated, registerResponse{User: user})
 }
 
 // loginUserRow holds a local-login lookup result: the user's public

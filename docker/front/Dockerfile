@@ -30,12 +30,16 @@ COPY packages packages
 RUN pnpm build
 
 # Stage 2: Runtime
-FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine
+FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine AS runtime
 
 # Take the Alpine fixes published since the base image was built, so that
 # the image scan (Trivy) does not depend on when nginx last rebuilt it.
 USER root
-RUN apk upgrade --no-cache
+# apk upgrade skips nginx, which the base image pins: take the latest 1.30
+# from nginx.org, without the modules, never loaded.
+RUN apk upgrade --no-cache \
+    && apk del --no-cache nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt \
+    && apk add --no-cache --upgrade -X "https://nginx.org/packages/alpine/v$(cut -d. -f1,2 /etc/alpine-release)/main" "nginx~1.30"
 
 COPY docker/front/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/front/security-headers.inc /etc/nginx/security-headers.inc

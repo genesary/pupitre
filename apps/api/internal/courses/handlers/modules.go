@@ -398,8 +398,9 @@ func (s *State) learnerView(writer http.ResponseWriter, req *http.Request, denie
 }
 
 // ensureModuleAccess auto-enrolls the user in public courses, verifies
-// enrollment for private ones, and checks cross-course prerequisites. It
-// writes an error response and returns false if access should be denied.
+// enrollment for private ones, and checks cross-course prerequisites and the
+// order of the learner's paths. It writes an error response and returns
+// false if access should be denied.
 // Admins bypass all of these checks.
 func (s *State) ensureModuleAccess(writer http.ResponseWriter, req *http.Request, view *learnerView, deniedMsg string) bool {
 	if view.isAdmin {
@@ -419,6 +420,12 @@ func (s *State) ensureModuleAccess(writer http.ResponseWriter, req *http.Request
 	if len(view.course.Prerequisites) > 0 &&
 		!s.checkCoursePrerequisites(req.Context(), view.course.Prerequisites, view.userID) {
 		s.Error(writer, http.StatusForbidden, "Complete prerequisite courses first")
+
+		return false
+	}
+
+	if s.lockedByPath(req.Context(), view.slug, view.userID, view.progress) {
+		s.Error(writer, http.StatusForbidden, pathLockedMessage)
 
 		return false
 	}

@@ -202,7 +202,7 @@ func TestRegister_InvalidJSON(t *testing.T) {
 
 	r := newTestRouter()
 
-	rec := htDo(t, r, "POST", "/api/auth/register", "not-json", "")
+	rec := htDo(t, r, "POST", "/api/auth/register", "not-json", htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("want 400, got %d", rec.Code)
 	}
@@ -220,7 +220,7 @@ func TestRegister_RegistrationDisabled(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"testuser","email":"t@test.com","password":"TestPass99"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusForbidden {
 		t.Errorf("want 403, got %d", rec.Code)
 	}
@@ -239,7 +239,7 @@ func TestRegister_EmailDomainBlocked(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"testuser","email":"t@other.com","password":"TestPass99"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusForbidden {
 		t.Errorf("want 403 (domain blocked), got %d", rec.Code)
 	}
@@ -253,7 +253,7 @@ func TestRegister_UsernameTooShort(t *testing.T) {
 	r := newTestRouter()
 	body := `{"username":"ab","email":"t@test.com","password":"TestPass99"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("want 400, got %d", rec.Code)
 	}
@@ -267,7 +267,7 @@ func TestRegister_PasswordTooShort(t *testing.T) {
 	r := newTestRouter()
 	body := `{"username":"validuser","email":"t@test.com","password":"short"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("want 400, got %d", rec.Code)
 	}
@@ -286,7 +286,7 @@ func TestRegister_PasswordNeedsUppercase(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"validuser","email":"t@test.com","password":"nouppercase"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("want 400 (no uppercase), got %d", rec.Code)
 	}
@@ -306,7 +306,7 @@ func TestRegister_PasswordNeedsNumber(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"validuser","email":"t@test.com","password":"NoNumbersHere"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("want 400 (no number), got %d", rec.Code)
 	}
@@ -321,7 +321,7 @@ func TestRegister_PasswordMinLenFallback(t *testing.T) {
 	r := newTestRouter()
 	body := `{"username":"validuser","email":"t@test.com","password":"short"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("want 400 (too short after fallback), got %d", rec.Code)
 	}
@@ -346,7 +346,7 @@ func TestRegister_PasswordHasUppercasePasses(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"validuser","email":"t@test.com","password":"ValidPassWord"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusInternalServerError {
 		t.Errorf("want 500 (DB error after valid password), got %d", rec.Code)
 	}
@@ -371,7 +371,7 @@ func TestRegister_PasswordHasNumberPasses(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"validuser","email":"t@test.com","password":"validpassword1"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusInternalServerError {
 		t.Errorf("want 500 (DB error after valid password), got %d", rec.Code)
 	}
@@ -388,7 +388,7 @@ func TestRegister_Conflict(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"validuser","email":"t@test.com","password":"TestPass99"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusConflict {
 		t.Errorf("want 409, got %d", rec.Code)
 	}
@@ -405,7 +405,7 @@ func TestRegister_DBError(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"validuser","email":"t@test.com","password":"TestPass99"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusInternalServerError {
 		t.Errorf("want 500, got %d", rec.Code)
 	}
@@ -1539,7 +1539,7 @@ func TestEnroll_DBError(t *testing.T) {
 
 	repos := fake.NewRepositories()
 	repos.Enrollments = &fake.EnrollmentRepository{Err: errors.New("db error")}
-	r := newTestRouterWithRepos(repos)
+	r := newEnrollRouter(t, repos)
 
 	rec := htDo(t, r, "POST", "/api/enrollments/my-course", "", htAuthHeader(t, "student"))
 	if rec.Code != http.StatusInternalServerError {
@@ -1551,7 +1551,7 @@ func TestEnroll_DBError(t *testing.T) {
 func TestEnroll_Success(t *testing.T) {
 	t.Parallel()
 
-	r := newTestRouter()
+	r := newEnrollRouter(t, fake.NewRepositories())
 
 	rec := htDo(t, r, "POST", "/api/enrollments/my-course", "", htAuthHeader(t, "student"))
 	if rec.Code != http.StatusOK {
@@ -1626,9 +1626,9 @@ func TestEnroll_ForeignKeyConstraint(t *testing.T) {
 
 	repos := fake.NewRepositories()
 	repos.Enrollments = &fake.EnrollmentRepository{Err: errors.New("foreign key constraint violation")}
-	r := newTestRouterWithRepos(repos)
+	r := newEnrollRouter(t, repos)
 
-	rec := htDo(t, r, "POST", "/api/enrollments/test-course", "", htAuthHeader(t, "student"))
+	rec := htDo(t, r, "POST", "/api/enrollments/my-course", "", htAuthHeader(t, "student"))
 	if rec.Code != http.StatusUnauthorized {
 		t.Errorf("want 401 (FK constraint = expired session), got %d", rec.Code)
 	}
@@ -2164,7 +2164,7 @@ func TestRegister_Success(t *testing.T) {
 	r := newTestRouter()
 	body := `{"username":"testuser","email":"test@example.com","password":"ValidPass9"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusCreated {
 		t.Errorf("want 201, got %d: %s", rec.Code, rec.Body.String())
 	}
@@ -4129,7 +4129,7 @@ func TestRegister_InsertError(t *testing.T) {
 	r := newTestRouterWithRepos(repos)
 	body := `{"username":"validuser","email":"t@test.com","password":"TestPass99"}`
 
-	rec := htDo(t, r, "POST", "/api/auth/register", body, "")
+	rec := htDo(t, r, "POST", "/api/auth/register", body, htAuthHeader(t, "admin"))
 	if rec.Code != http.StatusInternalServerError {
 		t.Errorf("want 500, got %d", rec.Code)
 	}

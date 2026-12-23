@@ -67,7 +67,6 @@ export function TopBar({
           className="nav-hamburger"
           aria-label="Basculer le thème"
           title="Mode sombre / clair"
-          data-tour="nav-theme"
           onClick={toggleTheme}
         >
           {theme === 'dark' ? lightIcon : darkIcon}
@@ -75,7 +74,7 @@ export function TopBar({
         <div data-slot="topbar-account" className="flex items-center gap-compact">
           {user ? (
             <>
-              <SiteLink to="/profile" data-tour="nav-profile" data-slot="topbar-user" className="flex items-center gap-compact no-underline text-inherit" title={user.username}>
+              <SiteLink to="/profile" data-slot="topbar-user" className="flex items-center gap-compact no-underline text-inherit" title={user.username}>
                 <UserAvatar username={user.username} avatarUrl={user.avatarUrl} className={NAV_AVATAR_CLASS} />
                 <span
                   data-slot="topbar-username"

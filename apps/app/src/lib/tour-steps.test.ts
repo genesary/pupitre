@@ -8,26 +8,22 @@ describe('guided tour steps', () => {
   it('shows the manager and admin steps to their role only', () => {
     expect(ids('student')).not.toContain('manager');
     expect(ids('student')).not.toContain('admin');
-    expect(ids('student')).toHaveLength(19);
+    expect(ids('student')).toHaveLength(8);
+    expect(ids('manager')).toHaveLength(9);
+    expect(ids('admin')).toHaveLength(9);
     expect(ids('manager')).toContain('manager');
     expect(ids('manager')).not.toContain('admin');
     expect(ids('admin')).toContain('admin');
     expect(ids('admin')).not.toContain('manager');
   });
 
-  it('visits every page of the learner space, in order', () => {
+  it('visits the key pages only, in order', () => {
     const paths = [...new Set(tourSteps('student').map((step) => stepPath(step, 'docker')).filter(Boolean))];
     expect(paths).toEqual([
       '/courses',
       '/courses/docker',
       '/my-courses',
       '/my-paths',
-      '/my-groups',
-      '/my-badges',
-      '/my-xp',
-      '/leaderboard',
-      '/my-skills',
-      '/agenda',
     ]);
   });
 
