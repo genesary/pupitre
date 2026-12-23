@@ -1,8 +1,12 @@
+import type { Crumb } from '@pupitre/core/components/Breadcrumb';
 import type { MyCourse, MyPath } from '@pupitre/core/lib/api-types';
 import { brandIcon, iconOf } from '@pupitre/core/lib/branding';
 
 /** path.<slug>, the « -path » suffix dropped: devops-path and devops share path.devops. */
 export const pathIcon = (slug: string) => iconOf(`path.${slug.replace(/-path$/, '')}`) ?? brandIcon('path.default');
+
+/** The page of a path of the learner. */
+export const pathHref = (slug: string) => `/my-paths?path=${encodeURIComponent(slug)}`;
 
 /** A course's place in one of the learner's course paths. */
 export type CoursePathStep = {
@@ -48,4 +52,14 @@ export function coursePathSteps(paths: MyPath[], slug: string): CoursePathStep[]
     const next = courses.slice(position + 1).find(todo) ?? courses.slice(0, position).find(todo);
     return [{ path, step: position + 1, total: courses.length, next: next?.slug ?? null }];
   });
+}
+
+/** What a course sits under in the breadcrumb: the first of the learner's paths that holds it, else the catalogue. */
+export function courseParents(paths: MyPath[], slug: string): Crumb[] {
+  const path = coursePathSteps(paths, slug)[0]?.path;
+  if (!path) return [{ label: 'Catalogue', to: '/courses' }];
+  return [
+    { label: 'Mes parcours', to: '/my-paths' },
+    { label: path.title, to: pathHref(path.slug) },
+  ];
 }

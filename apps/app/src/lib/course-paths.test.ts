@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { MyCourse, MyPath, ProgressStatus } from '@pupitre/core/lib/api-types';
-import { courseLock, coursePathSteps } from '@/lib/course-paths';
+import { courseLock, courseParents, coursePathSteps } from '@/lib/course-paths';
 
 function path(slug: string, courses: [string, ProgressStatus][], kind = 'course'): MyPath {
   return {
@@ -52,6 +52,20 @@ describe('coursePathSteps', () => {
     const other = path('security', [['secrets', 'available']]);
     const skills = path('skills', [['docker', 'available']], 'skill');
     expect(coursePathSteps([other, skills], 'docker')).toEqual([]);
+  });
+});
+
+describe('courseParents', () => {
+  it('puts a course under the first path that holds it', () => {
+    const paths = [path('security', [['secrets', 'available']]), path('devops', [['docker', 'available']]), path('cloud', [['docker', 'available']])];
+    expect(courseParents(paths, 'docker')).toEqual([
+      { label: 'Mes parcours', to: '/my-paths' },
+      { label: 'devops', to: '/my-paths?path=devops' },
+    ]);
+  });
+
+  it('puts a course in no path under the catalogue', () => {
+    expect(courseParents([path('security', [['secrets', 'available']])], 'docker')).toEqual([{ label: 'Catalogue', to: '/courses' }]);
   });
 });
 

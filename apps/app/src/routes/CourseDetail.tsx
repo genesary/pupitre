@@ -18,13 +18,13 @@ import { loginPath } from '@pupitre/core/lib/auth-paths';
 import { useSession } from '@pupitre/core/lib/session';
 
 import { COURSE_XP, courseIcon, DIFFICULTY_BADGES, DIFFICULTY_LABELS } from '@pupitre/core/lib/course-meta';
-import { coursePathSteps, pathIcon } from '@/lib/course-paths';
+import { CourseBreadcrumb } from '@/components/CourseBreadcrumb';
+import { coursePathSteps, pathHref, pathIcon } from '@/lib/course-paths';
 import { useCourseLocks } from '@/lib/use-course-locks';
 import { hostOf, inlineQuizzesByHost, isModuleDone, moduleHref, skillHref } from '@/lib/module-links';
 import { ModuleRow } from '@/components/ModuleList';
 import { SessionCard } from '@/components/sessions/SessionCard';
 import { brandIcon } from '@pupitre/core/lib/branding';
-import { Breadcrumb } from '@pupitre/core/components/Breadcrumb';
 import { BrandIcon } from '@pupitre/core/components/BrandIcon';
 
 // /courses/:slug, markup of
@@ -201,7 +201,7 @@ export function CourseDetail() {
   const nextStep: NextStep = nextInPath?.next
     ? { href: `/courses/${nextInPath.next}`, label: 'Cours suivant', detail: titleOf(nextInPath.next) }
     : pathSteps[0]
-      ? { href: `/my-paths?path=${encodeURIComponent(pathSteps[0].path.slug)}`, label: 'Voir mon parcours' }
+      ? { href: pathHref(pathSteps[0].path.slug), label: 'Voir mon parcours' }
       : { href: '/courses', label: 'Voir le catalogue' };
   const bookedIds = new Set(
     (bookings.data?.bookings ?? []).filter((b) => b.courseSlug === slug).map((b) => b.sessionId),
@@ -211,7 +211,7 @@ export function CourseDetail() {
     <div className="course-outer">
       <div className="course-page">
         <aside className="course-sidebar">
-          <Breadcrumb items={[{ label: 'Catalogue', to: '/courses' }, { label: data.title }]} className="mb-0 sm:hidden" />
+          <CourseBreadcrumb slug={slug} title={data.title} className="mb-0 sm:hidden" />
           <div className="course-thumb"><BrandIcon glyph={courseIcon(data, brandIcon('lesson'))} /></div>
           {/* The course's state, above the title: apart from the tags, which describe the course. */}
           <div className="flex flex-col items-start gap-compact">
@@ -239,7 +239,7 @@ export function CourseDetail() {
           {pathSteps.map(({ path, step, total }) => (
             <Link
               key={path.slug}
-              to={`/my-paths?path=${encodeURIComponent(path.slug)}`}
+              to={pathHref(path.slug)}
               className="course-badge-card course-badge-locked"
             >
               <span className="text-headline"><BrandIcon glyph={pathIcon(path.slug)} /></span>
@@ -284,7 +284,7 @@ export function CourseDetail() {
         <div className="course-main" data-tour="course-modules">
           {/* In the white block of the main column; on a phone, at the top of the sidebar instead,
               which then stacks above this column. One of the two is shown. */}
-          <Breadcrumb items={[{ label: 'Catalogue', to: '/courses' }, { label: data.title }]} className="max-sm:hidden" />
+          <CourseBreadcrumb slug={slug} title={data.title} className="max-sm:hidden" />
           <div className="course-main-header">
             <h2 className="text-lede font-bold">Contenu du cours</h2>
             <span className="text-soft text-sm">
