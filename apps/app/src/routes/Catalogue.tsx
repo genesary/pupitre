@@ -214,11 +214,6 @@ export function Catalogue() {
 
         {(categorySlugs.length >= 2 || completedIds.size > 0) && (
           <div className="cat-chips">
-            {categorySlugs.length >= 2 && (
-              <button className={`chip-reset${categories.size > 0 ? ' has-filter' : ''}`} onClick={() => setCategories(new Set())}>
-                Tout
-              </button>
-            )}
             {categorySlugs.length >= 2 && categorySlugs.map((slug) => {
               const color = colorOf(slug);
               const active = categories.has(slug);
@@ -238,7 +233,7 @@ export function Catalogue() {
             })}
             {completedIds.size > 0 && (
               <button
-                // A display option, not a category: tinted like « Tout » when a filter is on.
+                // A display option, not a category: tinted, not filled, when it is on.
                 className={`chip-reset gap-2.75 whitespace-nowrap${showCompleted ? ' has-filter' : ''}`}
                 aria-pressed={showCompleted}
                 title="Afficher les cours terminés"
@@ -294,6 +289,7 @@ export function Catalogue() {
                     course={course}
                     color={colorOf(course.category)}
                     enrolled={enrolledIds.has(course.slug)}
+                    completed={completedIds.has(course.slug)}
                     locked={Boolean(lockOf(course.slug))}
                     index={index}
                     tour={course === tourCourse}

@@ -114,6 +114,8 @@ describe('catalogue completed courses', () => {
     await userEvent.click(toggle);
     expect(await screen.findByText('Cours terminé')).toBeInTheDocument();
     expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    // Only the completed one carries the badge.
+    expect(screen.getByText('Terminé')).toHaveClass('badge-done');
     expect(screen.getByText('4 cours')).toBeInTheDocument();
   });
 
